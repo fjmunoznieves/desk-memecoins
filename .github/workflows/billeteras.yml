@@ -1,6 +1,8 @@
-name: "Revisar billeteras (Etherscan), manual; a diario va dentro del escaneo de 3:47 AM"
+name: Revisar billeteras (Etherscan)
 on:
   workflow_dispatch: {}
+  schedule:
+    - cron: "17 12 * * *"   # 7:17 AM Bogotá
 permissions:
   contents: write
 concurrency:
