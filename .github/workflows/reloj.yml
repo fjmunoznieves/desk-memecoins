@@ -1,11 +1,11 @@
-name: Reloj nocturno (watchlist + H16), 1 AM
+name: Reloj (watchlist + H16), cada 2 h 30 min
 on:
   schedule:
-    - cron: "7 6 * * *"     # 1:07 AM Bogotá (de día el reloj va dentro de cada escaneo)
+    - cron: "7 0,5,10,15,20 * * *"
+    - cron: "37 2,7,12,17,22 * * *"
   workflow_dispatch: {}
 permissions:
   contents: write
-  actions: read
   issues: write
 concurrency:
   group: h16
@@ -13,41 +13,29 @@ concurrency:
 jobs:
   reloj:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Freno mensual (tope 1.000 min)
-        id: freno
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/presupuesto.py "reloj"
       - name: Watchlist Solana, compras nuevas (Helius, solo lectura)
-        if: steps.freno.outputs.corre == 'true'
         env:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
-          SHYFT_API_KEY: ${{ secrets.SHYFT_API_KEY }}
-          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
         run: python3 scripts/watch_solana.py
       - name: Aviso si 2+ billeteras compran el mismo token
-        if: steps.freno.outputs.corre == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/alerta_issue.py
       - name: H16 resurrecciones (DexScreener, solo lectura)
-        if: steps.freno.outputs.corre == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/resurreccion.py
       - name: Guardar
         if: always()
         run: |
-        
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
-          # todo datos/: si un paso se cancela, lo ya escrito igual se guarda (antes el push fallaba por cambios sin preparar)
-          git add datos
+          git add datos/watchlist_estado.json datos/watchlist_compras.tsv datos/h16_resurrecciones.tsv datos/muertos.json 2>/dev/null || true
           git commit -m "Reloj $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
