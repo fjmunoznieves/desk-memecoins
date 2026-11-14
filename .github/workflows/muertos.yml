@@ -1,36 +1,26 @@
-name: H16 historial de tokens nuevos (diario)
+name: H16 marcar muertos (diario)
 on:
   schedule:
-    - cron: "23 6 * * *"   # 1:23 AM Bogotá: solo tokens nuevos o pendientes
+    - cron: "23 3 * * *"   # 10:23 PM Bogotá
   workflow_dispatch: {}
 permissions:
   contents: write
-  actions: read
-  issues: write
 concurrency:
   group: h16
   cancel-in-progress: false
 jobs:
   muertos:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Freno mensual (tope 1.000 min)
-        id: freno
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/presupuesto.py "otro"
       - name: Velas diarias y marca de muertos (GeckoTerminal, solo lectura)
-        if: steps.freno.outputs.corre == 'true'
         run: python3 scripts/muertos.py
       - name: Guardar
-        if: steps.freno.outputs.corre == 'true'
         run: |
-        
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
           git add datos/muertos.json
