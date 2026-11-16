@@ -6,20 +6,25 @@ sys.path.insert(0, os.path.dirname(__file__))
 from h24 import billeteras
 
 K = os.environ.get("HELIUS_API_KEY", "").strip()
-RPC = "rpc_sol"
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import rpc_sol
+RPC = f"https://mainnet.helius-rpc.com/?api-key={K}"
 SALIDA = "datos/fotos_saldos.tsv"
-MAX_CONSULTAS = int(os.environ.get("FOTO_MAX") or 900)
+MAX_CONSULTAS = int(os.environ.get("FOTO_MAX") or 700)
 CAMPOS = ["ts", "hora_utc", "hip", "token", "sym", "grupo", "billetera", "cantidad", "usd", "precio"]
 
 
 def rpc(m, p):
-    # 20-nov: Shyft primero, Helius de respaldo (rpc_sol)
-    try:
-        return rpc_sol.post_json({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}, intentos=6, timeout=30).get("result")
-    except Exception:
-        return None
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode()
+    for i in range(6):
+        try:
+            req = urllib.request.Request(RPC, data=body, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r).get("result")
+        except urllib.error.HTTPError as e:
+            if e.code != 429: return None
+            time.sleep(2 + 2 * i)
+        except Exception:
+            time.sleep(1)
+    return None
 
 
 def leer(f):
@@ -27,7 +32,7 @@ def leer(f):
 
 
 def main():
-    if not rpc_sol.hay():
+    if not K:
         print("fotos: falta HELIUS_API_KEY"); return
     W = billeteras()  # token -> {A, B, C}
     toks = {}  # token -> (hip, sym, {grupo: set})
@@ -38,14 +43,6 @@ def main():
         if t in toks:
             hip = toks[t][0] + "+" + hip
         toks[t] = (hip, sym, g)
-    # 17-nov: primero seguimiento y sostenidas (antes quedaban fuera por el tope de consultas: KNIGHT nunca se medía)
-    # 16-nov: también los tokens que nuestras A sostienen y subieron (alertas_sostenidas, últimos 7 días)
-    for r in leer("datos/alertas_sostenidas.tsv"):
-        if time.time() - int(r["ts"]) < 7 * 86400:
-            add(r["token"], "SOST", r["sym"])
-    # 16-nov: puntos de seguimiento (tokens con ≥3 operadores A dentro, saldo real verificado)
-    for r in leer("datos/seguimiento.tsv"):
-        add(r["token"], "SEG", r["sym"], {"A": r["billeteras"].split(",")})
     for r in leer("datos/h21_consenso.tsv"):
         if r["estado"] == "abierto": add(r["token"], "H21", r["sym"], {"A": r["billeteras"].split(",")})
     for r in leer("datos/h23_consenso.tsv"):
