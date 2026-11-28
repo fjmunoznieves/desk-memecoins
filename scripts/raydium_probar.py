@@ -1,20 +1,19 @@
 """28-nov (Fran OK, arreglo de medición): la escucha no ve Raydium. Prueba de 90 s: logs de Raydium CPMM, LaunchLab y AMM v4
 para verificar el formato de los eventos antes de decodificarlos. Solo lectura, websocket/RPC público."""
 import asyncio, json, time, base64, hashlib, collections, urllib.request
-PROG = {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
-        "ammv4": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"}
+PROG = {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"}
 DISC = {hashlib.sha256(f"event:{n}".encode()).digest()[:8].hex(): n for n in ("SwapEvent", "TradeEvent", "LpChangeEvent", "PoolCreateEvent")}
 async def main():
     import websockets
     out = {k: dict(n=0, data=collections.Counter(), largos=collections.Counter(), muestras=[], firmas=[]) for k in PROG}
-    async with websockets.connect("wss://api.mainnet-beta.solana.com", open_timeout=20, max_size=2**23) as ws:
+    async with websockets.connect("wss://solana-rpc.publicnode.com", open_timeout=20, max_size=2**23) as ws:
         ids = {}
         for i, (k, p) in enumerate(PROG.items()):
             await ws.send(json.dumps({"jsonrpc": "2.0", "id": i + 1, "method": "logsSubscribe", "params": [{"mentions": [p]}, {"commitment": "confirmed"}]}))
         t = time.time(); subs = {}
-        while time.time() - t < 90:
+        while time.time() - t < 60:
             try: m = json.loads(await asyncio.wait_for(ws.recv(), 30))
-            except asyncio.TimeoutError: break
+            except Exception as e: print("ws cortado:", e); break
             if "id" in m and "result" in m: subs[m["result"]] = list(PROG)[m["id"] - 1]; continue
             prm = m.get("params") or {}; k = subs.get(prm.get("subscription"))
             if not k: continue
