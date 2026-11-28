@@ -1,7 +1,7 @@
 """28-nov (Fran OK, arreglo de medición): la escucha no ve Raydium. Prueba de 90 s: logs de Raydium CPMM, LaunchLab y AMM v4
 para verificar el formato de los eventos antes de decodificarlos. Solo lectura, websocket/RPC público."""
 import asyncio, json, time, base64, hashlib, collections, urllib.request, os
-PROG = {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"}
+PROG = {k: v for k, v in {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"}.items() if k in os.environ.get("PROGS", "cpmm,launchlab").split(",")}
 DISC = {hashlib.sha256(f"event:{n}".encode()).digest()[:8].hex(): n for n in ("SwapEvent", "TradeEvent", "LpChangeEvent", "PoolCreateEvent")}
 async def main():
     import websockets
@@ -43,6 +43,6 @@ async def main():
             time.sleep(1.5)
     for o in out.values(): o["data"] = dict(o["data"]); o["largos"] = dict(o["largos"])
     os.makedirs("datos/pruebas", exist_ok=True)
-    json.dump(dict(prog=out, txs=txs), open("datos/pruebas/raydium.json", "w"), indent=1)
+    json.dump(dict(prog=out, txs=txs), open(f"datos/pruebas/raydium_{os.environ.get('PROGS', 'todos').replace(',', '_')}.json", "w"), indent=1)
     print({k: (o["n"], o["data"]) for k, o in out.items()})
 asyncio.run(main())
