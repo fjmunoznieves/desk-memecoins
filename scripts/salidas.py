@@ -211,7 +211,7 @@ def main():
         # escalonada (se recalcula hasta cumplir 7 días)
         edad = time.time() - int(r["ts"])
         reciente = r.get("esc35_pct") and time.time() - int(r.get("medido") or 0) < 6 * 3600
-        if (r.get("estado") != "cerrado" or not r.get("esc35_pct") or not r.get("hib_pct")) and not reciente and p0 and r["cadena"] in GNET and edad >= 3600 and time.time() - t_ini < PRESUPUESTO_S:
+        if r.get("estado") != "invalido" and (r.get("estado") != "cerrado" or not r.get("esc35_pct") or not r.get("hib_pct")) and not reciente and p0 and r["cadena"] in GNET and edad >= 3600 and time.time() - t_ini < PRESUPUESTO_S:
             pool = r.get("pool") or pool_de(r["cadena"], r["token"])
             if not pool:
                 r["medido"] = int(time.time())
@@ -229,6 +229,14 @@ def main():
                     # 28-nov: sin velas → se marca el intento para que rote; antes quedaba siempre primera y gastaba el
                     # presupuesto en cada corrida (H34rt quedó 9 días sin medir).
                     r["medido"] = int(time.time())
+                if c and (sum(x[5] for x in c) < 500 or max(x[2] for x in c) > 1000 * p0):
+                    # 28-nov: pools sin volumen (CLAUDIO, PNP, PAIR) o precios absurdos (IMIT "BTC" x94.000) daban
+                    # ganancias falsas. Se marcan "sin volumen/precio inválido" y no se cuentan.
+                    for k in ("max7d_pct", "esc_pct", "esc35_pct", "trail30_pct", "hib_pct"):
+                        r[k] = ""
+                    r["esc_detalle"] = "invalido: sin volumen o precio absurdo"
+                    r["estado"] = "invalido"; r["medido"] = int(time.time())
+                    c = []
                 if c:
                     r["max7d_pct"] = round((max(x[2] for x in c) / p0 - 1) * 100, 1)
                     pct, det = escalonada(c, p0)
@@ -261,7 +269,7 @@ def control(filas, n_alertas=0):
     tot, sin = Counter(), Counter()
     for r in filas:
         try:
-            ok = float(r.get("precio") or 0) > 0 and r.get("cadena") in GNET and time.time() - int(r["ts"]) > 86400
+            ok = float(r.get("precio") or 0) > 0 and r.get("cadena") in GNET and time.time() - int(r["ts"]) > 86400 and r.get("estado") != "invalido"
         except (TypeError, ValueError):
             ok = False
         if ok:
