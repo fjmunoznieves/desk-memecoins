@@ -32,7 +32,7 @@ RUIDO_MAX = int(os.environ.get("ESCUCHA_RUIDO_MAX", "60"))  # notif./min (21-nov
 # aunque no tengan A (grupo de control para compradores por minuto y reparto). Conexión propia X: no quita cupo a las A.
 X_MAX = int(os.environ.get("ESCUCHA_X_MAX", "30"))      # tope de tokens sin A seguidos a la vez
 X_CADA_S = 300                                           # cada cuánto se revisan las listas de GeckoTerminal
-X_MC = (50e3, 100e3)
+X_MC = (50e3, float(os.environ.get("ESCUCHA_X_MC_MAX", "500000")))  # 28-nov (Fran): no solo 50-100k; tramos de 50k hasta 500k (500k = criterio)
 RALENTI_S = 2               # máx 1 fila de "trade" por token cada 2 s
 
 PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
@@ -237,7 +237,7 @@ class Escucha:
         await c.sub(("T", clave))
 
     def _gt_candidatos(self):
-        """Pools pump.fun/PumpSwap de las listas trending de GeckoTerminal (gratis) con MC entre 50k y 100k."""
+        """Pools pump.fun/PumpSwap de las listas trending de GeckoTerminal (gratis) con MC entre 50k y X_MC[1] (500k desde 28-nov)."""
         out = []
         for dur in ("5m", "1h"):
             try:
