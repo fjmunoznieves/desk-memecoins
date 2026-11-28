@@ -1,6 +1,6 @@
 """28-nov (Fran OK, arreglo de medición): la escucha no ve Raydium. Prueba de 90 s: logs de Raydium CPMM, LaunchLab y AMM v4
 para verificar el formato de los eventos antes de decodificarlos. Solo lectura, websocket/RPC público."""
-import asyncio, json, time, base64, hashlib, collections, urllib.request
+import asyncio, json, time, base64, hashlib, collections, urllib.request, os
 PROG = {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"}
 DISC = {hashlib.sha256(f"event:{n}".encode()).digest()[:8].hex(): n for n in ("SwapEvent", "TradeEvent", "LpChangeEvent", "PoolCreateEvent")}
 async def main():
@@ -13,7 +13,7 @@ async def main():
         t = time.time(); subs = {}
         while time.time() - t < 60:
             try: m = json.loads(await asyncio.wait_for(ws.recv(), 30))
-            except Exception as e: print("ws cortado:", e); break
+            except Exception as e: print("ws cortado:", repr(e), "tras", round(time.time() - t), "s, mensajes", {k: o["n"] for k, o in out.items()}); break
             if "id" in m and "result" in m: subs[m["result"]] = list(PROG)[m["id"] - 1]; continue
             prm = m.get("params") or {}; k = subs.get(prm.get("subscription"))
             if not k: continue
@@ -42,6 +42,7 @@ async def main():
             except Exception as e: txs[s] = str(e)
             time.sleep(1.5)
     for o in out.values(): o["data"] = dict(o["data"]); o["largos"] = dict(o["largos"])
+    os.makedirs("datos/pruebas", exist_ok=True)
     json.dump(dict(prog=out, txs=txs), open("datos/pruebas/raydium.json", "w"), indent=1)
     print({k: (o["n"], o["data"]) for k, o in out.items()})
 asyncio.run(main())
