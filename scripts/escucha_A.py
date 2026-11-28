@@ -37,6 +37,8 @@ RALENTI_S = 2               # máx 1 fila de "trade" por token cada 2 s
 
 PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
 PSWAP = "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+LLAB = "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"   # 28-nov (Fran OK): Raydium LaunchLab (bonk.fun y otros); antes la escucha no lo veía
+CPMM = "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R"   # Raydium CPMM (donde gradúan los de LaunchLab, p. ej. STEADY)
 D_TRADE = bytes.fromhex("bddb7fd34ee661ee")   # sha256("event:TradeEvent")[:8]
 import hashlib
 D_BUY = hashlib.sha256(b"event:BuyEvent").digest()[:8]
@@ -48,18 +50,36 @@ def b58(b):
     while n: n, r = divmod(n, 58); s = B58[r] + s
     return "1" * (len(b) - len(b.lstrip(b"\0"))) + s
 
-def decodificar(logs):
-    """Devuelve lista de dicts: dex, clave(mint|pool), compra(bool), usuario, precio_sol, sol, ts."""
-    out = []
+def decodificar(logs, billetera=""):
+    """Devuelve lista de dicts: dex, clave(mint|pool), compra(bool), usuario, precio_sol, sol, ts.
+    28-nov: se sigue qué programa emite cada evento (pila de invoke), porque LaunchLab usa el mismo nombre TradeEvent que pump.fun."""
+    out = []; pila = []
     for l in logs or []:
+        if l.startswith("Program ") and " invoke [" in l:
+            pila.append(l.split()[1]); continue
+        if l.startswith("Program ") and (l.endswith(" success") or " failed" in l):
+            if pila: pila.pop()
+            continue
         if not l.startswith("Program data: "):
             continue
+        prog = pila[-1] if pila else ""
         try:
             d = base64.b64decode(l[14:])
         except Exception:
             continue
         try:
-            if d[:8] == D_TRADE and len(d) >= 8 + 32 + 8 + 8 + 1 + 32 + 8 + 16:
+            if prog == LLAB and d[:8] == D_TRADE and len(d) == 147:
+                # Raydium LaunchLab TradeEvent (verificado 28-nov con 221 eventos reales, datos/pruebas/raydium.json):
+                # pool(32) total_base_sell virtual_base virtual_quote real_base_before real_quote_before real_base_after
+                # real_quote_after amount_in amount_out protocol_fee platform_fee share_fee creator_fee (u64) + direction(u8: 0 compra)
+                pool = b58(d[8:40])
+                v = struct.unpack_from("<13Q", d, 40); dirc = d[40 + 13 * 8]
+                vbase, vquote, rb_after, rq_after, a_in, a_out = v[1], v[2], v[5], v[6], v[7], v[8]
+                den = vbase - rb_after
+                precio = ((vquote + rq_after) / 1e9) / (den / 1e6) if den > 0 else 0   # base 6 dec, quote SOL
+                sol = a_in if dirc == 0 else a_out
+                out.append(dict(dex="ll", clave=pool, compra=dirc == 0, usuario=billetera, precio=precio, sol=sol / 1e9, ts=int(time.time())))
+            elif prog not in (LLAB, CPMM) and d[:8] == D_TRADE and len(d) >= 8 + 32 + 8 + 8 + 1 + 32 + 8 + 16:
                 p = 8
                 mint = b58(d[p:p+32]); p += 32
                 sol, tok = struct.unpack_from("<QQ", d, p); p += 16
@@ -296,7 +316,7 @@ class Escucha:
             pd = [l[14:30] for l in v.get("logs") or [] if l.startswith("Program data: ")]
             progs = sorted({l.split()[1] for l in v.get("logs") or [] if l.startswith("Program ") and " invoke" in l})
             print("DEBUG", que[0], firma[:12], "progs", [x[:6] for x in progs], "data", pd[:4], flush=True)
-        for e in decodificar(v.get("logs")):
+        for e in decodificar(v.get("logs"), que[1] if que[0] == "A" else ""):
             if e["precio"] <= 0:
                 continue
             if e["usuario"] in self.A:
