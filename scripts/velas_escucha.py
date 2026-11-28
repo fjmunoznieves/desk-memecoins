@@ -47,6 +47,19 @@ def tokens_recientes(desde):
                 k = r["clave"]
                 if k not in vistos or t < vistos[k][0]:
                     vistos[k] = (t, r.get("dex", ""))
+    # 28-nov (Fran OK, arreglo de medición): la escucha no ve Raydium CPMM, Meteora ni Orca. Se suman las compras A del
+    # consenso (fuente Helius/fotos, todas las DEX) que la escucha no vio, con dex "cA" → se busca su pool en GeckoTerminal.
+    try:
+        for r in csv.DictReader(open("datos/consenso_A_compras.tsv"), delimiter="\t"):
+            try:
+                t = float(r["ts"])
+            except (TypeError, ValueError):
+                continue
+            k = r["token"]
+            if t >= desde and k not in vistos:
+                vistos[k] = (t, "cA")
+    except FileNotFoundError:
+        pass
     return sorted(vistos.items(), key=lambda x: x[1][0])
 
 
@@ -76,7 +89,7 @@ def main():
             if time.time() - t_ini > PRESUPUESTO_S:
                 print(f"velas: presupuesto de {PRESUPUESTO_S} s agotado"); break
             pool = clave
-            if dex == "pf":   # pump.fun: la clave es el mint; buscar su pool en GeckoTerminal
+            if dex in ("pf", "cA"):   # la clave es el mint; buscar su pool en GeckoTerminal (cA: compras A del consenso, 28-nov)
                 d = get(f"{GT}/tokens/{clave}/pools?page=1") or {}
                 time.sleep(2.1)
                 pools = d.get("data") or []
