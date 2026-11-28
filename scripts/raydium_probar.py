@@ -1,0 +1,48 @@
+"""28-nov (Fran OK, arreglo de medición): la escucha no ve Raydium. Prueba de 90 s: logs de Raydium CPMM, LaunchLab y AMM v4
+para verificar el formato de los eventos antes de decodificarlos. Solo lectura, websocket/RPC público."""
+import asyncio, json, time, base64, hashlib, collections, urllib.request
+PROG = {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj",
+        "ammv4": "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"}
+DISC = {hashlib.sha256(f"event:{n}".encode()).digest()[:8].hex(): n for n in ("SwapEvent", "TradeEvent", "LpChangeEvent", "PoolCreateEvent")}
+async def main():
+    import websockets
+    out = {k: dict(n=0, data=collections.Counter(), largos=collections.Counter(), muestras=[], firmas=[]) for k in PROG}
+    async with websockets.connect("wss://api.mainnet-beta.solana.com", open_timeout=20, max_size=2**23) as ws:
+        ids = {}
+        for i, (k, p) in enumerate(PROG.items()):
+            await ws.send(json.dumps({"jsonrpc": "2.0", "id": i + 1, "method": "logsSubscribe", "params": [{"mentions": [p]}, {"commitment": "confirmed"}]}))
+        t = time.time(); subs = {}
+        while time.time() - t < 90:
+            try: m = json.loads(await asyncio.wait_for(ws.recv(), 30))
+            except asyncio.TimeoutError: break
+            if "id" in m and "result" in m: subs[m["result"]] = list(PROG)[m["id"] - 1]; continue
+            prm = m.get("params") or {}; k = subs.get(prm.get("subscription"))
+            if not k: continue
+            v = prm["result"]["value"]
+            if v.get("err"): continue
+            o = out[k]; o["n"] += 1
+            for l in v.get("logs") or []:
+                if l.startswith("Program data: ") or l.startswith("Program log: ray_log: "):
+                    raw = base64.b64decode(l.split(": ")[-1])
+                    tag = DISC.get(raw[:8].hex(), raw[:8].hex()) if l.startswith("Program data") else f"ray_log[{raw[0]}]"
+                    o["data"][tag] += 1; o["largos"][f"{tag}:{len(raw)}"] += 1
+                    if len(o["muestras"]) < 6 and tag in ("SwapEvent", "TradeEvent") or (tag.startswith("ray_log") and len(o["muestras"]) < 6):
+                        o["muestras"].append(dict(tag=tag, b64=l.split(": ")[-1], firma=v["signature"]))
+            if len(o["firmas"]) < 3: o["firmas"].append(v["signature"])
+    # transacciones completas de 2 muestras por programa, para cruzar con saldos
+    txs = {}
+    for k, o in out.items():
+        for s in [m["firma"] for m in o["muestras"]][:2]:
+            try:
+                req = urllib.request.Request("https://api.mainnet-beta.solana.com", data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getTransaction",
+                      "params": [s, {"maxSupportedTransactionVersion": 0, "encoding": "jsonParsed"}]}).encode(), headers={"content-type": "application/json"})
+                r = json.load(urllib.request.urlopen(req, timeout=30)).get("result") or {}
+                mt = r.get("meta") or {}
+                txs[s] = dict(pre=mt.get("preTokenBalances"), post=mt.get("postTokenBalances"), preSol=mt.get("preBalances", [])[:3], postSol=mt.get("postBalances", [])[:3],
+                              cuentas=[a.get("pubkey") for a in (r.get("transaction") or {}).get("message", {}).get("accountKeys", [])][:20])
+            except Exception as e: txs[s] = str(e)
+            time.sleep(1.5)
+    for o in out.values(): o["data"] = dict(o["data"]); o["largos"] = dict(o["largos"])
+    json.dump(dict(prog=out, txs=txs), open("datos/pruebas/raydium.json", "w"), indent=1)
+    print({k: (o["n"], o["data"]) for k, o in out.items()})
+asyncio.run(main())
