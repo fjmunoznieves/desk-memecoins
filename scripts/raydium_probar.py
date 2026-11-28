@@ -1,7 +1,7 @@
 """28-nov (Fran OK, arreglo de medición): la escucha no ve Raydium. Prueba de 90 s: logs de Raydium CPMM, LaunchLab y AMM v4
 para verificar el formato de los eventos antes de decodificarlos. Solo lectura, websocket/RPC público."""
 import asyncio, json, time, base64, hashlib, collections, urllib.request, os
-PROG = {k: v for k, v in {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"}.items() if k in os.environ.get("PROGS", "cpmm,launchlab").split(",")}
+PROG = {k: v for k, v in {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj", "steady": "FA2wage4WKTwYgtPmkaxsegNYze7Anje4bYzZLHyMTkA", "moonboy_cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R"}.items() if k in os.environ.get("PROGS", "cpmm,launchlab").split(",")}
 DISC = {hashlib.sha256(f"event:{n}".encode()).digest()[:8].hex(): n for n in ("SwapEvent", "TradeEvent", "LpChangeEvent", "PoolCreateEvent")}
 async def main():
     import websockets
@@ -11,8 +11,8 @@ async def main():
         for i, (k, p) in enumerate(PROG.items()):
             await ws.send(json.dumps({"jsonrpc": "2.0", "id": i + 1, "method": "logsSubscribe", "params": [{"mentions": [p]}, {"commitment": "confirmed"}]}))
         t = time.time(); subs = {}
-        while time.time() - t < 60:
-            try: m = json.loads(await asyncio.wait_for(ws.recv(), 30))
+        while time.time() - t < 150:
+            try: m = json.loads(await asyncio.wait_for(ws.recv(), 150))
             except Exception as e: print("ws cortado:", repr(e), "tras", round(time.time() - t), "s, mensajes", {k: o["n"] for k, o in out.items()}); break
             if "id" in m:
                 if "result" in m: subs[m["result"]] = list(PROG)[m["id"] - 1]
@@ -31,6 +31,7 @@ async def main():
                     if len(o["muestras"]) < 6 and tag in ("SwapEvent", "TradeEvent") or (tag.startswith("ray_log") and len(o["muestras"]) < 6):
                         o["muestras"].append(dict(tag=tag, b64=l.split(": ")[-1], firma=v["signature"]))
             if len(o["firmas"]) < 3: o["firmas"].append(v["signature"])
+            if len(o.setdefault("logs", [])) < 5: o["logs"].append(v.get("logs"))
     # transacciones completas de 2 muestras por programa, para cruzar con saldos
     txs = {}
     for k, o in out.items():
