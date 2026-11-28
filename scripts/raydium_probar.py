@@ -6,7 +6,7 @@ DISC = {hashlib.sha256(f"event:{n}".encode()).digest()[:8].hex(): n for n in ("S
 async def main():
     import websockets
     out = {k: dict(n=0, data=collections.Counter(), largos=collections.Counter(), muestras=[], firmas=[]) for k in PROG}
-    async with websockets.connect("wss://solana-rpc.publicnode.com", open_timeout=20, max_size=2**23) as ws:
+    async with websockets.connect(os.environ.get("WS", "wss://solana-rpc.publicnode.com"), open_timeout=20, max_size=2**23) as ws:
         ids = {}
         for i, (k, p) in enumerate(PROG.items()):
             await ws.send(json.dumps({"jsonrpc": "2.0", "id": i + 1, "method": "logsSubscribe", "params": [{"mentions": [p]}, {"commitment": "confirmed"}]}))
@@ -14,10 +14,13 @@ async def main():
         while time.time() - t < 60:
             try: m = json.loads(await asyncio.wait_for(ws.recv(), 30))
             except Exception as e: print("ws cortado:", repr(e), "tras", round(time.time() - t), "s, mensajes", {k: o["n"] for k, o in out.items()}); break
-            if "id" in m and "result" in m: subs[m["result"]] = list(PROG)[m["id"] - 1]; continue
+            if "id" in m:
+                if "result" in m: subs[m["result"]] = list(PROG)[m["id"] - 1]
+                else: print("suscripción rechazada:", m.get("error"))
+                continue
             prm = m.get("params") or {}; k = subs.get(prm.get("subscription"))
             if not k: continue
-            v = prm["result"]["value"]
+            v = (prm.get("result") or {}).get("value") or {}
             if v.get("err"): continue
             o = out[k]; o["n"] += 1
             for l in v.get("logs") or []:
