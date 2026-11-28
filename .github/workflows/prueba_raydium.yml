@@ -10,11 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q websockets
-      # 29-nov: ¿qué suscripción ve las operaciones de Fortnite2 (pool PumpSwap con 1.200 tx/h y 0 filas en la escucha)?
-      - run: PROGS=14DejFkUPjarfbKZvj6KJzpSLH2xxir8kyg6g2zn59R9,Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw python scripts/raydium_probar.py || true
-      - run: PROGS=14DejFkUPjarfbKZvj6KJzpSLH2xxir8kyg6g2zn59R9,Ht6NzHQ2fhsbV8DFBEGuQcWRoTroNcuLrhY8JdNU4wvw WS=wss://api.mainnet-beta.solana.com python scripts/raydium_probar.py || true
-      - run: curl -s "https://api.geckoterminal.com/api/v2/networks/solana/pools/14DejFkUPjarfbKZvj6KJzpSLH2xxir8kyg6g2zn59R9/trades" | python -c "import json,sys,time;d=json.load(sys.stdin)['data'];t=[x['attributes']['block_timestamp'] for x in d];print('GT trades recientes',len(t),t[:3],t[-1:])" || true
+      - run: pip install -q websockets && python scripts/raydium_probar.py || true
       - run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           git add datos/pruebas || true
