@@ -225,6 +225,8 @@ def main():
                     c = sorted(x for x in d["data"]["attributes"]["ohlcv_list"] if t0 <= x[0] <= t0 + 7 * 86400)
                 except Exception:
                     c = []
+                # 28-nov: velas con <50 USD de volumen (criterio) no cuentan: IMIT "BTC" marcó x404.000 en una vela de 1 USD
+                c = [x for x in c if x[5] >= 50]
                 if not c:
                     # 28-nov: sin velas → se marca el intento para que rote; antes quedaba siempre primera y gastaba el
                     # presupuesto en cada corrida (H34rt quedó 9 días sin medir).
