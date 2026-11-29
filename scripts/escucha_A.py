@@ -279,26 +279,78 @@ class Escucha:
         c.dinamicas[clave] = time.time() + SEGUIR_S; self.donde[clave] = c
         await c.sub(("T", clave))
 
+    def _json(self, url):
+        req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "desk-escucha"})
+        return json.load(urllib.request.urlopen(req, timeout=20))
+
     def _gt_candidatos(self):
-        """Pools pump.fun/PumpSwap de las listas trending de GeckoTerminal (gratis) con MC entre 50k y X_MC[1] (500k desde 28-nov)."""
+        """Tokens sin A con MC entre 50k y X_MC[1] (500k desde 28-nov), gratis. La columna 6 de X_inicio dice de qué lista vino.
+        29-nov (Fran OK "ook"): además de la página 1 de tendencia GeckoTerminal 5m/1h, las páginas 2 y 3 (gt_5m_p2…)
+        y la tendencia de Jupiter 5m/1h (jup_5m, jup_1h; el pool se busca en DexScreener)."""
         out = []
         for dur in ("5m", "1h"):
+            for pag in (1, 2, 3):
+                origen = f"gt_{dur}" if pag == 1 else f"gt_{dur}_p{pag}"
+                try:
+                    d = self._json(f"https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration={dur}&page={pag}").get("data") or []
+                except Exception:
+                    self.n["X_err"] += 1; time.sleep(2.5); continue
+                for pl in d:
+                    at = pl.get("attributes") or {}; rel = pl.get("relationships") or {}
+                    dex = ((rel.get("dex") or {}).get("data") or {}).get("id", "")
+                    mint = (((rel.get("base_token") or {}).get("data") or {}).get("id", "")).replace("solana_", "")
+                    try: mc = float(at.get("market_cap_usd") or at.get("fdv_usd") or 0)
+                    except Exception: mc = 0
+                    if not (X_MC[0] <= mc <= X_MC[1]): continue
+                    if dex == "pump-fun": out.append((mint, "pf", mc, origen, mint))
+                    elif dex == "pumpswap": out.append((at.get("address", ""), "ps", mc, origen, mint))
+                time.sleep(2.5)
+        vistos = {c[4] for c in out}
+        resolver = []   # (mint, mc, origen): el pool real se busca en DexScreener (gratis, hasta 30 por llamada)
+        for dur in ("5m", "1h"):
             try:
-                req = urllib.request.Request(f"https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?duration={dur}&page=1",
-                                             headers={"Accept": "application/json", "User-Agent": "desk-escucha"})
-                d = json.load(urllib.request.urlopen(req, timeout=20)).get("data") or []
+                lista = self._json(f"https://lite-api.jup.ag/tokens/v2/toptrending/{dur}?limit=100")
+                self.n["jup_ok"] = self.n.get("jup_ok", 0) + 1
+            except Exception:
+                self.n["jup_err"] = self.n.get("jup_err", 0) + 1; continue
+            for t in lista if isinstance(lista, list) else []:
+                try: mc = float(t.get("mcap") or t.get("fdv") or 0)
+                except Exception: mc = 0
+                m = t.get("id") or ""
+                if m and m not in vistos and X_MC[0] <= mc <= X_MC[1]:
+                    resolver.append((m, mc, f"jup_{dur}")); vistos.add(m)
+        # 29-nov (Fran "si"): listas de la web de pump.fun (API no oficial, gratis): en vivo y mayor MC.
+        # Ojo: "complete=false" no garantiza que siga en la curva (AUTO tenía pool Raydium); por eso también va a DexScreener.
+        for origen, ruta in (("pf_live", "coins/currently-live?limit=50&offset=0&includeNsfw=false"),
+                             ("pf_mc", "coins?sort=market_cap&order=DESC&limit=50&offset=0&complete=false&includeNsfw=false")):
+            try:
+                lista = self._json("https://frontend-api-v3.pump.fun/" + ruta)
+                self.n["pf_ok"] = self.n.get("pf_ok", 0) + 1
+            except Exception:
+                self.n["pf_err"] = self.n.get("pf_err", 0) + 1; continue
+            for t in lista if isinstance(lista, list) else []:
+                m = t.get("mint") or ""
+                try: mc = float(t.get("usd_market_cap") or 0)
+                except Exception: mc = 0
+                if m and m not in vistos and X_MC[0] <= mc <= X_MC[1]:
+                    resolver.append((m, mc, origen)); vistos.add(m)
+        for a in range(0, len(resolver), 30):
+            trozo = resolver[a:a + 30]
+            try: pares = self._json("https://api.dexscreener.com/tokens/v1/solana/" + ",".join(m for m, _, _ in trozo))
             except Exception:
                 self.n["X_err"] += 1; continue
-            for pl in d:
-                at = pl.get("attributes") or {}; rel = pl.get("relationships") or {}
-                dex = ((rel.get("dex") or {}).get("data") or {}).get("id", "")
-                mint = (((rel.get("base_token") or {}).get("data") or {}).get("id", "")).replace("solana_", "")
-                try: mc = float(at.get("market_cap_usd") or at.get("fdv_usd") or 0)
-                except Exception: mc = 0
-                if not (X_MC[0] <= mc <= X_MC[1]): continue
-                if dex == "pump-fun": out.append((mint, "pf", mc, dur, mint))
-                elif dex == "pumpswap": out.append((at.get("address", ""), "ps", mc, dur, mint))
-            time.sleep(2.5)
+            mejor = {}
+            for pr in pares if isinstance(pares, list) else []:
+                m = ((pr.get("baseToken") or {}).get("address")) or ""
+                liq = (pr.get("liquidity") or {}).get("usd") or 0
+                if pr.get("dexId") in ("pumpswap", "pumpfun") and liq >= ((mejor.get(m) or {}).get("liquidity") or {}).get("usd", -1):
+                    mejor[m] = pr
+            for m, mc, origen in trozo:
+                pr = mejor.get(m)
+                if not pr: self.n["X_sin_pool_pump"] = self.n.get("X_sin_pool_pump", 0) + 1; continue   # Raydium/Meteora: la escucha no los decodifica
+                if pr["dexId"] == "pumpswap": out.append((pr.get("pairAddress", ""), "ps", mc, origen, m))
+                else: out.append((m, "pf", mc, origen, m))
+            time.sleep(1)
         return out
 
     async def bucle_x(self, fin):
@@ -318,7 +370,7 @@ class Escucha:
                     self.n["X_sin_cupo"] += 1; continue
                 c.dinamicas[clave] = ahora + SEGUIR_S; self.donde[clave] = c
                 self.n["X_seguidos"] += 1
-                self.escribir([round(ahora, 2), "", "X_inicio", dex, "", f"gt_{dur}", clave, "", "", f"mc={mc:.0f};mint={mint}"])
+                self.escribir([round(ahora, 2), "", "X_inicio", dex, "", dur, clave, "", "", f"mc={mc:.0f};mint={mint}"])
                 if mint and mint not in self.reparto_hecho and len(self.reparto_hecho) < 3000:
                     self.reparto_hecho.add(mint)
                     asyncio.get_running_loop().run_in_executor(None, self._reparto, mint, ahora)
