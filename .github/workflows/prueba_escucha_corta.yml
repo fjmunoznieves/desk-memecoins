@@ -1,0 +1,25 @@
+name: Prueba escucha corta (solo lectura, sin relevo)
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { default: "15" }
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q websockets==12.0
+      # sin GH_TOKEN: no hay relevo ni guardián; archivo propio (turno "prueba")
+      - run: ESCUCHA_MINUTOS=${{ inputs.minutos }} ESCUCHA_TURNO=prueba ESCUCHA_SOLAPE_MIN=0 python scripts/escucha_A.py | grep -vE "^DEBUG" | tail -8 || true
+      - run: |
+          mkdir -p datos/pruebas; for f in datos/escucha/ev_*_prueba.tsv; do mv "$f" datos/pruebas/; done
+          python scripts/control_x_trades.py datos/pruebas/ev_*_prueba.tsv || true
+      - run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/pruebas || true
+          git diff --cached --quiet || git commit -m "Prueba escucha corta $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
