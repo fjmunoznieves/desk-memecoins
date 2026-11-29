@@ -11,7 +11,7 @@ from sombra import get
 
 VENTANA_H = float(os.environ.get("VELAS_VENTANA_H", "6.5"))
 MAX_TOKENS = int(os.environ.get("VELAS_MAX_TOKENS", "250"))
-PRESUPUESTO_S = int(os.environ.get("VELAS_PRESUPUESTO_S", "1500"))
+PRESUPUESTO_S = int(os.environ.get("VELAS_PRESUPUESTO_S", "1850"))  # 29-nov: 1500→1850 (timeout del job 35 min)
 GT = "https://api.geckoterminal.com/api/v2/networks/solana"
 CAMPOS = ["clave", "dex", "pool", "ts", "o", "h", "l", "c", "vol_usd"]
 # 26-nov (Fran): datos para estudio creador / curva / reparto. Una fila por token pump.fun (RugCheck + pools de GT).
@@ -73,6 +73,24 @@ def main():
     if os.path.exists(ruta):
         for r in csv.DictReader(open(ruta), delimiter="\t"):
             ya.add((r["clave"], r["ts"]))
+    # 29-nov (arreglo de medición): el presupuesto se agotaba siempre con los mismos tokens (orden por hora de compra A)
+    # y 55 de 90 quedaban sin velas. Ahora van primero los que aún no tienen velas (hoy o ayer) y, entre los ya bajados,
+    # el de última vela más vieja. Además el pool se toma de meta_tokens.tsv si ya se buscó (ahorra una consulta a GT).
+    ult = {}
+    for f in sorted(glob.glob("datos/escucha/velas_*.tsv"))[-2:]:
+        for r in csv.DictReader(open(f), delimiter="\t"):
+            try:
+                ult[r["clave"]] = max(ult.get(r["clave"], 0), int(r["ts"]))
+            except ValueError:
+                pass
+    lista.sort(key=lambda x: (x[0] in ult, ult.get(x[0], 0)))
+    pool_meta = {}
+    if os.path.exists(META):
+        for r in csv.DictReader(open(META), delimiter="\t"):
+            pp = (r.get("pools") or "").split(";")[0].split("|")
+            if len(pp) >= 2 and pp[1]:
+                pool_meta[r["clave"]] = pp[1]
+    n_cache = 0
     nuevo = not os.path.exists(ruta)
     n_ok = n_sin = n_filas = n_meta = 0
     hechos = set()
@@ -89,7 +107,9 @@ def main():
             if time.time() - t_ini > PRESUPUESTO_S:
                 print(f"velas: presupuesto de {PRESUPUESTO_S} s agotado"); break
             pool = clave
-            if dex in ("pf", "cA"):   # la clave es el mint; buscar su pool en GeckoTerminal (cA: compras A del consenso, 28-nov)
+            if dex in ("pf", "cA") and clave in pool_meta and clave in hechos:   # 29-nov: pool ya conocido
+                pool = pool_meta[clave]; n_cache += 1
+            elif dex in ("pf", "cA"):   # la clave es el mint; buscar su pool en GeckoTerminal (cA: compras A del consenso, 28-nov)
                 d = get(f"{GT}/tokens/{clave}/pools?page=1") or {}
                 time.sleep(2.1)
                 pools = d.get("data") or []
@@ -117,6 +137,7 @@ def main():
     fm.close()
     print(f"velas: meta (creador/insiders/pools) de {n_meta} tokens nuevos → {META}")
     print(f"velas: {len(lista)} tokens con compra A en {VENTANA_H} h, {n_ok} con velas, {n_sin} sin pool/velas, {n_filas} filas nuevas → {ruta}")
+    print(f"velas: pool tomado de meta_tokens en {n_cache}; sin velas aún entre los de la ventana: {sum(1 for k, _ in lista if k not in ult and not any(x[0] == k for x in ya))}")
 
 
 if __name__ == "__main__":
