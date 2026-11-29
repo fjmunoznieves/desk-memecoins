@@ -1,7 +1,9 @@
 """28-nov (Fran OK, arreglo de medición): la escucha no ve Raydium. Prueba de 90 s: logs de Raydium CPMM, LaunchLab y AMM v4
 para verificar el formato de los eventos antes de decodificarlos. Solo lectura, websocket/RPC público."""
 import asyncio, json, time, base64, hashlib, collections, urllib.request, os
-PROG = {k: v for k, v in {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj", "steady": "FA2wage4WKTwYgtPmkaxsegNYze7Anje4bYzZLHyMTkA", "moonboy_cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R"}.items() if k in os.environ.get("PROGS", "cpmm,launchlab").split(",")}
+_BASE = {"cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R", "launchlab": "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj", "steady": "FA2wage4WKTwYgtPmkaxsegNYze7Anje4bYzZLHyMTkA", "moonboy_cpmm": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1R"}
+# 29-nov: PROGS también acepta direcciones sueltas (pool, mint o programa) para probar qué suscripción recibe avisos
+PROG = {k: _BASE.get(k, k) for k in os.environ.get("PROGS", "cpmm,launchlab").split(",") if k in _BASE or len(k) > 30}
 DISC = {hashlib.sha256(f"event:{n}".encode()).digest()[:8].hex(): n for n in ("SwapEvent", "TradeEvent", "LpChangeEvent", "PoolCreateEvent")}
 async def main():
     import websockets
@@ -47,6 +49,6 @@ async def main():
             time.sleep(1.5)
     for o in out.values(): o["data"] = dict(o["data"]); o["largos"] = dict(o["largos"])
     os.makedirs("datos/pruebas", exist_ok=True)
-    json.dump(dict(prog=out, txs=txs), open(f"datos/pruebas/raydium_{os.environ.get('PROGS', 'todos').replace(',', '_')}.json", "w"), indent=1)
+    json.dump(dict(prog=out, txs=txs), open(f"datos/pruebas/raydium_{os.environ.get('PROGS', 'todos').replace(',', '_')[:40]}_{'mb' if 'mainnet' in os.environ.get('WS', '') else 'pn'}.json", "w"), indent=1)
     print({k: (o["n"], o["data"]) for k, o in out.items()})
 asyncio.run(main())
