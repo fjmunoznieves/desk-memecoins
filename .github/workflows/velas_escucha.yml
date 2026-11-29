@@ -11,14 +11,15 @@ concurrency:
 jobs:
   velas:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      # 29-nov: primero los trades de GT (pocos minutos); las velas pueden tardar ~30 min
+      - run: timeout 1200 python scripts/trades_gt_escucha.py || true   # trades de GT para tokens X/V con huecos
       - run: python scripts/velas_escucha.py
-      - run: python scripts/trades_gt_escucha.py || true   # 29-nov: trades de GT para tokens X/V con huecos
       - name: Guardar
         if: always()
         run: |
