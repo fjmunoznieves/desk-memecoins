@@ -31,7 +31,7 @@ RUIDO_MAX = int(os.environ.get("ESCUCHA_RUIDO_MAX", "60"))  # notif./min (21-nov
 # 27-nov (Fran OK "perfecto procede"): también se escuchan tokens que GeckoTerminal muestra en 50-100k de MC
 # aunque no tengan A (grupo de control para compradores por minuto y reparto). Conexión propia X: no quita cupo a las A.
 X_MAX = int(os.environ.get("ESCUCHA_X_MAX", "30"))      # tope de tokens sin A seguidos a la vez
-SIN_AVISOS_S = int(os.environ.get("ESCUCHA_SIN_AVISOS_S", "240"))   # 29-nov: reconectar si una conexión con tokens no recibe nada (criterio)
+SIN_AVISOS_S = int(os.environ.get("ESCUCHA_SIN_AVISOS_S", "0"))   # 29-nov: 0 = apagado. La causa real era publicnode (no "zombi"); con pocos tokens tranquilos reconectaba sin razón y dejaba la conexión X sin cupo
 X_CADA_S = 300                                           # cada cuánto se revisan las listas de GeckoTerminal
 X_MC = (50e3, float(os.environ.get("ESCUCHA_X_MC_MAX", "500000")))  # 28-nov (Fran): no solo 50-100k; tramos de 50k hasta 500k (500k = criterio)
 RALENTI_S = 2               # máx 1 fila de "trade" por token cada 2 s
@@ -150,7 +150,7 @@ class Conexion:
                 # 29-nov (arreglo de medición): la conexión X quedaba "zombi" (abierta pero sin avisos): 89 de 182 tokens X
                 # del 28-nov sin ningún trade (Fortnite2 Ht6Nz… x10 sin una fila). Si sigue tokens y no llega nada en
                 # SIN_AVISOS_S, se fuerza la reconexión (correr() reconecta y vuelve a suscribir todo).
-                if self.dinamicas and time.time() - self.ult_notif > SIN_AVISOS_S:
+                if SIN_AVISOS_S > 0 and self.dinamicas and time.time() - self.ult_notif > SIN_AVISOS_S:
                     k = "zombi_" + self.nombre[0]; self.p.n[k] = self.p.n.get(k, 0) + 1
                     raise ConnectionError(f"sin avisos {SIN_AVISOS_S} s con {len(self.dinamicas)} tokens seguidos")
 
@@ -394,7 +394,8 @@ class Escucha:
                 self.n["X_err"] += 1; continue
             for clave, dex, mc, dur, mint in cands:
                 if not clave or clave in self.donde: continue   # ya seguido (por A o por X)
-                if c.ws is None or sum(1 for h in c.dinamicas.values() if h > ahora) >= X_MAX:
+                # 29-nov: si la conexión está reconectando (ws None) el token igual entra: sesion() suscribe todas las dinámicas al conectar
+                if sum(1 for h in c.dinamicas.values() if h > ahora) >= X_MAX:
                     self.n["X_sin_cupo"] += 1; continue
                 c.dinamicas[clave] = ahora + SEGUIR_S; self.donde[clave] = c
                 self.n["X_seguidos"] += 1
