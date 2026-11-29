@@ -50,7 +50,7 @@ def desde_escucha():
     lim = time.time() - 48 * 3600
     cand = {}
     for ruta in sorted(glob.glob("datos/escucha/ev_*.tsv")):
-        if os.path.getmtime(ruta) < lim: continue
+        if os.path.basename(ruta)[3:11] < time.strftime("%Y%m%d", time.gmtime(lim)): continue   # no usar mtime (checkout)
         for l in open(ruta, errors="replace"):
             if "\tC_consenso\t" not in l: continue
             c = l.rstrip("\n").split("\t")
