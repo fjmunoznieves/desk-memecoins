@@ -3,14 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       claves: { required: true }
+      dur: { default: "90" }
 jobs:
   probar:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q websockets requests
-      - run: CLAVES=${{ inputs.claves }} python scripts/probar_decoder.py || true
-      - run: CLAVES=${{ inputs.claves }} WS=wss://api.mainnet-beta.solana.com python scripts/probar_decoder.py || true
+      - run: CLAVES=${{ inputs.claves }} DUR=${{ inputs.dur }} python scripts/probar_decoder.py || true
