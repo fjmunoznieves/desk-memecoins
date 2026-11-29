@@ -31,6 +31,7 @@ RUIDO_MAX = int(os.environ.get("ESCUCHA_RUIDO_MAX", "60"))  # notif./min (21-nov
 # 27-nov (Fran OK "perfecto procede"): también se escuchan tokens que GeckoTerminal muestra en 50-100k de MC
 # aunque no tengan A (grupo de control para compradores por minuto y reparto). Conexión propia X: no quita cupo a las A.
 X_MAX = int(os.environ.get("ESCUCHA_X_MAX", "30"))      # tope de tokens sin A seguidos a la vez
+SIN_AVISOS_S = int(os.environ.get("ESCUCHA_SIN_AVISOS_S", "240"))   # 29-nov: reconectar si una conexión con tokens no recibe nada (criterio)
 X_CADA_S = 300                                           # cada cuánto se revisan las listas de GeckoTerminal
 X_MC = (50e3, float(os.environ.get("ESCUCHA_X_MC_MAX", "500000")))  # 28-nov (Fran): no solo 50-100k; tramos de 50k hasta 500k (500k = criterio)
 RALENTI_S = 2               # máx 1 fila de "trade" por token cada 2 s
@@ -137,7 +138,7 @@ class Conexion:
             self.ws = ws; self.pend.clear(); self.subs.clear(); self.sid_de.clear()
             for q in self.fijas: await self.sub(q)
             for k in list(self.dinamicas): await self.sub(("T", k))
-            ult = time.time()
+            ult = time.time(); self.ult_notif = time.time()
             while time.time() < fin:
                 try:
                     raw = await asyncio.wait_for(ws.recv(), timeout=30)
@@ -146,6 +147,12 @@ class Conexion:
                     pass
                 if time.time() - ult > 60:
                     ult = time.time(); await self.limpiar()
+                # 29-nov (arreglo de medición): la conexión X quedaba "zombi" (abierta pero sin avisos): 89 de 182 tokens X
+                # del 28-nov sin ningún trade (Fortnite2 Ht6Nz… x10 sin una fila). Si sigue tokens y no llega nada en
+                # SIN_AVISOS_S, se fuerza la reconexión (correr() reconecta y vuelve a suscribir todo).
+                if self.dinamicas and time.time() - self.ult_notif > SIN_AVISOS_S:
+                    self.p.n["zombi_" + self.nombre[0]] += 1
+                    raise ConnectionError(f"sin avisos {SIN_AVISOS_S} s con {len(self.dinamicas)} tokens seguidos")
 
     async def manejar(self, msg):
         if "id" in msg and msg["id"] in self.pend:
@@ -160,6 +167,7 @@ class Conexion:
             return
         if msg.get("method") != "logsNotification":
             return
+        self.ult_notif = time.time()
         pr = msg["params"]; que = self.subs.get(pr["subscription"])
         if que: await self.p.notificacion(que, pr["result"]["value"])
 
