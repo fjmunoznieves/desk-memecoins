@@ -230,6 +230,7 @@ class Escucha:
         self.donde = {}       # clave seguida -> Conexion
         self.ult_fila = {}
         self.minuto = {}; self.visto_min = set(); self.vistos_glob = set(); self.reparto_hecho = set()
+        self.bsc_vistos = set()   # 29-nov (Fran OK "punto 3"): pools BSC de tendencia ya anotados
         self.caidas_srv = {}     # servidor -> caídas (25-nov)
         self.n = dict(subsA=0, A_compra=0, A_venta=0, O_compra=0, O_venta=0, trade=0, notif=0, err=0, sin_cupo=0, X_seguidos=0, X_sin_cupo=0, X_err=0)
         self.f = None; self.dia = None
@@ -282,6 +283,25 @@ class Escucha:
     def _json(self, url):
         req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "desk-escucha"})
         return json.load(urllib.request.urlopen(req, timeout=20))
+
+    def _bsc_candidatos(self):
+        """29-nov (Fran OK "punto 3"): BSC no tiene escucha por websocket gratis. Se anotan los pools de tendencia BSC de
+        GeckoTerminal (5m y 1h, páginas 1-2) con MC 50k-X_MC[1]; velas_escucha.py baja sus velas de 1 min (filas B_inicio)."""
+        out = []
+        for dur, pag in (("5m", 1), ("5m", 2), ("1h", 1), ("1h", 2)):
+            try:
+                d = self._json(f"https://api.geckoterminal.com/api/v2/networks/bsc/trending_pools?duration={dur}&page={pag}").get("data") or []
+            except Exception:
+                self.n["B_err"] = self.n.get("B_err", 0) + 1; time.sleep(2.5); continue
+            for pl in d:
+                at = pl.get("attributes") or {}; rel = pl.get("relationships") or {}
+                mint = (((rel.get("base_token") or {}).get("data") or {}).get("id", "")).replace("bsc_", "")
+                try: mc = float(at.get("market_cap_usd") or at.get("fdv_usd") or 0)
+                except Exception: mc = 0
+                if X_MC[0] <= mc <= X_MC[1] and at.get("address"):
+                    out.append((at["address"], mc, f"gt_bsc_{dur}" + ("" if pag == 1 else f"_p{pag}"), mint))
+            time.sleep(2.5)
+        return out
 
     def _gt_candidatos(self):
         """Tokens sin A con MC entre 50k y X_MC[1] (500k desde 28-nov), gratis. La columna 6 de X_inicio dice de qué lista vino.
@@ -360,6 +380,14 @@ class Escucha:
             ahora = time.time()
             for k, h in list(c.dinamicas.items()):   # vencidos
                 if h < ahora and self.donde.get(k) is c: self.donde.pop(k, None)
+            try:
+                bsc = await asyncio.to_thread(self._bsc_candidatos)
+                for pool, mc, origen, mint in bsc:
+                    if pool in self.bsc_vistos: continue
+                    self.bsc_vistos.add(pool); self.n["B_inicio"] = self.n.get("B_inicio", 0) + 1
+                    self.escribir([round(time.time(), 2), "", "B_inicio", "bsc", "", origen, pool, "", "", f"mc={mc:.0f};mint={mint}"])
+            except Exception:
+                self.n["B_err"] = self.n.get("B_err", 0) + 1
             try:
                 cands = await asyncio.to_thread(self._gt_candidatos)
             except Exception:
