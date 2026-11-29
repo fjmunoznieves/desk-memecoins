@@ -165,6 +165,16 @@ class Conexion:
                 self.p.n["err"] += 1
                 if self.p.n["err"] <= 5: print("error suscripción", self.nombre, que[0], msg.get("error"), flush=True)
             return
+        if msg.get("method") == "eth_subscription" and (msg.get("params") or {}).get("error"):
+            # 29-nov (arreglo de medición, prueba_decoder.yml): publicnode corta suscripciones con poco tráfico enviando
+            # {"method":"eth_subscription","params":{"error":"Subscription timed out"}} (11 de 12 billeteras A en 10 min).
+            # Antes se ignoraba y la billetera o el token quedaban sin escuchar el resto del turno. Se vuelve a suscribir.
+            que = self.subs.pop(msg["params"].get("subscription"), None)
+            self.p.n["sub_vencida"] = self.p.n.get("sub_vencida", 0) + 1
+            if que and (que[0] == "A" or que[1] in self.dinamicas):
+                try: await self.sub(que); self.p.n["resub"] = self.p.n.get("resub", 0) + 1
+                except Exception: pass
+            return
         if msg.get("method") != "logsNotification":
             return
         self.ult_notif = time.time()
