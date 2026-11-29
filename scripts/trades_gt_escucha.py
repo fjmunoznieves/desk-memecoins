@@ -26,14 +26,20 @@ def get(u):
 def main():
     lim = time.time() - 9 * 3600
     for ruta in sorted(glob.glob("datos/escucha/ev_*.tsv")):
-        if os.path.getmtime(ruta) < lim: continue
+        # 29-nov: en el checkout todos los archivos tienen fecha de hoy -> se filtra por el día del nombre y la hora de cada fila
+        dia = os.path.basename(ruta)[3:11]
+        if dia < (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime("%Y%m%d"): continue
         out = ruta.replace("/ev_", "/trades_gt_")
         hechos = {r["clave"] for r in csv.DictReader(open(out), delimiter="\t")} if os.path.exists(out) else set()
         seg, n, dex = {}, collections.Counter(), {}
         for l in open(ruta, errors="replace"):
             c = l.rstrip("\n").split("\t")
             if len(c) < 7: continue
-            if c[2] in ("X_inicio", "V_inicio"): seg.setdefault(c[6], c[2]); dex[c[6]] = c[3]
+            if c[2] in ("X_inicio", "V_inicio"):
+                try:
+                    if float(c[0]) < lim: continue
+                except ValueError: continue
+                seg.setdefault(c[6], c[2]); dex[c[6]] = c[3]
             elif c[2] == "trade": n[c[6]] += 1
         cand = [k for k in seg if n[k] < POCAS and k not in hechos]
         pools = {}
