@@ -30,8 +30,14 @@ CONEX_A = 4; CONEX_T = 1    # el RPC público da 429 con más de ~5 conexiones p
 RUIDO_MAX = int(os.environ.get("ESCUCHA_RUIDO_MAX", "60"))  # notif./min (21-nov: con 120 hubo ~100 cortes 1002 en 5,5 h) por billetera; prueba 21-nov: 97k notif. en 7 min
 # 27-nov (Fran OK "perfecto procede"): también se escuchan tokens que GeckoTerminal muestra en 50-100k de MC
 # aunque no tengan A (grupo de control para compradores por minuto y reparto). Conexión propia X: no quita cupo a las A.
-X_MAX = int(os.environ.get("ESCUCHA_X_MAX", "30"))      # tope de tokens sin A seguidos a la vez
+X_MAX = int(os.environ.get("ESCUCHA_X_MAX", "25"))      # tope de tokens sin A seguidos a la vez
 SIN_AVISOS_S = int(os.environ.get("ESCUCHA_SIN_AVISOS_S", "0"))   # 29-nov: 0 = apagado. La causa real era publicnode (no "zombi"); con pocos tokens tranquilos reconectaba sin razón y dejaba la conexión X sin cupo
+# 29-nov (Fran OK "si vamos observar en silencio"): tokens donde el consenso A (2+ operadores) ya vendió (quedan <2 dentro)
+# se siguen 12 h en las conexiones X, en silencio (sin aviso), para estudiar cambio de tendencia. Cupo propio.
+# Criterio: ~2 tokens/h cumplen (99 en 48 h, escucha 27-29 nov); la subida arranca en mediana ~7 h tras la venta (estudio
+# consenso_vendieron_29nov) -> 12 h y cupo 20; X baja de 30 a 25 para no pasar de 45 suscripciones por conexión.
+V_MAX = int(os.environ.get("ESCUCHA_V_MAX", "20"))
+V_SEGUIR_S = 12 * 3600
 X_CADA_S = 300                                           # cada cuánto se revisan las listas de GeckoTerminal
 X_MC = (50e3, float(os.environ.get("ESCUCHA_X_MC_MAX", "500000")))  # 28-nov (Fran): no solo 50-100k; tramos de 50k hasta 500k (500k = criterio)
 RALENTI_S = 2               # máx 1 fila de "trade" por token cada 2 s
@@ -230,10 +236,61 @@ class Escucha:
         self.donde = {}       # clave seguida -> Conexion
         self.ult_fila = {}
         self.minuto = {}; self.visto_min = set(); self.vistos_glob = set(); self.reparto_hecho = set()
+        self.compras_op = {}; self.ventas_op = {}; self.vend = {}   # clave -> operadores que compraron / vendieron; clave -> hasta (V)
         self.bsc_vistos = set()   # 29-nov (Fran OK "punto 3"): pools BSC de tendencia ya anotados
         self.caidas_srv = {}     # servidor -> caídas (25-nov)
         self.n = dict(subsA=0, A_compra=0, A_venta=0, O_compra=0, O_venta=0, trade=0, notif=0, err=0, sin_cupo=0, X_seguidos=0, X_sin_cupo=0, X_err=0)
         self.f = None; self.dia = None
+        self._cargar_vendidos()
+
+    def _cargar_vendidos(self):
+        """Rehace el estado 'consenso A ya vendió' con los archivos de la escucha de los últimos 3 días (cada turno arranca de cero)."""
+        import glob
+        desde = time.time() - 48 * 3600   # compras/ventas A de 48 h; filas V vivas si ts + V_SEGUIR_S > ahora
+        hoy = dt.datetime.now(dt.timezone.utc)
+        dias = {(hoy - dt.timedelta(days=d)).strftime("%Y%m%d") for d in range(3)}
+        for ruta in sorted(glob.glob("datos/escucha/ev_*.tsv")):
+            if os.path.basename(ruta)[3:11] not in dias: continue
+            try:
+                for l in open(ruta, errors="replace"):
+                    if "\tA_" not in l and "\tV_inicio\t" not in l: continue
+                    c = l.rstrip("\n").split("\t")
+                    if len(c) < 7: continue
+                    try: ts = float(c[0])
+                    except ValueError: continue
+                    if ts < desde: continue
+                    if c[2] == "V_inicio":
+                        if ts + V_SEGUIR_S > time.time(): self.vend[c[6]] = max(self.vend.get(c[6], 0), ts + V_SEGUIR_S)
+                        else: self.vend.setdefault(c[6], 0)   # ya seguido antes: no se repite
+                    elif False: self.vend[c[6]] = max(self.vend.get(c[6], 0), ts + V_SEGUIR_S)
+                    elif c[2] == "A_compra": self.compras_op.setdefault(c[6], set()).add(c[5])
+                    elif c[2] == "A_venta": self.ventas_op.setdefault(c[6], set()).add(c[5])
+            except Exception as ex:
+                print("vendidos: no se pudo leer", ruta, ex, flush=True)
+        vivos = {k: h for k, h in self.vend.items() if h > time.time()}
+        self.n["V_recuperados"] = len(vivos)
+        for c in self.conX:
+            for k, h in vivos.items(): c.dinamicas[k] = h
+        if self.conX:
+            for k in vivos: self.donde.setdefault(k, self.conX[0])
+        print("vendidos recuperados:", len(vivos), "tokens con compras A en 48 h:", len(self.compras_op), flush=True)
+
+    async def revisar_vendido(self, clave, dex, precio):
+        """Consenso A = 2+ operadores compraron; 'ya vendió' = quedan menos de 2 sin ninguna venta (mismo criterio que consenso_A.py)."""
+        if not self.conX or clave in self.vend: return
+        comp = self.compras_op.get(clave, set())
+        if len(comp) < 2 or len(comp - self.ventas_op.get(clave, set())) >= 2: return
+        ahora = time.time()
+        if sum(1 for h in self.vend.values() if h > ahora) >= V_MAX:
+            self.n["V_sin_cupo"] = self.n.get("V_sin_cupo", 0) + 1; return
+        self.vend[clave] = ahora + V_SEGUIR_S; self.n["V_seguidos"] = self.n.get("V_seguidos", 0) + 1
+        self.donde.setdefault(clave, self.conX[0])
+        self.escribir([round(ahora, 2), "", "V_inicio", dex, "", f"{len(comp)} operadores", clave, precio, "", ""])
+        for c in self.conX:
+            c.dinamicas[clave] = ahora + V_SEGUIR_S
+            if c.ws is None: continue
+            try: await c.sub(("T", clave))
+            except Exception: self.n["X_err"] += 1
 
     def escribir(self, fila):
         dia = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
@@ -270,7 +327,7 @@ class Escucha:
     async def seguir(self, clave):
         c = self.donde.get(clave)
         if c:
-            c.dinamicas[clave] = time.time() + SEGUIR_S; return
+            c.dinamicas[clave] = max(c.dinamicas.get(clave, 0), time.time() + SEGUIR_S); return   # no acorta los 48 h de V
         if clave.endswith("pump") and clave not in self.reparto_hecho and len(self.reparto_hecho) < 3000:
             self.reparto_hecho.add(clave)
             asyncio.get_running_loop().run_in_executor(None, self._reparto, clave, time.time())
@@ -393,9 +450,9 @@ class Escucha:
             except Exception:
                 self.n["X_err"] += 1; continue
             for clave, dex, mc, dur, mint in cands:
-                if not clave or clave in self.donde: continue   # ya seguido (por A o por X)
+                if not clave or clave in self.donde or clave in self.vend: continue   # ya seguido (por A o por X)
                 # 29-nov: si la conexión está reconectando (ws None) el token igual entra: sesion() suscribe todas las dinámicas al conectar
-                if sum(1 for h in c.dinamicas.values() if h > ahora) >= X_MAX:
+                if sum(1 for k2, h in c.dinamicas.items() if h > ahora and k2 not in self.vend) >= X_MAX:
                     self.n["X_sin_cupo"] += 1; continue
                 c.dinamicas[clave] = ahora + SEGUIR_S; self.donde[clave] = c
                 self.n["X_seguidos"] += 1
@@ -436,6 +493,10 @@ class Escucha:
                     continue
                 self.visto.add(cl)
                 self.escribir([recv, e["ts"], tipo, e["dex"], e["usuario"], self.A[e["usuario"]], e["clave"], f"{e['precio']:.6g}", f"{e['sol']:.4f}", firma])
+                if tipo == "A_compra": self.compras_op.setdefault(e["clave"], set()).add(self.A[e["usuario"]])
+                elif tipo == "A_venta":
+                    self.ventas_op.setdefault(e["clave"], set()).add(self.A[e["usuario"]])
+                    await self.revisar_vendido(e["clave"], e["dex"], f"{e['precio']:.6g}")
                 if e["compra"]:
                     await self.seguir(e["clave"])
             elif que[0] == "T" and e["clave"] == que[1]:

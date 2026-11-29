@@ -2,11 +2,12 @@
 para los que no, si GeckoTerminal sí muestra trades en la misma ventana (= falla nuestra)."""
 import csv, sys, time, json, urllib.request, collections, datetime as dt
 f = sys.argv[1]
-X = {}; O = {}; T = collections.Counter(); fin = 0
+X = {}; O = {}; V = {}; T = collections.Counter(); fin = 0
 for r in csv.reader(open(f), delimiter="\t"):
     if len(r) < 7: continue
     try: fin = max(fin, float(r[0]))
     except ValueError: pass
+    if r[2] == "V_inicio": V.setdefault(r[6], float(r[0]))
     if r[2] == "X_inicio": X.setdefault(r[6], float(r[0])); O.setdefault(r[6], r[5])
     elif r[2] == "trade": T[r[6]] += 1
 cero = [k for k in X if T[k] == 0]
@@ -27,3 +28,6 @@ for k in cero[:15]:
         nover += 1; print("  ", k, "GT error", str(e)[:60])
     time.sleep(4)
 print(f"CONTROL X: {falla} tokens sin trades nuestros pero con trades en GT (debe ser 0); {nover} no verificables (GT 429)")
+# 29-nov: tokens "consenso A ya vendió" seguidos 48 h en silencio (filas V_inicio)
+vc = [k for k in V if T[k] == 0]
+print(f"CONTROL V: consenso A ya vendió seguidos {len(V)}, con trades {len(V) - len(vc)}, sin trades {len(vc)}", vc[:5])
