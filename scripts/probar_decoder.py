@@ -16,7 +16,10 @@ async def main():
         while time.time() < fin:
             try: m = json.loads(await asyncio.wait_for(ws.recv(), fin - time.time()))
             except asyncio.TimeoutError: break
-            if "id" in m: sid[m.get("result")] = CLAVES[m["id"] - 1]; continue
+            if "id" in m:
+                sid[m.get("result")] = CLAVES[m["id"] - 1]
+                if "error" in m or not isinstance(m.get("result"), int): print("SUB", CLAVES[m["id"] - 1][:6], m)
+                continue
             p = m.get("params", {}); k = sid.get(p.get("subscription"), "?"); v = p.get("result", {}).get("value", {})
             c[f"{k[:6]} notif"] += 1
             if v.get("err"): c[f"{k[:6]} err"] += 1; continue
