@@ -14,7 +14,7 @@ por = collections.defaultdict(lambda: [0, 0])
 for k in X: por[O[k]][0] += 1; por[O[k]][1] += T[k] > 0
 print("por lista [seguidos, con trades]:", dict(sorted(por.items())))
 print(f"X seguidos {len(X)}, con trades {len(X) - len(cero)}, sin trades {len(cero)}")
-falla = 0
+falla = 0; nover = 0
 for k in cero[:15]:
     try:
         req = urllib.request.Request(f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{k}/trades", headers={"Accept": "application/json"})
@@ -24,6 +24,6 @@ for k in cero[:15]:
         if n: falla += 1
         print(f"  {k} GT trades en la ventana: {n} (GT trae {len(ts)}, el más viejo {time.strftime('%H:%M', time.gmtime(min(ts))) if ts else '-'})")
     except Exception as e:
-        print("  ", k, "GT error", str(e)[:60])
-    time.sleep(2.2)
-print(f"CONTROL X: {falla} tokens sin trades nuestros pero con trades en GT (debe ser 0)")
+        nover += 1; print("  ", k, "GT error", str(e)[:60])
+    time.sleep(4)
+print(f"CONTROL X: {falla} tokens sin trades nuestros pero con trades en GT (debe ser 0); {nover} no verificables (GT 429)")
