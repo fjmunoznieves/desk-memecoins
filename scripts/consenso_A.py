@@ -55,7 +55,9 @@ def main():
         if not bot:
             por[r["token"]].setdefault(op, (r["billetera"], int(r["ts"])))
             todas[r["token"]][op].add(r["billetera"])
-    ya = {r["token"] for r in leer(SEG)}
+    ya, ya_vend = set(), set()
+    for r in leer(SEG):
+        (ya_vend if str(r.get("nota") or "").startswith("consenso A ya vendieron") else ya).add(r["token"])
     cand = [t for t, d in por.items() if len(d) >= 2 and t not in ya]
     if not cand:
         print(f"consenso A: {len(por)} tokens comprados en 72 h, 0 nuevos con 2+ operadores"); return
@@ -89,7 +91,13 @@ def main():
                 if u is not None and u >= 20:
                     vivos[op] = (w, d[op][1]); break
         if len(vivos) < 2:
-            print(f"consenso A descartado (ya vendieron): {p['baseToken']['symbol']} {t} {len(d)} operadores, {len(vivos)} siguen dentro")
+            if t in ya_vend: continue   # ya registrado; si luego 2+ siguen dentro, igual avisa
+            # 29-nov (Fran OK "punto 3"): este filtro dejó fuera a Huss (13 operadores A), MoonBoy y Snowball. Ya no se descarta:
+            # se registra en seguimiento (SEG lo mide en salidas.py) marcado "ya vendieron", sin aviso, para medir si el filtro sirve.
+            print(f"consenso A (ya vendieron, se registra sin aviso): {p['baseToken']['symbol']} {t} {len(d)} operadores, {len(vivos)} siguen dentro")
+            filas.append(dict(ts=ahora, hora_utc=hora, token=t, sym=p["baseToken"]["symbol"], precio=p.get("priceUsd") or "",
+                              billeteras=",".join(sorted(next(iter(sorted(todas[t][op])), "") for op in d)),
+                              nota=f"consenso A ya vendieron: {len(d)} operadores, {len(vivos)} siguen dentro"))
             continue
         d = vivos
         filas.append(dict(ts=ahora, hora_utc=hora, token=t, sym=p["baseToken"]["symbol"], precio=p.get("priceUsd") or "",

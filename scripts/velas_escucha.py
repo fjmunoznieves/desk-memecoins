@@ -37,7 +37,7 @@ def tokens_recientes(desde):
     vistos = {}
     for f in sorted(glob.glob("datos/escucha/ev_*.tsv"))[-4:]:  # 26-nov: incluye turno b (ev_*_b.tsv)
         for r in csv.DictReader(open(f), delimiter="\t"):
-            if r.get("tipo") not in ("A_compra", "O_compra"):
+            if r.get("tipo") not in ("A_compra", "O_compra", "B_inicio"):   # 29-nov: B_inicio = pools BSC de tendencia
                 continue
             try:
                 t = float(r["recv_ts"])
@@ -122,7 +122,8 @@ def main():
                     except Exception as ex:
                         print("meta falló", clave[:8], str(ex)[:80])
                     time.sleep(1.1)
-            d = get(f"{GT}/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&before_timestamp={ahora}") or {}
+            red = GT.replace("/solana", "/bsc") if dex == "bsc" else GT
+            d = get(f"{red}/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&before_timestamp={ahora}") or {}
             time.sleep(2.1)
             try:
                 velas = d["data"]["attributes"]["ohlcv_list"]
