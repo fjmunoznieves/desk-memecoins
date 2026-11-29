@@ -11,8 +11,11 @@ ALCHEMY = f"https://solana-mainnet.g.alchemy.com/v2/{_A}" if _A else ""
 INDICE = {"getTokenAccountsByOwner", "getProgramAccounts", "getTokenLargestAccounts", "getTokenAccountsByDelegate"}
 HELIUS = f"https://mainnet.helius-rpc.com/?api-key={_H}" if _H else ""
 SHYFT = f"https://rpc.shyft.to?api_key={_S}" if _S else ""
+# 29-nov (Fran: Helius no tocar): con Alchemy en su tope mensual, la foto de cartera gastaba ~454 créditos Helius por
+# escaneo. El RPC público de Solana (gratis, sin clave) va antes que Helius; Helius queda como último respaldo.
+PUBLICO = os.environ.get("RPC_PUBLICO", "https://api.mainnet-beta.solana.com")
 PRINCIPAL = SHYFT or HELIUS
-USO = {"shyft": 0, "alchemy": 0, "helius": 0, "fallos": 0, "error": ""}
+USO = {"shyft": 0, "alchemy": 0, "publico": 0, "helius": 0, "fallos": 0, "error": ""}
 CLAVES = [k for k in (_H, _S, _A) if k]
 
 
@@ -47,13 +50,13 @@ CAIDOS = {}
 
 
 def _nombre(url):
-    return "shyft" if url == SHYFT else "alchemy" if url == ALCHEMY else "helius"
+    return "shyft" if url == SHYFT else "alchemy" if url == ALCHEMY else "publico" if url == PUBLICO else "helius"
 
 
 def post_json(body_dict, intentos=5, timeout=40):
     """Devuelve la respuesta JSON completa. Prueba la cadena de proveedores según el método; lanza excepción si fallan todos."""
     body = json.dumps(body_dict).encode()
-    cadena = [ALCHEMY, HELIUS] if body_dict.get("method") in INDICE else [SHYFT, HELIUS]
+    cadena = [ALCHEMY, PUBLICO, HELIUS] if body_dict.get("method") in INDICE else [SHYFT, PUBLICO, HELIUS]
     cadena = [u for u in cadena if u and CAIDOS.get(u, 0) < 3] or [HELIUS]
     ult = None
     for j, url in enumerate(cadena):
@@ -77,4 +80,4 @@ def post_json(body_dict, intentos=5, timeout=40):
 
 
 def resumen():
-    return f"RPC: Shyft {USO['shyft']}, Alchemy {USO['alchemy']}, Helius {USO['helius']} (respaldos: {USO['fallos']}){' — primer error: ' + USO['error'] if USO['error'] else ''}"
+    return f"RPC: Shyft {USO['shyft']}, Alchemy {USO['alchemy']}, público {USO['publico']}, Helius {USO['helius']} (respaldos: {USO['fallos']}){' — primer error: ' + USO['error'] if USO['error'] else ''}"

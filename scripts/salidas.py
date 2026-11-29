@@ -171,6 +171,9 @@ def copiar_A():
     return res
 
 
+FALLO_API = [0]
+
+
 def main():
     t_ini = time.time()
     previas = {(r["hip"], r["token"]): r for r in leer(SALIDA)}
@@ -211,8 +214,18 @@ def main():
         # escalonada (se recalcula hasta cumplir 7 días)
         edad = time.time() - int(r["ts"])
         reciente = r.get("esc35_pct") and time.time() - int(r.get("medido") or 0) < 6 * 3600
+        # 29-nov (arreglo de medición): una fila ya marcada "sin datos" se reintenta 1 vez al día, no en cada escaneo
+        # (gastaba el presupuesto: en el escaneo de 09:14 UTC solo se midieron 74 filas en 900 s).
+        if str(r.get("esc_detalle") or "").startswith("sin datos") and time.time() - int(r.get("medido") or 0) < 86400:
+            reciente = True
         if r.get("estado") != "invalido" and (r.get("estado") != "cerrado" or not r.get("esc35_pct") or not r.get("hib_pct")) and not reciente and p0 and r["cadena"] in GNET and edad >= 3600 and time.time() - t_ini < PRESUPUESTO_S:
-            pool = r.get("pool") or pool_de(r["cadena"], r["token"])
+            pool = r.get("pool")
+            if not pool:
+                # 29-nov: si la API falla (429/caída) NO es "sin pool": antes se marcaba igual que un token sin pares
+                dd = get(f"https://api.dexscreener.com/tokens/v1/{r['cadena']}/{r['token']}")
+                if dd is None:
+                    FALLO_API[0] += 1; r.setdefault("estado", "abierto"); filas.append(r); continue
+                pool = max(dd, key=lambda p: (p.get("liquidity") or {}).get("usd") or 0)["pairAddress"] if dd else None
             if not pool:
                 r["medido"] = int(time.time())
                 # 29-nov (Fran eligió "aparte como sin datos"): sin pool en GT pasadas 48 h → no es falla del programa
@@ -224,6 +237,8 @@ def main():
                 d = get(f"https://api.geckoterminal.com/api/v2/networks/{GNET[r['cadena']]}/pools/{pool}/ohlcv/hour"
                         f"?aggregate=1&limit=200&currency=usd&token={r['token']}&before_timestamp={t0 + 7 * 86400}")
                 time.sleep(2.2)
+                if d is None:   # 29-nov: la API falló (429): no se marca "sin velas" ni "sin datos"; se mide en otro escaneo
+                    FALLO_API[0] += 1; r.setdefault("estado", "abierto"); filas.append(r); continue
                 try:
                     c = sorted(x for x in d["data"]["attributes"]["ohlcv_list"] if t0 <= x[0] <= t0 + 7 * 86400)
                 except Exception:
@@ -264,6 +279,7 @@ def main():
         w = csv.DictWriter(f, CAMPOS, delimiter="\t", extrasaction="ignore"); w.writeheader(); w.writerows(filas)
     with open(ALERTAS, "w", newline="") as f:
         w = csv.DictWriter(f, CAMPOS_AL, delimiter="\t", extrasaction="ignore"); w.writeheader(); w.writerows(alertas)
+    print(f"salidas: {FALLO_API[0]} consultas fallidas de la API (se reintentan; no cuentan como sin datos), {time.time() - t_ini:.0f} s")
     control(filas, len(alertas))
 
 
