@@ -7,7 +7,7 @@ CLAVES = os.environ["CLAVES"].split(",")
 WS = os.environ.get("WS", "wss://solana-rpc.publicnode.com")
 DUR = int(os.environ.get("DUR", "90"))
 
-async def main():
+async def uno(WS):
     c = collections.Counter(); ej = []
     async with websockets.connect(WS, max_size=None, ping_interval=20) as ws:
         for i, k in enumerate(CLAVES):
@@ -30,5 +30,9 @@ async def main():
                 c[f"{k[:6]} ev {e['dex']} clave==sub:{igual}"] += 1
                 if len(ej) < 12: ej.append((k[:6], e["dex"], e["clave"][:10], igual, f"{e['precio']:.3g}", round(e["sol"], 4)))
     print(WS, dict(c)); [print(" ", x) for x in ej]
+
+async def main():
+    lista = [w for w in os.environ.get("WS_LISTA", "wss://api.mainnet-beta.solana.com,wss://solana-rpc.publicnode.com").split(",")]
+    await asyncio.gather(*(uno(w) for w in lista), return_exceptions=True)   # 29-nov: los dos servidores a la vez
 
 asyncio.run(main())
