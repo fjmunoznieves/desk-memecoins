@@ -215,6 +215,9 @@ def main():
             pool = r.get("pool") or pool_de(r["cadena"], r["token"])
             if not pool:
                 r["medido"] = int(time.time())
+                # 29-nov (Fran eligió "aparte como sin datos"): sin pool en GT pasadas 48 h → no es falla del programa
+                if edad >= 48 * 3600 and not r.get("esc35_pct"):
+                    r["esc_detalle"] = "sin datos: sin pool en GeckoTerminal"
             if pool:
                 r["pool"] = pool
                 t0 = int(r["ts"])
@@ -231,6 +234,8 @@ def main():
                     # 28-nov: sin velas → se marca el intento para que rote; antes quedaba siempre primera y gastaba el
                     # presupuesto en cada corrida (H34rt quedó 9 días sin medir).
                     r["medido"] = int(time.time())
+                    if edad >= 48 * 3600 and not r.get("esc35_pct"):   # 29-nov: ver arriba
+                        r["esc_detalle"] = "sin datos: GeckoTerminal sin velas"
                 if c and (sum(x[5] for x in c) < 500 or max(x[2] for x in c) > 1000 * p0):
                     # 28-nov: pools sin volumen (CLAUDIO, PNP, PAIR) o precios absurdos (IMIT "BTC" x94.000) daban
                     # ganancias falsas. Se marcan "sin volumen/precio inválido" y no se cuentan.
@@ -268,12 +273,15 @@ def control(filas, n_alertas=0):
     20 % (con 3+ señales) se deja datos/control_salidas_falla.json → issue (alerta_issue.py), una vez al día.
     Historial en datos/control_salidas.tsv."""
     from collections import Counter
-    tot, sin = Counter(), Counter()
+    tot, sin, sdat = Counter(), Counter(), Counter()
     for r in filas:
         try:
             ok = float(r.get("precio") or 0) > 0 and r.get("cadena") in GNET and time.time() - int(r["ts"]) > 86400 and r.get("estado") != "invalido"
         except (TypeError, ValueError):
             ok = False
+        if ok and not r.get("esc35_pct") and str(r.get("esc_detalle") or "").startswith("sin datos"):
+            sdat[r["hip"]] += 1   # 29-nov (Fran): sin velas/pool en GT se cuentan aparte, no como falla de medición
+            continue
         if ok:
             tot[r["hip"]] += 1
             if not r.get("esc35_pct"):
@@ -294,6 +302,12 @@ def control(filas, n_alertas=0):
         if nuevo: f.write("fecha_utc\thip\tsin_medir\ttotal\n")
         for h in sorted(tot):
             f.write(f"{time.strftime('%Y-%m-%d %H:%M', time.gmtime())}\t{h}\t{sin[h]}\t{tot[h]}\n")
+    nuevo_sd = not os.path.exists("datos/control_sin_datos.tsv")
+    with open("datos/control_sin_datos.tsv", "a") as f:   # 29-nov: línea aparte "sin datos" por hipótesis
+        if nuevo_sd: f.write("fecha_utc\thip\tsin_datos\tmedibles\n")
+        for h in sorted(set(tot) | set(sdat)):
+            f.write(f"{time.strftime('%Y-%m-%d %H:%M', time.gmtime())}\t{h}\t{sdat[h]}\t{tot[h]}\n")
+    print("control sin datos (sin pool/velas en GT, aparte): " + ", ".join(f"{h} {sdat[h]}" for h in sorted(sdat) if sdat[h]))
     marca = "datos/control_salidas_dia.txt"
     if malas and (not os.path.exists(marca) or open(marca).read().strip() != hoy):
         import json
