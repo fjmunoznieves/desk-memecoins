@@ -168,6 +168,7 @@ class Conexion:
         if msg.get("method") != "logsNotification":
             return
         self.ult_notif = time.time()
+        k = "notif_" + self.nombre; self.p.n[k] = self.p.n.get(k, 0) + 1   # 29-nov: control por conexión/servidor
         pr = msg["params"]; que = self.subs.get(pr["subscription"])
         if que: await self.p.notificacion(que, pr["result"]["value"])
 
@@ -183,7 +184,8 @@ class Conexion:
                 if time.time() - t_ini > 120: intentos = 0
                 self.ws = None; intentos += 1
                 self.p.caidas_srv[WS_LISTA[self.iws]] = self.p.caidas_srv.get(WS_LISTA[self.iws], 0) + 1
-                self.iws = (self.iws + 1) % len(WS_LISTA)
+                if not str(ex).startswith("sin avisos"):   # 29-nov: la reconexión por silencio no cambia de servidor (X0/X1 quedan uno en cada uno)
+                    self.iws = (self.iws + 1) % len(WS_LISTA)
                 if intentos <= 3 or intentos % 10 == 0:
                     print("conexión", self.nombre, "caída:", type(ex).__name__, str(ex)[:120], "reintento", intentos, flush=True)
                 await asyncio.sleep(min(60, 5 * intentos))
@@ -207,8 +209,11 @@ class Escucha:
         k = -(-len(ws_) // CONEX_A)
         self.conA = [Conexion(self, f"A{i}", [("A", w) for w in ws_[j:j + k]]) for i, j in enumerate(range(0, len(ws_), k))]
         self.conT = [Conexion(self, f"T{i}", []) for i in range(CONEX_T)]
-        self.conX = [Conexion(self, "X0", [])] if X_MAX > 0 else []
-        for c in self.conX: c.iws = len(WS_LISTA) - 1   # el otro servidor, para no sumar conexiones al primero
+        # 29-nov (arreglo de medición, prueba prueba_decoder.yml): publicnode aceptó suscripciones de pools X y no mandó
+        # NINGÚN aviso (FZsPse… 0 en publicnode vs 242 en mainnet-beta en el mismo minuto; Fortnite2 0 filas en la escucha).
+        # Cada token X se suscribe ahora en DOS conexiones, una por servidor; los duplicados se descartan por firma.
+        self.conX = [Conexion(self, f"X{i}", []) for i in range(min(2, len(WS_LISTA)))] if X_MAX > 0 else []
+        for i, c in enumerate(self.conX): c.iws = (len(WS_LISTA) - 1 - i) % len(WS_LISTA)
         self.visto = set()       # (firma, usuario, clave): el mismo evento llega por varias suscripciones
         self.cuenta = {}         # billetera -> notificaciones en la ventana actual
         self.ruidosas = set()    # billeteras con > RUIDO_MAX notificaciones en 5 min (bots): se dejan de escuchar
@@ -307,8 +312,11 @@ class Escucha:
                 if mint and mint not in self.reparto_hecho and len(self.reparto_hecho) < 3000:
                     self.reparto_hecho.add(mint)
                     asyncio.get_running_loop().run_in_executor(None, self._reparto, mint, ahora)
-                try: await c.sub(("T", clave))
-                except Exception: self.n["X_err"] += 1
+                for c2 in self.conX:
+                    if c2 is not c: c2.dinamicas[clave] = ahora + SEGUIR_S
+                    if c2.ws is None: continue
+                    try: await c2.sub(("T", clave))
+                    except Exception: self.n["X_err"] += 1
 
     async def notificacion(self, que, v):
         self.n["notif"] += 1
@@ -343,7 +351,9 @@ class Escucha:
                 k = e["clave"]
                 # 26-nov (Fran, estudio compradores únicos): resumen por minuto ANTES del ralentí, así no se pierde ninguno
                 u = e.get("usuario") or ""
-                if (firma, u, k) not in self.visto_min:
+                if (firma, u, k) in self.visto_min:
+                    continue   # 29-nov: el mismo trade llega por las dos conexiones X
+                if True:
                     self.visto_min.add((firma, u, k))
                     a = self.minuto.setdefault(k, dict(c=set(), v=set(), sc=0.0, sv=0.0, nuevos=0, p=0.0, dex=e["dex"]))
                     if e["compra"]:
