@@ -3,21 +3,14 @@ on:
   workflow_dispatch:
     inputs:
       claves: { required: true }
-      dur: { default: "90" }
-      pagos: { default: "no" }   # "si": también Alchemy y Shyft (plan gratis), para ver si permiten logsSubscribe
 jobs:
   probar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q websockets requests
-      - run: |
-          L="wss://api.mainnet-beta.solana.com,wss://solana-rpc.publicnode.com"
-          if [ "${{ inputs.pagos }}" = "si" ]; then L="$L,wss://solana-mainnet.g.alchemy.com/v2/$ALCHEMY_API_KEY,wss://rpc.shyft.to?api_key=$SHYFT_API_KEY"; fi
-          WS_LISTA="$L" CLAVES=${{ inputs.claves }} DUR=${{ inputs.dur }} python scripts/probar_decoder.py 2>&1 | sed -E 's/(api_key=|v2\/)[A-Za-z0-9_-]+/\1***/g' || true
-        env:
-          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
-          SHYFT_API_KEY: ${{ secrets.SHYFT_API_KEY }}
+      - run: CLAVES=${{ inputs.claves }} python scripts/probar_decoder.py || true
+      - run: CLAVES=${{ inputs.claves }} WS=wss://api.mainnet-beta.solana.com python scripts/probar_decoder.py || true

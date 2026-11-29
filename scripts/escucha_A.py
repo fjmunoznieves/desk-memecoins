@@ -151,7 +151,7 @@ class Conexion:
                 # del 28-nov sin ningún trade (Fortnite2 Ht6Nz… x10 sin una fila). Si sigue tokens y no llega nada en
                 # SIN_AVISOS_S, se fuerza la reconexión (correr() reconecta y vuelve a suscribir todo).
                 if self.dinamicas and time.time() - self.ult_notif > SIN_AVISOS_S:
-                    self.p.n["zombi_" + self.nombre[0]] += 1
+                    k = "zombi_" + self.nombre[0]; self.p.n[k] = self.p.n.get(k, 0) + 1
                     raise ConnectionError(f"sin avisos {SIN_AVISOS_S} s con {len(self.dinamicas)} tokens seguidos")
 
     async def manejar(self, msg):
