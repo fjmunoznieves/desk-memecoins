@@ -194,7 +194,7 @@ class Conexion:
                 if time.time() - t_ini > 120: intentos = 0
                 self.ws = None; intentos += 1
                 self.p.caidas_srv[WS_LISTA[self.iws]] = self.p.caidas_srv.get(WS_LISTA[self.iws], 0) + 1
-                if not str(ex).startswith("sin avisos"):   # 29-nov: la reconexión por silencio no cambia de servidor (X0/X1 quedan uno en cada uno)
+                if not str(ex).startswith("sin avisos") and not self.nombre.startswith("X"):   # 29-nov: X0/X1 fijas una en cada servidor (si rotan, pueden quedar las dos en publicnode)   # 29-nov: la reconexión por silencio no cambia de servidor (X0/X1 quedan uno en cada uno)
                     self.iws = (self.iws + 1) % len(WS_LISTA)
                 if intentos <= 3 or intentos % 10 == 0:
                     print("conexión", self.nombre, "caída:", type(ex).__name__, str(ex)[:120], "reintento", intentos, flush=True)
