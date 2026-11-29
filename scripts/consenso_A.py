@@ -38,9 +38,62 @@ def avisar():
         os.remove(PEND)
 
 
+NOTA_ESC = "consenso A escucha en vivo"
+
+
+def desde_escucha():
+    """29-nov (Fran OK): la escucha ve cada compra A en vivo, pero el consenso de arriba solo cuenta saldos en el escaneo y las A
+    salen en segundos (27 de 36 tokens con 2+ A que hicieron x2 del 25-29 nov nunca entraron). Las filas C_consenso de la escucha
+    (2.º operador A distinto que compra) se registran en seguimiento con su hora y precio de ese momento. Solo medición, sin aviso."""
+    import glob
+    ya = {r["token"] for r in leer(SEG) if str(r.get("nota") or "").startswith(NOTA_ESC)}
+    lim = time.time() - 48 * 3600
+    cand = {}
+    for ruta in sorted(glob.glob("datos/escucha/ev_*.tsv")):
+        if os.path.getmtime(ruta) < lim: continue
+        for l in open(ruta, errors="replace"):
+            if "\tC_consenso\t" not in l: continue
+            c = l.rstrip("\n").split("\t")
+            try: ts = float(c[0]); psol = float(c[7])
+            except (ValueError, IndexError): continue
+            if ts >= lim: cand.setdefault(c[6], (ts, psol, c[5], c[4]))
+    if not cand:
+        print("consenso escucha: 0 filas C_consenso en 48 h"); return
+    pares = {}
+    for k in list(cand):   # clave = mint (curva pump.fun) o pool (PumpSwap)
+        try:
+            u = f"https://api.dexscreener.com/latest/dex/pairs/solana/{k}" if not k.endswith("pump") else f"https://api.dexscreener.com/tokens/v1/solana/{k}"
+            d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-consenso"}), timeout=25))
+            ps = d if isinstance(d, list) else (d.get("pairs") or ([d["pair"]] if d.get("pair") else []))
+            if ps: pares[k] = ps[0]
+        except Exception as ex:
+            print("consenso escucha: dexscreener falló", k[:8], str(ex)[:60], file=sys.stderr)
+        time.sleep(0.3)
+    filas, sin = [], 0
+    for k, (ts, psol, nops, w) in cand.items():
+        p = pares.get(k)
+        if not p: sin += 1; continue
+        t = p["baseToken"]["address"]
+        if t in ya: continue
+        pu, pn = float(p.get("priceUsd") or 0), float(p.get("priceNative") or 0)
+        if not pu or not pn: sin += 1; continue
+        ya.add(t)
+        filas.append(dict(ts=int(ts), hora_utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime(ts)), token=t, sym=p["baseToken"]["symbol"],
+                          precio=f"{psol * pu / pn:.10g}", billeteras=w, nota=f"{NOTA_ESC}: {nops}"))
+    if filas:
+        nuevo = not os.path.exists(SEG)
+        with open(SEG, "a", newline="") as f:
+            wr = csv.DictWriter(f, CAMPOS_SEG, delimiter="\t")
+            if nuevo: wr.writeheader()
+            wr.writerows(filas)
+    print(f"consenso escucha: {len(cand)} filas C_consenso en 48 h, {len(filas)} nuevas en seguimiento, {sin} sin par en DexScreener")
+
+
 def main():
     if os.environ.get("GH_TOKEN") and not os.environ.get("HELIUS_API_KEY"):
         avisar(); return
+    try: desde_escucha()
+    except Exception as ex: print("consenso escucha falló:", ex, file=sys.stderr)
     e = dict(os.environ, ES_H23="1", WL_FILE="datos/watchlist_A_oper.tsv", ST_FILE="datos/consenso_A_estado.json",
              LOG_FILE=LOG, AL_FILE="datos/consenso_A_wl.json", CARTERA="1")  # 16-nov: foto de cartera (Fran, freno Helius)
     subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "watch_solana.py")], env=e, check=False)
@@ -57,7 +110,9 @@ def main():
             todas[r["token"]][op].add(r["billetera"])
     ya, ya_vend = set(), set()
     for r in leer(SEG):
-        (ya_vend if str(r.get("nota") or "").startswith("consenso A ya vendieron") else ya).add(r["token"])
+        nota = str(r.get("nota") or "")
+        if nota.startswith(NOTA_ESC): continue   # registro de la escucha: no bloquea el aviso de consenso del escaneo
+        (ya_vend if nota.startswith("consenso A ya vendieron") else ya).add(r["token"])
     cand = [t for t, d in por.items() if len(d) >= 2 and t not in ya]
     if not cand:
         print(f"consenso A: {len(por)} tokens comprados en 72 h, 0 nuevos con 2+ operadores"); return

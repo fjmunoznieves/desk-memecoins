@@ -236,6 +236,7 @@ class Escucha:
         self.donde = {}       # clave seguida -> Conexion
         self.ult_fila = {}
         self.minuto = {}; self.visto_min = set(); self.vistos_glob = set(); self.reparto_hecho = set()
+        self.cons_hecho = set()
         self.compras_op = {}; self.ventas_op = {}; self.vend = {}   # clave -> operadores que compraron / vendieron; clave -> hasta (V)
         self.bsc_vistos = set()   # 29-nov (Fran OK "punto 3"): pools BSC de tendencia ya anotados
         self.caidas_srv = {}     # servidor -> caídas (25-nov)
@@ -267,6 +268,7 @@ class Escucha:
                     elif c[2] == "A_venta": self.ventas_op.setdefault(c[6], set()).add(c[5])
             except Exception as ex:
                 print("vendidos: no se pudo leer", ruta, ex, flush=True)
+        self.cons_hecho |= {k for k, v in self.compras_op.items() if len(v) >= 2}   # ya eran consenso antes de este turno
         vivos = {k: h for k, h in self.vend.items() if h > time.time()}
         self.n["V_recuperados"] = len(vivos)
         for c in self.conX:
@@ -493,7 +495,12 @@ class Escucha:
                     continue
                 self.visto.add(cl)
                 self.escribir([recv, e["ts"], tipo, e["dex"], e["usuario"], self.A[e["usuario"]], e["clave"], f"{e['precio']:.6g}", f"{e['sol']:.4f}", firma])
-                if tipo == "A_compra": self.compras_op.setdefault(e["clave"], set()).add(self.A[e["usuario"]])
+                if tipo == "A_compra":
+                    ops = self.compras_op.setdefault(e["clave"], set()); ops.add(self.A[e["usuario"]])
+                    # 29-nov (Fran OK): 2.º operador A distinto que compra -> fila C_consenso (consenso_A.py la pasa a seguimiento)
+                    if len(ops) >= 2 and e["clave"] not in self.cons_hecho:
+                        self.cons_hecho.add(e["clave"]); self.n["C_consenso"] = self.n.get("C_consenso", 0) + 1
+                        self.escribir([recv, e["ts"], "C_consenso", e["dex"], e["usuario"], f"{len(ops)} operadores", e["clave"], f"{e['precio']:.6g}", f"{e['sol']:.4f}", firma])
                 elif tipo == "A_venta":
                     self.ventas_op.setdefault(e["clave"], set()).add(self.A[e["usuario"]])
                     await self.revisar_vendido(e["clave"], e["dex"], f"{e['precio']:.6g}")
