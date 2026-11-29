@@ -60,7 +60,7 @@ jobs:
           HELIUS_API_KEY: ${{ secrets.HELIUS_API_KEY }}
           SHYFT_API_KEY: ${{ secrets.SHYFT_API_KEY }}
           ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
-          SALIDAS_PRESUPUESTO_S: "900"
+          SALIDAS_PRESUPUESTO_S: "1500"
         run: python3 scripts/watch_solana.py
       - name: Aviso si 2+ billeteras compran el mismo token
         continue-on-error: true
@@ -94,5 +94,6 @@ jobs:
           git config user.email "desk-bot@users.noreply.github.com"
           git add escaneos datos
           git commit -m "Escaneo $(date -u +%Y-%m-%dT%H:%MZ)" || echo "sin cambios"
-          git pull --rebase && git push
+          # 29-nov (el escaneo del 28-nov 21:41 UTC perdió todo por un choque al guardar): en lo que choque gana esta corrida; 3 intentos
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep 8; done
 
