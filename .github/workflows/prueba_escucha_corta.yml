@@ -14,7 +14,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q websockets==12.0
       # sin GH_TOKEN: no hay relevo ni guardián; archivo propio (turno "prueba")
-      - run: ESCUCHA_MINUTOS=${{ inputs.minutos }} ESCUCHA_TURNO=prueba ESCUCHA_SOLAPE_MIN=0 python scripts/escucha_A.py | grep -vE "^DEBUG" | tail -8 || true
+      - run: ESCUCHA_MINUTOS=${{ inputs.minutos }} ESCUCHA_TURNO=prueba ESCUCHA_SOLAPE_MIN=0 python scripts/escucha_A.py | grep -vE "^DEBUG" > /tmp/esc.log || true; tail -8 /tmp/esc.log; echo "--- caídas por conexión (primeras 3 de X):"; grep "caída" /tmp/esc.log | awk '{print $2}' | sort | uniq -c; grep "conexión X" /tmp/esc.log | head -6
       - run: |
           mkdir -p datos/pruebas; for f in datos/escucha/ev_*_prueba.tsv; do mv "$f" datos/pruebas/; done
           python scripts/control_x_trades.py datos/pruebas/ev_*_prueba.tsv || true
