@@ -29,10 +29,12 @@ async def uno(WS):
                 igual = e["clave"] == k
                 c[f"{k[:6]} ev {e['dex']} clave==sub:{igual}"] += 1
                 if len(ej) < 12: ej.append((k[:6], e["dex"], e["clave"][:10], igual, f"{e['precio']:.3g}", round(e["sol"], 4)))
-    print(WS, dict(c)); [print(" ", x) for x in ej]
+    print(WS.split("?")[0].split("/v2/")[0], dict(c)); [print(" ", x) for x in ej]   # 29-nov: sin la clave en el log
 
 async def main():
     lista = [w for w in os.environ.get("WS_LISTA", "wss://api.mainnet-beta.solana.com,wss://solana-rpc.publicnode.com").split(",")]
-    await asyncio.gather(*(uno(w) for w in lista), return_exceptions=True)   # 29-nov: los dos servidores a la vez
+    r = await asyncio.gather(*(uno(w) for w in lista), return_exceptions=True)
+    for w, x in zip(lista, r):
+        if isinstance(x, Exception): print("FALLÓ", w.split("?")[0].split("/v2/")[0], type(x).__name__, str(x)[:150])   # 29-nov: los dos servidores a la vez
 
 asyncio.run(main())
