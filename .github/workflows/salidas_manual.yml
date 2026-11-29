@@ -1,0 +1,25 @@
+name: Salidas en sombra (manual, solo lectura)
+# 29-nov: medir salidas fuera del horario del escaneo (para verificar arreglos de medición). Sin RPC: solo GeckoTerminal/DexScreener.
+on:
+  workflow_dispatch:
+    inputs:
+      presupuesto: { default: "1500" }
+concurrency:
+  group: h16
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: SALIDAS_PRESUPUESTO_S=${{ inputs.presupuesto }} python3 scripts/salidas.py
+      - run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos
+          git commit -m "Salidas manual $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; git rebase --abort 2>/dev/null; sleep 8; done
