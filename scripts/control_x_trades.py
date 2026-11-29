@@ -2,14 +2,17 @@
 para los que no, si GeckoTerminal sí muestra trades en la misma ventana (= falla nuestra)."""
 import csv, sys, time, json, urllib.request, collections, datetime as dt
 f = sys.argv[1]
-X = {}; T = collections.Counter(); fin = 0
+X = {}; O = {}; T = collections.Counter(); fin = 0
 for r in csv.reader(open(f), delimiter="\t"):
     if len(r) < 7: continue
     try: fin = max(fin, float(r[0]))
     except ValueError: pass
-    if r[2] == "X_inicio": X.setdefault(r[6], float(r[0]))
+    if r[2] == "X_inicio": X.setdefault(r[6], float(r[0])); O.setdefault(r[6], r[5])
     elif r[2] == "trade": T[r[6]] += 1
 cero = [k for k in X if T[k] == 0]
+por = collections.defaultdict(lambda: [0, 0])
+for k in X: por[O[k]][0] += 1; por[O[k]][1] += T[k] > 0
+print("por lista [seguidos, con trades]:", dict(sorted(por.items())))
 print(f"X seguidos {len(X)}, con trades {len(X) - len(cero)}, sin trades {len(cero)}")
 falla = 0
 for k in cero[:15]:
