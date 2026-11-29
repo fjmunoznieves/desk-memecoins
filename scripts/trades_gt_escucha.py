@@ -65,6 +65,7 @@ def main():
                 a = x["attributes"]
                 filas.append([k, pool, seg[k], n[k], a.get("block_timestamp"), a.get("kind"), f6(a.get("price_to_in_currency_token") if a.get("kind") == "buy" else a.get("price_from_in_currency_token")),
                               f6(a.get("price_to_in_usd") if a.get("kind") == "buy" else a.get("price_from_in_usd")), f6(a.get("volume_in_usd")), a.get("tx_from_address"), a.get("tx_hash")])
+        if not seg: continue
         nuevo = not os.path.exists(out)
         with open(out, "a", newline="") as f:
             w = csv.writer(f, delimiter="\t")
