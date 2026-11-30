@@ -19,7 +19,7 @@ concurrency:
 jobs:
   escaneo:
     runs-on: ubuntu-latest
-    timeout-minutes: 70  # 20-nov: +15 min de salidas.py (repo público, minutos sin costo)
+    timeout-minutes: 100  # 30-nov: fotos 23 min + salidas 25 min + H25/consenso; con 70 el job se cortó en H25 (21:12 UTC). Repo público: minutos sin costo
     env:
       SOMBRA_OUT: datos/estudio_reglas_sombra.tsv
     steps:
