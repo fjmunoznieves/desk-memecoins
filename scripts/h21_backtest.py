@@ -105,8 +105,12 @@ def main():
         t0 = int(dt.datetime.strptime(t["arranque"], "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp())
         info = rpc_uno("getAccountInfo", [t["token"], {"encoding": "base64"}]) or {}
         dueño = ((info.get("value") or {}).get("owner")) or ""
-        progs = [p for p in PROGS if str(p) == dueño] or PROGS
+        program_id = ((info.get("value") or {}).get("programId")) or ""
+        progs = [Pubkey.from_string(program_id)] if program_id else PROGS
         pares = [(w, ata(Pubkey.from_string(w), mint, p)) for w in ws for p in progs]
+        # Log program mismatch for debugging
+        if len(progs) != 1:
+            print(f"Token {t['token']} has {len(progs)} programs: {progs}", flush=True)
         t_ini = time.time()
         primeras = {}
         for i in range(0, len(pares), 100):
