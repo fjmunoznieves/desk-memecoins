@@ -311,11 +311,13 @@ if not os.environ.get("ES_H23") and os.environ.get("GITHUB_WORKFLOW", "").starts
 if not os.environ.get("ES_H23"):
     import subprocess
     subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "vigila_sostenidas.py")], check=False)
+    # 30-nov: con salidas.py en 1500 s, 3 de 8 escaneos (29-30 nov) saltaron liquidez, H25 y consenso A al pasar 30-33 min.
+    # El job tiene 70 min: límites subidos a 52-55 min (arreglo de medición).
     # Liquidez de lo que está en seguimiento (17-nov, Fran): solo registro, DexScreener.
-    _paso("liquidez.py", opcional=True, limite_min=30)
+    _paso("liquidez.py", opcional=True, limite_min=52)
     # H25 y H26 en sombra (17-nov, Fran): maduros con A sosteniendo / lanzamientos con liquidez 100-250k. Solo registro.
-    _paso("h25_h26.py", opcional=True, limite_min=31)
+    _paso("h25_h26.py", opcional=True, limite_min=53)
     # Consenso A en vivo (16-nov, Fran): 2+ operadores A compran el mismo token en 72 h → seguimiento + aviso.
-    _paso("consenso_A.py", opcional=True, limite_min=32)
-    _paso("mesa_datos.py", opcional=True, limite_min=33)  # datos de la Mesa interactiva
+    _paso("consenso_A.py", opcional=True, limite_min=54)
+    _paso("mesa_datos.py", opcional=True, limite_min=55)  # datos de la Mesa interactiva
     if not OBS_LIVIANO: _paso("h28_catalizador.py", opcional=True, limite_min=33)  # H28 catalizador (sombra)
