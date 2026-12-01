@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-01 14:54",
+ "hora_utc": "2026-12-01 22:09",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -9,6 +9,27 @@
   "x_chainbase"
  ],
  "narrativas": [
+  {
+   "tema": "Official Trump",
+   "fuentes": [
+    "coingecko",
+    "coinmarketcap"
+   ],
+   "calor": 80,
+   "porque": [
+    "entre lo más buscado en CoinGecko (TRUMP, puesto de capitalización 139)",
+    "entre lo más buscado en CoinMarketCap (TRUMP, puesto 105)"
+   ],
+   "token": {
+    "cadena": "bsc",
+    "token": "0x172eb459C85f82Cb2a2E007a8DbA26402ed75BF4",
+    "sym": "TRUMP",
+    "liq": 851486231,
+    "vol24": 1,
+    "c24": 16.9,
+    "edad_h": 7874.6
+   }
+  },
   {
    "tema": "Star Wars: Starfighter",
    "fuentes": [
@@ -115,7 +136,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (ASENSE, puesto de capitalización 732)"
+    "entre lo más buscado en CoinGecko (ASENSE, puesto de capitalización 708)"
    ],
    "token": null
   },
@@ -132,48 +153,10 @@
     "cadena": "solana",
     "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
     "sym": "PENGU",
-    "liq": 2390516,
-    "vol24": 103847,
-    "c24": 3.62,
-    "edad_h": 17137.9
-   }
-  },
-  {
-   "tema": "Montra",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (MONTRA, puesto de capitalización 504)"
-   ],
-   "token": {
-    "cadena": "robinhood",
-    "token": "0xfFF2fAf358fDDB107EA92077c7d9d7970cC61750",
-    "sym": "MONTRA",
-    "liq": 53149,
-    "vol24": 1157,
-    "c24": 4.22,
-    "edad_h": 0.0
-   }
-  },
-  {
-   "tema": "EVAA Protocol",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (EVAA, puesto de capitalización 245)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "EkinWeey2YUNKQ54YwqPxHoPG73ve4i3HHMyuJQ3hEsJ",
-    "sym": "EVAA",
-    "liq": 265117178,
-    "vol24": 391652,
-    "c24": 0,
-    "edad_h": 32.9
+    "liq": 2373009,
+    "vol24": 89061,
+    "c24": 1.08,
+    "edad_h": 17145.1
    }
   },
   {
@@ -183,35 +166,16 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (WLFI, puesto de capitalización 101)"
+    "entre lo más buscado en CoinGecko (WLFI, puesto de capitalización 109)"
    ],
    "token": {
     "cadena": "bsc",
     "token": "0x47474747477b199288bF72a1D702f7Fe0Fb1DEeA",
     "sym": "WLFI",
-    "liq": 715558,
-    "vol24": 95,
-    "c24": 10.81,
-    "edad_h": 10955.9
-   }
-  },
-  {
-   "tema": "Official Trump",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (TRUMP, puesto de capitalización 140)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0x172eb459C85f82Cb2a2E007a8DbA26402ed75BF4",
-    "sym": "TRUMP",
-    "liq": 836308511,
-    "vol24": 1,
-    "c24": 12.64,
-    "edad_h": 7867.4
+    "liq": 742351,
+    "vol24": 92,
+    "c24": 9.4,
+    "edad_h": 10963.1
    }
   },
   {
@@ -221,127 +185,138 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (DRV, puesto de capitalización 106)"
+    "entre lo más buscado en CoinGecko (DRV, puesto de capitalización 102)"
    ],
    "token": {
     "cadena": "solana",
     "token": "HBuRKZW5ztyGiYYBPnk7bfDPuUHPAvv7xq6dxYSf4zs9",
     "sym": "DRV",
-    "liq": 382405439,
-    "vol24": 134466,
+    "liq": 382405449,
+    "vol24": 195674,
     "c24": 0,
-    "edad_h": 1751.3
+    "edad_h": 1758.6
    }
   },
   {
-   "tema": "Kinetiq",
+   "tema": "EVAA Protocol",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (KNTQ, puesto de capitalización 234)"
+    "entre lo más buscado en CoinGecko (EVAA, puesto de capitalización 248)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "EkinWeey2YUNKQ54YwqPxHoPG73ve4i3HHMyuJQ3hEsJ",
+    "sym": "EVAA",
+    "liq": 265117203,
+    "vol24": 504010,
+    "c24": 0,
+    "edad_h": 40.1
+   }
+  },
+  {
+   "tema": "BULLA",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (BULLA, puesto de capitalización 729)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "4eeEismW2HTqXr2tXg44bgpfrb7zGDVPXMEkuoGK7jjh",
+    "sym": "BULLA",
+    "liq": 71150047,
+    "vol24": 195621,
+    "c24": -0.01,
+    "edad_h": 2095.3
+   }
+  },
+  {
+   "tema": "Extended",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (XTEN, puesto de capitalización 421)"
    ],
    "token": null
   },
   {
    "tema": "River",
    "fuentes": [
-    "coinmarketcap"
+    "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (RIVER, puesto 408)"
+    "entre lo más buscado en CoinGecko (RIVER, puesto de capitalización 516)"
    ],
    "token": {
     "cadena": "bsc",
     "token": "0xdA7AD9dea9397cffdDAE2F8a052B82f1484252B3",
     "sym": "RIVER",
-    "liq": 145740,
-    "vol24": 2461992,
-    "c24": 51.13,
-    "edad_h": 10446.1
+    "liq": 146174,
+    "vol24": 2349590,
+    "c24": 0.04,
+    "edad_h": 10453.3
    }
   },
   {
-   "tema": "Bitway",
+   "tema": "SPX6900",
    "fuentes": [
-    "coinmarketcap"
+    "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (BTW, puesto 202)"
+    "entre lo más buscado en CoinGecko (SPX, puesto de capitalización 134)"
    ],
-   "token": {
-    "cadena": "solana",
-    "token": "Gj8zxjKyqPzWpSvMA7TF4x3eW2tGzcEBZzwnufLfMVCs",
-    "sym": "BTW",
-    "liq": 1939806417,
-    "vol24": 43,
-    "c24": 0,
-    "edad_h": 1176.0
-   }
+   "token": null
   },
   {
-   "tema": "MYX Finance",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (MYX, puesto 631)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0xD82544bf0dfe8385eF8FA34D67e6e4940CC63e16",
-    "sym": "MYX",
-    "liq": 1850,
-    "vol24": 9725,
-    "c24": 17.24,
-    "edad_h": 13781.8
-   }
-  },
-  {
-   "tema": "Flash flood risk for Southern California",
+   "tema": "ICE plans social media monitoring",
    "fuentes": [
     "bluesky"
    ],
    "calor": 70,
    "porque": [
-    "tendencia en Bluesky: Forecasters warn of heavy rain and severe thunderstorms Tuesday, with a rare moderate flood risk issued."
+    "tendencia en Bluesky: Immigration and Customs Enforcement reportedly intends to watch users' online posts in real time."
    ],
    "token": null
   },
   {
-   "tema": "Van Hollen challenges Schumer",
+   "tema": "Possible Uncrustables shortage",
    "fuentes": [
     "bluesky"
    ],
    "calor": 68,
    "porque": [
-    "tendencia en Bluesky: Chris Van Hollen seeks Chuck Schumer's Senate Democratic leader post before the Dec. 1 vote."
+    "tendencia en Bluesky: High demand for the frozen peanut butter and jelly sandwiches may leave US stores running low."
    ],
    "token": null
   },
   {
-   "tema": "Israeli attacks continue in Gaza",
+   "tema": "Arson at West Bank churches",
    "fuentes": [
     "bluesky"
    ],
    "calor": 66,
    "porque": [
-    "tendencia en Bluesky: Palestinians are killed and wounded in strikes, and settler violence rises in the West Bank."
+    "tendencia en Bluesky: Sites in Taybeh and Aboud and a priest's car were set on fire, drawing condemnation."
    ],
    "token": null
   },
   {
-   "tema": "World AIDS Day",
+   "tema": "Canada detects AI-enabled cyber intrusion",
    "fuentes": [
     "bluesky"
    ],
    "calor": 64,
    "porque": [
-    "tendencia en Bluesky: Users remember those lost to the disease and stand with people living with HIV on December 1."
+    "tendencia en Bluesky: Federal officials found unauthorized network activity and may take some public websites offline."
    ],
    "token": null
   },
@@ -355,20 +330,31 @@
     "113,008 visitas ayer en Wikipedia, 2.3× anteayer"
    ],
    "token": null
+  },
+  {
+   "tema": "Michael Caine dies",
+   "fuentes": [
+    "bluesky"
+   ],
+   "calor": 62,
+   "porque": [
+    "tendencia en Bluesky: Users remember the Oscar-winning British actor and share their favorite performances."
+   ],
+   "token": null
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "Official Trump",
-   "fuentes": "coingecko,trending 5m",
+   "fuentes": "coingecko,coinmarketcap,trending 5m",
    "cadena": "solana",
    "token": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
    "sym": "TRUMP",
-   "liq": 114120,
-   "mc": 242916471,
-   "c1": 0.62,
+   "liq": 114389,
+   "mc": 249560184,
+   "c1": -1.13,
    "seguridad": "top10",
    "aviso": "no",
    "nuestras": "A2 B4 C1"
@@ -376,8 +362,8 @@
  ],
  "huecos_h19": [
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "Star Wars: Starfighter",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -385,8 +371,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "2011 Jupiter incident",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -394,8 +380,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "Gemini Neon Optimization",
    "fuentes": "x_chainbase",
    "calor": 90,
@@ -403,8 +389,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "Crypto Market Sentiment",
    "fuentes": "x_chainbase",
    "calor": 88,
@@ -412,8 +398,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "SpaceX Texas Air Permit",
    "fuentes": "x_chainbase",
    "calor": 86,
@@ -421,8 +407,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "FBI Seizes Kirk Files",
    "fuentes": "x_chainbase",
    "calor": 84,
@@ -430,8 +416,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "LA Earthquake GTA VI",
    "fuentes": "x_chainbase",
    "calor": 82,
@@ -439,8 +425,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796136886,
-   "hora_utc": "2026-12-01 14:54",
+   "ts": 1796162950,
+   "hora_utc": "2026-12-01 22:09",
    "tema": "Budget Balance Proposal",
    "fuentes": "x_chainbase",
    "calor": 80,
