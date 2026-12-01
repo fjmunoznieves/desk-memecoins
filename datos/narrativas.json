@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-01 00:06",
+ "hora_utc": "2026-12-01 05:02",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -9,48 +9,6 @@
   "x_chainbase"
  ],
  "narrativas": [
-  {
-   "tema": "EVAA Protocol",
-   "fuentes": [
-    "coingecko",
-    "coinmarketcap"
-   ],
-   "calor": 80,
-   "porque": [
-    "entre lo más buscado en CoinGecko (EVAA, puesto de capitalización 234)",
-    "entre lo más buscado en CoinMarketCap (EVAA, puesto 221)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "EkinWeey2YUNKQ54YwqPxHoPG73ve4i3HHMyuJQ3hEsJ",
-    "sym": "EVAA",
-    "liq": 265120823,
-    "vol24": 302495,
-    "c24": 0,
-    "edad_h": 18.0
-   }
-  },
-  {
-   "tema": "River",
-   "fuentes": [
-    "coingecko",
-    "coinmarketcap"
-   ],
-   "calor": 80,
-   "porque": [
-    "entre lo más buscado en CoinGecko (RIVER, puesto de capitalización 519)",
-    "entre lo más buscado en CoinMarketCap (RIVER, puesto 404)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0xdA7AD9dea9397cffdDAE2F8a052B82f1484252B3",
-    "sym": "RIVER",
-    "liq": 141995,
-    "vol24": 489861,
-    "c24": 69.66,
-    "edad_h": 10431.3
-   }
-  },
   {
    "tema": "Mike Love",
    "fuentes": [
@@ -111,7 +69,7 @@
     "liq": 12917,
     "vol24": 252,
     "c24": 1.52,
-    "edad_h": 1964.0
+    "edad_h": 1968.9
    }
   },
   {
@@ -128,9 +86,9 @@
     "token": "3bzeQJqDPfQQbxJ6VmtMkXyyQEJrj9HS1SMvHR1Hpump",
     "sym": "WILSON",
     "liq": 7549,
-    "vol24": 172,
-    "c24": 10.82,
-    "edad_h": 7334.4
+    "vol24": 168,
+    "c24": 8.89,
+    "edad_h": 7339.3
    }
   },
   {
@@ -217,16 +175,35 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (WLFI, puesto de capitalización 107)"
+    "entre lo más buscado en CoinGecko (WLFI, puesto de capitalización 105)"
    ],
    "token": {
     "cadena": "bsc",
     "token": "0x47474747477b199288bF72a1D702f7Fe0Fb1DEeA",
     "sym": "WLFI",
-    "liq": 668303,
-    "vol24": 26,
-    "c24": -11.96,
-    "edad_h": 10941.1
+    "liq": 722143,
+    "vol24": 27,
+    "c24": 5.17,
+    "edad_h": 10946.0
+   }
+  },
+  {
+   "tema": "EVAA Protocol",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (EVAA, puesto de capitalización 258)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "EkinWeey2YUNKQ54YwqPxHoPG73ve4i3HHMyuJQ3hEsJ",
+    "sym": "EVAA",
+    "liq": 265120832,
+    "vol24": 394861,
+    "c24": 0,
+    "edad_h": 23.0
    }
   },
   {
@@ -236,111 +213,114 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 125)"
+    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 124)"
    ],
    "token": {
     "cadena": "solana",
     "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
     "sym": "PENGU",
-    "liq": 2387739,
-    "vol24": 85903,
-    "c24": 3.68,
-    "edad_h": 17123.1
+    "liq": 2409387,
+    "vol24": 102754,
+    "c24": 4.8,
+    "edad_h": 17128.0
    }
   },
   {
-   "tema": "Extended",
+   "tema": "Derive",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (XTEN, puesto de capitalización 427)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "BwLmNng2JLWaVAsHXHfVTmdDBo9VuNVrDTJUReoCzanW",
-    "sym": "XTEN",
-    "liq": 115645,
-    "vol24": 7157,
-    "c24": 14.91,
-    "edad_h": 1.3
-   }
-  },
-  {
-   "tema": "PumpChan",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (PUMPCHAN, puesto de capitalización 695)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
-    "sym": "PUMPCHAN",
-    "liq": 370748,
-    "vol24": 981855,
-    "c24": 9.78,
-    "edad_h": 118.6
-   }
-  },
-  {
-   "tema": "Extended",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (DRV, puesto de capitalización 103)"
+    "entre lo más buscado en CoinGecko (DRV, puesto de capitalización 104)"
    ],
    "token": {
     "cadena": "solana",
     "token": "HBuRKZW5ztyGiYYBPnk7bfDPuUHPAvv7xq6dxYSf4zs9",
     "sym": "DRV",
-    "liq": 382405490,
-    "vol24": 162675,
+    "liq": 382405434,
+    "vol24": 121667,
     "c24": 0,
-    "edad_h": 1736.5
+    "edad_h": 1741.5
    }
   },
   {
-   "tema": "LayerZero",
+   "tema": "Extended",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (ZRO, puesto de capitalización 101)"
+    "entre lo más buscado en CoinGecko (XTEN, puesto de capitalización 430)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "FK8rddNbxkfs8vBf5p18QMhEGgwJdVLkX7ByriNBDxhN",
-    "sym": "ZRO",
-    "liq": 1889856634,
-    "vol24": 162675,
-    "c24": 0,
-    "edad_h": 1011.8
+    "token": "BwLmNng2JLWaVAsHXHfVTmdDBo9VuNVrDTJUReoCzanW",
+    "sym": "XTEN",
+    "liq": 122558,
+    "vol24": 8755649,
+    "c24": 58.11,
+    "edad_h": 6.3
    }
   },
   {
-   "tema": "Cash Cat",
+   "tema": "Aero",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (CASHCAT, puesto de capitalización 345)"
+    "entre lo más buscado en CoinGecko (AERO, puesto de capitalización 118)"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Montra",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (MONTRA, puesto de capitalización 552)"
+   ],
+   "token": null
+  },
+  {
+   "tema": "River",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (RIVER, puesto 321)"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "9ivuoJSHNHJ126m5TsH3HRXKovHx9M1c43KH26FmBpqh",
-    "sym": "CASHCAT",
-    "liq": 202125027,
-    "vol24": 122594,
-    "c24": 0,
-    "edad_h": 2337.0
+    "cadena": "bsc",
+    "token": "0xdA7AD9dea9397cffdDAE2F8a052B82f1484252B3",
+    "sym": "RIVER",
+    "liq": 151873,
+    "vol24": 1631689,
+    "c24": 125,
+    "edad_h": 10436.2
+   }
+  },
+  {
+   "tema": "OFFICIAL TRUMP",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (TRUMP, puesto 110)"
+   ],
+   "token": {
+    "cadena": "bsc",
+    "token": "0x172eb459C85f82Cb2a2E007a8DbA26402ed75BF4",
+    "sym": "TRUMP",
+    "liq": 754305484,
+    "vol24": 0,
+    "c24": 1.59,
+    "edad_h": 7857.5
    }
   },
   {
@@ -350,100 +330,92 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (EUL, puesto 399)"
+    "entre lo más buscado en CoinMarketCap (EUL, puesto 415)"
    ],
    "token": {
     "cadena": "solana",
     "token": "85WuFgePif5sg6VEb9KtXFkqSyngt3mWDaRF9CwWSSkL",
     "sym": "EUL",
-    "liq": 1299886092,
-    "vol24": 100130,
+    "liq": 1299886101,
+    "vol24": 192496,
     "c24": 0,
-    "edad_h": 7.7
+    "edad_h": 12.6
    }
   },
   {
-   "tema": "FIGHT",
+   "tema": "Bitlight",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (FIGHT, puesto 192)"
+    "entre lo más buscado en CoinMarketCap (LIGHT, puesto 808)"
    ],
-   "token": {
-    "cadena": "solana",
-    "token": "CoQsVXH5koYTM9jFP42iZhtUiYxFe7eK9uAgazPLc4Bo",
-    "sym": "FIGHT",
-    "liq": 11048562,
-    "vol24": 290485,
-    "c24": 0.03,
-    "edad_h": 18.1
-   }
+   "token": null
   },
   {
-   "tema": "Cryptographers probe AI encryption rumor",
+   "tema": "Van Hollen challenges Schumer",
    "fuentes": [
     "bluesky"
    ],
    "calor": 70,
    "porque": [
-    "tendencia en Bluesky: 21 experts formed a review group after unverified claims that an AI lab cracked RSA-2048."
+    "tendencia en Bluesky: Chris Van Hollen seeks Chuck Schumer's Senate Democratic leader post before the Dec. 1 vote."
    ],
    "token": null
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
-   "tema": "PumpChan",
-   "fuentes": "coingecko,trending 24h",
-   "cadena": "solana",
-   "token": "Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump",
-   "sym": "PUMPCHAN",
-   "liq": 370501,
-   "mc": 22066047,
-   "c1": -3.23,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
-   "tema": "Cash Cat",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
+   "tema": "World Liberty Financial",
    "fuentes": "coingecko,trending 1h",
    "cadena": "solana",
-   "token": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
-   "sym": "CASH",
-   "liq": 44078,
-   "mc": 104140,
-   "c1": -0.23,
-   "seguridad": "top10",
+   "token": "WLFinEv6ypjkczcS83FZqFpgFZYwQXutRbxGe7oC16g",
+   "sym": "WLFI",
+   "liq": 36806,
+   "mc": 448692939,
+   "c1": -6.5,
+   "seguridad": "top10,mint/freeze",
    "aviso": "no",
    "nuestras": "A2 B0 C0"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
-   "tema": "FIGHT",
-   "fuentes": "coinmarketcap,trending 24h",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
+   "tema": "Extended",
+   "fuentes": "coingecko,trending 5m",
    "cadena": "solana",
-   "token": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
-   "sym": "FIGHT",
-   "liq": 157679,
-   "mc": 43251315,
-   "c1": -3.32,
-   "seguridad": "top10,lp,mint/freeze",
-   "aviso": "no",
+   "token": "BwLmNng2JLWaVAsHXHfVTmdDBo9VuNVrDTJUReoCzanW",
+   "sym": "XTEN",
+   "liq": 119926,
+   "mc": 445990,
+   "c1": 7.33,
+   "seguridad": "ok",
+   "aviso": "si",
    "nuestras": "A0 B0 C0"
+  },
+  {
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
+   "tema": "OFFICIAL TRUMP",
+   "fuentes": "coinmarketcap,trending 1h",
+   "cadena": "solana",
+   "token": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "sym": "TRUMP",
+   "liq": 111442,
+   "mc": 230371115,
+   "c1": -2.09,
+   "seguridad": "top10",
+   "aviso": "no",
+   "nuestras": "A2 B4 C1"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "Mike Love",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -451,8 +423,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "2026 Spanish general election",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -460,8 +432,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "The Beach Boys",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -469,8 +441,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "Al Jardine",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -478,8 +450,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "Gemini Neon Optimization",
    "fuentes": "x_chainbase",
    "calor": 90,
@@ -487,8 +459,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "Crypto Market Sentiment",
    "fuentes": "x_chainbase",
    "calor": 88,
@@ -496,8 +468,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "SpaceX Texas Air Permit",
    "fuentes": "x_chainbase",
    "calor": 86,
@@ -505,8 +477,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796083572,
-   "hora_utc": "2026-12-01 00:06",
+   "ts": 1796101365,
+   "hora_utc": "2026-12-01 05:02",
    "tema": "FBI Seizes Kirk Files",
    "fuentes": "x_chainbase",
    "calor": 84,
