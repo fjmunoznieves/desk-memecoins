@@ -33,6 +33,10 @@ def main():
     maxi = int(os.environ.get("MAXITEMS", "60"))
     tope = float(os.environ.get("TOPE_USD", "4.5"))
     cola = json.load(open(COLA))[desde:hasta]
+    ceros = os.environ.get("SOLO_CEROS")
+    if ceros:  # reintento: solo tokens que salieron con 0 tweets en ese archivo
+        z = {json.loads(l)["token"] for l in open(ceros) if json.loads(l)["n"] == 0}
+        cola = [x for x in cola if dec(x)[0] in z]
     hechos = set()
     if os.path.exists(OUT):
         hechos = {json.loads(l)["token"] for l in open(OUT)}
@@ -51,6 +55,8 @@ def main():
                         {"searchTerms": terms, "maxItems": maxi, "queryType": "Latest"})
         except Exception as e:
             print("fallo lote", i, e, flush=True); time.sleep(20); continue
+        if isinstance(items, dict) or not isinstance(items, list):
+            print("respuesta rara", str(items)[:200], flush=True); continue
         por = {m: [] for m, _, _ in L}
         for it in items if isinstance(items, list) else []:
             txt = json.dumps(it)

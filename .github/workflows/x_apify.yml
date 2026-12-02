@@ -9,6 +9,7 @@ on:
       tope_usd: {default: "4.5"}
       cola: {default: "datos/estudios/x/cola_apify.json"}
       out: {default: "datos/estudios/x/apify.jsonl"}
+      solo_ceros: {default: ""}
 permissions:
   contents: write
 jobs:
@@ -29,6 +30,7 @@ jobs:
           TOPE_USD: ${{ inputs.tope_usd }}
           COLA: ${{ inputs.cola }}
           OUT: ${{ inputs.out }}
+          SOLO_CEROS: ${{ inputs.solo_ceros }}
       - name: Guardar
         if: always()
         run: |
