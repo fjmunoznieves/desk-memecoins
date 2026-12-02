@@ -1,0 +1,28 @@
+name: Estudio X velas 1 min para simulación (solo lectura)
+on:
+  workflow_dispatch:
+    inputs:
+      horas: {default: "36"}
+permissions:
+  contents: write
+jobs:
+  cruce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: SHARD=${{ matrix.shard }} NSHARDS=8 HORAS=${{ inputs.horas }} timeout 17000 python scripts/x_velas.py || true
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/x/velas/*.gz || true
+          git commit -m "Estudio X velas shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && break; sleep $((RANDOM % 30 + 5)); done
