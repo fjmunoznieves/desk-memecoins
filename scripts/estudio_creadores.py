@@ -138,5 +138,43 @@ def fase_creador():
     f.close()
 
 
+def fase_horas():
+    # 2-dic (Fran): velas 1 h de pump >=1M y muestra igual de pump <500k con pool, para patrón previo a la subida
+    import glob, random
+    shard, n = int(os.environ.get("SHARD", "0")), int(os.environ.get("NSHARDS", "1"))
+    ath = [x for p in glob.glob(f"{D}/ath_*.tsv") for x in csv.DictReader(open(p), delimiter="\t") if x["mc_max"]]
+    gan = [x for x in ath if x["token"].endswith("pump") and float(x["mc_max"]) >= 1e6]
+    per = [x for x in ath if x["token"].endswith("pump") and float(x["mc_max"]) < 5e5]
+    random.seed(7)
+    per = random.sample(per, min(len(per), len(gan)))
+    sel = sorted([("G", x) for x in gan] + [("P", x) for x in per], key=lambda z: z[1]["token"])
+    mine = [z for k, z in enumerate(sel) if k % n == shard]
+    out = f"{D}/horas_{shard:02d}.jsonl"
+    hechos = set()
+    if os.path.exists(out):
+        hechos = {json.loads(l)["token"] for l in open(out)}
+    f = open(out, "a")
+    for k, (g, x) in enumerate(mine):
+        if x["token"] in hechos:
+            continue
+        velas = []
+        antes = ""
+        for _ in range(2):
+            url = (f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{x['pool']}/ohlcv/hour"
+                   f"?aggregate=1&limit=1000&currency=usd&token=base" + (f"&before_timestamp={antes}" if antes else ""))
+            d = get(url, espera=3.0)
+            l = (((d or {}).get("data") or {}).get("attributes") or {}).get("ohlcv_list") or []
+            velas += l
+            time.sleep(2.1)
+            if len(l) < 1000:
+                break
+            antes = min(c[0] for c in l)
+        f.write(json.dumps({"token": x["token"], "grupo": g, "mc_max": x["mc_max"], "supply": x["supply"], "velas": velas}) + "\n")
+        if k % 20 == 0:
+            f.flush()
+            print(f"horas {k}/{len(mine)}", flush=True)
+    f.close()
+
+
 if __name__ == "__main__":
-    {"pools": fase_pools, "ath": fase_ath, "creador": fase_creador}[os.environ.get("FASE", sys.argv[1] if len(sys.argv) > 1 else "pools")]()
+    {"pools": fase_pools, "ath": fase_ath, "creador": fase_creador, "horas": fase_horas}[os.environ.get("FASE", sys.argv[1] if len(sys.argv) > 1 else "pools")]()
