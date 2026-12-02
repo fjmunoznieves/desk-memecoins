@@ -32,7 +32,8 @@ def get(url, tries=4):
 
 
 PAUSA = [2.1]          # sube sola si GeckoTerminal frena (429)
-PRESUPUESTO_MEDIR = 90  # 17-nov: bajado de 180 para ahorrar minutos de GitHub; lo que no alcance se mide en el siguiente escaneo
+# 2-dic: con 90 s medía ~8 filas por escaneo y entraban >100/día -> sin medir desde 22-nov. Repo público: minutos sin costo.
+PRESUPUESTO_MEDIR = float(os.environ.get("SOMBRA_PRESUPUESTO", "600"))
 
 
 def load():
@@ -176,7 +177,18 @@ def medir():
     print("medidos", n)
 
 
+def control():
+    """Control de medición: filas pendientes con más de 48 h = FALLA (deberían medirse a las 24 h)."""
+    now = time.time()
+    rows = load()
+    viejas = [r for r in rows if r["estado"] == "pendiente" and now - int(r["ts"]) > 48 * 3600]
+    ult = max((r["hora_utc"] for r in rows if r["estado"] == "medido"), default="-")
+    print(("CONTROL sombra: FALLA " if viejas else "CONTROL sombra: OK ") +
+          f"{len(viejas)} pendientes >48 h; último token medido visto {ult} UTC")
+
+
 def resumen():
+    control()
     rows = [r for r in load() if r["estado"] == "medido"]
     g = collections.defaultdict(list)
     for r in rows:
@@ -195,4 +207,4 @@ def resumen():
 
 
 if __name__ == "__main__":
-    {"registrar": lambda: registrar(sys.argv[2]), "medir": medir, "resumen": resumen}[sys.argv[1]]()
+    {"registrar": lambda: registrar(sys.argv[2]), "medir": medir, "resumen": resumen, "control": control}[sys.argv[1]]()
