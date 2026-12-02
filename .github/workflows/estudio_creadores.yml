@@ -1,0 +1,51 @@
+name: Estudio creadores (papel, solo estudio)
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: "pools | ath | creador"
+        default: pools
+permissions:
+  contents: write
+jobs:
+  simple:
+    if: inputs.fase != 'ath'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: FASE=${{ inputs.fase }} timeout 6600 python scripts/estudio_creadores.py || true
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/creadores/ || true
+          git commit -m "Estudio creadores ${{ inputs.fase }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6; do git pull --rebase && git push && break; sleep $((RANDOM % 20 + 5)); done
+  ath:
+    if: inputs.fase == 'ath'
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: FASE=ath SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=19000 python scripts/estudio_creadores.py || true
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/creadores/ath_*.tsv || true
+          git commit -m "Estudio creadores ath shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && break; sleep $((RANDOM % 30 + 5)); done
