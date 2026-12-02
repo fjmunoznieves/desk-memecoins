@@ -1,0 +1,76 @@
+/home/user/desk-memecoins/scripts/x_sim.py:119: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  f"Ventana {dt.datetime.utcfromtimestamp(lo):%Y-%m-%d} a {dt.datetime.utcfromtimestamp(hi):%Y-%m-%d}")
+Muestra con velas: 803 tokens (676 G, 127 C). Ventana 2026-06-08 a 2026-11-30
+Población pump con pool en la ventana: G 743, C 1738; muestra en ventana G 743, C 185; peso G 1.00, C 9.39
+
+=== Salida S1 (stop -20 % + trailing 30 %) ===
+1er post: media ponderada por operación en la población 3.11 USD
+  G (>=500k)                         n  453 | suma   2292.7 | media   5.06 | gana  37% | sin top3   1616.2 | mitad1   1288.0 | mitad2   1004.7
+  C (<500k)                          n   66 | suma    111.4 | media   1.69 | gana  28% | sin top3    -60.3 | mitad1     94.0 | mitad2     17.3
+  tope 100 USD: solo C 111.4 USD (66 tomadas, 0 saltadas) | G+C muestra 2404.1 USD (519/0)
+1a cuenta >=10k: media ponderada por operación en la población 1.42 USD
+  G (>=500k)                         n  483 | suma    987.3 | media   2.04 | gana  34% | sin top3    558.1 | mitad1    663.2 | mitad2    324.1
+  C (<500k)                          n   44 | suma     30.4 | media   0.69 | gana  29% | sin top3    -57.4 | mitad1     17.4 | mitad2     13.1
+  tope 100 USD: solo C 30.4 USD (44 tomadas, 0 saltadas) | G+C muestra 1017.7 USD (527/0)
+1a cuenta >=100k: media ponderada por operación en la población 2.05 USD
+  G (>=500k)                         n  248 | suma    391.6 | media   1.58 | gana  33% | sin top3     18.6 | mitad1    332.0 | mitad2     59.6
+  C (<500k)                          n    8 | suma     28.8 | media   3.60 | gana  37% | sin top3    -22.3 | mitad1     47.4 | mitad2    -18.6
+  tope 100 USD: solo C 28.8 USD (8 tomadas, 0 saltadas) | G+C muestra 420.4 USD (256/0)
+3a cuenta: media ponderada por operación en la población 1.49 USD
+  G (>=500k)                         n  548 | suma   1781.2 | media   3.25 | gana  34% | sin top3    947.4 | mitad1    821.9 | mitad2    959.2
+  C (<500k)                          n   68 | suma     -1.7 | media  -0.02 | gana  27% | sin top3   -102.5 | mitad1     76.6 | mitad2    -78.3
+  tope 100 USD: solo C -1.7 USD (68 tomadas, 0 saltadas) | G+C muestra 1779.5 USD (616/0)
+5a cuenta: media ponderada por operación en la población 0.72 USD
+  G (>=500k)                         n  535 | suma   1188.1 | media   2.22 | gana  35% | sin top3    795.6 | mitad1    891.2 | mitad2    296.9
+  C (<500k)                          n   52 | suma    -47.6 | media  -0.92 | gana  23% | sin top3   -123.6 | mitad1     13.9 | mitad2    -61.4
+  tope 100 USD: solo C -47.6 USD (52 tomadas, 0 saltadas) | G+C muestra 1140.5 USD (587/0)
+
+=== Salida S2 (reglas sombra del desk) ===
+1er post: media ponderada por operación en la población 0.78 USD
+  G (>=500k)                         n  453 | suma    623.1 | media   1.38 | gana  40% | sin top3    490.8 | mitad1    348.4 | mitad2    274.7
+  C (<500k)                          n   66 | suma     23.1 | media   0.35 | gana  30% | sin top3    -40.1 | mitad1     18.3 | mitad2      4.7
+  tope 100 USD: solo C 23.1 USD (66 tomadas, 0 saltadas) | G+C muestra 646.1 USD (519/0)
+1a cuenta >=10k: media ponderada por operación en la población 0.74 USD
+  G (>=500k)                         n  483 | suma    441.9 | media   0.91 | gana  38% | sin top3    306.5 | mitad1    393.8 | mitad2     48.2
+  C (<500k)                          n   44 | suma     23.4 | media   0.53 | gana  36% | sin top3    -27.7 | mitad1     57.5 | mitad2    -34.1
+  tope 100 USD: solo C 23.4 USD (44 tomadas, 0 saltadas) | G+C muestra 465.3 USD (527/0)
+1a cuenta >=100k: media ponderada por operación en la población 0.43 USD
+  G (>=500k)                         n  248 | suma    107.6 | media   0.43 | gana  37% | sin top3    -10.1 | mitad1    101.7 | mitad2      5.9
+  C (<500k)                          n    8 | suma      3.2 | media   0.41 | gana  37% | sin top3    -26.0 | mitad1     24.0 | mitad2    -20.8
+  tope 100 USD: solo C 3.2 USD (8 tomadas, 0 saltadas) | G+C muestra 110.8 USD (256/0)
+3a cuenta: media ponderada por operación en la población 0.22 USD
+  G (>=500k)                         n  548 | suma    597.2 | media   1.09 | gana  38% | sin top3    360.9 | mitad1    432.1 | mitad2    165.0
+  C (<500k)                          n   68 | suma    -35.2 | media  -0.52 | gana  30% | sin top3    -80.8 | mitad1     46.8 | mitad2    -82.0
+  tope 100 USD: solo C -35.2 USD (68 tomadas, 0 saltadas) | G+C muestra 561.9 USD (616/0)
+5a cuenta: media ponderada por operación en la población -0.03 USD
+  G (>=500k)                         n  535 | suma    481.0 | media   0.90 | gana  37% | sin top3    360.5 | mitad1    513.7 | mitad2    -32.7
+  C (<500k)                          n   52 | suma    -54.5 | media  -1.05 | gana  28% | sin top3   -102.3 | mitad1     12.7 | mitad2    -67.2
+  tope 100 USD: solo C -54.5 USD (52 tomadas, 0 saltadas) | G+C muestra 426.5 USD (587/0)
+
+=== Variables (S1, 1a cuenta >=10k), G y C por separado ===
+minutos desde el pool
+  G 0-30                             n  127 | suma    239.7 | media   1.89 | gana  35% | sin top3     33.6 | mitad1     97.7 | mitad2    142.1
+  C 0-30                             n   16 | suma     -9.1 | media  -0.57 | gana  37% | sin top3    -34.9 | mitad1     10.9 | mitad2    -20.1
+  G 30-120                           n  168 | suma    416.1 | media   2.48 | gana  39% | sin top3    239.5 | mitad1    279.9 | mitad2    136.2
+  C 30-120                           n   15 | suma    -13.7 | media  -0.91 | gana  20% | sin top3    -44.5 | mitad1    -23.5 | mitad2      9.8
+  G 120-360                          n  110 | suma    356.5 | media   3.24 | gana  31% | sin top3    -23.9 | mitad1    302.2 | mitad2     54.3
+  C 120-360                          n    5 | suma     17.4 | media   3.49 | gana  40% | sin top3    -10.0 | mitad1     -1.3 | mitad2     18.7
+  G 360-1e+09                        n   78 | suma    -25.0 | media  -0.32 | gana  23% | sin top3   -142.7 | mitad1    -41.1 | mitad2     16.1
+  C 360-1e+09                        n    8 | suma     35.8 | media   4.47 | gana  25% | sin top3    -22.3 | mitad1     56.5 | mitad2    -20.7
+MC a la entrada
+  G 0-100000                         n   96 | suma    286.9 | media   2.99 | gana  38% | sin top3    130.1 | mitad1    116.0 | mitad2    170.8
+  C 0-100000                         n   30 | suma     61.4 | media   2.05 | gana  33% | sin top3    -26.5 | mitad1     57.0 | mitad2      4.3
+  G 100000-300000                    n  148 | suma    234.7 | media   1.59 | gana  34% | sin top3     69.4 | mitad1    235.7 | mitad2     -1.0
+  C 100000-300000                    n   13 | suma    -25.8 | media  -1.98 | gana  23% | sin top3    -38.8 | mitad1     -4.7 | mitad2    -21.1
+  G 300000-1e+06                     n  172 | suma     57.5 | media   0.33 | gana  33% | sin top3    -93.0 | mitad1     32.7 | mitad2     24.7
+  C 300000-1e+06                     n    1 | suma     -5.2 | media  -5.20 | gana   0% | sin top3      0.0 | mitad1      0.0 | mitad2     -5.2
+  G 1e+06-1e+12                      n   67 | suma    408.3 | media   6.09 | gana  29% | sin top3     -8.4 | mitad1    214.9 | mitad2    193.4
+cuentas distintas antes
+  G 0-2                              n   66 | suma    319.2 | media   4.84 | gana  42% | sin top3    164.6 | mitad1    149.5 | mitad2    169.7
+  C 0-2                              n   11 | suma    -14.6 | media  -1.32 | gana  36% | sin top3    -32.4 | mitad1      6.2 | mitad2    -20.8
+  G 2-5                              n  157 | suma    538.9 | media   3.43 | gana  36% | sin top3    154.7 | mitad1    568.7 | mitad2    -29.8
+  C 2-5                              n   13 | suma     75.6 | media   5.82 | gana  38% | sin top3    -11.5 | mitad1     72.3 | mitad2      3.3
+  G 5-10                             n  162 | suma    265.7 | media   1.64 | gana  33% | sin top3     52.3 | mitad1     15.9 | mitad2    249.9
+  C 5-10                             n   14 | suma    -11.0 | media  -0.78 | gana  21% | sin top3    -43.2 | mitad1     -9.0 | mitad2     -2.0
+  G 10-1e+09                         n   98 | suma   -136.5 | media  -1.39 | gana  24% | sin top3   -222.6 | mitad1    -59.2 | mitad2    -77.3
+  C 10-1e+09                         n    6 | suma    -19.7 | media  -3.28 | gana  16% | sin top3    -15.2 | mitad1    -12.5 | mitad2     -7.2
