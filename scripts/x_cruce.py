@@ -24,7 +24,7 @@ def main():
     horas = int(os.environ.get("HORAS", "36"))
     pools = {r["token"]: r for r in csv.DictReader(open("datos/estudios/creadores/pools.tsv"), delimiter="\t")}
     tw = {}
-    for f in sorted(glob.glob(f"{D}/apify*.jsonl")):
+    for f in sorted(glob.glob(f"{D}/apify*.jsonl") + glob.glob(f"{D}/twapi*.jsonl")):
         for l in open(f):
             x = json.loads(l)
             if x["n"] > 0: tw[x["token"]] = x["tweets"]
