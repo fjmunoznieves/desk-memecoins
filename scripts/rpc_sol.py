@@ -56,7 +56,7 @@ def _nombre(url):
 def post_json(body_dict, intentos=5, timeout=40):
     """Devuelve la respuesta JSON completa. Prueba la cadena de proveedores según el método; lanza excepción si fallan todos."""
     body = json.dumps(body_dict).encode()
-    cadena = [ALCHEMY, PUBLICO, HELIUS] if body_dict.get("method") in INDICE else [SHYFT, PUBLICO, HELIUS]
+    cadena = [ALCHEMY, PUBLICO, HELIUS] if body_dict.get("method") in INDICE else [SHYFT, ALCHEMY, PUBLICO, HELIUS]   # 2-dic: Shyft agotó su cuota; Alchemy (reinició 1-dic) antes que Helius
     # 29-nov: el público frena con 429 a ráfagas; se le dan 3 intentos con pausa y 15 fallos antes de saltarlo
     cadena = [u for u in cadena if u and CAIDOS.get(u, 0) < (15 if u == PUBLICO else 3)] or [HELIUS]
     ult = None
