@@ -9,7 +9,7 @@ permissions:
   contents: write
 jobs:
   simple:
-    if: inputs.fase != 'ath' && inputs.fase != 'horas'
+    if: inputs.fase != 'ath'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -27,7 +27,7 @@ jobs:
           git commit -m "Estudio creadores ${{ inputs.fase }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
           for i in 1 2 3 4 5 6; do git pull --rebase && git push && break; sleep $((RANDOM % 20 + 5)); done
   ath:
-    if: inputs.fase == 'ath' || inputs.fase == 'horas'
+    if: inputs.fase == 'ath'
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
@@ -40,12 +40,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: FASE=${{ inputs.fase }} SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=19000 python scripts/estudio_creadores.py || true
+      - run: FASE=ath SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=19000 python scripts/estudio_creadores.py || true
       - name: Guardar
         if: always()
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/estudios/creadores/ath_*.tsv datos/estudios/creadores/horas_*.jsonl || true
-          git commit -m "Estudio creadores ${{ inputs.fase }} shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          git add datos/estudios/creadores/ath_*.tsv || true
+          git commit -m "Estudio creadores ath shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && break; sleep $((RANDOM % 30 + 5)); done
