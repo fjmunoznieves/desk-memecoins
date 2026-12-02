@@ -26,7 +26,9 @@ SEGUIR_S = 90 * 60          # cuánto seguir un token tras la compra A
 MAX_SEGUIDOS = 120          # tope de tokens seguidos a la vez (carga del RPC público)
 DEBUG = int(os.environ.get("ESCUCHA_DEBUG", "0"))
 POR_CONEXION = int(os.environ.get("ESCUCHA_POR_CONEXION", "45"))   # tokens seguidos por conexión T
-CONEX_A = 4; CONEX_T = 1    # el RPC público da 429 con más de ~5 conexiones por IP (prueba 21-nov)
+CONEX_A = 4    # el RPC público da 429 con más de ~5 conexiones por IP (prueba 21-nov)
+# 2-dic (Fran OK "corregir"): con 1 conexión T solo 46-62 % de los tokens con compra A tenían trades (sin_cupo 486/turno).
+CONEX_T = int(os.environ.get("ESCUCHA_CONEX_T", "2"))
 RUIDO_MAX = int(os.environ.get("ESCUCHA_RUIDO_MAX", "60"))  # notif./min (21-nov: con 120 hubo ~100 cortes 1002 en 5,5 h) por billetera; prueba 21-nov: 97k notif. en 7 min
 # 27-nov (Fran OK "perfecto procede"): también se escuchan tokens que GeckoTerminal muestra en 50-100k de MC
 # aunque no tengan A (grupo de control para compradores por minuto y reparto). Conexión propia X: no quita cupo a las A.
@@ -225,6 +227,7 @@ class Escucha:
         k = -(-len(ws_) // CONEX_A)
         self.conA = [Conexion(self, f"A{i}", [("A", w) for w in ws_[j:j + k]]) for i, j in enumerate(range(0, len(ws_), k))]
         self.conT = [Conexion(self, f"T{i}", []) for i in range(CONEX_T)]
+        for c in self.conT: c.iws = 0   # 2-dic: T en mainnet-beta (publicnode no avisa algunos pools, 29-nov); rota si cae
         # 29-nov (arreglo de medición, prueba prueba_decoder.yml): publicnode aceptó suscripciones de pools X y no mandó
         # NINGÚN aviso (FZsPse… 0 en publicnode vs 242 en mainnet-beta en el mismo minuto; Fortnite2 0 filas en la escucha).
         # Cada token X se suscribe ahora en DOS conexiones, una por servidor; los duplicados se descartan por firma.
