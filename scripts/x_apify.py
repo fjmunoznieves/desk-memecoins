@@ -2,7 +2,7 @@
 # y control <500k, de abajo hacia arriba. Solo lectura. Token en secreto APIFY_TOKEN.
 # Entrada datos/estudios/x/cola_apify.json ("mintSinPump,AAMMDD"); salida datos/estudios/x/apify.jsonl
 import json, os, sys, time, datetime as dt, urllib.request
-TOK = os.environ["APIFY_TOKEN"]
+TOK = os.environ.get("APIFY_TOKEN", "")
 ACT = "kaitoeasyapi~twitter-x-data-tweet-scraper-pay-per-result-cheapest"
 OUT = "datos/estudios/x/apify.jsonl"
 API = "https://api.apify.com/v2"
@@ -36,6 +36,7 @@ def main():
     if os.path.exists(OUT):
         hechos = {json.loads(l)["token"] for l in open(OUT)}
     cola = [x for x in cola if dec(x)[0] not in hechos]
+    print("token: largo", len(TOK), "prefijo apify_api_", TOK.strip().startswith("apify_api_"), "espacios", TOK != TOK.strip(), flush=True)
     u0 = uso(); print("uso inicial USD", u0, "pendientes", len(cola), flush=True)
     f = open(OUT, "a")
     for i in range(0, len(cola), lote):
