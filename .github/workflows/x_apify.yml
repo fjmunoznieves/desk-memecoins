@@ -7,6 +7,8 @@ on:
       lote: {default: "10"}
       maxitems: {default: "60"}
       tope_usd: {default: "4.5"}
+      cola: {default: "datos/estudios/x/cola_apify.json"}
+      out: {default: "datos/estudios/x/apify.jsonl"}
 permissions:
   contents: write
 jobs:
@@ -25,11 +27,13 @@ jobs:
           LOTE: ${{ inputs.lote }}
           MAXITEMS: ${{ inputs.maxitems }}
           TOPE_USD: ${{ inputs.tope_usd }}
+          COLA: ${{ inputs.cola }}
+          OUT: ${{ inputs.out }}
       - name: Guardar
         if: always()
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/estudios/x/apify.jsonl || true
+          git add datos/estudios/x/*.jsonl || true
           git commit -m "Estudio X Apify ${{ inputs.desde }}-${{ inputs.hasta }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
           for i in 1 2 3 4 5 6; do git pull --rebase && git push && break; sleep $((RANDOM % 20 + 5)); done

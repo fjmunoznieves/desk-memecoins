@@ -4,7 +4,8 @@
 import json, os, sys, time, datetime as dt, urllib.request
 TOK = os.environ.get("APIFY_TOKEN", "")
 ACT = "kaitoeasyapi~twitter-x-data-tweet-scraper-pay-per-result-cheapest"
-OUT = "datos/estudios/x/apify.jsonl"
+OUT = os.environ.get("OUT") or "datos/estudios/x/apify.jsonl"
+COLA = os.environ.get("COLA") or "datos/estudios/x/cola_apify.json"
 API = "https://api.apify.com/v2"
 
 def req(url, data=None, timeout=330):
@@ -31,7 +32,7 @@ def main():
     lote = int(os.environ.get("LOTE", "10"))
     maxi = int(os.environ.get("MAXITEMS", "60"))
     tope = float(os.environ.get("TOPE_USD", "4.5"))
-    cola = json.load(open("datos/estudios/x/cola_apify.json"))[desde:hasta]
+    cola = json.load(open(COLA))[desde:hasta]
     hechos = set()
     if os.path.exists(OUT):
         hechos = {json.loads(l)["token"] for l in open(OUT)}
