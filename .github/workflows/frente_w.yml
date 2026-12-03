@@ -1,0 +1,31 @@
+name: Frente W en vivo (paper, solo registra y mide)
+on:
+  schedule:
+    - cron: "55 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: frente_w
+  cancel-in-progress: false
+jobs:
+  frente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Temperatura (DefiLlama, una vez al día basta)
+        run: |
+          if [ "$(date -u +%H)" = "06" ] || [ ! -s datos/estudios/temperatura/pumpfun_vol.json ]; then python scripts/temperatura_bajar.py || true; fi
+      - run: python scripts/frente_w.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/frente_w.tsv datos/frente_w_evaluados.tsv datos/frente_w_resumen.txt datos/estudios/temperatura/ || true
+          git commit -m "Frente W $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
