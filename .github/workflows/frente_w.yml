@@ -33,6 +33,16 @@ jobs:
             { echo '```'; cat datos/frente_w_resumen.txt; echo '```'; } > /tmp/cuerpo.md
             gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -F body=@/tmp/cuerpo.md > /dev/null && echo "comentado issue $N"
           fi
+      - name: Avisar entradas y salidas en el issue (GitHub, sin Claude)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s datos/frente_w_avisos.md ]; then
+            N=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=frente-w&per_page=1" --jq '.[0].number' 2>/dev/null)
+            if [ -z "$N" ]; then N=$(gh api -X POST "repos/${{ github.repository }}/issues" -f title="Frente W: resumen diario (paper)" -f body="Avisos automáticos del frente W. Paper, solo registro." -f "labels[]=frente-w" --jq .number); fi
+            gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -F body=@datos/frente_w_avisos.md > /dev/null && echo "avisos en issue $N" && rm -f datos/frente_w_avisos.md
+          fi
       - name: Guardar
         if: always()
         run: |
