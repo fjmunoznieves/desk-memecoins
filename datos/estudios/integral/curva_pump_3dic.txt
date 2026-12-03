@@ -1,0 +1,122 @@
+ESTUDIO 'velocidad de la curva de pump.fun' (3-dic) — paper, solo lectura. Script: scripts/curva_pump_an.py
+Muestra: tokens pump.fun vistos por el escáner con edad_h<2 (universo 9304 jóvenes; x2 conocidos 75).
+  Elegidos 400 (mitad 'x2' conocido, mitad 'azar'); bajados 24; sin velas de curva 2; excluidos por dato absurdo 0 []
+  Usables 22: x2 12 | azar 10. OJO: la muestra está ENRIQUECIDA en x2; las tasas absolutas no son las del universo,
+  lo que vale es la diferencia entre terciles (y se repite solo con 'azar').
+  Mitad 1 (umbrales) hasta 26-Nov 18:48 UTC; mitad 2 = fuera de muestra. Velas 1 min GT (curva pump-fun + pumpswap, ~16 h), extendidas con velas 15 min hasta 72 h si había.
+  Edad del token al verlo el escáner (min desde creación de la curva): mediana 12.3, p25 10.4, p75 22.0
+  Cobertura de datos tras la creación (h): mediana 9.4; ≥72 h: 2 de 20
+
+Resultado (después de la hora de decisión, por CIERRE): x2 = toca 2x el cierre de decisión antes de −50 %; 250k/1M = MC máx (cierre) en 72 h o datos disponibles.
+Features (solo velas ya cerradas a la edad D): mc = MC al cierre; vol = USD; nvel = velas con volumen; t30k/t50k = min hasta 1er cierre ≥30k/50k (no llegó = 'lento');
+  verdes = % velas verdes; dd = peor caída desde máximo hasta ahora (%). Umbrales = terciles de la MITAD 1. Tabla = MITAD 2 (fuera de muestra). 'pista débil' si n<30.
+
+=== Decisión a los 5 min de edad del pool ===
+  con datos a 5 min: mitad1 9 | mitad2 10
+  BASE sin filtro mitad2:  n  10 | x2   4 ( 40.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %)
+  mc     umbrales mitad1: <3618 | 3618-1.4e+04 | ≥1.4e+04
+     T1 bajo  OOS n   6 | x2   1 ( 16.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   1 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T3 alto  OOS n   3 | x2   3 (100.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  vol    umbrales mitad1: <512.4 | 512.4-2.745e+04 | ≥2.745e+04
+     T1 bajo  OOS n   4 | x2   1 ( 25.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   5 | x2   2 ( 40.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T3 alto  OOS n   1 | x2   1 (100.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  nvel   umbrales mitad1: <2 | 2-5 | ≥5
+     T1 bajo  OOS n   1 | x2   1 (100.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 0 x2   -        ]
+     T2 medio OOS n   4 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 6 x2   1 ( 16.7 %)]
+     T3 alto  OOS n   5 | x2   3 ( 60.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  t30k  : terciles degenerados (q1=q2=1004)
+  t50k  : terciles degenerados (q1=q2=1004)
+  verdes umbrales mitad1: <50 | 50-75 | ≥75
+     T1 bajo  OOS n   5 | x2   1 ( 20.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 2 x2   0 (  0.0 %)]
+     T2 medio OOS n   3 | x2   1 ( 33.3 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 4 x2   0 (  0.0 %)]
+     T3 alto  OOS n   2 | x2   2 (100.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   2 ( 66.7 %)]
+  dd     umbrales mitad1: <-25.15 | -25.15--4.89 | ≥-4.89
+     T1 bajo  OOS n   5 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   1 | x2   1 (100.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T3 alto  OOS n   4 | x2   3 ( 75.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+
+=== Decisión a los 10 min de edad del pool ===
+  con datos a 10 min: mitad1 9 | mitad2 10
+  BASE sin filtro mitad2:  n  10 | x2   3 ( 30.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %)
+  mc     umbrales mitad1: <3600 | 3600-1.484e+04 | ≥1.484e+04
+     T1 bajo  OOS n   6 | x2   1 ( 16.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   1 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T3 alto  OOS n   3 | x2   2 ( 66.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  vol    umbrales mitad1: <515.2 | 515.2-4.037e+04 | ≥4.037e+04
+     T1 bajo  OOS n   4 | x2   1 ( 25.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   5 | x2   2 ( 40.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T3 alto  OOS n   1 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  nvel   umbrales mitad1: <2 | 2-10 | ≥10
+     T1 bajo  OOS n   1 | x2   1 (100.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 0 x2   -        ]
+     T2 medio OOS n   6 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 6 x2   1 ( 16.7 %)]
+     T3 alto  OOS n   3 | x2   2 ( 66.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  t30k  : terciles degenerados (q1=q2=1009)
+  t50k  : terciles degenerados (q1=q2=1009)
+  verdes umbrales mitad1: <50 | 50-70 | ≥70
+     T1 bajo  OOS n   4 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   4 | x2   2 ( 50.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T3 alto  OOS n   2 | x2   1 ( 50.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   2 ( 66.7 %)]
+  dd     umbrales mitad1: <-27.56 | -27.56--13.34 | ≥-13.34
+     T1 bajo  OOS n   5 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   0 | x2   -         | 250k   -         | 1M   -         | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T3 alto  OOS n   5 | x2   3 ( 60.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+
+=== Decisión a los 15 min de edad del pool ===
+  con datos a 15 min: mitad1 9 | mitad2 10
+  BASE sin filtro mitad2:  n  10 | x2   3 ( 30.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %)
+  mc     umbrales mitad1: <3440 | 3440-1.375e+04 | ≥1.375e+04
+     T1 bajo  OOS n   6 | x2   1 ( 16.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   1 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T3 alto  OOS n   3 | x2   2 ( 66.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  vol    umbrales mitad1: <662.4 | 662.4-5.731e+04 | ≥5.731e+04
+     T1 bajo  OOS n   3 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   6 | x2   3 ( 50.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T3 alto  OOS n   1 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  nvel   umbrales mitad1: <2 | 2-15 | ≥15
+     T1 bajo  OOS n   0 | x2   -         | 250k   -         | 1M   -         | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 0 x2   -        ]
+     T2 medio OOS n   7 | x2   1 ( 14.3 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 6 x2   0 (  0.0 %)]
+     T3 alto  OOS n   3 | x2   2 ( 66.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  t30k  : terciles degenerados (q1=q2=1014)
+  t50k  : terciles degenerados (q1=q2=1014)
+  verdes umbrales mitad1: <46.67 | 46.67-53.33 | ≥53.33
+     T1 bajo  OOS n   4 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   2 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T3 alto  OOS n   4 | x2   3 ( 75.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+  dd     umbrales mitad1: <-60.89 | -60.89--14.1 | ≥-14.1
+     T1 bajo  OOS n   4 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   2 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T3 alto  OOS n   4 | x2   3 ( 75.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+
+=== Decisión a los 30 min de edad del pool ===
+  con datos a 30 min: mitad1 9 | mitad2 11
+  BASE sin filtro mitad2:  n  11 | x2   4 ( 36.4 %) | 250k   1 (  9.1 %) | 1M   0 (  0.0 %)
+  mc     umbrales mitad1: <2345 | 2345-8416 | ≥8416
+     T1 bajo  OOS n   6 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   2 | x2   1 ( 50.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T3 alto  OOS n   3 | x2   3 (100.0 %) | 250k   1 ( 33.3 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   3 (100.0 %)]
+  vol    umbrales mitad1: <662.4 | 662.4-6.104e+04 | ≥6.104e+04
+     T1 bajo  OOS n   3 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   7 | x2   4 ( 57.1 %) | 250k   1 ( 14.3 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T3 alto  OOS n   1 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   2 ( 66.7 %)]
+  nvel   umbrales mitad1: <2 | 2-29 | ≥29
+     T1 bajo  OOS n   0 | x2   -         | 250k   -         | 1M   -         | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 0 x2   -        ]
+     T2 medio OOS n   8 | x2   2 ( 25.0 %) | 250k   1 ( 12.5 %) | 1M   0 (  0.0 %) | solo azar n   4 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 6 x2   0 (  0.0 %)]
+     T3 alto  OOS n   3 | x2   2 ( 66.7 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   3 (100.0 %)]
+  t30k  : terciles degenerados (q1=q2=1029)
+  t50k  : terciles degenerados (q1=q2=1029)
+  verdes umbrales mitad1: <39.29 | 39.29-50 | ≥50
+     T1 bajo  OOS n   3 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   2 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+     T2 medio OOS n   1 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 2 x2   1 ( 50.0 %)]
+     T3 alto  OOS n   7 | x2   4 ( 57.1 %) | 250k   1 ( 14.3 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 4 x2   2 ( 50.0 %)]
+  dd     umbrales mitad1: <-60.89 | -60.89--27.56 | ≥-27.56
+     T1 bajo  OOS n   5 | x2   0 (  0.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   3 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   1 ( 33.3 %)]
+     T2 medio OOS n   2 | x2   1 ( 50.0 %) | 250k   1 ( 50.0 %) | 1M   0 (  0.0 %) | solo azar n   1 x2   0 (  0.0 %) 250k   0 (  0.0 %) pista débil  [mitad1 n 3 x2   2 ( 66.7 %)]
+     T3 alto  OOS n   4 | x2   3 ( 75.0 %) | 250k   0 (  0.0 %) | 1M   0 (  0.0 %) | solo azar n   0 x2   -         250k   -         pista débil  [mitad1 n 3 x2   0 (  0.0 %)]
+
+=== CAPTURA (20 USD, 6 % costos; compra al cierre del minuto decisión+1; m1 = mitad 1, m2 = mitad 2 fuera de muestra) ===
+  Condiciones elegidas por mayor mejora de x2 en la MITAD 1 (n≥30), no mirando la mitad 2.
+
+  trail30: sale cuando el mínimo toca 70 % del máximo cierre previo, al min(apertura, cierre, nivel) de esa vela. tpsl: x2 / −50 % por cierre, vende a la apertura siguiente.
+  Ojo: comprar a los 5-30 min de edad exige ver el token ANTES que el escáner actual (que salta <10 min); es una pregunta de velocidad, no una regla lista.
