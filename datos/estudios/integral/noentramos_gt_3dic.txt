@@ -1,0 +1,142 @@
+Tokens con velas GT 1 min: 1610 de 1693 medidos por la sombra | excluidos por dato absurdo (>x200): 0 []
+
+1) DISTRIBUCIÓN del máximo en 24 h desde la entrada (precio GT; cierre de vela vs mecha), cada token en un solo grupo
+  nunca superó la entrada  por cierre   114   por mecha     1
+  0-20 %                   por cierre   606   por mecha   668
+  20-50 %                  por cierre   345   por mecha   344
+  50-100 %                 por cierre   242   por mecha   242
+  x2-x3                    por cierre   152   por mecha   172
+  x3-x4                    por cierre    46   por mecha    60
+  x4-x5                    por cierre    33   por mecha    33
+  x5-x10                   por cierre    55   por mecha    62
+  x10+                     por cierre    17   por mecha    28
+  x2 por cierre: 303 | minutos hasta el pico (mediana) 160 | pico después de 45 min: 227 | después de 3 h: 141 | cierre a 24 h mediana x0.72
+
+2) QUÉ CAPTURA CADA SALIDA (entrada 1 min después de verlo, precio GT, 6 % costos)
+  BASE sin filtro: todos los vistos y no comprados (n 1610, x2 por cierre 19 %)
+     trail30    sin tope  +4510.9 USD | sin top3  +2954.9 | sin top10  +1277.0 | mediana -1.79 | m1  +2285.5 m2  +2225.4 | gana  34 % | con tope   -81.7 (36 entradas)
+     trail50    sin tope  +1116.6 USD | sin top3   -612.8 | sin top10  -2480.2 | mediana -5.05 | m1   +400.9 m2   +715.8 | gana  27 % | con tope   -80.5 (9 entradas)
+     parcial    sin tope  +1994.7 USD | sin top3  +1190.3 | sin top10   +289.8 | mediana -1.79 | m1   +855.2 m2  +1139.5 | gana  34 % | con tope   -80.7 (33 entradas)
+     ancho      sin tope  +3253.1 USD | sin top3  +1697.1 | sin top10    +19.2 | mediana -1.46 | m1  +1605.7 m2  +1647.4 | gana  38 % | con tope   -80.1 (28 entradas)
+     tpsl1/0.3  sin tope  -1804.0 USD | sin top3  -1871.4 | sin top10  -1994.6 | mediana -6.84 | m1  -1325.9 m2   -478.1 | gana  29 % | con tope   -84.8 (13 entradas)
+     tpsl2/0.5  sin tope  -3635.0 USD | sin top3  -3744.2 | sin top10  -3999.0 | mediana -10.60 | m1  -2389.2 m2  -1245.9 | gana  27 % | con tope   -83.6 (7 entradas)
+     tiempo6    sin tope  -7056.4 USD | sin top3  -7935.6 | sin top10  -8953.9 | mediana -5.82 | m1  -4532.4 m2  -2524.0 | gana  28 % | con tope   -92.3 (5 entradas)
+     tiempo24   sin tope  -8180.3 USD | sin top3  -9909.7 | sin top10 -12056.9 | mediana -14.85 | m1  -4806.1 m2  -3374.1 | gana  24 % | con tope   -93.9 (5 entradas)
+  Solo Solana (n 1047, x2 por cierre 19 %)
+     trail30    sin tope  +2327.2 USD | sin top3  +1783.1 | sin top10   +945.8 | mediana -1.02 | m1   +695.6 m2  +1631.7 | gana  39 % | con tope  +203.0 (392 entradas)
+     trail50    sin tope   +299.0 USD | sin top3   -188.0 | sin top10   -879.1 | mediana -1.86 | m1   -478.7 m2   +777.7 | gana  34 % | con tope   -83.7 (10 entradas)
+     parcial    sin tope  +1385.3 USD | sin top3  +1086.8 | sin top10   +606.5 | mediana -1.02 | m1   +267.0 m2  +1118.3 | gana  39 % | con tope   +95.2 (358 entradas)
+     ancho      sin tope  +2054.6 USD | sin top3  +1510.5 | sin top10   +673.1 | mediana -0.77 | m1   +623.3 m2  +1431.3 | gana  43 % | con tope   -84.5 (15 entradas)
+     tpsl1/0.3  sin tope   -137.5 USD | sin top3   -190.3 | sin top10   -313.5 | mediana -3.73 | m1   -507.9 m2   +370.3 | gana  36 % | con tope   -81.4 (14 entradas)
+     tpsl2/0.5  sin tope   -760.5 USD | sin top3   -869.7 | sin top10  -1124.5 | mediana -4.07 | m1   -833.5 m2    +73.0 | gana  34 % | con tope   -84.8 (8 entradas)
+     tiempo6    sin tope  -2171.2 USD | sin top3  -2594.1 | sin top10  -3298.1 | mediana -1.46 | m1  -1793.5 m2   -377.7 | gana  35 % | con tope   -94.9 (5 entradas)
+     tiempo24   sin tope  -3954.3 USD | sin top3  -4447.6 | sin top10  -5258.4 | mediana -4.42 | m1  -2911.0 m2  -1043.3 | gana  32 % | con tope   -97.5 (5 entradas)
+  Solo BSC (n 497, x2 por cierre 16 %)
+     trail30    sin tope  +2176.5 USD | sin top3   +620.4 | sin top10   -883.3 | mediana -4.14 | m1  +1561.5 m2   +615.0 | gana  22 % | con tope   -89.0 (15 entradas)
+     trail50    sin tope   +940.5 USD | sin top3   -788.9 | sin top10  -2515.2 | mediana -8.18 | m1   +924.9 m2    +15.6 | gana  13 % | con tope   -88.9 (12 entradas)
+     parcial    sin tope   +554.7 USD | sin top3   -249.7 | sin top10  -1063.2 | mediana -4.14 | m1   +530.3 m2    +24.3 | gana  22 % | con tope   -89.0 (15 entradas)
+     ancho      sin tope  +1147.5 USD | sin top3   -408.5 | sin top10  -1912.3 | mediana -10.60 | m1   +912.2 m2   +235.3 | gana  26 % | con tope   -88.0 (13 entradas)
+     tpsl1/0.3  sin tope  -1758.8 USD | sin top3  -1826.2 | sin top10  -1949.4 | mediana -6.84 | m1   -914.9 m2   -843.9 | gana  15 % | con tope   -99.1 (13 entradas)
+     tpsl2/0.5  sin tope  -2866.4 USD | sin top3  -2975.6 | sin top10  -3230.4 | mediana -10.60 | m1  -1581.4 m2  -1285.1 | gana  11 % | con tope   -85.5 (8 entradas)
+     tiempo6    sin tope  -4484.3 USD | sin top3  -5363.5 | sin top10  -6279.2 | mediana -20.00 | m1  -2499.7 m2  -1984.5 | gana  15 % | con tope   -97.6 (8 entradas)
+     tiempo24   sin tope  -3485.5 USD | sin top3  -5214.9 | sin top10  -7287.0 | mediana -20.00 | m1  -1540.9 m2  -1944.6 | gana  10 % | con tope   -92.1 (5 entradas)
+  Solo Robinhood (n 66, x2 por cierre 36 %)
+     trail30    sin tope     +7.2 USD | sin top3    -38.0 | sin top10   -105.3 | mediana -2.06 | m1    +28.5 m2    -21.3 | gana  39 % | con tope    +7.2 (66 entradas)
+     trail50    sin tope   -122.8 USD | sin top3   -210.6 | sin top10   -274.0 | mediana -4.16 | m1    -45.3 m2    -77.5 | gana  33 % | con tope   -80.4 (38 entradas)
+     parcial    sin tope    +54.8 USD | sin top3     +5.8 | sin top10    -89.5 | mediana -2.06 | m1    +57.9 m2     -3.1 | gana  39 % | con tope   +54.8 (66 entradas)
+     ancho      sin tope    +51.0 USD | sin top3     +0.2 | sin top10    -72.7 | mediana -0.07 | m1    +70.3 m2    -19.2 | gana  50 % | con tope   +51.0 (66 entradas)
+     tpsl1/0.3  sin tope    +92.4 USD | sin top3    +39.6 | sin top10    -83.6 | mediana -6.84 | m1    +96.9 m2     -4.5 | gana  35 % | con tope   +92.4 (66 entradas)
+     tpsl2/0.5  sin tope     -8.1 USD | sin top3   -117.3 | sin top10   -372.1 | mediana -10.60 | m1    +25.7 m2    -33.8 | gana  26 % | con tope    +8.3 (57 entradas)
+     tiempo6    sin tope   -401.0 USD | sin top3   -472.5 | sin top10   -536.1 | mediana -6.56 | m1   -239.2 m2   -161.8 | gana  20 % | con tope   -82.9 (7 entradas)
+     tiempo24   sin tope   -740.5 USD | sin top3   -771.4 | sin top10   -766.7 | mediana -13.89 | m1   -354.2 m2   -386.3 | gana   9 % | con tope   -80.7 (6 entradas)
+  liq/MC < 48 % (n 824, x2 por cierre 25 %)
+     trail30    sin tope   +160.8 USD | sin top3   -486.7 | sin top10  -1103.1 | mediana -3.10 | m1   +291.0 m2   -130.2 | gana  28 % | con tope   -84.8 (16 entradas)
+     trail50    sin tope  -1591.1 USD | sin top3  -2238.6 | sin top10  -2793.5 | mediana -6.04 | m1   -825.9 m2   -765.2 | gana  21 % | con tope   -89.0 (11 entradas)
+     parcial    sin tope   -290.1 USD | sin top3   -640.3 | sin top10  -1010.1 | mediana -3.10 | m1    -74.3 m2   -215.9 | gana  28 % | con tope   -84.8 (16 entradas)
+     ancho      sin tope    +62.3 USD | sin top3   -585.3 | sin top10  -1238.1 | mediana -2.84 | m1   +201.5 m2   -139.2 | gana  34 % | con tope   -81.0 (17 entradas)
+     tpsl1/0.3  sin tope  -1230.8 USD | sin top3  -1283.6 | sin top10  -1406.8 | mediana -6.84 | m1   -750.7 m2   -480.2 | gana  23 % | con tope   -84.5 (14 entradas)
+     tpsl2/0.5  sin tope  -2313.5 USD | sin top3  -2422.7 | sin top10  -2677.5 | mediana -10.60 | m1  -1421.7 m2   -891.8 | gana  20 % | con tope   -84.8 (8 entradas)
+     tiempo6    sin tope  -4324.5 USD | sin top3  -5040.1 | sin top10  -5681.4 | mediana -6.74 | m1  -2588.0 m2  -1736.5 | gana  23 % | con tope   -92.3 (5 entradas)
+     tiempo24   sin tope  -6616.7 USD | sin top3  -7536.5 | sin top10  -8401.6 | mediana -16.01 | m1  -3761.6 m2  -2855.1 | gana  17 % | con tope   -93.9 (5 entradas)
+  MC >= 91k (n 820, x2 por cierre 23 %)
+     trail30    sin tope  +1113.2 USD | sin top3   +455.5 | sin top10   -256.9 | mediana -1.80 | m1   +257.9 m2   +855.3 | gana  34 % | con tope   -85.0 (17 entradas)
+     trail50    sin tope   -473.6 USD | sin top3  -1131.3 | sin top10  -1806.2 | mediana -4.20 | m1   -749.5 m2   +275.9 | gana  26 % | con tope   -83.7 (12 entradas)
+     parcial    sin tope   +466.0 USD | sin top3   +110.7 | sin top10   -307.1 | mediana -1.80 | m1    -68.0 m2   +534.0 | gana  34 % | con tope   -85.0 (17 entradas)
+     ancho      sin tope   +878.5 USD | sin top3   +220.7 | sin top10   -510.7 | mediana -1.29 | m1    +70.4 m2   +808.1 | gana  39 % | con tope   -87.0 (16 entradas)
+     tpsl1/0.3  sin tope   -583.6 USD | sin top3   -636.4 | sin top10   -759.6 | mediana -6.84 | m1   -670.7 m2    +87.1 | gana  29 % | con tope   -80.5 (15 entradas)
+     tpsl2/0.5  sin tope  -1645.6 USD | sin top3  -1754.8 | sin top10  -2009.6 | mediana -10.60 | m1  -1423.4 m2   -222.2 | gana  25 % | con tope   -84.8 (8 entradas)
+     tiempo6    sin tope  -2761.1 USD | sin top3  -3621.2 | sin top10  -4319.3 | mediana -4.08 | m1  -2230.0 m2   -531.2 | gana  29 % | con tope   -94.9 (5 entradas)
+     tiempo24   sin tope  -4802.8 USD | sin top3  -5722.6 | sin top10  -6667.3 | mediana -13.44 | m1  -3150.3 m2  -1652.5 | gana  22 % | con tope   -97.5 (5 entradas)
+  subida 1 h >= 51 % (n 806, x2 por cierre 23 %)
+     trail30    sin tope  +4571.6 USD | sin top3  +3015.6 | sin top10  +1508.6 | mediana -1.28 | m1  +2063.0 m2  +2508.6 | gana  39 % | con tope   -80.7 (23 entradas)
+     trail50    sin tope  +2821.3 USD | sin top3  +1091.8 | sin top10   -582.0 | mediana -5.07 | m1  +1060.5 m2  +1760.7 | gana  31 % | con tope   -85.8 (13 entradas)
+     parcial    sin tope  +2406.3 USD | sin top3  +1601.9 | sin top10   +786.8 | mediana -1.28 | m1   +978.2 m2  +1428.1 | gana  39 % | con tope   -80.5 (29 entradas)
+     ancho      sin tope  +3887.5 USD | sin top3  +2331.5 | sin top10   +824.4 | mediana -1.09 | m1  +1660.1 m2  +2227.4 | gana  44 % | con tope   -82.1 (21 entradas)
+     tpsl1/0.3  sin tope   -476.7 USD | sin top3   -544.2 | sin top10   -667.4 | mediana -6.84 | m1   -547.8 m2    +71.1 | gana  33 % | con tope   -83.0 (19 entradas)
+     tpsl2/0.5  sin tope  -1164.6 USD | sin top3  -1273.8 | sin top10  -1528.6 | mediana -10.60 | m1  -1075.9 m2    -88.7 | gana  30 % | con tope   -89.2 (10 entradas)
+     tiempo6    sin tope  -2954.1 USD | sin top3  -3753.8 | sin top10  -4718.1 | mediana -11.65 | m1  -2243.0 m2   -711.1 | gana  29 % | con tope   -96.4 (7 entradas)
+     tiempo24   sin tope  -2525.0 USD | sin top3  -4254.5 | sin top10  -6230.9 | mediana -17.51 | m1  -1955.6 m2   -569.5 | gana  26 % | con tope   -92.3 (7 entradas)
+  liq/MC < 48 % y MC >= 91k (n 654, x2 por cierre 26 %)
+     trail30    sin tope   +508.5 USD | sin top3   -139.1 | sin top10   -694.7 | mediana -2.86 | m1   +390.0 m2   +118.5 | gana  31 % | con tope   -83.1 (16 entradas)
+     trail50    sin tope   -922.1 USD | sin top3  -1569.7 | sin top10  -2101.3 | mediana -5.65 | m1   -547.7 m2   -374.4 | gana  22 % | con tope   -90.0 (10 entradas)
+     parcial    sin tope    +88.2 USD | sin top3   -262.0 | sin top10   -601.4 | mediana -2.86 | m1    +64.0 m2    +24.2 | gana  31 % | con tope   -83.1 (16 entradas)
+     ancho      sin tope   +387.8 USD | sin top3   -259.7 | sin top10   -857.5 | mediana -2.29 | m1   +262.3 m2   +125.5 | gana  37 % | con tope   -90.2 (14 entradas)
+     tpsl1/0.3  sin tope   -763.4 USD | sin top3   -816.2 | sin top10   -939.4 | mediana -6.84 | m1   -535.0 m2   -228.3 | gana  25 % | con tope   -84.5 (14 entradas)
+     tpsl2/0.5  sin tope  -1793.8 USD | sin top3  -1903.0 | sin top10  -2157.8 | mediana -10.60 | m1  -1178.5 m2   -615.3 | gana  20 % | con tope   -84.8 (8 entradas)
+     tiempo6    sin tope  -3036.3 USD | sin top3  -3751.9 | sin top10  -4387.1 | mediana -6.36 | m1  -1865.4 m2  -1170.9 | gana  25 % | con tope   -94.9 (5 entradas)
+     tiempo24   sin tope  -4877.3 USD | sin top3  -5797.0 | sin top10  -6662.2 | mediana -16.70 | m1  -2762.9 m2  -2114.4 | gana  17 % | con tope   -97.5 (5 entradas)
+  liq/MC < 48 % y subida 1 h >= 51 % (n 386, x2 por cierre 29 %)
+     trail30    sin tope   +227.1 USD | sin top3   -161.4 | sin top10   -567.5 | mediana -2.97 | m1     -4.5 m2   +231.6 | gana  31 % | con tope   -81.0 (17 entradas)
+     trail50    sin tope   -718.3 USD | sin top3  -1088.1 | sin top10  -1517.4 | mediana -6.34 | m1   -680.5 m2    -37.8 | gana  23 % | con tope   -80.2 (9 entradas)
+     parcial    sin tope    +22.6 USD | sin top3   -198.0 | sin top10   -462.7 | mediana -2.97 | m1   -106.3 m2   +128.9 | gana  31 % | con tope   -81.0 (17 entradas)
+     ancho      sin tope   +109.3 USD | sin top3   -279.1 | sin top10   -754.0 | mediana -2.83 | m1   -107.6 m2   +216.9 | gana  39 % | con tope   -80.0 (16 entradas)
+     tpsl1/0.3  sin tope   -444.1 USD | sin top3   -496.9 | sin top10   -620.1 | mediana -6.84 | m1   -394.4 m2    -49.7 | gana  26 % | con tope   -80.8 (10 entradas)
+     tpsl2/0.5  sin tope   -982.0 USD | sin top3  -1091.2 | sin top10  -1346.0 | mediana -10.60 | m1   -766.6 m2   -215.4 | gana  21 % | con tope   -86.8 (11 entradas)
+     tiempo6    sin tope  -2349.2 USD | sin top3  -3064.9 | sin top10  -3647.2 | mediana -13.92 | m1  -1534.5 m2   -814.7 | gana  19 % | con tope   -94.4 (5 entradas)
+     tiempo24   sin tope  -3595.7 USD | sin top3  -4311.3 | sin top10  -4818.1 | mediana -18.48 | m1  -2316.1 m2  -1279.6 | gana  15 % | con tope   -93.3 (5 entradas)
+  banda A (n 912, x2 por cierre 17 %)
+     trail30    sin tope  +4157.2 USD | sin top3  +2601.2 | sin top10  +1017.8 | mediana -1.38 | m1  +2240.5 m2  +1916.7 | gana  37 % | con tope   -81.5 (22 entradas)
+     trail50    sin tope  +2034.3 USD | sin top3   +304.9 | sin top10  -1427.4 | mediana -5.41 | m1  +1134.3 m2   +900.0 | gana  29 % | con tope   -99.6 (15 entradas)
+     parcial    sin tope  +2022.5 USD | sin top3  +1218.0 | sin top10   +364.7 | mediana -1.38 | m1   +954.1 m2  +1068.4 | gana  37 % | con tope   -85.2 (96 entradas)
+     ancho      sin tope  +2967.2 USD | sin top3  +1411.2 | sin top10   -172.3 | mediana -1.20 | m1  +1599.7 m2  +1367.5 | gana  40 % | con tope   -94.4 (17 entradas)
+     tpsl1/0.3  sin tope  -1019.3 USD | sin top3  -1086.7 | sin top10  -1209.9 | mediana -6.84 | m1   -858.7 m2   -160.5 | gana  31 % | con tope   -86.2 (18 entradas)
+     tpsl2/0.5  sin tope  -2102.2 USD | sin top3  -2211.4 | sin top10  -2466.2 | mediana -10.60 | m1  -1390.5 m2   -711.8 | gana  29 % | con tope   -82.0 (12 entradas)
+     tiempo6    sin tope  -4758.2 USD | sin top3  -5556.0 | sin top10  -6458.3 | mediana -15.69 | m1  -2623.5 m2  -2134.6 | gana  28 % | con tope   -81.0 (8 entradas)
+     tiempo24   sin tope  -3820.9 USD | sin top3  -5550.4 | sin top10  -7586.6 | mediana -19.33 | m1  -1943.6 m2  -1877.4 | gana  26 % | con tope   -98.5 (8 entradas)
+  banda B (n 393, x2 por cierre 23 %)
+     trail30    sin tope   +814.5 USD | sin top3   +284.9 | sin top10   -232.9 | mediana -1.48 | m1   +248.2 m2   +566.3 | gana  35 % | con tope   -82.7 (49 entradas)
+     trail50    sin tope    -54.1 USD | sin top3   -583.7 | sin top10  -1030.4 | mediana -4.20 | m1   -330.6 m2   +276.5 | gana  28 % | con tope   -82.1 (23 entradas)
+     parcial    sin tope   +430.9 USD | sin top3   +139.7 | sin top10   -180.8 | mediana -1.48 | m1   +103.9 m2   +327.0 | gana  35 % | con tope   -83.0 (63 entradas)
+     ancho      sin tope   +747.5 USD | sin top3   +217.9 | sin top10   -299.8 | mediana -1.21 | m1   +203.4 m2   +544.1 | gana  40 % | con tope   -82.8 (61 entradas)
+     tpsl1/0.3  sin tope   -304.5 USD | sin top3   -357.3 | sin top10   -480.5 | mediana -6.84 | m1   -241.6 m2    -62.9 | gana  30 % | con tope   -81.9 (36 entradas)
+     tpsl2/0.5  sin tope   -831.4 USD | sin top3   -940.6 | sin top10  -1195.4 | mediana -10.60 | m1   -696.1 m2   -135.3 | gana  26 % | con tope   -89.1 (11 entradas)
+     tiempo6    sin tope  -1604.4 USD | sin top3  -1989.8 | sin top10  -2435.2 | mediana -4.58 | m1  -1326.6 m2   -277.8 | gana  29 % | con tope   -81.8 (16 entradas)
+     tiempo24   sin tope  -2508.9 USD | sin top3  -3038.5 | sin top10  -3719.7 | mediana -14.71 | m1  -1827.7 m2   -681.2 | gana  22 % | con tope   -87.4 (6 entradas)
+  banda C (n 146, x2 por cierre 21 %)
+     trail30    sin tope   -198.0 USD | sin top3   -336.4 | sin top10   -417.9 | mediana -3.10 | m1   -117.3 m2    -80.7 | gana  25 % | con tope   -82.2 (20 entradas)
+     trail50    sin tope   -439.7 USD | sin top3   -601.0 | sin top10   -716.1 | mediana -6.00 | m1   -190.2 m2   -249.5 | gana  21 % | con tope   -83.6 (11 entradas)
+     parcial    sin tope   -217.0 USD | sin top3   -312.6 | sin top10   -411.9 | mediana -3.10 | m1   -133.3 m2    -83.6 | gana  25 % | con tope   -82.2 (20 entradas)
+     ancho      sin tope   -169.9 USD | sin top3   -308.3 | sin top10   -392.3 | mediana -3.00 | m1    -85.9 m2    -84.0 | gana  28 % | con tope   -80.3 (20 entradas)
+     tpsl1/0.3  sin tope   -304.5 USD | sin top3   -357.3 | sin top10   -480.5 | mediana -6.84 | m1   -171.9 m2   -132.6 | gana  21 % | con tope   -85.0 (16 entradas)
+     tpsl2/0.5  sin tope   -517.4 USD | sin top3   -626.6 | sin top10   -881.4 | mediana -10.60 | m1   -232.5 m2   -284.9 | gana  20 % | con tope   -89.5 (10 entradas)
+     tiempo6    sin tope   -256.3 USD | sin top3   -565.9 | sin top10   -643.7 | mediana -2.99 | m1   -245.0 m2    -11.2 | gana  30 % | con tope   -82.5 (14 entradas)
+     tiempo24   sin tope  -1061.1 USD | sin top3  -1228.9 | sin top10  -1376.0 | mediana -9.94 | m1   -470.8 m2   -590.2 | gana  20 % | con tope   -89.0 (8 entradas)
+
+3) LOS x10+ POR CIERRE (contrato, cadena, MC al verlo, filtro que lo frenó, pico y a qué hora)
+- 明日边缘 | 0xA4e72A3289BdB08CeC448Fc64BB236d0bca9410B | bsc | 17-Nov 14:29 UTC | MC 37k | filtros vol5m+b/s | x35.7 cierre (x35.7 mecha) a 1436 min | https://dexscreener.com/bsc/0xA4e72A3289BdB08CeC448Fc64BB236d0bca9410B
+- GTA6 | 0xC1e1bE0cc2795B4D18E84d342fe8c8A749E2Dd05 | bsc | 20-Nov 02:01 UTC | MC 90k | filtros vol5m+5m>=50 | x32.9 cierre (x32.9 mecha) a 1408 min | https://dexscreener.com/bsc/0xC1e1bE0cc2795B4D18E84d342fe8c8A749E2Dd05
+- 当年明月 | 0x89da685c9bE432702294158A50e15c84b1d3611a | bsc | 25-Nov 01:38 UTC | MC 42k | filtros vol5m | x29.9 cierre (x29.9 mecha) a 1427 min | https://dexscreener.com/bsc/0x89da685c9bE432702294158A50e15c84b1d3611a
+- ZVIDIA | 0x922fe2A4e087Db4daA0300b2B202E0f15B91E41f | bsc | 20-Nov 14:29 UTC | MC 44k | filtros vol5m+5m>=50 | x27.5 cierre (x27.5 mecha) a 1431 min | https://dexscreener.com/bsc/0x922fe2A4e087Db4daA0300b2B202E0f15B91E41f
+- DCTY | 0xAb67ecb998dB8ae035999433C575074B36e07777 | bsc | 19-Nov 02:06 UTC | MC 3184k | filtros vol5m+b/s | x25.6 cierre (x25.9 mecha) a 140 min | https://dexscreener.com/bsc/0xAb67ecb998dB8ae035999433C575074B36e07777
+- 黎曼猜想 | 0x891312750094bB215fdE8470dad454B9C4451dab | bsc | 27-Nov 01:14 UTC | MC 42k | filtros vol5m+b/s | x25.3 cierre (x25.3 mecha) a 1375 min | https://dexscreener.com/bsc/0x891312750094bB215fdE8470dad454B9C4451dab
+- 蚂蚁 | 0xBAb2701D3C30Ff32c773AA4F4A72ED6935D47777 | bsc | 23-Nov 09:13 UTC | MC 216k | filtros ninguno | x18.0 cierre (x18.0 mecha) a 641 min | https://dexscreener.com/bsc/0xBAb2701D3C30Ff32c773AA4F4A72ED6935D47777
+- NAX | 0xECDe6b3a371B5b8c0641Bbb4C36b68e17d74128a | bsc | 22-Nov 14:33 UTC | MC 652k | filtros liq+vol5m | x17.6 cierre (x17.6 mecha) a 1113 min | https://dexscreener.com/bsc/0xECDe6b3a371B5b8c0641Bbb4C36b68e17d74128a
+- DCTY | BHuwFCFKnYuKenUJauqVxwScsu9NDjYmcP96XMycPAN1 | solana | 20-Nov 02:01 UTC | MC 14k | filtros liq | x16.7 cierre (x20.4 mecha) a 37 min | https://dexscreener.com/solana/BHuwFCFKnYuKenUJauqVxwScsu9NDjYmcP96XMycPAN1
+- 呱呱 | AoGFfMP5x4f8Uw1v6e6ZHN6tTbSpLW5J3yJYtcNw2QTY | solana | 30-Nov 13:40 UTC | MC 22k | filtros vol5m | x11.5 cierre (x11.5 mecha) a 21 min | https://dexscreener.com/solana/AoGFfMP5x4f8Uw1v6e6ZHN6tTbSpLW5J3yJYtcNw2QTY
+- ANT | 0x6916a29EBE1C3FdF756D856cBd8Ac30B1A877777 | bsc | 17-Nov 14:29 UTC | MC 12040k | filtros b/s | x11.4 cierre (x11.5 mecha) a 427 min | https://dexscreener.com/bsc/0x6916a29EBE1C3FdF756D856cBd8Ac30B1A877777
+- Leonida | 6vgtRCme1TQTChunmGzJMFL26sHh2c4AdiY97izL9SgP | solana | 21-Nov 09:13 UTC | MC 11k | filtros liq | x11.1 cierre (x11.2 mecha) a 53 min | https://dexscreener.com/solana/6vgtRCme1TQTChunmGzJMFL26sHh2c4AdiY97izL9SgP
+- AMD | GtpB8pdYeCBfuGkFNY1jhRZjMTHLLbiUdDHGvPNK7CrA | solana | 19-Nov 21:08 UTC | MC 15k | filtros liq | x10.8 cierre (x10.9 mecha) a 94 min | https://dexscreener.com/solana/GtpB8pdYeCBfuGkFNY1jhRZjMTHLLbiUdDHGvPNK7CrA
+- DRAV | 0x3885570421BE7Fe07733a03cc35938c25ef0075D | bsc | 18-Nov 17:41 UTC | MC 2139k | filtros liq+vol5m | x10.7 cierre (x10.7 mecha) a 1333 min | https://dexscreener.com/bsc/0x3885570421BE7Fe07733a03cc35938c25ef0075D
+- JENSEN | ZeKpt3PBnfBixyEWRpq8bxYibYsa3tPP8iFo459X9sf | solana | 29-Nov 17:22 UTC | MC 120k | filtros lp | x10.6 cierre (x10.7 mecha) a 439 min | https://dexscreener.com/solana/ZeKpt3PBnfBixyEWRpq8bxYibYsa3tPP8iFo459X9sf
+- USFF | BRJtuuQJquUvB4ZAJzJVke2uFR18xCsMKA7TbSz2HWRh | solana | 27-Nov 21:19 UTC | MC 44k | filtros top10+lp | x10.3 cierre (x10.4 mecha) a 146 min | https://dexscreener.com/solana/BRJtuuQJquUvB4ZAJzJVke2uFR18xCsMKA7TbSz2HWRh
+- DPMC | 0xAECd070d8D280d73F38e7Bd3a0EC69F9b7aFa67a | bsc | 28-Nov 17:22 UTC | MC 11663k | filtros vol5m | x10.1 cierre (x10.1 mecha) a 133 min | https://dexscreener.com/bsc/0xAECd070d8D280d73F38e7Bd3a0EC69F9b7aFa67a
