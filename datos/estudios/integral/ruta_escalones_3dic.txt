@@ -1,0 +1,92 @@
+Ruta de subida: 774 tokens con 2+ escalones nuevos, 4018 llegadas con tramo anterior. Corte de mitades 1795308710.
+dist = cuántos escalones NUEVOS le faltaban por alcanzar. dist 0 = llegó a su máximo; 1 = le faltaba uno; 3+ = todavía le quedaba recorrido.
+
+=== 20-100k: 496 llegadas de 266 tokens | máximo (0) 166 | 1 antes 92 | 2 antes 59 | 3+ antes 179
+  Medianas por distancia al máximo:       máximo (0) |     1 antes |     2 antes |    3+ antes | ¿se mueve igual en m1 y m2?
+  Minutos del tramo                              9 |           6 |           6 |           6 | sí (máx−3+: m1 1.0, m2 3.0)
+  Vol/min por 10k MC (USD)                     200 |         218 |         105 |         157 | no (máx−3+: m1 -24.674, m2 58.466)
+  Retroceso en el tramo %                    -26.4 |       -28.9 |       -25.7 |       -26.1 | no (máx−3+: m1 0.603, m2 -1.907)
+  Mechas de venta %                          0.462 |        1.03 |       0.339 |        0.49 | no (máx−3+: m1 -0.322, m2 0.124)
+  Velas verdes del tramo %                    72.5 |        66.7 |        66.7 |        66.7 | sí (máx−3+: m1 2.991, m2 6.061)
+  Vela de llegada %                           5.47 |         8.4 |        8.71 |        8.59 | sí (máx−3+: m1 -2.428, m2 -3.075)
+  Vol/min vs tramo anterior (x)              0.916 |        1.03 |        1.08 |        1.08 | sí (máx−3+: m1 -0.071, m2 -0.278)
+  Minutos vs tramo anterior (x)                3.8 |        2.25 |           3 |           2 | sí (máx−3+: m1 1.25, m2 1.0)
+  Mechas vs tramo anterior (pts)                 0 |           0 |           0 |           0 | no (máx−3+: m1 0.0, m2 0.0)
+  Verdes vs tramo anterior (pts)                 0 |        5.59 |           0 |        1.95 | no (máx−3+: m1 -3.585, m2 0.0)
+
+=== 100-300k: 1591 llegadas de 372 tokens | máximo (0) 264 | 1 antes 219 | 2 antes 178 | 3+ antes 930
+  Medianas por distancia al máximo:       máximo (0) |     1 antes |     2 antes |    3+ antes | ¿se mueve igual en m1 y m2?
+  Minutos del tramo                              5 |           5 |           3 |           3 | sí (máx−3+: m1 2.0, m2 3.0)
+  Vol/min por 10k MC (USD)                     126 |         140 |         191 |         167 | no (máx−3+: m1 31.615, m2 -94.881)
+  Retroceso en el tramo %                    -23.8 |         -23 |       -23.8 |         -22 | no (máx−3+: m1 -7.515, m2 2.175)
+  Mechas de venta %                           1.49 |        1.54 |        1.91 |        1.59 | no (máx−3+: m1 0.518, m2 -0.503)
+  Velas verdes del tramo %                    69.1 |        69.2 |        73.2 |        71.4 | no (máx−3+: m1 -5.902, m2 1.667)
+  Vela de llegada %                           6.91 |        8.22 |         8.7 |        7.83 | no (máx−3+: m1 0.485, m2 -2.162)
+  Vol/min vs tramo anterior (x)               0.99 |       0.914 |        1.03 |        1.08 | sí (máx−3+: m1 -0.151, m2 -0.055)
+  Minutos vs tramo anterior (x)               1.33 |        1.33 |           1 |           1 | sí (máx−3+: m1 0.13, m2 0.414)
+  Mechas vs tramo anterior (pts)                 0 |           0 |      0.0436 |           0 | no (máx−3+: m1 0.0, m2 -0.012)
+  Verdes vs tramo anterior (pts)                 0 |           0 |           0 |           0 | no (máx−3+: m1 0.0, m2 0.0)
+
+=== 300k-1M: 1010 llegadas de 228 tokens | máximo (0) 173 | 1 antes 137 | 2 antes 118 | 3+ antes 582
+  Medianas por distancia al máximo:       máximo (0) |     1 antes |     2 antes |    3+ antes | ¿se mueve igual en m1 y m2?
+  Minutos del tramo                              7 |           4 |          10 |           8 | no (máx−3+: m1 -2.0, m2 2.0)
+  Vol/min por 10k MC (USD)                     102 |         112 |         103 |        88.6 | sí (máx−3+: m1 22.101, m2 15.21)
+  Retroceso en el tramo %                    -28.1 |       -24.3 |       -27.3 |       -22.7 | sí (máx−3+: m1 -5.598, m2 -5.509)
+  Mechas de venta %                           1.79 |        1.93 |        2.13 |        1.25 | sí (máx−3+: m1 0.261, m2 0.764)
+  Velas verdes del tramo %                    65.9 |        66.7 |        61.1 |        66.7 | no (máx−3+: m1 2.171, m2 -3.006)
+  Vela de llegada %                           8.73 |        7.11 |        7.49 |        6.61 | sí (máx−3+: m1 1.336, m2 2.378)
+  Vol/min vs tramo anterior (x)              0.895 |           1 |       0.924 |       0.942 | sí (máx−3+: m1 -0.038, m2 -0.048)
+  Minutos vs tramo anterior (x)               1.68 |           1 |           2 |           1 | sí (máx−3+: m1 0.472, m2 0.725)
+  Mechas vs tramo anterior (pts)            0.0292 |       0.018 |       0.105 |           0 | no (máx−3+: m1 0.0, m2 0.073)
+  Verdes vs tramo anterior (pts)                 0 |           0 |           0 |           0 | no (máx−3+: m1 0.0, m2 0.0)
+
+=== 1M+: 921 llegadas de 171 tokens | máximo (0) 171 | 1 antes 133 | 2 antes 105 | 3+ antes 512
+  Medianas por distancia al máximo:       máximo (0) |     1 antes |     2 antes |    3+ antes | ¿se mueve igual en m1 y m2?
+  Minutos del tramo                             17 |          10 |           8 |           4 | sí (máx−3+: m1 13.0, m2 12.5)
+  Vol/min por 10k MC (USD)                    16.4 |        13.6 |        15.8 |        18.6 | sí (máx−3+: m1 -0.094, m2 -3.848)
+  Retroceso en el tramo %                      -25 |       -25.4 |       -20.7 |       -22.1 | sí (máx−3+: m1 -1.852, m2 -3.665)
+  Mechas de venta %                          0.825 |       0.894 |       0.852 |        1.09 | sí (máx−3+: m1 -0.079, m2 -0.422)
+  Velas verdes del tramo %                    65.5 |        65.1 |        68.1 |        71.8 | sí (máx−3+: m1 -1.333, m2 -8.939)
+  Vela de llegada %                           6.31 |        6.66 |        6.92 |        8.38 | sí (máx−3+: m1 -2.298, m2 -2.186)
+  Vol/min vs tramo anterior (x)              0.915 |       0.918 |        1.01 |       0.946 | sí (máx−3+: m1 -0.007, m2 -0.071)
+  Minutos vs tramo anterior (x)               1.14 |        1.72 |           1 |           1 | sí (máx−3+: m1 0.24, m2 0.129)
+  Mechas vs tramo anterior (pts)                 0 |      0.0111 |           0 |           0 | no (máx−3+: m1 0.0, m2 0.0)
+  Verdes vs tramo anterior (pts)                 0 |           0 |       0.759 |           0 | no (máx−3+: m1 0.0, m2 0.0)
+
+=== AVISO DE MÁXIMO: al llegar a un escalón, ¿las señales de debilitamiento dicen que el máximo es este o el siguiente (dist 0-1)?
+   Cortes = terciles de m1 en cada zona. 'acierta' = de las llegadas con aviso, % que estaban a 0-1 del máximo; 'base' = % sin aviso.
+   'cubre' = de los máximos reales (dist 0), % que tuvieron aviso en su llegada o en la anterior.
+  -- 20-100k
+     vol/min cae (d_vol bajo)         corte    0.755 | m1 acierta  51 % vs base  47 % (n 80) | m2  57 % vs  55 % (n 79) | cubre  44 % de los máximos | no avisa
+     tramo más lento (d_mins alto)    corte        5 | m1 acierta  56 % vs base  45 % (n 81) | m2  57 % vs  54 % (n 120) | cubre  60 % de los máximos | no avisa
+     más mechas (d_mecha alto)        corte    0.257 | m1 acierta  40 % vs base  53 % (n 81) | m2  51 % vs  57 % (n 72) | cubre  33 % de los máximos | no avisa
+     menos verdes (d_verdes bajo)     corte        0 | m1 acierta  50 % vs base  48 % (n 74) | m2  50 % vs  58 % (n 80) | cubre  41 % de los máximos | no avisa
+     retroceso hondo (retro bajo)     corte    -33.4 | m1 acierta  45 % vs base  50 % (n 80) | m2  58 % vs  55 % (n 71) | cubre  35 % de los máximos | no avisa
+     vol/min bajo                     corte      131 | m1 acierta  42 % vs base  51 % (n 80) | m2  51 % vs  61 % (n 134) | cubre  39 % de los máximos | no avisa
+  -- 100-300k
+     vol/min cae (d_vol bajo)         corte     0.74 | m1 acierta  35 % vs base  31 % (n 238) | m2  33 % vs  27 % (n 277) | cubre  56 % de los máximos | no avisa
+     tramo más lento (d_mins alto)    corte        3 | m1 acierta  35 % vs base  31 % (n 245) | m2  33 % vs  27 % (n 307) | cubre  64 % de los máximos | no avisa
+     más mechas (d_mecha alto)        corte    0.219 | m1 acierta  31 % vs base  32 % (n 239) | m2  24 % vs  32 % (n 367) | cubre  53 % de los máximos | no avisa
+     menos verdes (d_verdes bajo)     corte   -0.678 | m1 acierta  33 % vs base  32 % (n 238) | m2  26 % vs  30 % (n 327) | cubre  52 % de los máximos | no avisa
+     retroceso hondo (retro bajo)     corte      -30 | m1 acierta  36 % vs base  30 % (n 238) | m2  30 % vs  28 % (n 270) | cubre  45 % de los máximos | no avisa
+     vol/min bajo                     corte     71.5 | m1 acierta  35 % vs base  31 % (n 238) | m2  36 % vs  25 % (n 282) | cubre  46 % de los máximos | no avisa
+  -- 300k-1M
+     vol/min cae (d_vol bajo)         corte    0.769 | m1 acierta  35 % vs base  32 % (n 169) | m2  30 % vs  28 % (n 179) | cubre  65 % de los máximos | no avisa
+     tramo más lento (d_mins alto)    corte        3 | m1 acierta  31 % vs base  34 % (n 178) | m2  29 % vs  28 % (n 174) | cubre  64 % de los máximos | no avisa
+     más mechas (d_mecha alto)        corte    0.284 | m1 acierta  31 % vs base  34 % (n 170) | m2  33 % vs  26 % (n 184) | cubre  55 % de los máximos | no avisa
+     menos verdes (d_verdes bajo)     corte    -9.36 | m1 acierta  30 % vs base  34 % (n 169) | m2  30 % vs  28 % (n 170) | cubre  60 % de los máximos | no avisa
+     retroceso hondo (retro bajo)     corte    -31.9 | m1 acierta  36 % vs base  32 % (n 169) | m2  38 % vs  24 % (n 164) | cubre  58 % de los máximos | no avisa
+     vol/min bajo                     corte     26.3 | m1 acierta  28 % vs base  35 % (n 169) | m2  18 % vs  32 % (n 128) | cubre  27 % de los máximos | no avisa
+  -- 1M+
+     vol/min cae (d_vol bajo)         corte    0.822 | m1 acierta  36 % vs base  29 % (n 154) | m2  37 % vs  33 % (n 169) | cubre  63 % de los máximos | no avisa
+     tramo más lento (d_mins alto)    corte     2.52 | m1 acierta  36 % vs base  29 % (n 155) | m2  36 % vs  33 % (n 170) | cubre  66 % de los máximos | no avisa
+     más mechas (d_mecha alto)        corte    0.135 | m1 acierta  32 % vs base  31 % (n 155) | m2  35 % vs  34 % (n 178) | cubre  58 % de los máximos | no avisa
+     menos verdes (d_verdes bajo)     corte    -5.83 | m1 acierta  36 % vs base  29 % (n 154) | m2  37 % vs  33 % (n 147) | cubre  61 % de los máximos | no avisa
+     retroceso hondo (retro bajo)     corte    -29.7 | m1 acierta  32 % vs base  31 % (n 154) | m2  41 % vs  31 % (n 170) | cubre  53 % de los máximos | no avisa
+     vol/min bajo                     corte     8.76 | m1 acierta  35 % vs base  30 % (n 154) | m2  39 % vs  33 % (n 140) | cubre  43 % de los máximos | AVISA
+
+=== AVISO COMBINADO (señales a la vez: tramo más lento que el anterior, vol/min cae, vela de llegada chica, menos verdes; cortes = mediana m1)
+  20-100k (base 52 % están a 0-1 del máximo): 0 señales: m1  30 % (n 40) m2  53 % (n 43) | 1 señales: m1  52 % (n 62) m2  59 % (n 56) | 2 señales: m1  50 % (n 68) m2  48 % (n 65) | 3 señales: m1  58 % (n 52) m2  61 % (n 66) | 4 señales: m1  45 % (n 20) m2  58 % (n 24)
+  100-300k (base 30 % están a 0-1 del máximo): 0 señales: m1  28 % (n 125) m2  27 % (n 166) | 1 señales: m1  33 % (n 210) m2  24 % (n 233) | 2 señales: m1  34 % (n 133) m2  33 % (n 155) | 3 señales: m1  36 % (n 164) m2  32 % (n 232) | 4 señales: m1  26 % (n 84) m2  31 % (n 89)
+  300k-1M (base 31 % están a 0-1 del máximo): 0 señales: m1  41 % (n 96) m2  31 % (n 80) | 1 señales: m1  34 % (n 122) m2  27 % (n 118) | 2 señales: m1  25 % (n 88) m2  24 % (n 96) | 3 señales: m1  30 % (n 128) m2  33 % (n 121) | 4 señales: m1  35 % (n 74) m2  26 % (n 87)
+  1M+ (base 33 % están a 0-1 del máximo): 0 señales: m1  20 % (n 83) m2  35 % (n 83) | 1 señales: m1  28 % (n 118) m2  20 % (n 104) | 2 señales: m1  33 % (n 91) m2  44 % (n 95) | 3 señales: m1  33 % (n 106) m2  33 % (n 130) | 4 señales: m1  48 % (n 65) m2  50 % (n 46)
