@@ -1,0 +1,67 @@
+Universo: 5634 tokens con pool creados desde 2025-12-01 (pump 3183). Base >=500k 37.1%, >=1M 26.4%
+Con nombre DexScreener: 3737; resto solo ticker.
+
+1) Tema estático (todo el período): n, % >=500k, % >=1M
+  otros           n  3385  >=500k 33.9%  >=1M 23.5%
+  animal          n   858  >=500k 41.1%  >=1M 30.2%
+  cripto_mercado  n   810  >=500k 46.5%  >=1M 34.9%
+  ia_agente       n   220  >=500k 41.4%  >=1M 27.3%
+  internet_meme   n   198  >=500k 43.4%  >=1M 31.3%
+  persona_pais    n   141  >=500k 49.6%  >=1M 34.8%
+  elon_x          n    93  >=500k 43.0%  >=1M 29.0%
+  asia            n    92  >=500k 30.4%  >=1M 21.7%
+  politica        n    88  >=500k 33.0%  >=1M 25.0%
+  celebridad      n    83  >=500k 51.8%  >=1M 41.0%
+  comida          n    59  >=500k 39.0%  >=1M 23.7%
+  juego_anime     n    39  >=500k 33.3%  >=1M 25.6%
+  religion        n    25  >=500k 32.0%  >=1M 28.0%
+
+2) Meta dinámico: tema líder de los últimos V días (lift en ganadores ya conocidos) vs tokens nuevos del día
+  todos V= 3: líder n  407 >=500k 49.1% >=1M 34.9% | resto n  2954 >=500k 34.3% >=1M 24.3% | m1 líder 63.3% resto 51.4% | m2 líder 37.9% resto 27.2%
+      líderes más frecuentes: [('animal', 38), ('cripto_mercado', 35), ('ia_agente', 11), ('internet_meme', 9), ('persona_pais', 2), ('celebridad', 1)]
+  todos V= 7: líder n  366 >=500k 48.1% >=1M 35.0% | resto n  3983 >=500k 36.2% >=1M 25.3% | m1 líder 56.6% resto 52.5% | m2 líder 42.6% resto 31.1%
+      líderes más frecuentes: [('cripto_mercado', 41), ('animal', 28), ('internet_meme', 28), ('ia_agente', 20), ('persona_pais', 8), ('elon_x', 8)]
+  todos V=14: líder n  186 >=500k 37.1% >=1M 24.2% | resto n  4322 >=500k 37.6% >=1M 26.5% | m1 líder 60.4% resto 52.0% | m2 líder 29.0% resto 33.4%
+      líderes más frecuentes: [('internet_meme', 29), ('persona_pais', 27), ('cripto_mercado', 25), ('ia_agente', 19), ('elon_x', 18), ('politica', 17)]
+  pump V= 3: líder n  144 >=500k 34.0% >=1M 21.5% | resto n   936 >=500k 23.7% >=1M 15.4% | m1 líder 57.7% resto 45.5% | m2 líder 20.7% resto 17.8%
+      líderes más frecuentes: [('animal', 29), ('cripto_mercado', 22), ('internet_meme', 3), ('celebridad', 1), ('ia_agente', 1), ('asia', 1)]
+  pump V= 7: líder n  220 >=500k 41.4% >=1M 28.2% | resto n  2101 >=500k 27.5% >=1M 16.6% | m1 líder 55.6% resto 49.6% | m2 líder 29.8% resto 20.0%
+      líderes más frecuentes: [('cripto_mercado', 52), ('animal', 41), ('internet_meme', 20), ('ia_agente', 9), ('asia', 5), ('elon_x', 4)]
+  pump V=14: líder n  153 >=500k 33.3% >=1M 22.2% | resto n  2254 >=500k 28.9% >=1M 17.7% | m1 líder 56.0% resto 49.5% | m2 líder 22.3% resto 20.9%
+      líderes más frecuentes: [('internet_meme', 40), ('cripto_mercado', 37), ('animal', 27), ('persona_pais', 20), ('elon_x', 9), ('ia_agente', 9)]
+
+3) Meta de los últimos 14 días (pump, V=7):
+  2026-11-07 cripto_mercado lift 2.78
+  2026-11-08 cripto_mercado lift 2.6
+  2026-11-09 cripto_mercado lift 2.21
+  2026-11-10 cripto_mercado lift 2.61
+  2026-11-11 cripto_mercado lift 2.92
+  2026-11-12 cripto_mercado lift 2.99
+  2026-11-13 animal lift 1.53
+  2026-11-14 asia lift 3.32
+  2026-11-15 asia lift 3.07
+  2026-11-16 asia lift 2.74
+  2026-11-17 asia lift 3.04
+  2026-11-18 asia lift 3.47
+  2026-11-19 animal lift 1.37
+  2026-11-20 animal lift 0.81
+
+Aviso: universo = tokens que tocaron nuestras billeteras (no todos los lanzamientos); temas por palabras (criterio); mc_max de por vida.
+
+4) Control: tokens del tema cuando es líder vs mismo tema cuando no lidera (mismo período)
+  todos V=3: líder 49.1% (n 407) | mismo tema sin liderar 39.4% (n 974) | m1 63.3% (n 180) vs 54.7% (n 311) | m2 37.9% (n 227) vs 32.3% (n 663)
+      animal: líder 49.4% (n 249) vs no líder 36.2% (n 356)
+      cripto_mercado: líder 54.1% (n 170) vs no líder 41.0% (n 300)
+      ia_agente: líder 42.0% (n 50) vs no líder 46.4% (n 110)
+  todos V=7: líder 48.1% (n 366) | mismo tema sin liderar 42.8% (n 1457) | m1 56.6% (n 143) vs 58.6% (n 362) | m2 42.6% (n 223) vs 37.5% (n 1095)
+      cripto_mercado: líder 50.3% (n 197) vs no líder 45.8% (n 445)
+      animal: líder 51.1% (n 131) vs no líder 40.7% (n 643)
+      internet_meme: líder 45.0% (n 40) vs no líder 46.3% (n 121)
+  pump V=3: líder 34.0% (n 144) | mismo tema sin liderar 29.5% (n 275) | m1 57.7% (n 52) vs 51.5% (n 66) | m2 20.7% (n 92) vs 22.5% (n 209)
+      animal: líder 33.7% (n 101) vs no líder 23.7% (n 97)
+      cripto_mercado: líder 31.6% (n 57) vs no líder 37.0% (n 81)
+      internet_meme: líder 100.0% (n 3) vs no líder 33.3% (n 45)
+  pump V=7: líder 41.4% (n 220) | mismo tema sin liderar 34.6% (n 712) | m1 55.6% (n 99) vs 60.5% (n 200) | m2 29.8% (n 121) vs 24.4% (n 512)
+      cripto_mercado: líder 42.1% (n 126) vs no líder 33.1% (n 166)
+      animal: líder 40.7% (n 91) vs no líder 32.5% (n 320)
+      internet_meme: líder 46.2% (n 13) vs no líder 43.1% (n 72)
