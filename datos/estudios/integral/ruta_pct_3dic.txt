@@ -1,0 +1,75 @@
+Escalones proporcionales: cada escalón = +r % de MC desde 20k (r = 10 % y 20 %, criterio inicial). Velas GT 1 min de la sombra.
+
+##### r = 10 % | tokens 1028 | con 2+ escalones nuevos 803 | llegadas con tramo anterior 4049
+  Parte 1 - aviso del máximo: % de llegadas que estaban en el máximo o a 1 escalón (dist 0-1), según cuántas señales de debilitamiento (m1 / m2)
+   20-100k   base  42 % | 0 señ  28/ 41 | 2 señ  39/ 48 | 3+ señ  49/ 50 | 4+ señ  33/ 52 | escalón previo al máximo con 3+ señales  40 % vs  26 % (lejos del máximo)
+   100-300k  base  37 % | 0 señ  32/ 30 | 2 señ  39/ 43 | 3+ señ  42/ 37 | 4+ señ  40/ 35 | escalón previo al máximo con 3+ señales  43 % vs  35 % (lejos del máximo)
+   300k-1M   base  32 % | 0 señ  38/ 27 | 2 señ  32/ 30 | 3+ señ  36/ 31 | 4+ señ  31/ 22 | escalón previo al máximo con 3+ señales  43 % vs  41 % (lejos del máximo)
+   1M+       base  33 % | 0 señ  24/ 31 | 2 señ  40/ 29 | 3+ señ  40/ 32 | 4+ señ  44/ 42 | escalón previo al máximo con 3+ señales  38 % vs  36 % (lejos del máximo)
+  Parte 2 - regla integral por zona (entrada en llegada a escalón nuevo de esa zona). Elegida en m1, juzgada en m2.
+   Combinaciones evaluadas (n >= 20 y >= 10 por mitad): 180 en 4 zonas. Riesgo de azar: alguna saldrá + solo por probar muchas.
+   -- 20-100k: 30 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 423 (210/213) | prom/entrada m1  -1.9 -> m2  -5.3 | total  -1529 sin top3  -3084 | gana  13 % | tope100 m1   -94 m2   -85
+      conf 0 | perfil 3+ | hip - | stop 2 esc | sale con - señales         | n  29 (13/16) | prom/entrada m1 +14.3 -> m2 +13.4 | total   +399 sin top3   -232 | gana  10 % | tope100 m1  +185 m2  +214
+      conf 1 | perfil 2+ | hip - | stop 2 esc | sale con - señales         | n  40 (19/21) | prom/entrada m1 +11.3 -> m2 +10.6 | total   +438 sin top3   -188 | gana  25 % | tope100 m1  +235 m2  +236
+      conf 0 | perfil 3+ | hip - | stop 4 esc | sale con - señales         | n  29 (13/16) | prom/entrada m1  +9.7 -> m2 +10.2 | total   +289 sin top3   -335 | gana  10 % | tope100 m1  +126 m2  +163
+      conf 1 | perfil 2+ | hip - | stop 4 esc | sale con - señales         | n  40 (19/21) | prom/entrada m1  +9.3 -> m2  +9.0 | total   +365 sin top3   -223 | gana  25 % | tope100 m1  +142 m2   -91
+      conf 1 | perfil 2+ | hip - | stop 2 esc | sale con 3 señales         | n  40 (19/21) | prom/entrada m1  +0.9 -> m2  -3.5 | total    -57 sin top3   -136 | gana  38 % | tope100 m1   +17 m2   -74
+   -- 100-300k: 48 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 437 (217/220) | prom/entrada m1  -0.7 -> m2  -2.3 | total   -663 sin top3  -1575 | gana  22 % | tope100 m1   -86 m2   -92
+      conf 1 | perfil - | hip - | stop 2 esc | sale con - señales          | n 245 (116/129) | prom/entrada m1  +3.5 -> m2  -0.3 | total   +365 sin top3   -493 | gana  19 % | tope100 m1   -80 m2   -81
+      conf 1 | perfil - | hip - | stop 4 esc | sale con - señales          | n 245 (116/129) | prom/entrada m1  +1.7 -> m2  -1.3 | total    +19 sin top3   -839 | gana  20 % | tope100 m1   -86 m2   -86
+      conf 1 | perfil 3+ | hip - | stop 4 esc | sale con 3 señales         | n  63 (25/38) | prom/entrada m1  +1.2 -> m2  -2.2 | total    -53 sin top3    -88 | gana  59 % | tope100 m1   +30 m2   -83
+      conf 1 | perfil 3+ | hip - | stop 2 esc | sale con - señales         | n  63 (25/38) | prom/entrada m1  +1.2 -> m2  +1.9 | total   +101 sin top3   -131 | gana  24 % | tope100 m1   +29 m2   +71
+      conf 1 | perfil 2+ | hip - | stop 4 esc | sale con 3 señales         | n 132 (58/74) | prom/entrada m1  +0.5 -> m2  -1.4 | total    -76 sin top3   -154 | gana  58 % | tope100 m1   +28 m2   -83
+   -- 300k-1M: 54 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 250 (121/129) | prom/entrada m1  +0.7 -> m2  -1.1 | total    -63 sin top3   -583 | gana  22 % | tope100 m1   -83 m2   -94
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 250 (121/129) | prom/entrada m1  +0.7 -> m2  -1.1 | total    -63 sin top3   -583 | gana  22 % | tope100 m1   -83 m2   -94
+      conf 1 | perfil - | hip - | stop 2 esc | sale con - señales          | n 155 (88/67) | prom/entrada m1  +0.5 -> m2  -3.1 | total   -163 sin top3   -407 | gana  17 % | tope100 m1   -85 m2   -86
+      conf 2 | perfil 2+ | hip - | stop 2 esc | sale con - señales         | n  37 (23/14) | prom/entrada m1  -0.0 -> m2  -3.1 | total    -44 sin top3   -113 | gana  19 % | tope100 m1    -1 m2   -44
+      conf 2 | perfil 3+ | hip - | stop 2 esc | sale con 4 señales         | n  25 (15/10) | prom/entrada m1  -0.4 -> m2  -1.3 | total    -20 sin top3    -51 | gana  32 % | tope100 m1    -7 m2   -13
+      conf 2 | perfil - | hip - | stop 2 esc | sale con - señales          | n  45 (27/18) | prom/entrada m1  -0.5 -> m2  -4.0 | total    -85 sin top3   -154 | gana  16 % | tope100 m1   -15 m2   -72
+   -- 1M+: 48 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 176 (89/87) | prom/entrada m1  -0.4 -> m2  -2.1 | total   -219 sin top3   -570 | gana  23 % | tope100 m1   -83 m2   -93
+      conf 1 | perfil 2+ | hip - | stop 4 esc | sale con 4 señales         | n 120 (54/66) | prom/entrada m1  +0.4 -> m2  -0.1 | total    +12 sin top3   -308 | gana  35 % | tope100 m1   +19 m2    +6
+      conf 1 | perfil - | hip - | stop 4 esc | sale con 4 señales          | n 123 (56/67) | prom/entrada m1  +0.3 -> m2  +0.3 | total    +38 sin top3   -282 | gana  36 % | tope100 m1   +19 m2   +32
+      conf 1 | perfil - | hip - | stop 2 esc | sale con 4 señales          | n 123 (56/67) | prom/entrada m1  -0.1 -> m2  -0.2 | total    -18 sin top3   -281 | gana  29 % | tope100 m1   -39 m2   -10
+      conf 1 | perfil 2+ | hip - | stop 2 esc | sale con 4 señales         | n 120 (54/66) | prom/entrada m1  -0.1 -> m2  -0.5 | total    -44 sin top3   -301 | gana  28 % | tope100 m1   -40 m2   -36
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 176 (89/87) | prom/entrada m1  -0.4 -> m2  -2.1 | total   -219 sin top3   -570 | gana  23 % | tope100 m1   -83 m2   -93
+
+##### r = 20 % | tokens 1028 | con 2+ escalones nuevos 750 | llegadas con tramo anterior 2388
+  Parte 1 - aviso del máximo: % de llegadas que estaban en el máximo o a 1 escalón (dist 0-1), según cuántas señales de debilitamiento (m1 / m2)
+   20-100k   base  61 % | 0 señ  39/ 52 | 2 señ  62/ 67 | 3+ señ  68/ 72 | 4+ señ  65/ 67 | escalón previo al máximo con 3+ señales  27 % vs  23 % (lejos del máximo)
+   100-300k  base  53 % | 0 señ  55/ 46 | 2 señ  51/ 52 | 3+ señ  59/ 50 | 4+ señ  64/ 49 | escalón previo al máximo con 3+ señales  29 % vs  30 % (lejos del máximo)
+   300k-1M   base  47 % | 0 señ  50/ 41 | 2 señ  42/ 40 | 3+ señ  56/ 48 | 4+ señ  57/ 45 | escalón previo al máximo con 3+ señales  46 % vs  39 % (lejos del máximo)
+   1M+       base  52 % | 0 señ  43/ 48 | 2 señ  48/ 46 | 3+ señ  60/ 54 | 4+ señ  79/ 64 | escalón previo al máximo con 3+ señales  34 % vs  29 % (lejos del máximo)
+  Parte 2 - regla integral por zona (entrada en llegada a escalón nuevo de esa zona). Elegida en m1, juzgada en m2.
+   Combinaciones evaluadas (n >= 20 y >= 10 por mitad): 144 en 4 zonas. Riesgo de azar: alguna saldrá + solo por probar muchas.
+   -- 20-100k: 30 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 429 (212/217) | prom/entrada m1  -1.4 -> m2  -7.2 | total  -1860 sin top3  -3609 | gana  10 % | tope100 m1   -83 m2   -94
+      conf 0 | perfil 3+ | hip - | stop 2 esc | sale con - señales         | n  29 (13/16) | prom/entrada m1 +41.3 -> m2 +10.1 | total   +699 sin top3   -333 | gana  10 % | tope100 m1  +537 m2  +171
+      conf 0 | perfil 3+ | hip - | stop 4 esc | sale con - señales         | n  29 (13/16) | prom/entrada m1 +40.7 -> m2  +8.0 | total   +656 sin top3   -387 | gana  10 % | tope100 m1  +528 m2  +139
+      conf 1 | perfil 2+ | hip - | stop 2 esc | sale con - señales         | n  26 (12/14) | prom/entrada m1 +29.1 -> m2  +4.4 | total   +410 sin top3   -242 | gana  19 % | tope100 m1  +349 m2   +63
+      conf 1 | perfil 2+ | hip - | stop 4 esc | sale con - señales         | n  26 (12/14) | prom/entrada m1 +26.8 -> m2  +3.1 | total   +365 sin top3   -288 | gana  23 % | tope100 m1   -80 m2   +45
+      conf 0 | perfil 2+ | hip - | stop 2 esc | sale con - señales         | n 120 (59/61) | prom/entrada m1  +2.8 -> m2  -4.7 | total   -119 sin top3  -1170 | gana  12 % | tope100 m1   -85 m2   -98
+   -- 100-300k: 36 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 421 (206/215) | prom/entrada m1  -2.4 -> m2  -3.3 | total  -1206 sin top3  -2048 | gana  20 % | tope100 m1   -81 m2   -83
+      conf 0 | perfil 3+ | hip - | stop 2 esc | sale con - señales         | n 122 (57/65) | prom/entrada m1  -0.0 -> m2  -1.0 | total    -67 sin top3   -469 | gana  24 % | tope100 m1   -95 m2   -11
+      conf 0 | perfil 3+ | hip - | stop 2 esc | sale con 3 señales         | n 122 (57/65) | prom/entrada m1  -1.4 -> m2  -0.9 | total   -141 sin top3   -225 | gana  42 % | tope100 m1   -82 m2   -61
+      conf 1 | perfil 3+ | hip - | stop 2 esc | sale con 3 señales         | n  39 (19/20) | prom/entrada m1  -2.0 -> m2  -1.9 | total    -75 sin top3   -100 | gana  41 % | tope100 m1   -37 m2   -38
+      conf 1 | perfil 2+ | hip - | stop 2 esc | sale con 3 señales         | n  92 (44/48) | prom/entrada m1  -2.0 -> m2  -2.2 | total   -194 sin top3   -256 | gana  43 % | tope100 m1   -85 m2   -81
+      conf 1 | perfil 3+ | hip - | stop 4 esc | sale con 3 señales         | n  39 (19/20) | prom/entrada m1  -2.0 -> m2  -3.9 | total   -115 sin top3   -137 | gana  49 % | tope100 m1   -38 m2   -78
+   -- 300k-1M: 42 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 256 (126/130) | prom/entrada m1  -1.3 -> m2  -2.9 | total   -541 sin top3  -1038 | gana  16 % | tope100 m1   -89 m2   -83
+      conf 2 | perfil - | hip - | stop 4 esc | sale con 4 señales          | n  25 (14/11) | prom/entrada m1  -0.2 -> m2  -4.8 | total    -56 sin top3   -112 | gana  48 % | tope100 m1    -3 m2   -53
+      conf 1 | perfil - | hip - | stop 4 esc | sale con 4 señales          | n 106 (54/52) | prom/entrada m1  -0.9 -> m2  -2.8 | total   -195 sin top3   -402 | gana  37 % | tope100 m1   -87 m2   -85
+      conf 1 | perfil - | hip - | stop 2 esc | sale con - señales          | n 106 (54/52) | prom/entrada m1  -1.0 -> m2  -4.8 | total   -304 sin top3   -533 | gana  16 % | tope100 m1   -80 m2   -87
+      conf 1 | perfil - | hip - | stop 2 esc | sale con 4 señales          | n 106 (54/52) | prom/entrada m1  -1.2 -> m2  -2.7 | total   -205 sin top3   -391 | gana  30 % | tope100 m1   -80 m2   -87
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 256 (126/130) | prom/entrada m1  -1.3 -> m2  -2.9 | total   -541 sin top3  -1038 | gana  16 % | tope100 m1   -89 m2   -83
+   -- 1M+: 36 combinaciones; positivas en m1, m2 y sin top3: 0
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 176 (89/87) | prom/entrada m1  -1.6 -> m2  -2.8 | total   -389 sin top3   -753 | gana  23 % | tope100 m1   -80 m2   -82
+      conf 0 | perfil - | hip - | stop 2 esc | sale con 3 señales          | n 176 (89/87) | prom/entrada m1  -1.1 -> m2  -1.8 | total   -257 sin top3   -313 | gana  48 % | tope100 m1   -83 m2   -84
+      conf 1 | perfil - | hip - | stop 2 esc | sale con 3 señales          | n  82 (35/47) | prom/entrada m1  -1.3 -> m2  -3.7 | total   -217 sin top3   -250 | gana  43 % | tope100 m1   -45 m2   -80
+      conf 1 | perfil 2+ | hip - | stop 2 esc | sale con 3 señales         | n  82 (35/47) | prom/entrada m1  -1.3 -> m2  -3.7 | total   -217 sin top3   -250 | gana  43 % | tope100 m1   -45 m2   -80
+      conf 0 | perfil 2+ | hip - | stop 2 esc | sale con 3 señales         | n 170 (86/84) | prom/entrada m1  -1.4 -> m2  -1.7 | total   -262 sin top3   -315 | gana  48 % | tope100 m1   -83 m2   -82
+      conf 0 | perfil - | hip - | stop 2 esc | sale con - señales          | n 176 (89/87) | prom/entrada m1  -1.6 -> m2  -2.8 | total   -389 sin top3   -753 | gana  23 % | tope100 m1   -80 m2   -82
