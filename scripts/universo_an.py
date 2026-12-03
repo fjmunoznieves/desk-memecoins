@@ -20,10 +20,13 @@ for f in sorted(glob.glob("datos/estudios/universo/velas15_*.jsonl.gz")):
             V[d["tok"]] = d
     except (EOFError, OSError): pass   # shard cortado: se usa lo legible
 TR = [(1e6, "1M+"), (5e5, "500k-1M"), (2.5e5, "250-500k"), (1e5, "100-250k")]
-R = []
+R = []; D = []; RAROS = []   # D = 0-3 velas de 15 min en 10 días: pool sin actividad (rug o abandonado; liquidez hoy ~0)
 for t, d in V.items():
     r = first.get(t); v = d["v"]; mc0 = num(r and r["mc"])
-    if not r or not mc0 or len(v) < 4: continue
+    if not r or not mc0: continue
+    if len(v) < 4:
+        if d["info"]: D.append(dict(tok=t, mc0=mc0, n=len(v)))
+        continue
     ts = d["ts"]
     # limpieza: vela aislada absurda (>10x anterior y la siguiente <0,2x), última vela >10x, hueco <0,1x que vuelve >5x
     lim = []
@@ -46,6 +49,7 @@ for t, d in V.items():
         for lim_, lab in TR:
             if mc0 * x >= lim_ and lab not in hit: hit[lab] = (c[0] - ts) / 3600
     mcmax = mc0 * mx
+    if mx > 200: RAROS.append((r["sym"], t, round(mx))); continue   # dato absurdo GT (ERGO x26.872, 币安数字人生 x49M)
     tramo = next((lab for lim_, lab in TR if mcmax >= lim_), "<100k")
     R.append(dict(tok=t, sym=r["sym"], cad=r["cadena"], ts=ts, mc0=mc0, mcmax=mcmax, x=mx, t_pico=tmx, tramo=tramo, hit=hit,
                   muere_antes=(muere is not None), cob=(post[-1][0] - ts) / 86400, p0=p0, pref=pref, v=post,
@@ -56,17 +60,18 @@ for e in R: e["liq_mc"] = e["liq"] / e["mc0"] * 100 if e["liq"] and e["mc0"] els
 out = []; p = lambda *a: out.append(" ".join(str(x) for x in a))
 corte = sorted(e["ts"] for e in R)[len(R) // 2] if R else 0
 p(f"Series de menos de 1 día (cuentan como 'no llegó' si no llegaron antes): {sum(e['cob'] < 1 for e in R)}")
-p(f"Tokens con velas 15 min legibles: {len(R)} de {len(first)} vistos | con velas descargadas: {len(V)}")
+p(f"Tokens con velas 15 min legibles: {len(R)} de {len(first)} vistos | descargados: {len(V)} | sin actividad (0-3 velas en 10 d, rug o abandonado): {len(D)} | excluidos por dato absurdo >x200: {RAROS}")
 p("")
 GR = [(0, 5e3, "<5k"), (5e3, 1e4, "5-10k"), (1e4, 3e4, "10-30k"), (3e4, 5e4, "30-50k"), (5e4, 1e5, "50-100k"), (1e5, 2.5e5, "100-250k"), (2.5e5, 1e6, "250k-1M"), (1e6, 1e13, "1M+")]
 p("1) POR MC AL VERLO: a qué tramo llegó después (por cierre, hasta 10 d) y cuántos cayeron -50 % antes de hacer x2")
+p("   (los % son sobre los legibles; la última columna agrega los sin actividad y recalcula 250k+ sobre el total)")
 p("   MC al verlo | n | x2+ | llegó 100k+ | 250k+ | 500k+ | 1M+ | -50 % primero | horas hasta 1M (mediana)")
 for a, b, lab in GR:
     L = [e for e in R if a <= e["mc0"] < b]
     if not L: continue
     n = len(L); f = lambda c: f"{sum(c(e) for e in L):5d} ({sum(c(e) for e in L)/n*100:4.1f} %)"
     t1m = [e["hit"]["1M+"] for e in L if "1M+" in e["hit"]]
-    p(f"   {lab:9s} {n:5d} | {f(lambda e: e['x'] >= 2)} | {f(lambda e: e['mcmax'] >= 1e5)} | {f(lambda e: e['mcmax'] >= 2.5e5)} | {f(lambda e: e['mcmax'] >= 5e5)} | {f(lambda e: e['mcmax'] >= 1e6)} | {f(lambda e: e['muere_antes'])} | {st.median(t1m) if t1m else '-'}")
+    p(f"   {lab:9s} {n:5d} | {f(lambda e: e['x'] >= 2)} | {f(lambda e: e['mcmax'] >= 1e5)} | {f(lambda e: e['mcmax'] >= 2.5e5)} | {f(lambda e: e['mcmax'] >= 5e5)} | {f(lambda e: e['mcmax'] >= 1e6)} | {f(lambda e: e['muere_antes'])} | {(f'{st.median(t1m):.1f}') if t1m else '-'} | sin actividad {sum(1 for x in D if a <= x['mc0'] < b)} -> 250k+ sobre total {sum(e['mcmax'] >= 2.5e5 for e in L)/(n + sum(1 for x in D if a <= x['mc0'] < b))*100:.1f} %")
 p("")
 def trail(e, tr, modo):
     mx = e["p0"]
