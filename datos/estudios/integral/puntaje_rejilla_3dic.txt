@@ -1,0 +1,23 @@
+Combinaciones probadas: 350 (5 momentos x 5 tamaños x 14 salidas). Elegidas por m1 (validación cruzada), juzgadas en m2.
+
+Mejores 12 por resultado en m1 (sin top3, para no premiar un solo token) -> cómo les fue en m2:
+Combinación | m1: n, USD, sin top3, tope100 | m2: n, USD, sin top3, tope100, gana %
+  a los  5 min | mejor 15 % | TP x2.0 piso -25 %                 | m1 n  68   +105 sin3    +22 tope   +67 | m2 n  76   +105 sin3    +26 tope   +93 gana  34 %
+  a los  5 min | mejor 15 % | TP x2.0 piso -35 %                 | m1 n  68   +103 sin3    +20 tope   +64 | m2 n  76   +114 sin3    +34 tope  +139 gana  38 %
+  a los  5 min | mejor 25 % | TP x1.5 piso -25 %                 | m1 n 114    +79 sin3    +18 tope   +47 | m2 n 158   -177 sin3   -218 tope   -81 gana  37 %
+  a los  5 min | mejor 10 % | TP x1.3 piso -25 %                 | m1 n  46    +44 sin3    +12 tope   +44 | m2 n  52    +15 sin3     -8 tope   +15 gana  62 %
+  a los  5 min | mejor 10 % | TP x1.3 piso -35 %                 | m1 n  46    +39 sin3     +8 tope   +39 | m2 n  52    +42 sin3    +18 tope   +42 gana  69 %
+  a los  5 min | mejor 25 % | TP x1.3 piso -25 %                 | m1 n 114    +30 sin3     -4 tope   +10 | m2 n 158   -178 sin3   -206 tope   -83 gana  48 %
+  a los  5 min | mejor 25 % | TP x2.0 piso -25 %                 | m1 n 114    +82 sin3     -6 tope   +63 | m2 n 158   -142 sin3   -222 tope   -83 gana  26 %
+  a los  5 min | mejor 10 % | TP x1.3 piso -50 %                 | m1 n  46    +24 sin3     -7 tope   +24 | m2 n  52    +80 sin3    +55 tope   +80 gana  77 %
+  a los  5 min | mejor 25 % | TP x1.5 piso -35 %                 | m1 n 114    +50 sin3    -11 tope   +22 | m2 n 158   -166 sin3   -207 tope   -86 gana  43 %
+  a los  5 min | mejor 15 % | TP x1.3 piso -25 %                 | m1 n  68    +15 sin3    -19 tope    +3 | m2 n  76     +4 sin3    -20 tope    +4 gana  58 %
+  a los  5 min | mejor 10 % | TP x2.0 piso -35 %                 | m1 n  46    +59 sin3    -24 tope   +59 | m2 n  52   +111 sin3    +32 tope  +121 gana  42 %
+  a los  5 min | mejor 15 % | TP x1.5 piso -25 %                 | m1 n  68    +12 sin3    -34 tope    -7 | m2 n  76    +16 sin3    -25 tope   +16 gana  46 %
+
+Positivas sin top3 en m1 Y en m2: 3 de 350
+  a los  5 min | mejor 15 % | TP x2.0 piso -35 %                 | m1   +103 (sin3   +20, tope   +64, n 68) | m2   +114 (sin3   +34, tope  +139, n 76)
+  a los  5 min | mejor 15 % | TP x2.0 piso -25 %                 | m1   +105 (sin3   +22, tope   +67, n 68) | m2   +105 (sin3   +26, tope   +93, n 76)
+  a los  5 min | mejor 10 % | TP x1.3 piso -35 %                 | m1    +39 (sin3    +8, tope   +39, n 46) | m2    +42 (sin3   +18, tope   +42, n 52)
+
+Mejor resultado posible en m2 si eligiera mirando m2 (NO vale, solo para ver el techo): +104 sin top3
