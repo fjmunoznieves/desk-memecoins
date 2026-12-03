@@ -41,6 +41,25 @@ def avisar():
 NOTA_ESC = "consenso A escucha en vivo"
 
 
+def precio_gt(pool, token, ts):
+    """Apertura de la vela GT de 1 min que contiene ts (o la primera después, hasta 3 min). None si no hay."""
+    if not pool: return None
+    for intento in range(3):
+      try:
+        u = (f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}/ohlcv/minute"
+             f"?aggregate=1&limit=10&currency=usd&token={token}&before_timestamp={int(ts) + 240}")
+        d = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-consenso", "Accept": "application/json"}), timeout=25))
+        time.sleep(2.1)
+        for c in sorted(d["data"]["attributes"]["ohlcv_list"]):
+            if c[0] + 60 > ts and c[0] <= ts + 180 and c[1] > 0:
+                return float(c[1])
+        return None
+      except Exception as ex:
+        print("consenso escucha: GT falló", str(pool)[:8], str(ex)[:60], file=sys.stderr)
+        time.sleep(10 * (intento + 1))
+    return None
+
+
 def desde_escucha():
     """29-nov (Fran OK): la escucha ve cada compra A en vivo, pero el consenso de arriba solo cuenta saldos en el escaneo y las A
     salen en segundos (27 de 36 tokens con 2+ A que hicieron x2 del 25-29 nov nunca entraron). Las filas C_consenso de la escucha
@@ -78,8 +97,16 @@ def desde_escucha():
         pu, pn = float(p.get("priceUsd") or 0), float(p.get("priceNative") or 0)
         if not pu or not pn: sin += 1; continue
         ya.add(t)
+        precio = psol * pu / pn; nota = f"{NOTA_ESC}: {nops}"
+        # 3-dic (arreglo de medición): el precio de la escucha sale mal en algunos pools (decimales/quote no WSOL; GROKTIMUS 11x,
+        # Peepleware 11x por debajo de todo el rango del minuto). Se usa la apertura de la vela GT de 1 min de ese momento.
+        pgt = precio_gt(p.get("pairAddress"), t, ts)
+        if pgt:
+            nota += f"; precio GT (escucha {precio:.4g}, x{precio / pgt:.2f})"; precio = pgt
+        else:
+            nota += "; precio escucha sin verificar"
         filas.append(dict(ts=int(ts), hora_utc=time.strftime("%Y-%m-%d %H:%M", time.gmtime(ts)), token=t, sym=p["baseToken"]["symbol"],
-                          precio=f"{psol * pu / pn:.10g}", billeteras=w, nota=f"{NOTA_ESC}: {nops}"))
+                          precio=f"{precio:.10g}", billeteras=w, nota=nota))
     if filas:
         nuevo = not os.path.exists(SEG)
         with open(SEG, "a", newline="") as f:
