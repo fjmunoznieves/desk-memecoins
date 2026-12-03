@@ -7,11 +7,19 @@ S = {}
 for r in sorted(csv.DictReader(open("datos/estudio_reglas_sombra.tsv"), delimiter="\t"), key=lambda r: int(r["ts"])):
     if r["estado"] == "medido": S.setdefault(r["direccion"], r)
 num = lambda v: float(v) if v not in ("", None) else None
-T = []
+T = []; RAROS = []
 for f in sorted(glob.glob("datos/estudios/noentramos/velas_*.jsonl.gz")):
     for l in gzip.open(f, "rt"):
         d = json.loads(l); r = S.get(d["tok"]); v = d["v"]
         if not r or len(v) < 3: continue
+        # limpieza: vela aislada absurda (cierre >10x el anterior y el siguiente vuelve <0,2x) = error de dato GT
+        lim = []; raro = 0
+        for i, c in enumerate(v):
+            if i and i + 1 < len(v) and c[4] > 10 * v[i - 1][4] and v[i + 1][4] < 0.2 * c[4]: raro += 1; continue
+            if i and i + 1 == len(v) and c[4] > 10 * v[i - 1][4]: raro += 1; continue  # última vela absurda (Rings x23 en la última)
+            if i and i + 1 < len(v) and c[4] < 0.1 * v[i - 1][4] and v[i + 1][4] > 5 * c[4]: raro += 1; continue  # hueco absurdo hacia abajo
+            lim.append(c)
+        v = lim
         ts = d["ts"]
         def entrada(demora):
             if demora == 0:
@@ -23,6 +31,7 @@ for f in sorted(glob.glob("datos/estudios/noentramos/velas_*.jsonl.gz")):
         if not post: continue
         pc = max(post, key=lambda x: x[4]); ph = max(post, key=lambda x: x[2])
         mc = num(r["mc"]); liq = num(r["liq"])
+        if pc[4] / p0 > 200 or ph[2] / p0 > 200: RAROS.append((r["simbolo"], d["tok"], round(pc[4] / p0))); continue
         T.append(dict(tok=d["tok"], sym=r["simbolo"], cad=r["cadena"], ts=ts, t0=t0, p0=p0, v=post, e0=entrada(0),
                       x_cierre=pc[4] / p0, x_mecha=ph[2] / p0, t_pico=(pc[0] - t0) / 60, fin=post[-1][4] / p0,
                       mc=mc, liq=liq, liq_mc=(liq / mc * 100 if mc and liq else None), v5=num(r["v5"]), bs5=num(r["bs5"]), c5=num(r["c5"]), c1=num(r["c1"]),
@@ -63,7 +72,7 @@ def sim(L, regla, tope):
     return res
 out = []; p = lambda *a: out.append(" ".join(str(x) for x in a))
 corte = sorted(e["ts"] for e in T)[len(T) // 2] if T else 0
-p(f"Tokens con velas GT 1 min: {len(T)} de {len(S)} medidos por la sombra")
+p(f"Tokens con velas GT 1 min: {len(T)} de {len(S)} medidos por la sombra | excluidos por dato absurdo (>x200): {len(RAROS)} {RAROS}")
 p("")
 p("1) DISTRIBUCIÓN del máximo en 24 h desde la entrada (precio GT; cierre de vela vs mecha), cada token en un solo grupo")
 B = [(0, 1, "nunca superó la entrada"), (1, 1.2, "0-20 %"), (1.2, 1.5, "20-50 %"), (1.5, 2, "50-100 %"), (2, 3, "x2-x3"), (3, 4, "x3-x4"), (4, 5, "x4-x5"), (5, 10, "x5-x10"), (10, 1e9, "x10+")]
@@ -81,9 +90,10 @@ def bloque(lab, L):
         a = sim(L, rg, False); s = sum(u for e, u in a)
         top = {e["tok"] for e, u in sorted(a, key=lambda x: -x[1])[:3]}
         s3 = sum(u for e, u in a if e["tok"] not in top)
+        top10 = {e["tok"] for e, u in sorted(a, key=lambda x: -x[1])[:10]}; s10 = sum(u for e, u in a if e["tok"] not in top10)
         m1 = sum(u for e, u in a if e["ts"] < corte); m2 = sum(u for e, u in a if e["ts"] >= corte)
         b = sim(L, rg, True); sb = sum(u for e, u in b)
-        p(f"     {rg:10s} sin tope {s:+8.1f} USD | sin top3 {s3:+8.1f} | m1 {m1:+8.1f} m2 {m2:+8.1f} | gana {sum(u > 0 for e, u in a)/len(a)*100:3.0f} % | con tope {sb:+7.1f} ({len(b)} entradas)")
+        p(f"     {rg:10s} sin tope {s:+8.1f} USD | sin top3 {s3:+8.1f} | sin top10 {s10:+8.1f} | mediana {st.median(u for e, u in a):+5.2f} | m1 {m1:+8.1f} m2 {m2:+8.1f} | gana {sum(u > 0 for e, u in a)/len(a)*100:3.0f} % | con tope {sb:+7.1f} ({len(b)} entradas)")
 p("2) QUÉ CAPTURA CADA SALIDA (entrada 1 min después de verlo, precio GT, 6 % costos)")
 bloque("BASE sin filtro: todos los vistos y no comprados", T)
 bloque("Solo Solana", [e for e in T if e["cad"] == "solana"])

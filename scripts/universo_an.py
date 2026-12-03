@@ -20,13 +20,10 @@ for f in sorted(glob.glob("datos/estudios/universo/velas15_*.jsonl.gz")):
             V[d["tok"]] = d
     except (EOFError, OSError): pass   # shard cortado: se usa lo legible
 TR = [(1e6, "1M+"), (5e5, "500k-1M"), (2.5e5, "250-500k"), (1e5, "100-250k")]
-R = []; D = []; RAROS = []   # D = 0-3 velas de 15 min en 10 días: pool sin actividad (rug o abandonado; liquidez hoy ~0)
+R = []
 for t, d in V.items():
     r = first.get(t); v = d["v"]; mc0 = num(r and r["mc"])
-    if not r or not mc0: continue
-    if len(v) < 4:
-        if d["info"]: D.append(dict(tok=t, mc0=mc0, n=len(v)))
-        continue
+    if not r or not mc0 or len(v) < 4: continue
     ts = d["ts"]
     # limpieza: vela aislada absurda (>10x anterior y la siguiente <0,2x), última vela >10x, hueco <0,1x que vuelve >5x
     lim = []
@@ -39,43 +36,40 @@ for t, d in V.items():
     ref = [c for c in v if c[0] <= ts]           # vela que contiene el momento de verlo
     post = [c for c in v if c[0] > ts]
     if not ref or not post: continue
-    pref = ref[-1][1]; p0 = post[0][1]          # precio al verlo (apertura de la vela en curso, sin mirar después) / entrada (apertura siguiente)
-    if not pref or not p0 or not 0.5 <= p0 / pref <= 2: continue   # primera vela basura (0x2638f8 daba x102.585)
+    pref = ref[-1][4]; p0 = post[0][1]          # precio al verlo (cierre vela en curso) / entrada (apertura siguiente)
+    if not pref or not p0: continue
     mx = 0; tmx = None; muere = None; hit = {}
     for c in post:
         x = c[4] / pref
-        if muere is None and x <= 0.5 and mx < 2: muere = (c[0] - ts) / 3600
+        if muere is None and x <= 0.5 and not hit: muere = (c[0] - ts) / 3600
         if x > mx: mx, tmx = x, (c[0] - ts) / 3600
         for lim_, lab in TR:
             if mc0 * x >= lim_ and lab not in hit: hit[lab] = (c[0] - ts) / 3600
     mcmax = mc0 * mx
-    if mx > 200: RAROS.append((r["sym"], t, round(mx))); continue   # dato absurdo GT (ERGO x26.872, 币安数字人生 x49M)
     tramo = next((lab for lim_, lab in TR if mcmax >= lim_), "<100k")
     R.append(dict(tok=t, sym=r["sym"], cad=r["cadena"], ts=ts, mc0=mc0, mcmax=mcmax, x=mx, t_pico=tmx, tramo=tramo, hit=hit,
-                  muere_antes=(muere is not None), cob=(post[-1][0] - ts) / 86400, p0=p0, pref=pref, v=post,
+                  muere_antes=(muere is not None), p0=p0, pref=pref, v=post,
                   edad=num(r["edad_h"]), liq=num(r["liq"]), v5=num(r["v5"]), c5=num(r["c5"]), c1=num(r["c1"]), bs=num(r["bs"]),
                   holders=num(r["holders"]), hchg1h=num(r["hold_chg1h"]), netos1h=num(r["netos1h"]), org=num(r["organic_score"]),
                   top=num(r["top_holders"]), fuente=r["fuente"].split("?")[0].split("/")[-1], banda=r["banda"], fallos=r["fallos"] or "ninguno"))
 for e in R: e["liq_mc"] = e["liq"] / e["mc0"] * 100 if e["liq"] and e["mc0"] else None
 out = []; p = lambda *a: out.append(" ".join(str(x) for x in a))
 corte = sorted(e["ts"] for e in R)[len(R) // 2] if R else 0
-p(f"Series de menos de 1 día (cuentan como 'no llegó' si no llegaron antes): {sum(e['cob'] < 1 for e in R)}")
-p(f"Tokens con velas 15 min legibles: {len(R)} de {len(first)} vistos | descargados: {len(V)} | sin actividad (0-3 velas en 10 d, rug o abandonado): {len(D)} | excluidos por dato absurdo >x200: {RAROS}")
+p(f"Tokens con velas 15 min legibles: {len(R)} de {len(first)} vistos | con velas descargadas: {len(V)}")
 p("")
 GR = [(0, 5e3, "<5k"), (5e3, 1e4, "5-10k"), (1e4, 3e4, "10-30k"), (3e4, 5e4, "30-50k"), (5e4, 1e5, "50-100k"), (1e5, 2.5e5, "100-250k"), (2.5e5, 1e6, "250k-1M"), (1e6, 1e13, "1M+")]
-p("1) POR MC AL VERLO: a qué tramo llegó después (por cierre, hasta 10 d) y cuántos cayeron -50 % antes de hacer x2")
-p("   (los % son sobre los legibles; la última columna agrega los sin actividad y recalcula 250k+ sobre el total)")
+p("1) POR MC AL VERLO: a qué tramo llegó después (por cierre, hasta 10 d) y cuántos cayeron -50 % antes de llegar a 100k")
 p("   MC al verlo | n | x2+ | llegó 100k+ | 250k+ | 500k+ | 1M+ | -50 % primero | horas hasta 1M (mediana)")
 for a, b, lab in GR:
     L = [e for e in R if a <= e["mc0"] < b]
     if not L: continue
     n = len(L); f = lambda c: f"{sum(c(e) for e in L):5d} ({sum(c(e) for e in L)/n*100:4.1f} %)"
     t1m = [e["hit"]["1M+"] for e in L if "1M+" in e["hit"]]
-    p(f"   {lab:9s} {n:5d} | {f(lambda e: e['x'] >= 2)} | {f(lambda e: e['mcmax'] >= 1e5)} | {f(lambda e: e['mcmax'] >= 2.5e5)} | {f(lambda e: e['mcmax'] >= 5e5)} | {f(lambda e: e['mcmax'] >= 1e6)} | {f(lambda e: e['muere_antes'])} | {(f'{st.median(t1m):.1f}') if t1m else '-'} | sin actividad {sum(1 for x in D if a <= x['mc0'] < b)} -> 250k+ sobre total {sum(e['mcmax'] >= 2.5e5 for e in L)/(n + sum(1 for x in D if a <= x['mc0'] < b))*100:.1f} %")
+    p(f"   {lab:9s} {n:5d} | {f(lambda e: e['x'] >= 2)} | {f(lambda e: e['mcmax'] >= 1e5)} | {f(lambda e: e['mcmax'] >= 2.5e5)} | {f(lambda e: e['mcmax'] >= 5e5)} | {f(lambda e: e['mcmax'] >= 1e6)} | {f(lambda e: e['muere_antes'])} | {st.median(t1m) if t1m else '-'}")
 p("")
 def trail(e, tr, modo):
     mx = e["p0"]
-    for c in e["v"]:   # incluye la vela de entrada (entrada = su apertura)
+    for c in e["v"][1:] if modo != "x" else e["v"]:
         o, h, l, cl = c[1:5]; niv = mx * (1 - tr)
         if l <= niv: return (min(o, niv) if modo == "nivel" else min(o, cl, niv)) / e["p0"]
         mx = max(mx, h)
