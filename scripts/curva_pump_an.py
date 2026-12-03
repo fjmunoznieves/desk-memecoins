@@ -336,6 +336,8 @@ def analizar():
         if all(c[2] != e[2] for e in elegidas): elegidas.append(c)
     P("\n=== CAPTURA (20 USD, 6 % costos; compra al cierre del minuto decisión+1; m1 = mitad 1, m2 = mitad 2 fuera de muestra) ===")
     P("  Condiciones elegidas por mayor mejora de x2 en la MITAD 1 (n≥30), no mirando la mitad 2.")
+    P("  ¡OJO! El grupo 'x2' se eligió sabiendo que hizo x2 (sesgo de mirar atrás): 'total' está inflado. La cifra honesta es 'solo azar'.")
+    P("  t0 = creación de la curva (GT) o, si no, primera vela de la curva (estimado).")
     def capt(g, modo, D):
         o = []
         for r in g:
