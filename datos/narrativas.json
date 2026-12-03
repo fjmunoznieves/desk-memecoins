@@ -1,9 +1,8 @@
 {
- "hora_utc": "2026-12-03 11:18",
+ "hora_utc": "2026-12-03 14:58",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
-  "coinmarketcap",
   "trends",
   "wikipedia",
   "x_chainbase"
@@ -23,48 +22,6 @@
    "token": null
   },
   {
-   "tema": "Starknet",
-   "fuentes": [
-    "coingecko",
-    "coinmarketcap"
-   ],
-   "calor": 80,
-   "porque": [
-    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 132)",
-    "entre lo más buscado en CoinMarketCap (STRK, puesto 101)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0xE9aBFCfEcedCd30079d4c30D17d4E2baC0d20a6D",
-    "sym": "STRK",
-    "liq": 258515849,
-    "vol24": 0,
-    "c24": 3.56,
-    "edad_h": 7968.3
-   }
-  },
-  {
-   "tema": "ApeCoin",
-   "fuentes": [
-    "coingecko",
-    "coinmarketcap"
-   ],
-   "calor": 80,
-   "porque": [
-    "entre lo más buscado en CoinGecko (APE, puesto de capitalización 372)",
-    "entre lo más buscado en CoinMarketCap (APE, puesto 315)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "HRDRympJmUpAHC2vKH3Smi59Zih1zNqt3DrJM41FQ4TF",
-    "sym": "APE",
-    "liq": 166840912,
-    "vol24": 147446,
-    "c24": 0,
-    "edad_h": 1469.6
-   }
-  },
-  {
    "tema": "Susan Buffett",
    "fuentes": [
     "wikipedia"
@@ -77,10 +34,10 @@
     "cadena": "robinhood",
     "token": "0x8b87913f390e8b7C092F04Cd07298643fde4385c",
     "sym": "SUSAN",
-    "liq": 185539,
-    "vol24": 266,
-    "c24": 1.81,
-    "edad_h": 847.3
+    "liq": 192555,
+    "vol24": 252,
+    "c24": 4.02,
+    "edad_h": 851.0
    }
   },
   {
@@ -107,10 +64,10 @@
     "cadena": "bsc",
     "token": "0xD42890342929F9Ee362a8dE900B638BC10095346",
     "sym": "BRKBB",
-    "liq": 138822,
-    "vol24": 19056,
-    "c24": -0.47,
-    "edad_h": 1031.3
+    "liq": 142726,
+    "vol24": 13655,
+    "c24": -0.25,
+    "edad_h": 1035.0
    }
   },
   {
@@ -135,12 +92,12 @@
    ],
    "token": {
     "cadena": "robinhood",
-    "token": "0x010F74AaEE66b91A1CdcD0C88BEba3Daebc09a94",
-    "sym": "BUFFETT",
-    "liq": 76262,
-    "vol24": 118712,
-    "c24": 4.14,
-    "edad_h": 34.4
+    "token": "0x1397663C7071B3Ad2b58A1fc5778C1a4f5195002",
+    "sym": "Buffett",
+    "liq": 29961,
+    "vol24": 52549,
+    "c24": 750,
+    "edad_h": 12.2
    }
   },
   {
@@ -238,7 +195,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (QTC, puesto de capitalización 654)"
+    "entre lo más buscado en CoinGecko (QTC, puesto de capitalización 695)"
    ],
    "token": {
     "cadena": "robinhood",
@@ -247,7 +204,7 @@
     "liq": 31409,
     "vol24": 31336,
     "c24": 289,
-    "edad_h": 3.3
+    "edad_h": 7.0
    }
   },
   {
@@ -257,86 +214,97 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (QRL, puesto de capitalización 215)"
+    "entre lo más buscado en CoinGecko (QRL, puesto de capitalización 185)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "8ehhvGzbc7N7eFa5MnrqdYQWBMBe4ttfSVMsK6JNpump",
+    "token": "B1Ni1WgpoeQZcXPLZS9U9gqPAzXQeFhYYEveebUzzQBh",
     "sym": "QRL",
-    "liq": 23528,
-    "vol24": 16492,
-    "c24": 59.09,
-    "edad_h": 1.2
+    "liq": 106691,
+    "vol24": 1310497,
+    "c24": 58.47,
+    "edad_h": 0.2
    }
   },
   {
-   "tema": "EVAA Protocol",
+   "tema": "Starknet",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (EVAA, puesto de capitalización 401)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "EkinWeey2YUNKQ54YwqPxHoPG73ve4i3HHMyuJQ3hEsJ",
-    "sym": "EVAA",
-    "liq": 265117283,
-    "vol24": 590104,
-    "c24": 0,
-    "edad_h": 77.3
-   }
-  },
-  {
-   "tema": "World Liberty Financial",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (WLFI, puesto de capitalización 120)"
+    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 122)"
    ],
    "token": {
     "cadena": "bsc",
-    "token": "0x47474747477b199288bF72a1D702f7Fe0Fb1DEeA",
-    "sym": "WLFI",
-    "liq": 597392,
-    "vol24": 16,
-    "c24": -12.07,
-    "edad_h": 11000.3
+    "token": "0xE9aBFCfEcedCd30079d4c30D17d4E2baC0d20a6D",
+    "sym": "STRK",
+    "liq": 354335608,
+    "vol24": 0,
+    "c24": 22.33,
+    "edad_h": 7972.0
    }
+  },
+  {
+   "tema": "Pudgy Penguins",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 129)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+    "sym": "PENGU",
+    "liq": 2208276,
+    "vol24": 413738,
+    "c24": -6.41,
+    "edad_h": 17186.0
+   }
+  },
+  {
+   "tema": "NaoX Protocol",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (NAORIS, puesto de capitalización 699)"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Trump's ties to Jensen Huang",
+   "fuentes": [
+    "bluesky"
+   ],
+   "calor": 70,
+   "porque": [
+    "tendencia en Bluesky: Andy Borowitz satire and national security worries target the Nvidia CEO's closeness to the president."
+   ],
+   "token": null
+  },
+  {
+   "tema": "Calls to release Epstein files",
+   "fuentes": [
+    "bluesky"
+   ],
+   "calor": 68,
+   "porque": [
+    "tendencia en Bluesky: Users demand full disclosure of Jeffrey Epstein records and question Donald Trump's ties to him."
+   ],
+   "token": null
   },
   {
    "tema": "Bluesky Wrapped 2026",
    "fuentes": [
     "bluesky"
    ],
-   "calor": 70,
-   "porque": [
-    "tendencia en Bluesky: Users share yearly stats like most-used words, conversation counts and busiest posting months."
-   ],
-   "token": null
-  },
-  {
-   "tema": "Anthropic details AI cryptography attack",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 68,
-   "porque": [
-    "tendencia en Bluesky: Claude found a theoretical way to break post-quantum lattice math, but it would take eons."
-   ],
-   "token": null
-  },
-  {
-   "tema": "Russian strikes hit Kharkiv and Kyiv",
-   "fuentes": [
-    "bluesky"
-   ],
    "calor": 66,
    "porque": [
-    "tendencia en Bluesky: Missile kills six at Kharkiv bus station; drones set cars ablaze near Kyiv's German embassy."
+    "tendencia en Bluesky: Users share yearly stats like most-used words, conversation counts and busiest posting months."
    ],
    "token": null
   },
@@ -352,128 +320,154 @@
    "token": null
   },
   {
-   "tema": "Nvidia corruption allegations",
+   "tema": "Anthropic details AI cryptography attack",
    "fuentes": [
     "bluesky"
    ],
-   "calor": 62,
+   "calor": 64,
    "porque": [
-    "tendencia en Bluesky: Users discuss corruption claims around the chipmaker and CEO Jensen Huang, and possible economic fallout."
+    "tendencia en Bluesky: Claude found a theoretical way to break post-quantum lattice math, but it would take eons."
+   ],
+   "token": null
+  },
+  {
+   "tema": "Avengers: Doomsday surprise characters reported",
+   "fuentes": [
+    "bluesky"
+   ],
+   "calor": 60,
+   "porque": [
+    "tendencia en Bluesky: Omelete says several unannounced heroes will appear in the Marvel film, opening December 18."
    ],
    "token": null
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Warren Buffett dies at 96",
-   "fuentes": "bluesky,wikipedia,trending 1h",
+   "fuentes": "bluesky,wikipedia,trending 5m",
    "cadena": "solana",
    "token": "F48FcVZSX7yj17mN8ig4GQKY6gM4QK3gzRgxTrTegam4",
    "sym": "Warren",
-   "liq": 71252,
-   "mc": 342835,
-   "c1": -10.87,
+   "liq": 76112,
+   "mc": 387319,
+   "c1": 62.01,
    "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Warren Buffett dies at 96",
-   "fuentes": "bluesky,wikipedia,trending 24h",
+   "fuentes": "bluesky,wikipedia,trending 5m",
    "cadena": "solana",
-   "token": "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump",
-   "sym": "BUFFETT",
-   "liq": 15677,
-   "mc": 17767,
-   "c1": 2.83,
+   "token": "89fbTimMcuSP9Dq2YHco5Zp1JPhS9Nz8jkcZ58TRaAm",
+   "sym": "Buffett",
+   "liq": 0,
+   "mc": 68797,
+   "c1": 23.29,
    "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Susan Buffett",
-   "fuentes": "wikipedia,trending 24h",
+   "fuentes": "wikipedia,trending 5m",
    "cadena": "solana",
-   "token": "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump",
-   "sym": "BUFFETT",
-   "liq": 15677,
-   "mc": 17767,
-   "c1": 2.83,
+   "token": "89fbTimMcuSP9Dq2YHco5Zp1JPhS9Nz8jkcZ58TRaAm",
+   "sym": "Buffett",
+   "liq": 0,
+   "mc": 68797,
+   "c1": 23.29,
    "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Howard Graham Buffett",
-   "fuentes": "wikipedia,trending 24h",
+   "fuentes": "wikipedia,trending 5m",
    "cadena": "solana",
-   "token": "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump",
-   "sym": "BUFFETT",
-   "liq": 15677,
-   "mc": 17767,
-   "c1": 2.83,
+   "token": "89fbTimMcuSP9Dq2YHco5Zp1JPhS9Nz8jkcZ58TRaAm",
+   "sym": "Buffett",
+   "liq": 0,
+   "mc": 68797,
+   "c1": 23.29,
    "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Susan Alice Buffett",
-   "fuentes": "wikipedia,trending 24h",
+   "fuentes": "wikipedia,trending 5m",
    "cadena": "solana",
-   "token": "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump",
-   "sym": "BUFFETT",
-   "liq": 15677,
-   "mc": 17767,
-   "c1": 2.83,
+   "token": "89fbTimMcuSP9Dq2YHco5Zp1JPhS9Nz8jkcZ58TRaAm",
+   "sym": "Buffett",
+   "liq": 0,
+   "mc": 68797,
+   "c1": 23.29,
    "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Peter Buffett",
-   "fuentes": "wikipedia,trending 24h",
+   "fuentes": "wikipedia,trending 5m",
    "cadena": "solana",
-   "token": "GeGrjnLfeHs5snvTRrVZMcHjtKbceiZ5iLa2m8Uvpump",
-   "sym": "BUFFETT",
-   "liq": 15677,
-   "mc": 17767,
-   "c1": 2.83,
+   "token": "89fbTimMcuSP9Dq2YHco5Zp1JPhS9Nz8jkcZ58TRaAm",
+   "sym": "Buffett",
+   "liq": 0,
+   "mc": 68797,
+   "c1": 23.29,
    "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Quantus",
    "fuentes": "coingecko,trending 5m",
    "cadena": "solana",
    "token": "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8",
    "sym": "QTC",
-   "liq": 1742454,
-   "mc": 23660870,
-   "c1": -7.33,
+   "liq": 1736990,
+   "mc": 23492096,
+   "c1": -7.7,
    "seguridad": "lp,mint/freeze",
    "aviso": "no",
    "nuestras": "A1 B1 C1"
+  },
+  {
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
+   "tema": "Quantus",
+   "fuentes": "coingecko,trending 5m",
+   "cadena": "solana",
+   "token": "22HQRQkVpzYy1iQ8MiG43F9zX6aBS4QHWNjj8Hcnk2Ng",
+   "sym": "QTC",
+   "liq": 153486,
+   "mc": 103886,
+   "c1": 43.79,
+   "seguridad": "lp",
+   "aviso": "no",
+   "nuestras": "A0 B0 C0"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Warren Buffett dies at 96",
    "fuentes": "bluesky,wikipedia",
    "calor": 100,
@@ -481,8 +475,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Howard Graham Buffett",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -490,8 +484,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Susan Alice Buffett",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -499,8 +493,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Chi McBride",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -508,8 +502,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Gemini Neon Optimization",
    "fuentes": "x_chainbase",
    "calor": 90,
@@ -517,8 +511,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "Crypto Market Sentiment",
    "fuentes": "x_chainbase",
    "calor": 88,
@@ -526,8 +520,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "SpaceX Texas Air Permit",
    "fuentes": "x_chainbase",
    "calor": 86,
@@ -535,8 +529,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796296728,
-   "hora_utc": "2026-12-03 11:18",
+   "ts": 1796309922,
+   "hora_utc": "2026-12-03 14:58",
    "tema": "FBI Seizes Kirk Files",
    "fuentes": "x_chainbase",
    "calor": 84,
