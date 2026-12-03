@@ -20,7 +20,8 @@ jobs:
           python-version: "3.11"
       - name: Temperatura (DefiLlama, una vez al día basta)
         run: |
-          if [ "$(date -u +%H)" = "06" ] || [ ! -s datos/estudios/temperatura/pumpfun_vol.json ]; then python scripts/temperatura_bajar.py || true; fi
+          VIEJA=$(python3 -c "import json,time;d=json.load(open('datos/estudios/temperatura/pumpfun_vol.json'))['totalDataChart'];print(1 if time.time()-int(d[-1][0])>36*3600 else 0)" 2>/dev/null || echo 1)
+          if [ "$VIEJA" = "1" ]; then python scripts/temperatura_bajar.py || true; fi
       - run: python scripts/frente_w.py
       - name: Aviso diario por GitHub (sin Claude) 7:55 PM Bogotá
         if: always()
