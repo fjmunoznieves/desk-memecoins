@@ -1,0 +1,34 @@
+Equilibrio: TP x2 gana +17.6 USD; piso -35 % con llenado realista pierde ~-8.7 (a veces más por hueco). Hace falta acertar >= 33 % (más si hay huecos).
+Filtro | por grupo: n, % W (x2 antes de -35 %), USD salida C, sin top3 | solo Solana
+  BASE sin filtro
+     sombra m1 n549 W15% -4166 (s3 -4322) | sombra m1 sol n311 W15% -1611 (s3 -1767) | sombra m2 n561 W14% -4284 (s3 -4482) | sombra m2 sol n314 W16% -1441 (s3 -1639) | nuevos comparables n293 W23% +517 (s3 -834) | nuevos comparables sol n240 W23% +761 (s3 -573)
+  BASE sin filtro + descarte liq/MC>138
+     sombra m1 n425 W19% -1915 (s3 -2000) | sombra m1 sol n294 W15% -1488 (s3 -1572) | sombra m2 n429 W16% -2257 (s3 -2368) | sombra m2 sol n296 W16% -1399 (s3 -1509) | nuevos comparables n239 W26% -664 (s3 -751) | nuevos comparables sol n196 W25% -587 (s3 -655)
+  liq/MC<48
+     sombra m1 n335 W19% -1152 (s3 -1236) | sombra m1 sol n258 W16% -1175 (s3 -1259) | sombra m2 n364 W17% -1514 (s3 -1624) | sombra m2 sol n282 W16% -1311 (s3 -1422) | nuevos comparables n193 W23% -662 (s3 -749) | nuevos comparables sol n168 W21% -713 (s3 -781)
+  liq/MC<48 + descarte liq/MC>138
+     sombra m1 n335 W19% -1152 (s3 -1236) | sombra m1 sol n258 W16% -1175 (s3 -1259) | sombra m2 n364 W17% -1514 (s3 -1624) | sombra m2 sol n282 W16% -1311 (s3 -1422) | nuevos comparables n193 W23% -662 (s3 -749) | nuevos comparables sol n168 W21% -713 (s3 -781)
+  c1>=98
+     sombra m1 n200 W18% -1506 (s3 -1571) | sombra m1 sol n122 W13% -986 (s3 -1050) | sombra m2 n178 W20% -1160 (s3 -1238) | sombra m2 sol n108 W22% -477 (s3 -555) | nuevos comparables n113 W34% -107 (s3 -172) | nuevos comparables sol n90 W34% -28 (s3 -92)
+  c1>=98 + descarte liq/MC>138
+     sombra m1 n190 W19% -1307 (s3 -1372) | sombra m1 sol n117 W14% -887 (s3 -951) | sombra m2 n175 W19% -1176 (s3 -1254) | sombra m2 sol n108 W22% -477 (s3 -555) | nuevos comparables n110 W34% -123 (s3 -188) | nuevos comparables sol n87 W34% -44 (s3 -108)
+  MC>=91k
+     sombra m1 n289 W18% -1224 (s3 -1304) | sombra m1 sol n201 W15% -969 (s3 -1047) | sombra m2 n297 W18% -1224 (s3 -1356) | sombra m2 sol n205 W17% -892 (s3 -1020) | nuevos comparables n131 W29% +1237 (s3 -113) | nuevos comparables sol n114 W29% +1226 (s3 -105)
+  MC>=91k + descarte liq/MC>138
+     sombra m1 n275 W19% -944 (s3 -1025) | sombra m1 sol n200 W15% -949 (s3 -1027) | sombra m2 n283 W18% -1088 (s3 -1181) | sombra m2 sol n202 W16% -920 (s3 -1013) | nuevos comparables n113 W30% -90 (s3 -173) | nuevos comparables sol n96 W30% -101 (s3 -163)
+  liq/MC<48 + c1>=98
+     sombra m1 n119 W19% -592 (s3 -654) | sombra m1 sol n92 W14% -622 (s3 -682) | sombra m2 n124 W23% -459 (s3 -537) | sombra m2 sol n100 W22% -421 (s3 -499) | nuevos comparables n82 W29% -139 (s3 -201) | nuevos comparables sol n74 W28% -165 (s3 -227)
+  liq/MC<48 + c1>=98 + descarte liq/MC>138
+     sombra m1 n119 W19% -592 (s3 -654) | sombra m1 sol n92 W14% -622 (s3 -682) | sombra m2 n124 W23% -459 (s3 -537) | sombra m2 sol n100 W22% -421 (s3 -499) | nuevos comparables n82 W29% -139 (s3 -201) | nuevos comparables sol n74 W28% -165 (s3 -227)
+  liq/MC<48 + MC>=91k
+     sombra m1 n265 W19% -919 (s3 -1000) | sombra m1 sol n197 W15% -928 (s3 -1006) | sombra m2 n272 W18% -1096 (s3 -1189) | sombra m2 sol n198 W16% -923 (s3 -1016) | nuevos comparables n95 W27% -154 (s3 -237) | nuevos comparables sol n81 W27% -186 (s3 -249)
+  liq/MC<48 + MC>=91k + descarte liq/MC>138
+     sombra m1 n265 W19% -919 (s3 -1000) | sombra m1 sol n197 W15% -928 (s3 -1006) | sombra m2 n272 W18% -1096 (s3 -1189) | sombra m2 sol n198 W16% -923 (s3 -1016) | nuevos comparables n95 W27% -154 (s3 -237) | nuevos comparables sol n81 W27% -186 (s3 -249)
+  c1>=98 + MC>=91k
+     sombra m1 n101 W21% -451 (s3 -512) | sombra m1 sol n75 W17% -423 (s3 -482) | sombra m2 n107 W22% -377 (s3 -455) | sombra m2 sol n83 W22% -317 (s3 -396) | nuevos comparables n66 W39% +81 (s3 +20) | nuevos comparables sol n56 W39% +69 (s3 +7)
+  c1>=98 + MC>=91k + descarte liq/MC>138
+     sombra m1 n101 W21% -451 (s3 -512) | sombra m1 sol n75 W17% -423 (s3 -482) | sombra m2 n107 W22% -377 (s3 -455) | sombra m2 sol n83 W22% -317 (s3 -396) | nuevos comparables n63 W40% +65 (s3 +4) | nuevos comparables sol n53 W40% +53 (s3 -8)
+  liq/MC<48 + c1>=98 + MC>=91k
+     sombra m1 n98 W20% -431 (s3 -493) | sombra m1 sol n74 W18% -405 (s3 -465) | sombra m2 n102 W23% -362 (s3 -440) | sombra m2 sol n80 W21% -319 (s3 -397) | nuevos comparables n55 W35% -2 (s3 -64) | nuevos comparables sol n48 W33% -37 (s3 -98)
+  liq/MC<48 + c1>=98 + MC>=91k + descarte liq/MC>138
+     sombra m1 n98 W20% -431 (s3 -493) | sombra m1 sol n74 W18% -405 (s3 -465) | sombra m2 n102 W23% -362 (s3 -440) | sombra m2 sol n80 W21% -319 (s3 -397) | nuevos comparables n55 W35% -2 (s3 -64) | nuevos comparables sol n48 W33% -37 (s3 -98)
