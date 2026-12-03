@@ -1,4 +1,4 @@
-"""Integral 3-dic: velas GT 15 min (detección a +10 d) de TODOS los tokens que vio el escaneo (universo_escaneos, primera vez).
+"""Integral 3-dic: velas GT 15 min (detección a +25 h) de TODOS los tokens que vio el escaneo (universo_escaneos, primera vez).
 Pool por DexScreener (30 tokens por llamada). Sharded para GitHub Actions. Paper, solo lectura."""
 import csv, json, os, time, gzip, urllib.request, urllib.error
 SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 3000))
@@ -7,11 +7,7 @@ OUT = f"datos/estudios/universo/velas15_{SH:02d}.jsonl.gz"
 first = {}
 for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
     if r["token"] and r["cadena"] in ("solana", "bsc", "robinhood"): first.setdefault(r["token"], r)
-def _mc(t):
-    try: return float(first[t]["mc"] or 0)
-    except ValueError: return 0
-# grupo de interés de Fran (MC >= 50k al verlos) primero; el resto después
-toks = sorted(first, key=lambda t: (0 if 30000 <= _mc(t) < 100000 else 1 if _mc(t) >= 100000 else 2, t))[SH::NS]
+toks = sorted(first)[SH::NS]
 hecho = set()
 if os.path.exists(OUT):
     for l in gzip.open(OUT, "rt"): hecho.add(json.loads(l)["tok"])
@@ -47,8 +43,8 @@ for i in range(0, len(toks), 10):
                 info = dict(pool=a.get("address") or p0["id"].split("_", 1)[-1], liq=float(a.get("reserve_in_usd") or 0), creado=a.get("pool_created_at"), dex=((p0.get("relationships") or {}).get("dex") or {}).get("data", {}).get("id"))
         v = []
         if info:
-            d = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/pools/{info['pool']}/ohlcv/minute?aggregate=15&limit=1000&currency=usd&token={t}&before_timestamp={ts + 10 * 86400}")
-            if d: v = sorted(c for c in d["data"]["attributes"]["ohlcv_list"] if ts - 900 <= c[0] <= ts + 10 * 86400)
+            d = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/pools/{info['pool']}/ohlcv/minute?aggregate=15&limit=110&currency=usd&token={t}&before_timestamp={ts + 25 * 3600}")
+            if d: v = sorted(c for c in d["data"]["attributes"]["ohlcv_list"] if ts - 900 <= c[0] <= ts + 25 * 3600)
             time.sleep(2.1)
         f.write(json.dumps({"tok": t, "ts": ts, "cadena": r["cadena"], "info": info, "v": v}) + "\n"); f.flush(); n += 1
 f.close(); print("shard", SH, "nuevos", n, "pendientes", len(toks) - n)
