@@ -47,7 +47,7 @@ for r in sorted(U, key=lambda r: int(r["ts"])):
     if r["token"]: primera.setdefault(r["token"], r)
 sen = leer(SEN); ya = {r["token"] for r in sen}
 eva = leer(EVA); ya_eva = {r["token"] for r in eva}
-nuevas = 0
+nuevas = 0; AVISOS = []   # Fran 3-dic 16:01: avisar cada entrada y salida (issue de GitHub)
 for tok, r in primera.items():
     ts = int(r["ts"])
     if ts < ARRANQUE or tok in ya_eva or r["cadena"] not in ("solana", "bsc", "robinhood"): continue
@@ -73,6 +73,8 @@ for tok, r in primera.items():
     if s is not None and s >= M["corte"] and tok not in ya:
         sen.append(dict(ts=ts, hora_utc=r["hora_utc"], cadena=r["cadena"], token=tok, sym=r["sym"], mc=r["mc"], liq=r["liq"], edad_h=r["edad_h"],
                         puntaje=f"{s:.4f}", estado="pendiente")); ya.add(tok); nuevas += 1
+        AVISOS.append(f"ENTRADA (papel) {r['hora_utc']} UTC | {r['sym']} | {r['cadena']} | `{tok}` | MC {float(r['mc'])/1e3:.0f}k | puntaje {s:.2f} | "
+                      f"TP x2 / piso -35 % | se mide a las 24 h | https://dexscreener.com/{r['cadena']}/{tok}")
 escribir(EVA, eva, ["ts", "token", "cadena", "sym", "mc", "poblacion", "puntaje", "senal"])
 # ---------- 2) medir ----------
 def get(u, tries=5):
@@ -123,6 +125,8 @@ for r in sen:
             mult, motivo, t_out = min(c, nx) / p, ("TP x2" if c >= 2 * p else "piso -35 %"), post[j][0]; break
     r.update(estado="medido", t_entrada=post[0][0] + 60, p_entrada=f"{p:.10g}", salida=t_out, mult=f"{mult:.4f}", usd20=f"{20 * mult * 0.94 - 20:.2f}",
              motivo=motivo, pico24=f"{pico:.2f}"); medidas += 1
+    AVISOS.append(f"SALIDA (papel) {r['sym']} | {r['cadena']} | `{r['token']}` | entrada {dt.datetime.fromtimestamp(post[0][0] + 60, dt.UTC):%d-%b %H:%M} UTC | "
+                  f"salida {dt.datetime.fromtimestamp(t_out, dt.UTC):%d-%b %H:%M} UTC | {motivo} x{mult:.2f} | {20 * mult * 0.94 - 20:+.1f} USD por 20 | pico 24 h x{pico:.2f}")
 escribir(SEN, sen, CAMPOS)
 # ---------- 3) reporte ----------
 def cartera(L, maxab, div, inicio=100.0):
@@ -158,4 +162,6 @@ for r in sorted(sen, key=lambda r: -int(r["ts"]))[:40]:
     res = f"{r['motivo']} x{float(r['mult']):.2f} {float(r['usd20']):+.1f} USD (pico 24 h x{r['pico24']})" if r["estado"] == "medido" else r["estado"]
     p_(f"  {r['hora_utc']} UTC | {r['sym']} | {r['cadena']} | {r['token']} | MC {float(r['mc'])/1e3:.0f}k | puntaje {float(r['puntaje']):.2f} | {res} | https://dexscreener.com/{r['cadena']}/{r['token']}")
 open(RES, "w").write("\n".join(out) + "\n")
+if AVISOS:   # el workflow lo publica como comentario en el issue del frente W y lo borra
+    open(PRE + "_avisos.md", "w").write("\n".join(f"- {a}" for a in AVISOS) + "\n\n" + "\n".join(out[:8]) + "\n")
 print("\n".join(out))
