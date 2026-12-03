@@ -2,6 +2,7 @@
 (estudio_reglas_sombra, estado 'medido', primera detección). Sharded para GitHub Actions. Paper, solo lectura."""
 import csv, json, os, time, gzip, urllib.request
 SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 3000))
+os.makedirs("datos/estudios/noentramos", exist_ok=True)
 OUT = f"datos/estudios/noentramos/velas_{SH:02d}.jsonl.gz"
 rows = [r for r in csv.DictReader(open("datos/estudio_reglas_sombra.tsv"), delimiter="\t") if r["estado"] == "medido" and r["pool"]]
 rows.sort(key=lambda r: int(r["ts"])); first = {}
