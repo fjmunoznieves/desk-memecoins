@@ -1,0 +1,103 @@
+Tokens con ruta: 1244 | multiplicaron x1,5+: 492 | no: 752. Tramos por zigzag de 15 % (criterio).
+
+=== MC al verlos TODOS: multiplicaron 492 | no 752
+  Rasgo del ciclo | multiplicaron (m1 / m2) | no multiplicaron (m1 / m2)
+  Primer tramo tras verlo: % que BAJA primero        |    39.2 (43.3 / 35.5) |    38.6 (41.7 / 35.3)
+  Primer tramo: cambio mediano %                     |    10.3 (7.83 / 15.8) |    5.32 (4.4 / 6.8)
+  Subidas antes del techo (mediana)                  |       3 (3 / 4) |       1 (1 / 1)
+  Retrocesos antes del techo (mediana)               |       3 (3 / 3) |       0 (0 / 0)
+  Retroceso más hondo antes del techo % (mediana)    |   -30.5 (-31.4 / -28.7) |       0 (0 / 0)
+  Retroceso típico antes del techo %                 |   -20.2 (-21.1 / -19.5) |       0 (0 / 0)
+  Primera subida % (mediana)                         |    54.9 (48.4 / 60.3) |    15.3 (15.9 / 14.6)
+  Primera subida minutos                             |      13 (12 / 15) |      16 (14 / 18.5)
+  Minutos hasta el techo                             |     134 (120 / 144) |      23 (23 / 22)
+  Volumen/min última subida vs primera (x)           |    1.03 (1.03 / 1.04) |   0.899 (0.898 / 0.91)
+  Primera caída tras el techo %                      |   -43.7 (-44 / -43.5) |   -46.9 (-45.7 / -48.1)
+  % que re-prueba el techo (vuelve a >= 90 %)        |    19.5 (17.2 / 21.6) |    16.6 (19.7 / 13.5)
+  Minutos del techo hasta morir (<= 20 % del techo)  |      71 (83 / 65) |      19 (24.5 / 17)
+  % que muere en 24 h                                |    58.9 (63.9 / 54.4) |      48 (52 / 43.9)
+
+=== MC al verlos <100k: multiplicaron 203 | no 392
+  Rasgo del ciclo | multiplicaron (m1 / m2) | no multiplicaron (m1 / m2)
+  Primer tramo tras verlo: % que BAJA primero        |    36.5 (45.2 / 27.3) |    34.7 (37.9 / 31.2)
+  Primer tramo: cambio mediano %                     |    28.5 (5.84 / 56.3) |    8.29 (6.65 / 9.68)
+  Subidas antes del techo (mediana)                  |       2 (2 / 1) |       1 (1 / 1)
+  Retrocesos antes del techo (mediana)               |       1 (2 / 1) |       0 (0 / 0)
+  Retroceso más hondo antes del techo % (mediana)    |   -20.7 (-23.7 / -1.51) |       0 (0 / 0)
+  Retroceso típico antes del techo %                 |   -16.3 (-17.7 / -1.51) |       0 (0 / 0)
+  Primera subida % (mediana)                         |    68.7 (68.3 / 70.4) |    17.2 (16.3 / 18.4)
+  Primera subida minutos                             |      20 (18 / 20) |      17 (16 / 17)
+  Minutos hasta el techo                             |      69 (53.5 / 95) |    19.5 (19 / 20)
+  Volumen/min última subida vs primera (x)           |    1.04 (1.03 / 1.05) |   0.884 (0.925 / 0.777)
+  Primera caída tras el techo %                      |   -53.4 (-60.7 / -46.7) |     -86 (-88.1 / -64.4)
+  % que re-prueba el techo (vuelve a >= 90 %)        |    10.3 (8.65 / 12.1) |    10.5 (11.2 / 9.68)
+  Minutos del techo hasta morir (<= 20 % del techo)  |    12.5 (12 / 13) |       5 (5.5 / 4)
+  % que muere en 24 h                                |    52.2 (60.6 / 43.4) |    46.9 (48.5 / 45.2)
+
+=== MC al verlos 100-300k: multiplicaron 156 | no 207
+  Rasgo del ciclo | multiplicaron (m1 / m2) | no multiplicaron (m1 / m2)
+  Primer tramo tras verlo: % que BAJA primero        |    41.7 (40.6 / 42.4) |      42 (50.6 / 35.6)
+  Primer tramo: cambio mediano %                     |       7 (9.34 / 6.04) |    3.48 (-0.992 / 6.33)
+  Subidas antes del techo (mediana)                  |     4.5 (6 / 4) |       1 (1 / 1)
+  Retrocesos antes del techo (mediana)               |       4 (5 / 4) |       0 (1 / 0)
+  Retroceso más hondo antes del techo % (mediana)    |   -32.9 (-35.9 / -31) |       0 (-1.86 / 0)
+  Retroceso típico antes del techo %                 |   -21.1 (-22.9 / -19.8) |       0 (-1.86 / 0)
+  Primera subida % (mediana)                         |    46.6 (34.5 / 56.5) |    13.8 (16.4 / 12)
+  Primera subida minutos                             |      10 (8.5 / 12) |      11 (8 / 17)
+  Minutos hasta el techo                             |     144 (139 / 156) |      22 (18 / 23.5)
+  Volumen/min última subida vs primera (x)           |    1.19 (1.34 / 1.14) |   0.905 (0.816 / 1.06)
+  Primera caída tras el techo %                      |   -40.6 (-41.2 / -40.1) |   -40.3 (-39.6 / -43.8)
+  % que re-prueba el techo (vuelve a >= 90 %)        |    26.9 (21.9 / 30.4) |    20.3 (28.1 / 14.4)
+  Minutos del techo hasta morir (<= 20 % del techo)  |     125 (112 / 162) |    70.5 (75 / 62.5)
+  % que muere en 24 h                                |    60.9 (70.3 / 54.3) |    49.3 (58.4 / 42.4)
+
+=== MC al verlos 300k-1M: multiplicaron 64 | no 84
+  Rasgo del ciclo | multiplicaron (m1 / m2) | no multiplicaron (m1 / m2)
+  Primer tramo tras verlo: % que BAJA primero        |    34.4 (33.3 / 35.3) |      44 (42.6 / 45.9)
+  Primer tramo: cambio mediano %                     |    9.69 (14.3 / 8.66) |    2.34 (1.37 / 4.34)
+  Subidas antes del techo (mediana)                  |     5.5 (4.5 / 7) |       1 (1 / 1)
+  Retrocesos antes del techo (mediana)               |     5.5 (3.5 / 6) |       0 (1 / 0)
+  Retroceso más hondo antes del techo % (mediana)    |   -33.5 (-33.3 / -35.7) |       0 (-3.24 / 0)
+  Retroceso típico antes del techo %                 |   -21.3 (-21.9 / -21) |       0 (-3.24 / 0)
+  Primera subida % (mediana)                         |    38.7 (36.3 / 41.7) |    11.2 (9.69 / 13.1)
+  Primera subida minutos                             |      12 (12 / 12) |      18 (13 / 21.5)
+  Minutos hasta el techo                             |     440 (564 / 236) |      51 (49 / 69)
+  Volumen/min última subida vs primera (x)           |   0.844 (0.788 / 1) |   0.911 (0.894 / 1.08)
+  Primera caída tras el techo %                      |   -40.7 (-32.3 / -45.3) |   -43.5 (-41.2 / -66.1)
+  % que re-prueba el techo (vuelve a >= 90 %)        |    23.4 (20 / 26.5) |    21.4 (27.7 / 13.5)
+  Minutos del techo hasta morir (<= 20 % del techo)  |    56.5 (168 / 42) |      83 (110 / 47)
+  % que muere en 24 h                                |    56.2 (46.7 / 64.7) |    48.8 (46.8 / 51.4)
+
+=== MC al verlos 1M+: multiplicaron 69 | no 69
+  Rasgo del ciclo | multiplicaron (m1 / m2) | no multiplicaron (m1 / m2)
+  Primer tramo tras verlo: % que BAJA primero        |    46.4 (51.4 / 41.2) |    43.5 (41 / 46.7)
+  Primer tramo: cambio mediano %                     |    2.03 (-0.143 / 7.94) |    1.44 (4.62 / 0.287)
+  Subidas antes del techo (mediana)                  |       7 (7 / 8.5) |       1 (1 / 1)
+  Retrocesos antes del techo (mediana)               |       7 (6 / 8) |       0 (1 / 0)
+  Retroceso más hondo antes del techo % (mediana)    |   -40.2 (-42.9 / -39.9) |       0 (-15.7 / 0)
+  Retroceso típico antes del techo %                 |   -25.9 (-24 / -26.5) |       0 (-14.9 / 0)
+  Primera subida % (mediana)                         |    41.7 (42.5 / 40.7) |    11.8 (13.8 / 6.17)
+  Primera subida minutos                             |       8 (10 / 8) |      26 (26 / 26.5)
+  Minutos hasta el techo                             |     232 (291 / 190) |     118 (159 / 34.5)
+  Volumen/min última subida vs primera (x)           |   0.975 (0.917 / 1.03) |   0.913 (0.915 / 0.82)
+  Primera caída tras el techo %                      |   -48.7 (-47.2 / -48.9) |   -36.1 (-31.6 / -37.3)
+  % que re-prueba el techo (vuelve a >= 90 %)        |    26.1 (31.4 / 20.6) |    34.8 (35.9 / 33.3)
+  Minutos del techo hasta morir (<= 20 % del techo)  |      87 (124 / 50.5) |     204 (153 / 312)
+  % que muere en 24 h                                |    76.8 (77.1 / 76.5) |    49.3 (61.5 / 33.3)
+
+=== Secuencias más comunes hasta el techo (S = subida, B = bajada; tamaño: s <30 %, M 30-100 %, G >100 %)
+  SM                                       multiplicaron  56 | no  90 | % que multiplica con esta secuencia  38 %
+  SG                                       multiplicaron  55 | no   0 | % que multiplica con esta secuencia 100 %
+  Bs-SG                                    multiplicaron  29 | no   0 | % que multiplica con esta secuencia 100 %
+  Bs-SM                                    multiplicaron  14 | no  42 | % que multiplica con esta secuencia  25 %
+  Bs-SM-Bs-SM-Bs-SM                        multiplicaron   9 | no   0 | % que multiplica con esta secuencia 100 %
+  Ss-Bs-SM-BM-SM-Bs                        multiplicaron   8 | no   1 | % que multiplica con esta secuencia  89 %
+  Ss-Bs-SG                                 multiplicaron   8 | no   0 | % que multiplica con esta secuencia 100 %
+  Bs-SM-Bs-Ss-Bs-SM                        multiplicaron   8 | no   1 | % que multiplica con esta secuencia  89 %
+  Ss-Bs-SM-Bs-SM-Bs                        multiplicaron   8 | no   0 | % que multiplica con esta secuencia 100 %
+  Ss-Bs-Ss-Bs-SM-Bs                        multiplicaron   7 | no   5 | % que multiplica con esta secuencia  58 %
+  Bs-Ss-Bs-SM-Bs-SM                        multiplicaron   6 | no   4 | % que multiplica con esta secuencia  60 %
+  Bs-SM-Bs-SM                              multiplicaron   5 | no   6 | % que multiplica con esta secuencia  45 %
+  Ss-Bs-SM                                 multiplicaron   5 | no  17 | % que multiplica con esta secuencia  23 %
+  Ss-Bs-SM-Bs-Ss-BM                        multiplicaron   5 | no   0 | % que multiplica con esta secuencia 100 %
+  Bs-Ss-Bs-SM-BM-SM                        multiplicaron   5 | no   0 | % que multiplica con esta secuencia 100 %
