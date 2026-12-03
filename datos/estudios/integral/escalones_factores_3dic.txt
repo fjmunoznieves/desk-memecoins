@@ -1,0 +1,68 @@
+
+=== Escalones 20-100k: 859 llegadas de 465 tokens | sostiene 58 % (m1 57 / m2 58)
+  Comportamiento | mediana sostienen | mediana caen | tercil bajo / medio / alto: % sostiene (m1/m2) | lectura
+  Minutos desde el escalón anterior          |         4 |         7 |  63 % ( 63/ 64, n 195) /  60 % ( 60/ 59, n 370) /  51 % ( 51/ 52, n 294) | POSITIVO bajo (<2), NEGATIVO alto (>=13)
+  Volumen del tramo / MC (%)                 |      17.5 |      22.3 |  61 % ( 58/ 65, n 286) /  56 % ( 59/ 50, n 286) /  56 % ( 56/ 57, n 287) | no separa
+  Volumen 5 min / MC (%)                     |      11.9 |      8.99 |  56 % ( 53/ 61, n 286) /  55 % ( 55/ 55, n 286) /  62 % ( 64/ 57, n 287) | no separa
+  Aceleración volumen (5 min vs 15 min)      |      1.47 |       1.6 |  59 % ( 59/ 59, n 286) /  59 % ( 63/ 53, n 286) /  54 % ( 50/ 62, n 287) | no separa
+  Velas verdes últimos 10 min                |     0.667 |       0.7 |  60 % ( 59/ 62, n 284) /  55 % ( 57/ 52, n 263) /  57 % ( 56/ 60, n 312) | no separa
+  Retroceso máx dentro del tramo (%)         |     -32.9 |     -28.6 |  63 % ( 61/ 66, n 286) /  55 % ( 58/ 50, n 286) /  55 % ( 53/ 58, n 287) | POSITIVO bajo (<-39.6)
+  Minutos con operaciones en el tramo        |         1 |         1 | - / - /  58 % ( 57/ 58, n 859) | no separa
+  Mechas de venta arriba (5 velas, %)        |      1.06 |     0.908 |  59 % ( 55/ 64, n 286) /  56 % ( 59/ 49, n 286) /  58 % ( 58/ 58, n 287) | no separa
+  Vela de llegada (%)                        |      7.96 |       5.7 |  55 % ( 53/ 57, n 286) /  53 % ( 53/ 53, n 286) /  65 % ( 66/ 64, n 287) | POSITIVO alto (>=10.9)
+  Compradores 5 min (escucha)                |         0 |         0 | - /  56 % ( 64/ 54, n 78) /  67 % (nan/ 67, n 39) | no separa
+  Vendedores 5 min (escucha)                 |         0 |         0 | - /  56 % ( 64/ 54, n 78) /  67 % (nan/ 67, n 39) | no separa
+  Billeteras nuevas 5 min (escucha)          |         0 |         0 | - / - /  60 % ( 64/ 59, n 117) | no separa
+  Compra neta SOL 5 min (escucha)            |         0 |         0 |  64 % (nan/ 64, n 22) / - /  59 % ( 64/ 58, n 95) | no separa
+  % compradores sobre total 5 min (escucha): pocos datos (41)
+
+=== Escalones 100-300k: 2637 llegadas de 501 tokens | sostiene 62 % (m1 61 / m2 63)
+  Comportamiento | mediana sostienen | mediana caen | tercil bajo / medio / alto: % sostiene (m1/m2) | lectura
+  Minutos desde el escalón anterior          |         6 |         6 |  64 % ( 64/ 63, n 828) /  61 % ( 60/ 62, n 921) /  60 % ( 59/ 63, n 888) | no separa
+  Volumen del tramo / MC (%)                 |      7.82 |      8.91 |  64 % ( 65/ 63, n 879) /  62 % ( 61/ 63, n 879) /  59 % ( 57/ 62, n 879) | no separa
+  Volumen 5 min / MC (%)                     |       5.2 |      5.32 |  62 % ( 62/ 62, n 879) /  63 % ( 62/ 63, n 879) /  60 % ( 59/ 63, n 879) | no separa
+  Aceleración volumen (5 min vs 15 min)      |      1.25 |      1.25 |  62 % ( 62/ 61, n 879) /  63 % ( 61/ 66, n 879) /  61 % ( 59/ 62, n 879) | no separa
+  Velas verdes últimos 10 min                |       0.6 |       0.6 |  65 % ( 63/ 69, n 505) /  60 % ( 59/ 63, n 1014) /  61 % ( 62/ 60, n 1118) | no separa
+  Retroceso máx dentro del tramo (%)         |     -23.6 |     -24.6 |  59 % ( 58/ 62, n 879) /  61 % ( 59/ 63, n 879) /  65 % ( 66/ 64, n 879) | no separa
+  Minutos con operaciones en el tramo        |         1 |         1 | - / - /  62 % ( 61/ 63, n 2637) | no separa
+  Mechas de venta arriba (5 velas, %)        |      1.17 |      1.57 |  69 % ( 67/ 71, n 879) /  58 % ( 58/ 58, n 879) /  58 % ( 57/ 61, n 879) | POSITIVO bajo (<0.601)
+  Vela de llegada (%)                        |      3.71 |      4.05 |  65 % ( 62/ 70, n 879) /  60 % ( 60/ 60, n 879) /  60 % ( 60/ 59, n 879) | no separa
+  Compradores 5 min (escucha)                |         0 |         0 | - /  59 % ( 55/ 62, n 381) /  61 % (nan/ 61, n 191) | no separa
+  Vendedores 5 min (escucha)                 |         0 |         0 | - / - /  59 % ( 55/ 61, n 572) | no separa
+  Billeteras nuevas 5 min (escucha)          |         0 |         0 | - / - /  59 % ( 55/ 61, n 572) | no separa
+  Compra neta SOL 5 min (escucha)            |         0 |         0 |  69 % (nan/ 69, n 52) / - /  58 % ( 55/ 60, n 520) | no separa
+  % compradores sobre total 5 min (escucha)  |     0.536 |     0.523 |  58 % (nan/ 58, n 62) /  55 % (nan/ 55, n 65) /  69 % (nan/ 69, n 64) | no separa
+
+=== Escalones 300k-1M: 4473 llegadas de 279 tokens | sostiene 65 % (m1 64 / m2 66)
+  Comportamiento | mediana sostienen | mediana caen | tercil bajo / medio / alto: % sostiene (m1/m2) | lectura
+  Minutos desde el escalón anterior          |         6 |        10 |  71 % ( 70/ 72, n 1214) /  67 % ( 67/ 67, n 1722) /  58 % ( 57/ 60, n 1537) | POSITIVO bajo (<3), NEGATIVO alto (>=17)
+  Volumen del tramo / MC (%)                 |       2.6 |       5.2 |  75 % ( 74/ 76, n 1491) /  60 % ( 60/ 60, n 1491) /  60 % ( 57/ 64, n 1491) | POSITIVO bajo (<1.1)
+  Volumen 5 min / MC (%)                     |      1.16 |      1.84 |  72 % ( 71/ 74, n 1491) /  63 % ( 64/ 61, n 1491) /  59 % ( 55/ 65, n 1491) | POSITIVO bajo (<0.726)
+  Aceleración volumen (5 min vs 15 min)      |      1.02 |      1.03 |  65 % ( 64/ 65, n 1491) /  65 % ( 63/ 69, n 1491) /  64 % ( 65/ 63, n 1491) | no separa
+  Velas verdes últimos 10 min                |     0.625 |       0.6 |  63 % ( 63/ 62, n 789) /  59 % ( 58/ 59, n 1724) /  71 % ( 69/ 74, n 1960) | POSITIVO alto (>=0.7)
+  Retroceso máx dentro del tramo (%)         |     -12.2 |     -19.4 |  59 % ( 58/ 60, n 1491) /  57 % ( 57/ 57, n 1491) /  78 % ( 77/ 81, n 1491) | NEGATIVO bajo (<-25.6), POSITIVO alto (>=-8.15)
+  Minutos con operaciones en el tramo        |         1 |         1 | - / - /  65 % ( 64/ 66, n 4473) | no separa
+  Mechas de venta arriba (5 velas, %)        |     0.608 |     0.927 |  75 % ( 75/ 77, n 1491) /  62 % ( 59/ 65, n 1491) /  57 % ( 56/ 59, n 1491) | POSITIVO bajo (<0.286), NEGATIVO alto (>=1.2)
+  Vela de llegada (%)                        |      1.24 |      1.42 |  62 % ( 59/ 66, n 1491) /  73 % ( 73/ 72, n 1491) /  60 % ( 60/ 60, n 1491) | NEGATIVO alto (>=2.14)
+  Compradores 5 min (escucha)                |         0 |         0 | - / - /  60 % ( 55/ 63, n 1000) | NEGATIVO alto (>=0)
+  Vendedores 5 min (escucha)                 |         0 |         0 | - / - /  60 % ( 55/ 63, n 1000) | NEGATIVO alto (>=0)
+  Billeteras nuevas 5 min (escucha)          |         0 |         0 | - / - /  60 % ( 55/ 63, n 1000) | NEGATIVO alto (>=0)
+  Compra neta SOL 5 min (escucha)            |         0 |         0 |  70 % (nan/ 70, n 82) / - /  60 % ( 55/ 62, n 918) | NEGATIVO alto (>=0)
+  % compradores sobre total 5 min (escucha)  |     0.545 |     0.549 |  65 % (nan/ 65, n 63) /  48 % (nan/ 48, n 63) /  62 % (nan/ 62, n 63) | no separa
+
+=== Escalones 1M-3M: 4506 llegadas de 129 tokens | sostiene 67 % (m1 67 / m2 68)
+  Comportamiento | mediana sostienen | mediana caen | tercil bajo / medio / alto: % sostiene (m1/m2) | lectura
+  Minutos desde el escalón anterior          |         8 |        17 |  79 % ( 79/ 79, n 1286) /  64 % ( 63/ 64, n 1716) /  62 % ( 62/ 64, n 1504) | POSITIVO bajo (<3), NEGATIVO alto (>=32)
+  Volumen del tramo / MC (%)                 |     0.956 |      2.18 |  78 % ( 78/ 79, n 1502) /  63 % ( 63/ 62, n 1502) /  61 % ( 60/ 63, n 1502) | POSITIVO bajo (<0.309), NEGATIVO alto (>=4.21)
+  Volumen 5 min / MC (%)                     |     0.254 |     0.388 |  79 % ( 79/ 81, n 1502) /  62 % ( 62/ 62, n 1502) /  61 % ( 60/ 63, n 1502) | POSITIVO bajo (<0.169), NEGATIVO alto (>=0.519)
+  Aceleración volumen (5 min vs 15 min)      |     0.986 |     0.983 |  68 % ( 67/ 70, n 1502) /  66 % ( 66/ 66, n 1502) /  68 % ( 68/ 68, n 1502) | no separa
+  Velas verdes últimos 10 min                |       0.7 |       0.6 |  61 % ( 60/ 62, n 1483) /  63 % ( 64/ 62, n 947) /  74 % ( 73/ 75, n 2076) | NEGATIVO bajo (<0.6), POSITIVO alto (>=0.7)
+  Retroceso máx dentro del tramo (%)         |     -7.62 |     -13.6 |  61 % ( 61/ 62, n 1501) /  61 % ( 61/ 60, n 1503) /  80 % ( 79/ 83, n 1502) | NEGATIVO bajo (<-20.3), POSITIVO alto (>=-4.22)
+  Minutos con operaciones en el tramo        |         1 |         1 | - / - /  67 % ( 67/ 68, n 4506) | no separa
+  Mechas de venta arriba (5 velas, %)        |       0.3 |      0.56 |  79 % ( 78/ 81, n 1501) /  62 % ( 62/ 62, n 1503) /  61 % ( 60/ 62, n 1502) | POSITIVO bajo (<0.134), NEGATIVO alto (>=0.699)
+  Vela de llegada (%)                        |     0.585 |     0.549 |  61 % ( 60/ 63, n 1502) /  78 % ( 77/ 79, n 1502) /  63 % ( 63/ 63, n 1502) | NEGATIVO bajo (<0.242), NEGATIVO alto (>=0.958)
+  Compradores 5 min (escucha)                |         0 |         0 | - / - /  61 % ( 57/ 62, n 696) | NEGATIVO alto (>=0)
+  Vendedores 5 min (escucha)                 |         0 |         0 | - / - /  61 % ( 57/ 62, n 696) | NEGATIVO alto (>=0)
+  Billeteras nuevas 5 min (escucha)          |         0 |         0 | - / - /  61 % ( 57/ 62, n 696) | NEGATIVO alto (>=0)
+  Compra neta SOL 5 min (escucha)            |         0 |         0 |  71 % (nan/ 71, n 31) / - /  61 % ( 57/ 62, n 665) | NEGATIVO alto (>=0)
+  % compradores sobre total 5 min (escucha)  |     0.636 |     0.577 |  56 % (nan/ 56, n 27) /  67 % (nan/ 67, n 27) /  61 % (nan/ 61, n 28) | no separa
