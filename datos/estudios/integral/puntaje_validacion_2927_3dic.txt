@@ -1,133 +1,133 @@
 PRUEBA FUERA DE MUESTRA del puntaje integral (estudio 2). Modelo y corte fijados con la sombra; nada se reajusta con estos tokens.
-Descartes: leídos 2927, basura liq/MC o c1 578, sin velas tras verlo 708, menos de 10 velas tras verlo 198, ya en sombra 29, x200 o precio 0 8 | quedan 1406 (con MC 1406).
-Fechas 18-Nov a 03-Dec. Cadenas: solana 1129, bsc 243, robinhood 34
-Multiplican x1,5 desde la entrada (cierre a los 6 min): 178 (13 %); x2: 88 (6 %).
-Puntaje: mediana nuevos 0.365 vs sombra m1 (validación cruzada) 0.396.
-Primer barrido 18-nov (tokens que ya existían): 233. Comparables a la sombra (edad <= 6 h, MC <= 4,4M, fuera del primer barrido): 310.
+Descartes: leídos 2634, basura liq/MC o c1 527, sin velas tras verlo 636, menos de 10 velas tras verlo 183, x200 o precio 0 7 | quedan 1281 (con MC 1281).
+Fechas 18-Nov a 03-Dec. Cadenas: solana 1031, bsc 219, robinhood 31
+Multiplican x1,5 desde la entrada (cierre a los 6 min): 169 (13 %); x2: 83 (6 %).
+Puntaje: mediana nuevos 0.364 vs sombra m1 (validación cruzada) 0.396.
+Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (edad <= 6 h, MC <= 4,4M, fuera del primer barrido): 293.
 
-== TODOS los nuevos (n 1406, multiplican x1,5 178, x2 88) ==
+== TODOS los nuevos (n 1281, multiplican x1,5 169, x2 83) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
-  mejor 10 % (corte 0.571) |  238 |  12 % |  14 % |   9 %
-       TP x2 piso -35 %                     |    -198 | sin top3    -398 | tope100 m1   -49 m2  +102 | gana   9 % | m1   -341 m2   +144
-       mitad x1,5 + trail 50 % (piso -50 %) |    -292 | sin top3    -389 | tope100 m1   -35 m2   -65 | gana  13 % | m1   -306 m2    +14
-       trail 50 %                           |    -290 | sin top3    -442 | tope100 m1   -51 m2   +29 | gana  10 % | m1   -330 m2    +40
-  mejor 15 % (corte 0.537) |  281 |  17 % |  18 % |  11 %
-       TP x2 piso -35 %                     |    -369 | sin top3    -569 | tope100 m1   -57 m2   +46 | gana  10 % | m1   -438 m2    +69
-       mitad x1,5 + trail 50 % (piso -50 %) |    -454 | sin top3    -550 | tope100 m1   -33 m2   -60 | gana  14 % | m1   -372 m2    -82
-       trail 50 %                           |    -491 | sin top3    -643 | tope100 m1   -55 m2   -72 | gana  10 % | m1   -418 m2    -73
-  mejor 25 % (corte 0.456) |  434 |  32 % |  40 % |  13 %
-       TP x2 piso -35 %                     |    -514 | sin top3    -735 | tope100 m1   -63 m2   +20 | gana  14 % | m1   -626 m2   +112
-       mitad x1,5 + trail 50 % (piso -50 %) |    -722 | sin top3    -896 | tope100 m1   -34 m2   -20 | gana  17 % | m1   -576 m2   -146
-       trail 50 %                           |    -748 | sin top3   -1057 | tope100 m1   -50 m2   -82 | gana  11 % | m1   -635 m2   -112
-  mejor 40 % (corte 0.415) |  545 |  43 % |  51 % |  14 %
-       TP x2 piso -35 %                     |    -710 | sin top3    -935 | tope100 m1   -63 m2   -87 | gana  14 % | m1   -767 m2    +56
-       mitad x1,5 + trail 50 % (piso -50 %) |    -974 | sin top3   -1151 | tope100 m1   -52 m2   -83 | gana  19 % | m1   -712 m2   -261
-       trail 50 %                           |   -1073 | sin top3   -1383 | tope100 m1   -63 m2   -82 | gana  12 % | m1   -801 m2   -272
+  mejor 10 % (corte 0.571) |  211 |   9 % |  11 % |   7 %
+       TP x2 piso -35 %                     |    -297 | sin top3    -371 | tope100 m1   -28 m2   -76 | gana   9 % | m1   -307 m2    +10
+       mitad x1,5 + trail 50 % (piso -50 %) |    -308 | sin top3    -399 | tope100 m1   -21 m2   -71 | gana  10 % | m1   -285 m2    -23
+       trail 50 %                           |    -279 | sin top3    -427 | tope100 m1   -26 m2   -81 | gana   9 % | m1   -298 m2    +19
+  mejor 15 % (corte 0.537) |  250 |  14 % |  16 % |  10 %
+       TP x2 piso -35 %                     |    -459 | sin top3    -533 | tope100 m1   -60 m2   -86 | gana   9 % | m1   -403 m2    -56
+       mitad x1,5 + trail 50 % (piso -50 %) |    -457 | sin top3    -548 | tope100 m1   -44 m2   -73 | gana  12 % | m1   -350 m2   -107
+       trail 50 %                           |    -473 | sin top3    -621 | tope100 m1   -54 m2   -78 | gana   8 % | m1   -385 m2    -88
+  mejor 25 % (corte 0.456) |  390 |  30 % |  37 % |  13 %
+       TP x2 piso -35 %                     |    -589 | sin top3    -687 | tope100 m1   -64 m2   -88 | gana  13 % | m1   -554 m2    -34
+       mitad x1,5 + trail 50 % (piso -50 %) |    -716 | sin top3    -888 | tope100 m1   -56 m2   -39 | gana  16 % | m1   -518 m2   -199
+       trail 50 %                           |    -735 | sin top3   -1033 | tope100 m1   -68 m2   -96 | gana  11 % | m1   -566 m2   -169
+  mejor 40 % (corte 0.415) |  493 |  41 % |  49 % |  14 %
+       TP x2 piso -35 %                     |    -760 | sin top3    -867 | tope100 m1   -63 m2   -81 | gana  14 % | m1   -695 m2    -65
+       mitad x1,5 + trail 50 % (piso -50 %) |    -960 | sin top3   -1138 | tope100 m1   -71 m2   -82 | gana  18 % | m1   -654 m2   -306
+       trail 50 %                           |   -1037 | sin top3   -1335 | tope100 m1   -63 m2   -84 | gana  12 % | m1   -732 m2   -305
 
-== solo solana (n 1129, multiplican x1,5 139, x2 67) ==
+== solo solana (n 1031, multiplican x1,5 133, x2 64) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
-  mejor 10 % (corte 0.571) |  180 |   7 % |   6 % |   6 %
-       TP x2 piso -35 %                     |    -139 | sin top3    -331 | tope100 m1   -45 m2  +159 | gana   6 % | m1   -299 m2   +159
-       mitad x1,5 + trail 50 % (piso -50 %) |    -286 | sin top3    -328 | tope100 m1   -24 m2   -12 | gana   8 % | m1   -274 m2    -12
-       trail 50 %                           |    -295 | sin top3    -345 | tope100 m1   -39 m2    -3 | gana   6 % | m1   -292 m2     -3
-  mejor 15 % (corte 0.537) |  203 |  10 % |  10 % |   7 %
-       TP x2 piso -35 %                     |    -235 | sin top3    -426 | tope100 m1   -47 m2  +137 | gana   7 % | m1   -371 m2   +136
-       mitad x1,5 + trail 50 % (piso -50 %) |    -399 | sin top3    -442 | tope100 m1   -40 m2   -50 | gana   8 % | m1   -349 m2    -51
-       trail 50 %                           |    -429 | sin top3    -479 | tope100 m1   -58 m2   -60 | gana   6 % | m1   -367 m2    -62
-  mejor 25 % (corte 0.456) |  297 |  25 % |  30 % |  12 %
-       TP x2 piso -35 %                     |    -348 | sin top3    -563 | tope100 m1   -87 m2  +186 | gana  11 % | m1   -538 m2   +190
-       mitad x1,5 + trail 50 % (piso -50 %) |    -627 | sin top3    -707 | tope100 m1   -60 m2   -80 | gana  13 % | m1   -516 m2   -111
-       trail 50 %                           |    -697 | sin top3    -804 | tope100 m1   -68 m2   -85 | gana   8 % | m1   -539 m2   -158
-  mejor 40 % (corte 0.415) |  362 |  37 % |  43 % |  14 %
-       TP x2 piso -35 %                     |    -406 | sin top3    -630 | tope100 m1   -70 m2  +159 | gana  13 % | m1   -631 m2   +224
-       mitad x1,5 + trail 50 % (piso -50 %) |    -750 | sin top3    -841 | tope100 m1   -40 m2   -76 | gana  17 % | m1   -608 m2   -142
-       trail 50 %                           |    -895 | sin top3   -1007 | tope100 m1   -56 m2   -80 | gana  10 % | m1   -654 m2   -240
+  mejor 10 % (corte 0.571) |  159 |   5 % |   5 % |   4 %
+       TP x2 piso -35 %                     |    -254 | sin top3    -315 | tope100 m1   -27 m2   +16 | gana   5 % | m1   -270 m2    +16
+       mitad x1,5 + trail 50 % (piso -50 %) |    -285 | sin top3    -318 | tope100 m1   -21 m2   -26 | gana   6 % | m1   -259 m2    -26
+       trail 50 %                           |    -287 | sin top3    -319 | tope100 m1   -25 m2   -20 | gana   5 % | m1   -266 m2    -21
+  mejor 15 % (corte 0.537) |  180 |   8 % |   9 % |   6 %
+       TP x2 piso -35 %                     |    -341 | sin top3    -404 | tope100 m1   -55 m2    +2 | gana   6 % | m1   -342 m2     +2
+       mitad x1,5 + trail 50 % (piso -50 %) |    -387 | sin top3    -419 | tope100 m1   -49 m2   -51 | gana   7 % | m1   -333 m2    -54
+       trail 50 %                           |    -413 | sin top3    -445 | tope100 m1   -54 m2   -68 | gana   5 % | m1   -340 m2    -73
+  mejor 25 % (corte 0.456) |  265 |  23 % |  28 % |  11 %
+       TP x2 piso -35 %                     |    -441 | sin top3    -533 | tope100 m1   -76 m2    -4 | gana  11 % | m1   -477 m2    +36
+       mitad x1,5 + trail 50 % (piso -50 %) |    -609 | sin top3    -677 | tope100 m1   -69 m2   -80 | gana  13 % | m1   -468 m2   -141
+       trail 50 %                           |    -689 | sin top3    -772 | tope100 m1   -78 m2   -80 | gana   8 % | m1   -480 m2   -209
+  mejor 40 % (corte 0.415) |  327 |  35 % |  42 % |  14 %
+       TP x2 piso -35 %                     |    -485 | sin top3    -587 | tope100 m1   -70 m2    -5 | gana  13 % | m1   -566 m2    +82
+       mitad x1,5 + trail 50 % (piso -50 %) |    -723 | sin top3    -806 | tope100 m1   -64 m2   -90 | gana  16 % | m1   -557 m2   -167
+       trail 50 %                           |    -871 | sin top3    -968 | tope100 m1   -58 m2   -89 | gana  10 % | m1   -593 m2   -278
 
-== solo bsc (n 243, multiplican x1,5 31, x2 18) ==
+== solo bsc (n 219, multiplican x1,5 28, x2 16) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
-  mejor 10 % (corte 0.571) |   41 |  23 % |  33 % |  17 %
-       TP x2 piso -35 %                     |     -74 | sin top3    -125 | tope100 m1   -13 m2   -80 | gana  10 % | m1    -33 m2    -40
-       mitad x1,5 + trail 50 % (piso -50 %) |     -27 | sin top3    -105 | tope100 m1   -13 m2    +6 | gana  17 % | m1    -33 m2     +6
-       trail 50 %                           |     -13 | sin top3    -118 | tope100 m1   -13 m2   -66 | gana  12 % | m1    -33 m2    +20
-  mejor 15 % (corte 0.537) |   52 |  26 % |  33 % |  15 %
-       TP x2 piso -35 %                     |     -98 | sin top3    -153 | tope100 m1   -16 m2   -79 | gana  12 % | m1    -34 m2    -64
-       mitad x1,5 + trail 50 % (piso -50 %) |     -49 | sin top3    -126 | tope100 m1   -16 m2   -73 | gana  17 % | m1    -31 m2    -18
-       trail 50 %                           |     -38 | sin top3    -147 | tope100 m1   -16 m2   -82 | gana  13 % | m1    -34 m2     -4
-  mejor 25 % (corte 0.456) |  103 |  45 % |  67 % |  14 %
-       TP x2 piso -35 %                     |    -103 | sin top3    -180 | tope100 m1   -22 m2   -69 | gana  17 % | m1    -51 m2    -53
-       mitad x1,5 + trail 50 % (piso -50 %) |     -63 | sin top3    -218 | tope100 m1   -22 m2   +62 | gana  19 % | m1    -64 m2     +1
-       trail 50 %                           |      +2 | sin top3    -268 | tope100 m1   -22 m2  +146 | gana  14 % | m1    -74 m2    +76
-  mejor 40 % (corte 0.415) |  149 |  55 % |  72 % |  11 %
-       TP x2 piso -35 %                     |    -241 | sin top3    -318 | tope100 m1   -40 m2   -84 | gana  14 % | m1    -98 m2   -143
-       mitad x1,5 + trail 50 % (piso -50 %) |    -192 | sin top3    -347 | tope100 m1   -46 m2   +51 | gana  17 % | m1   -108 m2    -84
-       trail 50 %                           |    -127 | sin top3    -396 | tope100 m1   -45 m2  +140 | gana  12 % | m1   -124 m2     -2
+  mejor 10 % (corte 0.571) |   35 |  18 % |  25 % |  14 %
+       TP x2 piso -35 %                     |     -49 | sin top3    -101 | tope100 m1   -12 m2   -15 | gana  11 % | m1    -26 m2    -23
+       mitad x1,5 + trail 50 % (piso -50 %) |     -32 | sin top3    -102 | tope100 m1   -12 m2    -6 | gana  14 % | m1    -26 m2     -6
+       trail 50 %                           |      -1 | sin top3    -104 | tope100 m1   -12 m2   +26 | gana  11 % | m1    -26 m2    +26
+  mejor 15 % (corte 0.537) |   45 |  21 % |  25 % |  13 %
+       TP x2 piso -35 %                     |     -71 | sin top3    -127 | tope100 m1   -16 m2   -68 | gana  13 % | m1    -27 m2    -45
+       mitad x1,5 + trail 50 % (piso -50 %) |     -52 | sin top3    -125 | tope100 m1   -16 m2   -73 | gana  16 % | m1    -24 m2    -28
+       trail 50 %                           |     -23 | sin top3    -132 | tope100 m1   -16 m2   -73 | gana  13 % | m1    -27 m2     +4
+  mejor 25 % (corte 0.456) |   94 |  43 % |  62 % |  13 %
+       TP x2 piso -35 %                     |     -70 | sin top3    -146 | tope100 m1   -12 m2   +22 | gana  18 % | m1    -37 m2    -33
+       mitad x1,5 + trail 50 % (piso -50 %) |     -58 | sin top3    -212 | tope100 m1   -12 m2   +51 | gana  19 % | m1    -50 m2     -8
+       trail 50 %                           |     +23 | sin top3    -246 | tope100 m1   -12 m2  +161 | gana  14 % | m1    -60 m2    +84
+  mejor 40 % (corte 0.415) |  135 |  50 % |  69 % |  10 %
+       TP x2 piso -35 %                     |    -197 | sin top3    -274 | tope100 m1   -39 m2   -83 | gana  15 % | m1    -88 m2   -109
+       mitad x1,5 + trail 50 % (piso -50 %) |    -187 | sin top3    -340 | tope100 m1   -47 m2   -87 | gana  16 % | m1    -98 m2    -90
+       trail 50 %                           |     -97 | sin top3    -366 | tope100 m1   -46 m2  +144 | gana  12 % | m1   -114 m2    +17
 
-== solo robinhood (n 34, multiplican x1,5 8, x2 3) ==
+== solo robinhood (n 31, multiplican x1,5 8, x2 3) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
   mejor 10 % (corte 0.571) |   17 |  50 % |  67 % |  24 %
-       TP x2 piso -35 %                     |     +15 | sin top3     -26 | tope100 m1    -1 m2   +25 | gana  41 % | m1     -9 m2    +25
-       mitad x1,5 + trail 50 % (piso -50 %) |     +21 | sin top3     -13 | tope100 m1    +5 m2   +19 | gana  53 % | m1     +2 m2    +19
-       trail 50 %                           |     +18 | sin top3     -23 | tope100 m1    -1 m2   +23 | gana  41 % | m1     -5 m2    +23
-  mejor 15 % (corte 0.537) |   26 | 100 % | 100 % |  31 %
-       TP x2 piso -35 %                     |     -36 | sin top3     -77 | tope100 m1   -17 m2    -7 | gana  31 % | m1    -33 m2     -3
-       mitad x1,5 + trail 50 % (piso -50 %) |      -5 | sin top3     -39 | tope100 m1    +1 m2   -17 | gana  50 % | m1     +8 m2    -13
-       trail 50 %                           |     -25 | sin top3     -67 | tope100 m1    -9 m2   -11 | gana  31 % | m1    -18 m2     -7
-  mejor 25 % (corte 0.456) |   34 | 100 % | 100 % |  24 %
-       TP x2 piso -35 %                     |     -63 | sin top3    -106 | tope100 m1   -17 m2   -25 | gana  29 % | m1    -38 m2    -26
-       mitad x1,5 + trail 50 % (piso -50 %) |     -32 | sin top3     -66 | tope100 m1    -0 m2   -35 | gana  44 % | m1     +4 m2    -35
-       trail 50 %                           |     -52 | sin top3     -96 | tope100 m1   -10 m2   -29 | gana  29 % | m1    -22 m2    -30
-  mejor 40 % (corte 0.415) |   34 | 100 % | 100 % |  24 %
-       TP x2 piso -35 %                     |     -63 | sin top3    -106 | tope100 m1   -17 m2   -25 | gana  29 % | m1    -38 m2    -26
-       mitad x1,5 + trail 50 % (piso -50 %) |     -32 | sin top3     -66 | tope100 m1    -0 m2   -35 | gana  44 % | m1     +4 m2    -35
-       trail 50 %                           |     -52 | sin top3     -96 | tope100 m1   -10 m2   -29 | gana  29 % | m1    -22 m2    -30
+       TP x2 piso -35 %                     |      +7 | sin top3     -34 | tope100 m1   -10 m2   +17 | gana  35 % | m1    -10 m2    +17
+       mitad x1,5 + trail 50 % (piso -50 %) |     +10 | sin top3     -24 | tope100 m1    +1 m2    +9 | gana  47 % | m1     +1 m2     +9
+       trail 50 %                           |      +8 | sin top3     -34 | tope100 m1    -5 m2   +14 | gana  35 % | m1     -5 m2    +14
+  mejor 15 % (corte 0.537) |   25 | 100 % | 100 % |  32 %
+       TP x2 piso -35 %                     |     -47 | sin top3     -88 | tope100 m1   -25 m2   -14 | gana  24 % | m1    -34 m2    -13
+       mitad x1,5 + trail 50 % (piso -50 %) |     -18 | sin top3     -52 | tope100 m1    +2 m2   -27 | gana  44 % | m1     +7 m2    -26
+       trail 50 %                           |     -38 | sin top3     -79 | tope100 m1   -15 m2   -20 | gana  24 % | m1    -19 m2    -19
+  mejor 25 % (corte 0.456) |   31 | 100 % | 100 % |  26 %
+       TP x2 piso -35 %                     |     -78 | sin top3    -119 | tope100 m1   -28 m2   -29 | gana  23 % | m1    -41 m2    -37
+       mitad x1,5 + trail 50 % (piso -50 %) |     -49 | sin top3     -83 | tope100 m1    -5 m2   -42 | gana  39 % | m1     +1 m2    -50
+       trail 50 %                           |     -68 | sin top3    -110 | tope100 m1   -21 m2   -35 | gana  23 % | m1    -25 m2    -43
+  mejor 40 % (corte 0.415) |   31 | 100 % | 100 % |  26 %
+       TP x2 piso -35 %                     |     -78 | sin top3    -119 | tope100 m1   -28 m2   -29 | gana  23 % | m1    -41 m2    -37
+       mitad x1,5 + trail 50 % (piso -50 %) |     -49 | sin top3     -83 | tope100 m1    -5 m2   -42 | gana  39 % | m1     +1 m2    -50
+       trail 50 %                           |     -68 | sin top3    -110 | tope100 m1   -21 m2   -35 | gana  23 % | m1    -25 m2    -43
 
-== COMPARABLES a la sombra (todas las cadenas) (n 310, multiplican x1,5 111, x2 61) ==
+== COMPARABLES a la sombra (todas las cadenas) (n 293, multiplican x1,5 105, x2 57) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
-  mejor 10 % (corte 0.571) |   16 |   8 % |  10 % |  56 %
-       TP x2 piso -35 %                     |    +128 | sin top3     -64 | tope100 m1   -19 m2  +147 | gana  38 % | m1    -19 m2   +147
-       mitad x1,5 + trail 50 % (piso -50 %) |     +19 | sin top3     -72 | tope100 m1   -14 m2   +33 | gana  50 % | m1    -14 m2    +33
-       trail 50 %                           |     +59 | sin top3     -81 | tope100 m1   -14 m2   +73 | gana  44 % | m1    -14 m2    +73
-  mejor 15 % (corte 0.537) |   29 |  14 % |  16 % |  52 %
-       TP x2 piso -35 %                     |     +16 | sin top3    -176 | tope100 m1   -67 m2   +82 | gana  28 % | m1    -67 m2    +82
-       mitad x1,5 + trail 50 % (piso -50 %) |    -103 | sin top3    -193 | tope100 m1   -51 m2   -80 | gana  38 % | m1    -51 m2    -52
-       trail 50 %                           |     -88 | sin top3    -228 | tope100 m1   -58 m2   -82 | gana  24 % | m1    -58 m2    -30
-  mejor 25 % (corte 0.456) |   77 |  32 % |  41 % |  45 %
-       TP x2 piso -35 %                     |     +25 | sin top3    -191 | tope100 m1   -82 m2  +151 | gana  30 % | m1   -126 m2   +151
-       mitad x1,5 + trail 50 % (piso -50 %) |    -156 | sin top3    -331 | tope100 m1   -92 m2   -28 | gana  39 % | m1   -121 m2    -35
-       trail 50 %                           |    -117 | sin top3    -427 | tope100 m1   -97 m2   -87 | gana  21 % | m1   -142 m2    +24
-  mejor 40 % (corte 0.415) |  107 |  46 % |  56 % |  48 %
-       TP x2 piso -35 %                     |     -37 | sin top3    -253 | tope100 m1   -82 m2  +116 | gana  29 % | m1   -153 m2   +116
-       mitad x1,5 + trail 50 % (piso -50 %) |    -271 | sin top3    -445 | tope100 m1   -70 m2   -94 | gana  40 % | m1   -147 m2   -124
-       trail 50 %                           |    -304 | sin top3    -613 | tope100 m1   -78 m2   -81 | gana  20 % | m1   -192 m2   -112
+  mejor 10 % (corte 0.571) |   14 |   7 % |   7 % |  50 %
+       TP x2 piso -35 %                     |     -12 | sin top3     -77 | tope100 m1   -19 m2    +7 | gana  36 % | m1    -19 m2     +7
+       mitad x1,5 + trail 50 % (piso -50 %) |     -10 | sin top3     -91 | tope100 m1   -14 m2    +4 | gana  43 % | m1    -14 m2     +4
+       trail 50 %                           |     +35 | sin top3     -93 | tope100 m1   -14 m2   +50 | gana  36 % | m1    -14 m2    +50
+  mejor 15 % (corte 0.537) |   26 |  12 % |  14 % |  50 %
+       TP x2 piso -35 %                     |    -114 | sin top3    -180 | tope100 m1   -67 m2   -48 | gana  27 % | m1    -67 m2    -48
+       mitad x1,5 + trail 50 % (piso -50 %) |    -120 | sin top3    -201 | tope100 m1   -51 m2   -95 | gana  35 % | m1    -51 m2    -69
+       trail 50 %                           |    -104 | sin top3    -233 | tope100 m1   -58 m2   -97 | gana  19 % | m1    -58 m2    -46
+  mejor 25 % (corte 0.456) |   71 |  30 % |  39 % |  45 %
+       TP x2 piso -35 %                     |    -106 | sin top3    -198 | tope100 m1   -99 m2    +0 | gana  30 % | m1   -107 m2     +0
+       mitad x1,5 + trail 50 % (piso -50 %) |    -181 | sin top3    -353 | tope100 m1   -84 m2   -88 | gana  38 % | m1   -101 m2    -79
+       trail 50 %                           |    -155 | sin top3    -453 | tope100 m1   -98 m2   -84 | gana  18 % | m1   -122 m2    -33
+  mejor 40 % (corte 0.415) |   97 |  44 % |  54 % |  47 %
+       TP x2 piso -35 %                     |    -129 | sin top3    -221 | tope100 m1   -82 m2    +5 | gana  30 % | m1   -134 m2     +5
+       mitad x1,5 + trail 50 % (piso -50 %) |    -272 | sin top3    -445 | tope100 m1   -70 m2   -94 | gana  39 % | m1   -127 m2   -145
+       trail 50 %                           |    -303 | sin top3    -601 | tope100 m1   -78 m2   -87 | gana  19 % | m1   -172 m2   -130
 
-== COMPARABLES a la sombra, solo solana (n 252, multiplican x1,5 90, x2 50) ==
+== COMPARABLES a la sombra, solo solana (n 240, multiplican x1,5 86, x2 47) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
-  mejor 10 % (corte 0.571) |    8 |   4 % |   6 % |  50 %
-       TP x2 piso -35 %                     |    +144 | sin top3     -43 | tope100 m1   -11 m2  +155 | gana  50 % | m1    -11 m2   +155
-       mitad x1,5 + trail 50 % (piso -50 %) |     -16 | sin top3     -55 | tope100 m1   -11 m2    -6 | gana  50 % | m1    -11 m2     -6
-       trail 50 %                           |      -3 | sin top3     -49 | tope100 m1   -11 m2    +8 | gana  50 % | m1    -11 m2     +8
-  mejor 15 % (corte 0.537) |   16 |   9 % |  12 % |  50 %
-       TP x2 piso -35 %                     |     +88 | sin top3    -101 | tope100 m1   -50 m2  +138 | gana  38 % | m1    -50 m2   +138
-       mitad x1,5 + trail 50 % (piso -50 %) |     -89 | sin top3    -127 | tope100 m1   -50 m2   -38 | gana  38 % | m1    -50 m2    -38
-       trail 50 %                           |     -95 | sin top3    -141 | tope100 m1   -50 m2   -45 | gana  25 % | m1    -50 m2    -45
-  mejor 25 % (corte 0.456) |   54 |  28 % |  36 % |  46 %
-       TP x2 piso -35 %                     |     +94 | sin top3    -122 | tope100 m1   -84 m2  +218 | gana  33 % | m1   -124 m2   +218
-       mitad x1,5 + trail 50 % (piso -50 %) |    -169 | sin top3    -248 | tope100 m1   -98 m2   -51 | gana  41 % | m1   -118 m2    -51
-       trail 50 %                           |    -214 | sin top3    -321 | tope100 m1   -84 m2   -71 | gana  22 % | m1   -124 m2    -90
-  mejor 40 % (corte 0.415) |   80 |  43 % |  52 % |  49 %
-       TP x2 piso -35 %                     |     +77 | sin top3    -139 | tope100 m1   -81 m2  +228 | gana  32 % | m1   -151 m2   +228
-       mitad x1,5 + trail 50 % (piso -50 %) |    -244 | sin top3    -323 | tope100 m1   -75 m2   -94 | gana  42 % | m1   -144 m2   -100
-       trail 50 %                           |    -367 | sin top3    -476 | tope100 m1   -76 m2   -94 | gana  21 % | m1   -174 m2   -193
+  mejor 10 % (corte 0.571) |    7 |   3 % |   4 % |  43 %
+       TP x2 piso -35 %                     |      -3 | sin top3     -50 | tope100 m1   -11 m2    +8 | gana  43 % | m1    -11 m2     +8
+       mitad x1,5 + trail 50 % (piso -50 %) |     -35 | sin top3     -61 | tope100 m1   -11 m2   -24 | gana  43 % | m1    -11 m2    -24
+       trail 50 %                           |     -24 | sin top3     -51 | tope100 m1   -11 m2   -14 | gana  43 % | m1    -11 m2    -14
+  mejor 15 % (corte 0.537) |   14 |   8 % |  11 % |  50 %
+       TP x2 piso -35 %                     |     -50 | sin top3    -110 | tope100 m1   -50 m2    +0 | gana  36 % | m1    -50 m2     +0
+       mitad x1,5 + trail 50 % (piso -50 %) |     -95 | sin top3    -122 | tope100 m1   -50 m2   -45 | gana  36 % | m1    -50 m2    -45
+       trail 50 %                           |    -110 | sin top3    -137 | tope100 m1   -50 m2   -59 | gana  21 % | m1    -50 m2    -59
+  mejor 25 % (corte 0.456) |   49 |  27 % |  34 % |  47 %
+       TP x2 piso -35 %                     |     -45 | sin top3    -137 | tope100 m1   -85 m2   +60 | gana  33 % | m1   -105 m2    +60
+       mitad x1,5 + trail 50 % (piso -50 %) |    -183 | sin top3    -251 | tope100 m1   -98 m2   -72 | gana  41 % | m1    -98 m2    -84
+       trail 50 %                           |    -249 | sin top3    -332 | tope100 m1   -84 m2   -83 | gana  20 % | m1   -104 m2   -145
+  mejor 40 % (corte 0.415) |   72 |  42 % |  51 % |  50 %
+       TP x2 piso -35 %                     |     -30 | sin top3    -122 | tope100 m1   -81 m2  +101 | gana  33 % | m1   -132 m2   +101
+       mitad x1,5 + trail 50 % (piso -50 %) |    -233 | sin top3    -301 | tope100 m1   -75 m2   -93 | gana  43 % | m1   -124 m2   -109
+       trail 50 %                           |    -370 | sin top3    -461 | tope100 m1   -76 m2   -87 | gana  21 % | m1   -155 m2   -215
 
 BASE sin filtro (tomar todos, misma salida TP x2 piso -35 %), por cadena:
-  comparables solana: n 252 | +610 | por entrada +2.42
-  solana: n 1129 | -741 | sin top3 -2173 | por entrada -0.66
-  comparables bsc: n 49 | -398 | por entrada -8.13
-  bsc: n 243 | -640 | sin top3 -736 | por entrada -2.63
+  comparables solana: n 240 | +553 | por entrada +2.31
+  solana: n 1031 | -608 | sin top3 -1937 | por entrada -0.59
+  comparables bsc: n 44 | -333 | por entrada -7.56
+  bsc: n 219 | -533 | sin top3 -628 | por entrada -2.43
   comparables robinhood: n 9 | -50 | por entrada -5.52
-  robinhood: n 34 | -63 | sin top3 -106 | por entrada -1.86
-  comparables todas: n 310 | +162 | por entrada +0.52
-  todas: n 1406 | -1444 | sin top3 -2876 | por entrada -1.03
+  robinhood: n 31 | -78 | sin top3 -119 | por entrada -2.51
+  comparables todas: n 293 | +171 | por entrada +0.58
+  todas: n 1281 | -1219 | sin top3 -2547 | por entrada -0.95
 
 Entradas de la combinación fija (mejor 15 %, corte 0.537, TP x2 piso -35 %), solo COMPARABLES, ordenadas por fecha:
   19-Nov 09:09 | MAGACITY | robinhood | 0xb982A7aB9Aa15cf5D1a80A7ABC92e8482Db39d2F | MC 50k | puntaje 0.57 | pico x1.1 | sale x0.62 -8.3 USD
@@ -135,7 +135,6 @@ Entradas de la combinación fija (mejor 15 %, corte 0.537, TP x2 piso -35 %), so
   19-Nov 23:45 | LOOSY | solana | F6tKmax3uQA4MMqzcE2HYEyu379QjCvVSPm9woyspump | MC 327k | puntaje 0.57 | pico x1.5 | sale x0.02 -19.7 USD
   20-Nov 23:22 | DCTY | solana | 4oU1HSeWFgZVDbTdQzST9428VyZMQyzQ9V1SEu2dVKxm | MC 57k | puntaje 0.56 | pico x1.2 | sale x0.00 -19.9 USD
   20-Nov 23:22 | HALBROOK | robinhood | 0x3ED7e776D6B6A87d486a369C24b340Dc7266E31D | MC 52k | puntaje 0.56 | pico x2.6 | sale x0.64 -8.0 USD
-  21-Nov 09:12 | win | solana | 6XEJWgYyndWQpYaQkWWKBJ73oPs9SinMAC3Sj23Bjmez | MC 87k | puntaje 1.00 | pico x8.9 | sale x8.88 +147.0 USD
   21-Nov 14:32 | Bigfoot | solana | BPTduJGMXX2BNSsjZxYKx4stW2b5fgg99JViAiNZemkP | MC 387k | puntaje 0.60 | pico x1.0 | sale x0.00 -20.0 USD
   22-Nov 22:46 | FSDV15 | solana | 3BcJ4SSCfbxDMrWcUDucyCWxMjmy4M2ECCtvxu86pump | MC 1154k | puntaje 0.56 | pico x2.2 | sale x2.00 +17.6 USD
   22-Nov 22:46 | JENSEN | solana | 8oJanbwKyqzUYWKyGiMQLLfDeNL5uanhokyYopAa7wAn | MC 2188k | puntaje 0.98 | pico x2.0 | sale x1.97 +17.0 USD
@@ -152,10 +151,8 @@ Entradas de la combinación fija (mejor 15 %, corte 0.537, TP x2 piso -35 %), so
   28-Nov 17:22 | smol | robinhood | 0x4A6C7019EDd2BA872C22A235A19D6bA99c869372 | MC 60k | puntaje 0.57 | pico x1.6 | sale x0.75 -5.9 USD
   28-Nov 17:22 | POP | bsc | 0x4CD133633fEe60c2f0A0930624638635c7582FBc | MC 86k | puntaje 0.59 | pico x1.2 | sale x0.00 -20.0 USD
   28-Nov 21:12 | PEPMAS | solana | 4MArVCZzabuVi1RGXyDw5E242RkzivfBaQQ8Rb4TeaxV | MC 162k | puntaje 0.54 | pico x1.6 | sale x0.01 -19.9 USD
-  28-Nov 21:12 | BIBI | bsc | 0x8Ed65965ea1993f543478aBb0CCef4267C29D8cF | MC 193k | puntaje 1.00 | pico x39.0 | sale x0.64 -7.9 USD
   29-Nov 09:24 | JELLY | solana | 9vFJSQS2sASFxJdhsnbxbADWgSRghSxpnp2XvGDcJ5td | MC 114k | puntaje 0.60 | pico x1.1 | sale x0.54 -9.9 USD
   02-Dec 16:36 | BUFFETT | solana | AYqrdNmsp2o3EDp37ut9aRdkTx9K8ikvEq4BxDqTpump | MC 130k | puntaje 0.56 | pico x2.2 | sale x2.07 +19.0 USD
   02-Dec 16:36 | ENCLAUS | robinhood | 0x23a3141de742A54a397A0cAC3083bd2c8F437735 | MC 55k | puntaje 0.57 | pico x1.0 | sale x0.57 -9.3 USD
   02-Dec 16:36 | TCC | bsc | 0x59B083EaF38e886e018fDdEF3b73BdDA7E907777 | MC 3265k | puntaje 0.99 | pico x50.3 | sale x2.22 +21.7 USD
-  03-Dec 09:17 | PQC | solana | kQ7vLoHAyf8PMdBY92uZMdnHyioD9kHPj66hJGz9CBD | MC 292k | puntaje 0.55 | pico x1.4 | sale x0.59 -8.9 USD
-  03-Dec 09:17 | MRV | robinhood | 0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880 | MC 182k | puntaje 0.56 | pico x1.7 | sale x0.57 -9.3 USD
+  03-Dec 09:17 | MRV | robinhood | 0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880 | MC 182k | puntaje 0.57 | pico x1.7 | sale x0.57 -9.3 USD
