@@ -1,11 +1,11 @@
 PRUEBA FUERA DE MUESTRA del puntaje integral (estudio 2). Modelo y corte fijados con la sombra; nada se reajusta con estos tokens.
-Descartes: leídos 2634, basura liq/MC o c1 527, sin velas tras verlo 636, menos de 10 velas tras verlo 183, x200 o precio 0 7 | quedan 1281 (con MC 1281).
-Fechas 18-Nov a 03-Dec. Cadenas: solana 1031, bsc 219, robinhood 31
+Descartes: leídos 2634, basura liq/MC o c1 526, sin velas tras verlo 636, menos de 10 velas tras verlo 182, ya en sombra 6, x200 o precio 0 7 | quedan 1277 (con MC 1277).
+Fechas 18-Nov a 03-Dec. Cadenas: solana 1027, bsc 219, robinhood 31
 Multiplican x1,5 desde la entrada (cierre a los 6 min): 169 (13 %); x2: 83 (6 %).
-Puntaje: mediana nuevos 0.364 vs sombra m1 (validación cruzada) 0.396.
-Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (edad <= 6 h, MC <= 4,4M, fuera del primer barrido): 293.
+Puntaje: mediana nuevos 0.365 vs sombra m1 (validación cruzada) 0.396.
+Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (edad <= 6 h, MC <= 4,4M, fuera del primer barrido): 290.
 
-== TODOS los nuevos (n 1281, multiplican x1,5 169, x2 83) ==
+== TODOS los nuevos (n 1277, multiplican x1,5 169, x2 83) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
   mejor 10 % (corte 0.571) |  211 |   9 % |  11 % |   7 %
        TP x2 piso -35 %                     |    -297 | sin top3    -371 | tope100 m1   -28 m2   -76 | gana   9 % | m1   -307 m2    +10
@@ -16,15 +16,15 @@ Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (e
        mitad x1,5 + trail 50 % (piso -50 %) |    -457 | sin top3    -548 | tope100 m1   -44 m2   -73 | gana  12 % | m1   -350 m2   -107
        trail 50 %                           |    -473 | sin top3    -621 | tope100 m1   -54 m2   -78 | gana   8 % | m1   -385 m2    -88
   mejor 25 % (corte 0.456) |  390 |  30 % |  37 % |  13 %
-       TP x2 piso -35 %                     |    -589 | sin top3    -687 | tope100 m1   -64 m2   -88 | gana  13 % | m1   -554 m2    -34
-       mitad x1,5 + trail 50 % (piso -50 %) |    -716 | sin top3    -888 | tope100 m1   -56 m2   -39 | gana  16 % | m1   -518 m2   -199
-       trail 50 %                           |    -735 | sin top3   -1033 | tope100 m1   -68 m2   -96 | gana  11 % | m1   -566 m2   -169
+       TP x2 piso -35 %                     |    -589 | sin top3    -687 | tope100 m1   -64 m2   -86 | gana  13 % | m1   -551 m2    -37
+       mitad x1,5 + trail 50 % (piso -50 %) |    -716 | sin top3    -888 | tope100 m1   -53 m2   -47 | gana  16 % | m1   -515 m2   -202
+       trail 50 %                           |    -735 | sin top3   -1033 | tope100 m1   -68 m2   -99 | gana  11 % | m1   -563 m2   -172
   mejor 40 % (corte 0.415) |  493 |  41 % |  49 % |  14 %
-       TP x2 piso -35 %                     |    -760 | sin top3    -867 | tope100 m1   -63 m2   -81 | gana  14 % | m1   -695 m2    -65
-       mitad x1,5 + trail 50 % (piso -50 %) |    -960 | sin top3   -1138 | tope100 m1   -71 m2   -82 | gana  18 % | m1   -654 m2   -306
-       trail 50 %                           |   -1037 | sin top3   -1335 | tope100 m1   -63 m2   -84 | gana  12 % | m1   -732 m2   -305
+       TP x2 piso -35 %                     |    -760 | sin top3    -867 | tope100 m1   -63 m2   -85 | gana  14 % | m1   -691 m2    -69
+       mitad x1,5 + trail 50 % (piso -50 %) |    -960 | sin top3   -1138 | tope100 m1   -70 m2   -82 | gana  18 % | m1   -650 m2   -310
+       trail 50 %                           |   -1037 | sin top3   -1335 | tope100 m1   -63 m2   -82 | gana  12 % | m1   -728 m2   -308
 
-== solo solana (n 1031, multiplican x1,5 133, x2 64) ==
+== solo solana (n 1027, multiplican x1,5 133, x2 64) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
   mejor 10 % (corte 0.571) |  159 |   5 % |   5 % |   4 %
        TP x2 piso -35 %                     |    -254 | sin top3    -315 | tope100 m1   -27 m2   +16 | gana   5 % | m1   -270 m2    +16
@@ -58,9 +58,9 @@ Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (e
        mitad x1,5 + trail 50 % (piso -50 %) |     -58 | sin top3    -212 | tope100 m1   -12 m2   +51 | gana  19 % | m1    -50 m2     -8
        trail 50 %                           |     +23 | sin top3    -246 | tope100 m1   -12 m2  +161 | gana  14 % | m1    -60 m2    +84
   mejor 40 % (corte 0.415) |  135 |  50 % |  69 % |  10 %
-       TP x2 piso -35 %                     |    -197 | sin top3    -274 | tope100 m1   -39 m2   -83 | gana  15 % | m1    -88 m2   -109
-       mitad x1,5 + trail 50 % (piso -50 %) |    -187 | sin top3    -340 | tope100 m1   -47 m2   -87 | gana  16 % | m1    -98 m2    -90
-       trail 50 %                           |     -97 | sin top3    -366 | tope100 m1   -46 m2  +144 | gana  12 % | m1   -114 m2    +17
+       TP x2 piso -35 %                     |    -197 | sin top3    -274 | tope100 m1   -38 m2   -82 | gana  15 % | m1    -87 m2   -110
+       mitad x1,5 + trail 50 % (piso -50 %) |    -187 | sin top3    -340 | tope100 m1   -46 m2   -86 | gana  16 % | m1    -97 m2    -90
+       trail 50 %                           |     -97 | sin top3    -366 | tope100 m1   -45 m2  +145 | gana  12 % | m1   -113 m2    +16
 
 == solo robinhood (n 31, multiplican x1,5 8, x2 3) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
@@ -73,15 +73,15 @@ Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (e
        mitad x1,5 + trail 50 % (piso -50 %) |     -18 | sin top3     -52 | tope100 m1    +2 m2   -27 | gana  44 % | m1     +7 m2    -26
        trail 50 %                           |     -38 | sin top3     -79 | tope100 m1   -15 m2   -20 | gana  24 % | m1    -19 m2    -19
   mejor 25 % (corte 0.456) |   31 | 100 % | 100 % |  26 %
-       TP x2 piso -35 %                     |     -78 | sin top3    -119 | tope100 m1   -28 m2   -29 | gana  23 % | m1    -41 m2    -37
-       mitad x1,5 + trail 50 % (piso -50 %) |     -49 | sin top3     -83 | tope100 m1    -5 m2   -42 | gana  39 % | m1     +1 m2    -50
-       trail 50 %                           |     -68 | sin top3    -110 | tope100 m1   -21 m2   -35 | gana  23 % | m1    -25 m2    -43
+       TP x2 piso -35 %                     |     -78 | sin top3    -119 | tope100 m1   -25 m2   -33 | gana  23 % | m1    -38 m2    -40
+       mitad x1,5 + trail 50 % (piso -50 %) |     -49 | sin top3     -83 | tope100 m1    -2 m2   -45 | gana  39 % | m1     +4 m2    -53
+       trail 50 %                           |     -68 | sin top3    -110 | tope100 m1   -18 m2   -39 | gana  23 % | m1    -22 m2    -46
   mejor 40 % (corte 0.415) |   31 | 100 % | 100 % |  26 %
-       TP x2 piso -35 %                     |     -78 | sin top3    -119 | tope100 m1   -28 m2   -29 | gana  23 % | m1    -41 m2    -37
-       mitad x1,5 + trail 50 % (piso -50 %) |     -49 | sin top3     -83 | tope100 m1    -5 m2   -42 | gana  39 % | m1     +1 m2    -50
-       trail 50 %                           |     -68 | sin top3    -110 | tope100 m1   -21 m2   -35 | gana  23 % | m1    -25 m2    -43
+       TP x2 piso -35 %                     |     -78 | sin top3    -119 | tope100 m1   -25 m2   -33 | gana  23 % | m1    -38 m2    -40
+       mitad x1,5 + trail 50 % (piso -50 %) |     -49 | sin top3     -83 | tope100 m1    -2 m2   -45 | gana  39 % | m1     +4 m2    -53
+       trail 50 %                           |     -68 | sin top3    -110 | tope100 m1   -18 m2   -39 | gana  23 % | m1    -22 m2    -46
 
-== COMPARABLES a la sombra (todas las cadenas) (n 293, multiplican x1,5 105, x2 57) ==
+== COMPARABLES a la sombra (todas las cadenas) (n 290, multiplican x1,5 105, x2 57) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
   mejor 10 % (corte 0.571) |   14 |   7 % |   7 % |  50 %
        TP x2 piso -35 %                     |     -12 | sin top3     -77 | tope100 m1   -19 m2    +7 | gana  36 % | m1    -19 m2     +7
@@ -100,7 +100,7 @@ Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (e
        mitad x1,5 + trail 50 % (piso -50 %) |    -272 | sin top3    -445 | tope100 m1   -70 m2   -94 | gana  39 % | m1   -127 m2   -145
        trail 50 %                           |    -303 | sin top3    -601 | tope100 m1   -78 m2   -87 | gana  19 % | m1   -172 m2   -130
 
-== COMPARABLES a la sombra, solo solana (n 240, multiplican x1,5 86, x2 47) ==
+== COMPARABLES a la sombra, solo solana (n 237, multiplican x1,5 86, x2 47) ==
   toma | n | atrapa de los x1,5 | atrapa de los x2 | de lo tomado multiplica x1,5 | salida: USD total, sin top3, tope 100, gana %, m1/m2 de fecha
   mejor 10 % (corte 0.571) |    7 |   3 % |   4 % |  43 %
        TP x2 piso -35 %                     |      -3 | sin top3     -50 | tope100 m1   -11 m2    +8 | gana  43 % | m1    -11 m2     +8
@@ -120,14 +120,14 @@ Primer barrido 18-nov (tokens que ya existían): 208. Comparables a la sombra (e
        trail 50 %                           |    -370 | sin top3    -461 | tope100 m1   -76 m2   -87 | gana  21 % | m1   -155 m2   -215
 
 BASE sin filtro (tomar todos, misma salida TP x2 piso -35 %), por cadena:
-  comparables solana: n 240 | +553 | por entrada +2.31
-  solana: n 1031 | -608 | sin top3 -1937 | por entrada -0.59
+  comparables solana: n 237 | +550 | por entrada +2.32
+  solana: n 1027 | -602 | sin top3 -1931 | por entrada -0.59
   comparables bsc: n 44 | -333 | por entrada -7.56
   bsc: n 219 | -533 | sin top3 -628 | por entrada -2.43
   comparables robinhood: n 9 | -50 | por entrada -5.52
   robinhood: n 31 | -78 | sin top3 -119 | por entrada -2.51
-  comparables todas: n 293 | +171 | por entrada +0.58
-  todas: n 1281 | -1219 | sin top3 -2547 | por entrada -0.95
+  comparables todas: n 290 | +167 | por entrada +0.58
+  todas: n 1277 | -1213 | sin top3 -2541 | por entrada -0.95
 
 Entradas de la combinación fija (mejor 15 %, corte 0.537, TP x2 piso -35 %), solo COMPARABLES, ordenadas por fecha:
   19-Nov 09:09 | MAGACITY | robinhood | 0xb982A7aB9Aa15cf5D1a80A7ABC92e8482Db39d2F | MC 50k | puntaje 0.57 | pico x1.1 | sale x0.62 -8.3 USD
