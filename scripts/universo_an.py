@@ -36,29 +36,30 @@ for t, d in V.items():
     ref = [c for c in v if c[0] <= ts]           # vela que contiene el momento de verlo
     post = [c for c in v if c[0] > ts]
     if not ref or not post: continue
-    pref = ref[-1][4]; p0 = post[0][1]          # precio al verlo (cierre vela en curso) / entrada (apertura siguiente)
-    if not pref or not p0: continue
+    pref = ref[-1][1]; p0 = post[0][1]          # precio al verlo (apertura de la vela en curso, sin mirar después) / entrada (apertura siguiente)
+    if not pref or not p0 or not 0.5 <= p0 / pref <= 2: continue   # primera vela basura (0x2638f8 daba x102.585)
     mx = 0; tmx = None; muere = None; hit = {}
     for c in post:
         x = c[4] / pref
-        if muere is None and x <= 0.5 and not hit: muere = (c[0] - ts) / 3600
+        if muere is None and x <= 0.5 and mx < 2: muere = (c[0] - ts) / 3600
         if x > mx: mx, tmx = x, (c[0] - ts) / 3600
         for lim_, lab in TR:
             if mc0 * x >= lim_ and lab not in hit: hit[lab] = (c[0] - ts) / 3600
     mcmax = mc0 * mx
     tramo = next((lab for lim_, lab in TR if mcmax >= lim_), "<100k")
     R.append(dict(tok=t, sym=r["sym"], cad=r["cadena"], ts=ts, mc0=mc0, mcmax=mcmax, x=mx, t_pico=tmx, tramo=tramo, hit=hit,
-                  muere_antes=(muere is not None), p0=p0, pref=pref, v=post,
+                  muere_antes=(muere is not None), cob=(post[-1][0] - ts) / 86400, p0=p0, pref=pref, v=post,
                   edad=num(r["edad_h"]), liq=num(r["liq"]), v5=num(r["v5"]), c5=num(r["c5"]), c1=num(r["c1"]), bs=num(r["bs"]),
                   holders=num(r["holders"]), hchg1h=num(r["hold_chg1h"]), netos1h=num(r["netos1h"]), org=num(r["organic_score"]),
                   top=num(r["top_holders"]), fuente=r["fuente"].split("?")[0].split("/")[-1], banda=r["banda"], fallos=r["fallos"] or "ninguno"))
 for e in R: e["liq_mc"] = e["liq"] / e["mc0"] * 100 if e["liq"] and e["mc0"] else None
 out = []; p = lambda *a: out.append(" ".join(str(x) for x in a))
 corte = sorted(e["ts"] for e in R)[len(R) // 2] if R else 0
+p(f"Series de menos de 1 día (cuentan como 'no llegó' si no llegaron antes): {sum(e['cob'] < 1 for e in R)}")
 p(f"Tokens con velas 15 min legibles: {len(R)} de {len(first)} vistos | con velas descargadas: {len(V)}")
 p("")
 GR = [(0, 5e3, "<5k"), (5e3, 1e4, "5-10k"), (1e4, 3e4, "10-30k"), (3e4, 5e4, "30-50k"), (5e4, 1e5, "50-100k"), (1e5, 2.5e5, "100-250k"), (2.5e5, 1e6, "250k-1M"), (1e6, 1e13, "1M+")]
-p("1) POR MC AL VERLO: a qué tramo llegó después (por cierre, hasta 10 d) y cuántos cayeron -50 % antes de llegar a 100k")
+p("1) POR MC AL VERLO: a qué tramo llegó después (por cierre, hasta 10 d) y cuántos cayeron -50 % antes de hacer x2")
 p("   MC al verlo | n | x2+ | llegó 100k+ | 250k+ | 500k+ | 1M+ | -50 % primero | horas hasta 1M (mediana)")
 for a, b, lab in GR:
     L = [e for e in R if a <= e["mc0"] < b]
@@ -69,7 +70,7 @@ for a, b, lab in GR:
 p("")
 def trail(e, tr, modo):
     mx = e["p0"]
-    for c in e["v"][1:] if modo != "x" else e["v"]:
+    for c in e["v"]:   # incluye la vela de entrada (entrada = su apertura)
         o, h, l, cl = c[1:5]; niv = mx * (1 - tr)
         if l <= niv: return (min(o, niv) if modo == "nivel" else min(o, cl, niv)) / e["p0"]
         mx = max(mx, h)

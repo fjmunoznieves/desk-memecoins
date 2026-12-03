@@ -1,0 +1,379 @@
+Tokens 1610 | W (x2 cierre) 303 | W2 (x2 antes de -50 %) 268 | corte mitades ts 1795380674
+BASE sin filtro: n 1610 W   19% W2   17% | m1 n  794 W   19% W2   16% | m2 n  816 W   19% W2   17%
+Cobertura (tokens con dato al verlos): mc 1610, liq_mc 1610, c1 1610, c5 1610, bs5 1610, v5_mc 1610, edad_h 1239, holders 277, hold_chg1h 261, hold_chg5m 245, netos1h 276, organicos1h 209, traders1h 276, organic_score 277, top_holders 277, org_trad 209, netos_hold 276, n_previos 1239, h_desde_1a 1239, mc_vs_1a 143, hold_vs_1a 126
+  holders por cadena: solana 277/1047, bsc 0/497, robinhood 0/66
+
+1) TERCILES por feature (T1 bajo / T2 / T3 alto; umbrales = terciles de todos con dato). Diferencia = T3 - T1 en % W.
+
+== mc (n con dato 1610) cortes 6.428e+04 / 1.527e+05
+  [todos      total] T1 n  536 W   15% W2   14% | T2 n  537 W   15% W2   13% | T3 n  537 W   27% W2   23% | dif W  +12 W2   +9
+  [todos      m1   ] T1 n  276 W   17% W2   16% | T2 n  248 W   12% W2   10% | T3 n  270 W   27% W2   22% | dif W  +10 W2   +6
+  [todos      m2   ] T1 n  260 W   13% W2   12% | T2 n  289 W   17% W2   16% | T3 n  267 W   28% W2   24% | dif W  +15 W2  +12
+  -> PISTA (misma dirección W y W2 en ambas mitades)
+  [solana     total] T1 n  258 W   22% W2   21% | T2 n  430 W   14% W2   13% | T3 n  359 W   23% W2   20% | dif W   +0 W2   -1
+  [solana     m1   ] T1 n  127 W   28% W2   28% | T2 n  195 W   10% W2    8% | T3 n  161 W   21% W2   19% | dif W   -7 W2   -9
+  [solana     m2   ] T1 n  131 W   17% W2   15% | T2 n  235 W   17% W2   17% | T3 n  198 W   24% W2   21% | dif W   +7 W2   +6
+  [bsc        total] T1 n  263 W    8% W2    8% | T2 n   79 W    8% W2    6% | T3 n  155 W   34% W2   26% | dif W  +27 W2  +18
+  [bsc        m1   ] T1 n  141 W    6% W2    6% | T2 n   44 W   11% W2    9% | T3 n   94 W   33% W2   24% | dif W  +27 W2  +18
+  [bsc        m2   ] T1 n  122 W    9% W2    9% | T2 n   35 W    3% W2    3% | T3 n   61 W   36% W2   28% | dif W  +27 W2  +19
+
+== liq_mc (n con dato 1610) cortes 24.22 / 138.2
+  [todos      total] T1 n  536 W   27% W2   22% | T2 n  537 W   22% W2   20% | T3 n  537 W    8% W2    8% | dif W  -19 W2  -14
+  [todos      m1   ] T1 n  270 W   24% W2   19% | T2 n  286 W   24% W2   22% | T3 n  238 W    5% W2    5% | dif W  -19 W2  -14
+  [todos      m2   ] T1 n  266 W   29% W2   25% | T2 n  251 W   19% W2   17% | T3 n  299 W   10% W2   10% | dif W  -19 W2  -15
+  -> PISTA (misma dirección W y W2 en ambas mitades)
+  [solana     total] T1 n  400 W   24% W2   21% | T2 n  350 W   20% W2   18% | T3 n  297 W   11% W2   11% | dif W  -13 W2  -10
+  [solana     m1   ] T1 n  184 W   21% W2   18% | T2 n  188 W   21% W2   19% | T3 n  111 W   10% W2   10% | dif W  -11 W2   -8
+  [solana     m2   ] T1 n  216 W   27% W2   24% | T2 n  162 W   18% W2   17% | T3 n  186 W   12% W2   12% | dif W  -14 W2  -12
+  [bsc        total] T1 n  131 W   34% W2   25% | T2 n  126 W   20% W2   18% | T3 n  240 W    4% W2    4% | dif W  -31 W2  -21
+  [bsc        m1   ] T1 n   82 W   32% W2   22% | T2 n   70 W   26% W2   24% | T3 n  127 W    1% W2    1% | dif W  -31 W2  -21
+  [bsc        m2   ] T1 n   49 W   39% W2   31% | T2 n   56 W   12% W2   11% | T3 n  113 W    7% W2    7% | dif W  -32 W2  -24
+  [MC 50-100k total] T1 n   37 W   22% W2   22% | T2 n  202 W   21% W2   18% | T3 n  183 W    4% W2    4% | dif W  -18 W2  -18
+  [MC 50-100k m1   ] T1 n   14 W    0% W2    0% *débil | T2 n  108 W   24% W2   21% | T3 n   85 W    1% W2    1% | dif W   +1 W2   +1
+  [MC 50-100k m2   ] T1 n   23 W   35% W2   35% *débil | T2 n   94 W   18% W2   15% | T3 n   98 W    6% W2    6% | dif W  -29 W2  -29
+
+== c1 (n con dato 1610) cortes 21.04 / 98.45
+  [todos      total] T1 n  536 W   15% W2   13% | T2 n  537 W   15% W2   14% | T3 n  537 W   26% W2   23% | dif W  +11 W2  +10
+  [todos      m1   ] T1 n  249 W   16% W2   13% | T2 n  240 W   15% W2   13% | T3 n  305 W   24% W2   21% | dif W   +9 W2   +7
+  [todos      m2   ] T1 n  287 W   15% W2   13% | T2 n  297 W   15% W2   14% | T3 n  232 W   29% W2   26% | dif W  +14 W2  +13
+  -> PISTA (misma dirección W y W2 en ambas mitades)
+  [solana     total] T1 n  333 W   15% W2   13% | T2 n  359 W   17% W2   16% | T3 n  355 W   25% W2   23% | dif W  +10 W2   +9
+  [solana     m1   ] T1 n  145 W   16% W2   14% | T2 n  142 W   19% W2   18% | T3 n  196 W   20% W2   17% | dif W   +5 W2   +4
+  [solana     m2   ] T1 n  188 W   14% W2   13% | T2 n  217 W   16% W2   15% | T3 n  159 W   31% W2   29% | dif W  +16 W2  +16
+  [bsc        total] T1 n  176 W   15% W2   11% | T2 n  161 W    7% W2    6% | T3 n  160 W   26% W2   22% | dif W  +11 W2  +11
+  [bsc        m1   ] T1 n   90 W   16% W2   12% | T2 n   90 W    3% W2    2% | T3 n   99 W   28% W2   23% | dif W  +13 W2  +11
+  [bsc        m2   ] T1 n   86 W   14% W2   10% | T2 n   71 W   11% W2   10% | T3 n   61 W   23% W2   21% | dif W   +9 W2  +11
+  [MC 50-100k total] T1 n   97 W   15% W2   13% | T2 n  179 W   11% W2    9% | T3 n  146 W   16% W2   15% | dif W   +1 W2   +2
+  [MC 50-100k m1   ] T1 n   36 W   17% W2   14% | T2 n   83 W   12% W2   11% | T3 n   88 W   12% W2   11% | dif W   -4 W2   -3
+  [MC 50-100k m2   ] T1 n   61 W   15% W2   13% | T2 n   96 W    9% W2    8% | T3 n   58 W   22% W2   21% | dif W   +8 W2   +8
+  [MC 30-50k  total] T1 n   50 W    4% W2    4% | T2 n   44 W    7% W2    7% | T3 n   41 W   32% W2   32% | dif W  +28 W2  +28
+  [MC 30-50k  m1   ] T1 n   31 W    6% W2    6% | T2 n   19 W   11% W2   11% *débil | T3 n   19 W   26% W2   26% *débil | dif W  +20 W2  +20
+  [MC 30-50k  m2   ] T1 n   19 W    0% W2    0% *débil | T2 n   25 W    4% W2    4% *débil | T3 n   22 W   36% W2   36% *débil | dif W  +36 W2  +36
+
+== c5 (n con dato 1610) cortes 0.27 / 5.73
+  [todos      total] T1 n  532 W   23% W2   20% | T2 n  541 W   10% W2   10% | T3 n  537 W   23% W2   20% | dif W   -0 W2   +0
+  [todos      m1   ] T1 n  262 W   24% W2   20% | T2 n  231 W   10% W2   10% | T3 n  301 W   20% W2   17% | dif W   -4 W2   -3
+  [todos      m2   ] T1 n  270 W   23% W2   20% | T2 n  310 W   10% W2   10% | T3 n  236 W   27% W2   24% | dif W   +4 W2   +5
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n  383 W   23% W2   20% | T2 n  375 W   10% W2   10% | T3 n  289 W   26% W2   24% | dif W   +4 W2   +4
+  [solana     m1   ] T1 n  188 W   23% W2   20% | T2 n  143 W   10% W2   10% | T3 n  152 W   21% W2   18% | dif W   -2 W2   -2
+  [solana     m2   ] T1 n  195 W   22% W2   20% | T2 n  232 W   10% W2    9% | T3 n  137 W   32% W2   30% | dif W  +10 W2  +10
+  [bsc        total] T1 n  126 W   22% W2   17% | T2 n  149 W    9% W2    9% | T3 n  222 W   17% W2   13% | dif W   -6 W2   -4
+  [bsc        m1   ] T1 n   63 W   24% W2   17% | T2 n   81 W   10% W2   10% | T3 n  135 W   16% W2   13% | dif W   -8 W2   -5
+  [bsc        m2   ] T1 n   63 W   21% W2   17% | T2 n   68 W    9% W2    9% | T3 n   87 W   17% W2   14% | dif W   -3 W2   -4
+  [MC 50-100k total] T1 n  132 W   21% W2   18% | T2 n  174 W    7% W2    7% | T3 n  116 W   15% W2   14% | dif W   -7 W2   -4
+  [MC 50-100k m1   ] T1 n   66 W   20% W2   17% | T2 n   70 W    6% W2    6% | T3 n   71 W   14% W2   13% | dif W   -6 W2   -4
+  [MC 50-100k m2   ] T1 n   66 W   23% W2   20% | T2 n  104 W    9% W2    8% | T3 n   45 W   16% W2   16% | dif W   -7 W2   -4
+  [MC 30-50k  total] T1 n   29 W   17% W2   17% *débil | T2 n   56 W    2% W2    2% | T3 n   50 W   24% W2   24% | dif W   +7 W2   +7
+  [MC 30-50k  m1   ] T1 n   18 W   22% W2   22% *débil | T2 n   26 W    4% W2    4% *débil | T3 n   25 W   16% W2   16% *débil | dif W   -6 W2   -6
+  [MC 30-50k  m2   ] T1 n   11 W    9% W2    9% *débil | T2 n   30 W    0% W2    0% | T3 n   25 W   32% W2   32% *débil | dif W  +23 W2  +23
+
+== bs5 (n con dato 1610) cortes 1.36 / 2.33
+  [todos      total] T1 n  531 W   22% W2   19% | T2 n  534 W   18% W2   16% | T3 n  545 W   17% W2   15% | dif W   -6 W2   -4
+  [todos      m1   ] T1 n  246 W   24% W2   20% | T2 n  269 W   16% W2   14% | T3 n  279 W   17% W2   15% | dif W   -6 W2   -4
+  [todos      m2   ] T1 n  285 W   21% W2   18% | T2 n  265 W   20% W2   18% | T3 n  266 W   16% W2   15% | dif W   -5 W2   -4
+  -> PISTA (misma dirección W y W2 en ambas mitades)
+  [solana     total] T1 n  382 W   18% W2   16% | T2 n  423 W   17% W2   16% | T3 n  242 W   24% W2   21% | dif W   +6 W2   +5
+  [solana     m1   ] T1 n  167 W   20% W2   17% | T2 n  208 W   14% W2   13% | T3 n  108 W   25% W2   22% | dif W   +5 W2   +5
+  [solana     m2   ] T1 n  215 W   17% W2   16% | T2 n  215 W   20% W2   19% | T3 n  134 W   24% W2   21% | dif W   +7 W2   +5
+  [bsc        total] T1 n  116 W   28% W2   21% | T2 n   89 W   17% W2   13% | T3 n  292 W   11% W2   10% | dif W  -18 W2  -11
+  [bsc        m1   ] T1 n   62 W   26% W2   18% | T2 n   52 W   17% W2   13% | T3 n  165 W   12% W2   11% | dif W  -14 W2   -7
+  [bsc        m2   ] T1 n   54 W   31% W2   24% | T2 n   37 W   16% W2   14% | T3 n  127 W    9% W2    9% | dif W  -23 W2  -15
+  [MC 50-100k total] T1 n  112 W   15% W2   12% | T2 n  222 W   13% W2   13% | T3 n   88 W   15% W2   12% | dif W   -0 W2   +1
+  [MC 50-100k m1   ] T1 n   53 W   19% W2   13% | T2 n  116 W    9% W2    9% | T3 n   38 W   16% W2   16% | dif W   -3 W2   +3
+  [MC 50-100k m2   ] T1 n   59 W   12% W2   10% | T2 n  106 W   16% W2   16% | T3 n   50 W   14% W2   10% | dif W   +2 W2   -0
+  [MC 30-50k  total] T1 n   32 W   22% W2   22% | T2 n   39 W    8% W2    8% | T3 n   64 W   12% W2   12% | dif W   -9 W2   -9
+  [MC 30-50k  m1   ] T1 n   23 W   26% W2   26% *débil | T2 n   15 W    7% W2    7% *débil | T3 n   31 W    6% W2    6% | dif W  -20 W2  -20
+  [MC 30-50k  m2   ] T1 n    9 W   11% W2   11% *débil | T2 n   24 W    8% W2    8% *débil | T3 n   33 W   18% W2   18% | dif W   +7 W2   +7
+
+== v5_mc (n con dato 1610) cortes 2.598 / 38.87
+  [todos      total] T1 n  536 W   18% W2   15% | T2 n  537 W   23% W2   20% | T3 n  537 W   15% W2   15% | dif W   -2 W2   -0
+  [todos      m1   ] T1 n  274 W   18% W2   15% | T2 n  277 W   24% W2   20% | T3 n  243 W   13% W2   13% | dif W   -5 W2   -2
+  [todos      m2   ] T1 n  262 W   18% W2   16% | T2 n  260 W   22% W2   19% | T3 n  294 W   17% W2   17% | dif W   -0 W2   +1
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n  293 W   19% W2   17% | T2 n  270 W   24% W2   20% | T3 n  484 W   17% W2   16% | dif W   -2 W2   -0
+  [solana     m1   ] T1 n  134 W   19% W2   17% | T2 n  140 W   24% W2   20% | T3 n  209 W   14% W2   14% | dif W   -5 W2   -3
+  [solana     m2   ] T1 n  159 W   18% W2   16% | T2 n  130 W   23% W2   20% | T3 n  275 W   19% W2   18% | dif W   +0 W2   +2
+  [bsc        total] T1 n  226 W   17% W2   14% | T2 n  219 W   17% W2   14% | T3 n   52 W    4% W2    4% | dif W  -13 W2  -10
+  [bsc        m1   ] T1 n  131 W   18% W2   14% | T2 n  115 W   17% W2   14% | T3 n   33 W    6% W2    6% | dif W  -11 W2   -8
+  [bsc        m2   ] T1 n   95 W   17% W2   15% | T2 n  104 W   17% W2   14% | T3 n   19 W    0% W2    0% *débil | dif W  -17 W2  -15
+  [MC 50-100k total] T1 n   79 W   13% W2   13% | T2 n  100 W   26% W2   21% | T3 n  243 W    9% W2    9% | dif W   -4 W2   -4
+  [MC 50-100k m1   ] T1 n   29 W   17% W2   17% *débil | T2 n   48 W   27% W2   23% | T3 n  130 W    7% W2    6% | dif W  -10 W2  -11
+  [MC 50-100k m2   ] T1 n   50 W   10% W2   10% | T2 n   52 W   25% W2   19% | T3 n  113 W   12% W2   12% | dif W   +2 W2   +2
+  [MC 30-50k  total] T1 n   54 W    4% W2    4% | T2 n   26 W   31% W2   31% *débil | T3 n   55 W   15% W2   15% | dif W  +11 W2  +11
+  [MC 30-50k  m1   ] T1 n   29 W    3% W2    3% *débil | T2 n   16 W   38% W2   38% *débil | T3 n   24 W    8% W2    8% *débil | dif W   +5 W2   +5
+  [MC 30-50k  m2   ] T1 n   25 W    4% W2    4% *débil | T2 n   10 W   20% W2   20% *débil | T3 n   31 W   19% W2   19% | dif W  +15 W2  +15
+
+== edad_h (n con dato 1239) cortes 0.4 / 1.7
+  [todos      total] T1 n  317 W   15% W2   14% | T2 n  500 W   20% W2   18% | T3 n  422 W   20% W2   18% | dif W   +6 W2   +4
+  [todos      m1   ] T1 n  109 W    8% W2    8% | T2 n  164 W   18% W2   17% | T3 n  150 W   27% W2   23% | dif W  +18 W2  +15
+  [todos      m2   ] T1 n  208 W   18% W2   17% | T2 n  336 W   21% W2   19% | T3 n  272 W   17% W2   15% | dif W   -1 W2   -2
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n  150 W   23% W2   22% | T2 n  358 W   19% W2   17% | T3 n  329 W   18% W2   17% | dif W   -5 W2   -5
+  [solana     m1   ] T1 n   45 W   13% W2   13% | T2 n  113 W   17% W2   15% | T3 n  115 W   23% W2   21% | dif W   +9 W2   +8
+  [solana     m2   ] T1 n  105 W   27% W2   26% | T2 n  245 W   20% W2   18% | T3 n  214 W   15% W2   14% | dif W  -11 W2  -11
+  [bsc        total] T1 n  167 W    7% W2    7% | T2 n  112 W   16% W2   14% | T3 n   76 W   33% W2   25% | dif W  +26 W2  +18
+  [bsc        m1   ] T1 n   64 W    5% W2    5% | T2 n   43 W   12% W2   12% | T3 n   30 W   43% W2   33% | dif W  +39 W2  +29
+  [bsc        m2   ] T1 n  103 W    9% W2    9% | T2 n   69 W   19% W2   16% | T3 n   46 W   26% W2   20% | dif W  +17 W2  +11
+  [MC 50-100k total] T1 n   99 W   13% W2   12% | T2 n  140 W   11% W2   10% | T3 n   84 W   19% W2   18% | dif W   +6 W2   +6
+  [MC 50-100k m1   ] T1 n   32 W    6% W2    6% | T2 n   46 W    9% W2    9% | T3 n   30 W   27% W2   23% | dif W  +20 W2  +17
+  [MC 50-100k m2   ] T1 n   67 W   16% W2   15% | T2 n   94 W   13% W2   11% | T3 n   54 W   15% W2   15% | dif W   -2 W2   -0
+  [MC 30-50k  total] T1 n   44 W   14% W2   14% | T2 n   30 W   20% W2   20% | T3 n   22 W    9% W2    9% *débil | dif W   -5 W2   -5
+  [MC 30-50k  m1   ] T1 n   11 W    9% W2    9% *débil | T2 n    8 W   38% W2   38% *débil | T3 n   11 W    9% W2    9% *débil | dif W   +0 W2   +0
+  [MC 30-50k  m2   ] T1 n   33 W   15% W2   15% | T2 n   22 W   14% W2   14% *débil | T3 n   11 W    9% W2    9% *débil | dif W   -6 W2   -6
+
+== holders (n con dato 277) cortes 486 / 1303
+  [todos      total] T1 n   92 W   23% W2   23% | T2 n   92 W   17% W2   14% | T3 n   93 W   19% W2   17% | dif W   -3 W2   -6
+  [todos      m1   ] T1 n   37 W   32% W2   32% | T2 n   35 W   11% W2    6% | T3 n   35 W   26% W2   23% | dif W   -7 W2  -10
+  [todos      m2   ] T1 n   55 W   16% W2   16% | T2 n   57 W   21% W2   19% | T3 n   58 W   16% W2   14% | dif W   -1 W2   -3
+  -> PISTA (misma dirección W y W2 en ambas mitades)
+  [solana     total] T1 n   92 W   23% W2   23% | T2 n   92 W   17% W2   14% | T3 n   93 W   19% W2   17% | dif W   -3 W2   -6
+  [solana     m1   ] T1 n   37 W   32% W2   32% | T2 n   35 W   11% W2    6% | T3 n   35 W   26% W2   23% | dif W   -7 W2  -10
+  [solana     m2   ] T1 n   55 W   16% W2   16% | T2 n   57 W   21% W2   19% | T3 n   58 W   16% W2   14% | dif W   -1 W2   -3
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   50 W   26% W2   26% | T2 n   38 W   16% W2   11% | T3 n    6 W    0% W2    0% *débil | dif W  -26 W2  -26
+  [MC 50-100k m1   ] T1 n   22 W   36% W2   36% *débil | T2 n   11 W    9% W2    0% *débil | T3 n    1 W    0% W2    0% *débil | dif W  -36 W2  -36
+  [MC 50-100k m2   ] T1 n   28 W   18% W2   18% *débil | T2 n   27 W   19% W2   15% *débil | T3 n    5 W    0% W2    0% *débil | dif W  -18 W2  -18
+  [MC 30-50k] n 20 insuficiente
+
+== hold_chg1h (n con dato 261) cortes 0.9153 / 28.78
+  [todos      total] T1 n   87 W   21% W2   20% | T2 n   87 W   16% W2   16% | T3 n   87 W   22% W2   17% | dif W   +1 W2   -2
+  [todos      m1   ] T1 n   37 W   24% W2   24% | T2 n   27 W   15% W2   15% *débil | T3 n   36 W   25% W2   17% | dif W   +1 W2   -8
+  [todos      m2   ] T1 n   50 W   18% W2   16% | T2 n   60 W   17% W2   17% | T3 n   51 W   20% W2   18% | dif W   +2 W2   +2
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   87 W   21% W2   20% | T2 n   87 W   16% W2   16% | T3 n   87 W   22% W2   17% | dif W   +1 W2   -2
+  [solana     m1   ] T1 n   37 W   24% W2   24% | T2 n   27 W   15% W2   15% *débil | T3 n   36 W   25% W2   17% | dif W   +1 W2   -8
+  [solana     m2   ] T1 n   50 W   18% W2   16% | T2 n   60 W   17% W2   17% | T3 n   51 W   20% W2   18% | dif W   +2 W2   +2
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   28 W   25% W2   21% *débil | T2 n   37 W   16% W2   16% | T3 n   26 W   19% W2   15% *débil | dif W   -6 W2   -6
+  [MC 50-100k m1   ] T1 n   12 W   33% W2   33% *débil | T2 n   10 W   20% W2   20% *débil | T3 n   10 W   20% W2   10% *débil | dif W  -13 W2  -23
+  [MC 50-100k m2   ] T1 n   16 W   19% W2   12% *débil | T2 n   27 W   15% W2   15% *débil | T3 n   16 W   19% W2   19% *débil | dif W   +0 W2   +6
+  [MC 30-50k] n 20 insuficiente
+
+== hold_chg5m (n con dato 245) cortes 0.04755 / 1
+  [todos      total] T1 n   81 W   23% W2   22% | T2 n   82 W   18% W2   16% | T3 n   82 W   23% W2   21% | dif W   -0 W2   -1
+  [todos      m1   ] T1 n   27 W   33% W2   30% *débil | T2 n   36 W   17% W2   17% | T3 n   35 W   26% W2   20% | dif W   -8 W2  -10
+  [todos      m2   ] T1 n   54 W   19% W2   19% | T2 n   46 W   20% W2   15% | T3 n   47 W   21% W2   21% | dif W   +3 W2   +3
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   81 W   23% W2   22% | T2 n   82 W   18% W2   16% | T3 n   82 W   23% W2   21% | dif W   -0 W2   -1
+  [solana     m1   ] T1 n   27 W   33% W2   30% *débil | T2 n   36 W   17% W2   17% | T3 n   35 W   26% W2   20% | dif W   -8 W2  -10
+  [solana     m2   ] T1 n   54 W   19% W2   19% | T2 n   46 W   20% W2   15% | T3 n   47 W   21% W2   21% | dif W   +3 W2   +3
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   24 W   29% W2   25% *débil | T2 n   34 W   21% W2   18% | T3 n   27 W   19% W2   19% *débil | dif W  -11 W2   -6
+  [MC 50-100k m1   ] T1 n    8 W   50% W2   38% *débil | T2 n   14 W   21% W2   21% *débil | T3 n   10 W   20% W2   20% *débil | dif W  -30 W2  -18
+  [MC 50-100k m2   ] T1 n   16 W   19% W2   19% *débil | T2 n   20 W   20% W2   15% *débil | T3 n   17 W   18% W2   18% *débil | dif W   -1 W2   -1
+  [MC 30-50k] n 20 insuficiente
+
+== netos1h (n con dato 276) cortes 53 / 425
+  [todos      total] T1 n   92 W   16% W2   16% | T2 n   92 W   24% W2   22% | T3 n   92 W   20% W2   16% | dif W   +3 W2   +0
+  [todos      m1   ] T1 n   39 W   21% W2   21% | T2 n   35 W   26% W2   23% | T3 n   33 W   24% W2   18% | dif W   +4 W2   -2
+  [todos      m2   ] T1 n   53 W   13% W2   13% | T2 n   57 W   23% W2   21% | T3 n   59 W   17% W2   15% | dif W   +4 W2   +2
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   92 W   16% W2   16% | T2 n   92 W   24% W2   22% | T3 n   92 W   20% W2   16% | dif W   +3 W2   +0
+  [solana     m1   ] T1 n   39 W   21% W2   21% | T2 n   35 W   26% W2   23% | T3 n   33 W   24% W2   18% | dif W   +4 W2   -2
+  [solana     m2   ] T1 n   53 W   13% W2   13% | T2 n   57 W   23% W2   21% | T3 n   59 W   17% W2   15% | dif W   +4 W2   +2
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   40 W   20% W2   20% | T2 n   34 W   24% W2   18% | T3 n   20 W   15% W2   15% *débil | dif W   -5 W2   -5
+  [MC 50-100k m1   ] T1 n   15 W   27% W2   27% *débil | T2 n   13 W   31% W2   23% *débil | T3 n    6 W   17% W2   17% *débil | dif W  -10 W2  -10
+  [MC 50-100k m2   ] T1 n   25 W   16% W2   16% *débil | T2 n   21 W   19% W2   14% *débil | T3 n   14 W   14% W2   14% *débil | dif W   -2 W2   -2
+  [MC 30-50k] n 20 insuficiente
+
+== organicos1h (n con dato 209) cortes 5 / 23
+  [todos      total] T1 n   65 W   18% W2   18% | T2 n   74 W   19% W2   18% | T3 n   70 W   24% W2   19% | dif W   +6 W2   +0
+  [todos      m1   ] T1 n   31 W   16% W2   16% | T2 n   31 W   26% W2   23% | T3 n   21 W   24% W2   14% *débil | dif W   +8 W2   -2
+  [todos      m2   ] T1 n   34 W   21% W2   21% | T2 n   43 W   14% W2   14% | T3 n   49 W   24% W2   20% | dif W   +4 W2   -0
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   65 W   18% W2   18% | T2 n   74 W   19% W2   18% | T3 n   70 W   24% W2   19% | dif W   +6 W2   +0
+  [solana     m1   ] T1 n   31 W   16% W2   16% | T2 n   31 W   26% W2   23% | T3 n   21 W   24% W2   14% *débil | dif W   +8 W2   -2
+  [solana     m2   ] T1 n   34 W   21% W2   21% | T2 n   43 W   14% W2   14% | T3 n   49 W   24% W2   20% | dif W   +4 W2   -0
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   30 W   13% W2   13% | T2 n   25 W   28% W2   24% *débil | T3 n   14 W   14% W2    7% *débil | dif W   +1 W2   -6
+  [MC 50-100k m1   ] T1 n   10 W   10% W2   10% *débil | T2 n   13 W   31% W2   23% *débil | T3 n    2 W    0% W2    0% *débil | dif W  -10 W2  -10
+  [MC 50-100k m2   ] T1 n   20 W   15% W2   15% *débil | T2 n   12 W   25% W2   25% *débil | T3 n   12 W   17% W2    8% *débil | dif W   +2 W2   -7
+  [MC 30-50k] n 14 insuficiente
+
+== traders1h (n con dato 276) cortes 127 / 953
+  [todos      total] T1 n   92 W   16% W2   16% | T2 n   92 W   21% W2   21% | T3 n   92 W   23% W2   17% | dif W   +7 W2   +1
+  [todos      m1   ] T1 n   42 W   21% W2   21% | T2 n   31 W   23% W2   23% | T3 n   34 W   26% W2   18% | dif W   +5 W2   -4
+  [todos      m2   ] T1 n   50 W   12% W2   12% | T2 n   61 W   20% W2   20% | T3 n   58 W   21% W2   17% | dif W   +9 W2   +5
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   92 W   16% W2   16% | T2 n   92 W   21% W2   21% | T3 n   92 W   23% W2   17% | dif W   +7 W2   +1
+  [solana     m1   ] T1 n   42 W   21% W2   21% | T2 n   31 W   23% W2   23% | T3 n   34 W   26% W2   18% | dif W   +5 W2   -4
+  [solana     m2   ] T1 n   50 W   12% W2   12% | T2 n   61 W   20% W2   20% | T3 n   58 W   21% W2   17% | dif W   +9 W2   +5
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   37 W   19% W2   19% | T2 n   33 W   18% W2   18% | T3 n   24 W   25% W2   17% *débil | dif W   +6 W2   -2
+  [MC 50-100k m1   ] T1 n   15 W   27% W2   27% *débil | T2 n   11 W   27% W2   27% *débil | T3 n    8 W   25% W2   12% *débil | dif W   -2 W2  -14
+  [MC 50-100k m2   ] T1 n   22 W   14% W2   14% *débil | T2 n   22 W   14% W2   14% *débil | T3 n   16 W   25% W2   19% *débil | dif W  +11 W2   +5
+  [MC 30-50k] n 20 insuficiente
+
+== organic_score (n con dato 277) cortes 49.62 / 61.25
+  [todos      total] T1 n   92 W   15% W2   15% | T2 n   92 W   25% W2   22% | T3 n   93 W   19% W2   17% | dif W   +4 W2   +2
+  [todos      m1   ] T1 n   41 W   22% W2   22% | T2 n   40 W   25% W2   20% | T3 n   26 W   23% W2   19% *débil | dif W   +1 W2   -3
+  [todos      m2   ] T1 n   51 W   10% W2   10% | T2 n   52 W   25% W2   23% | T3 n   67 W   18% W2   16% | dif W   +8 W2   +7
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   92 W   15% W2   15% | T2 n   92 W   25% W2   22% | T3 n   93 W   19% W2   17% | dif W   +4 W2   +2
+  [solana     m1   ] T1 n   41 W   22% W2   22% | T2 n   40 W   25% W2   20% | T3 n   26 W   23% W2   19% *débil | dif W   +1 W2   -3
+  [solana     m2   ] T1 n   51 W   10% W2   10% | T2 n   52 W   25% W2   23% | T3 n   67 W   18% W2   16% | dif W   +8 W2   +7
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   33 W   18% W2   18% | T2 n   42 W   21% W2   19% | T3 n   19 W   21% W2   16% *débil | dif W   +3 W2   -2
+  [MC 50-100k m1   ] T1 n   16 W   25% W2   25% *débil | T2 n   16 W   31% W2   25% *débil | T3 n    2 W    0% W2    0% *débil | dif W  -25 W2  -25
+  [MC 50-100k m2   ] T1 n   17 W   12% W2   12% *débil | T2 n   26 W   15% W2   15% *débil | T3 n   17 W   24% W2   18% *débil | dif W  +12 W2   +6
+  [MC 30-50k] n 20 insuficiente
+
+== top_holders (n con dato 277) cortes 20.46 / 25.47
+  [todos      total] T1 n   92 W   15% W2   12% | T2 n   92 W   22% W2   21% | T3 n   93 W   23% W2   22% | dif W   +7 W2  +10
+  [todos      m1   ] T1 n   35 W   20% W2   14% | T2 n   34 W   24% W2   24% | T3 n   38 W   26% W2   24% | dif W   +6 W2   +9
+  [todos      m2   ] T1 n   57 W   12% W2   11% | T2 n   58 W   21% W2   19% | T3 n   55 W   20% W2   20% | dif W   +8 W2   +9
+  -> PISTA (misma dirección W y W2 en ambas mitades)
+  [solana     total] T1 n   92 W   15% W2   12% | T2 n   92 W   22% W2   21% | T3 n   93 W   23% W2   22% | dif W   +7 W2  +10
+  [solana     m1   ] T1 n   35 W   20% W2   14% | T2 n   34 W   24% W2   24% | T3 n   38 W   26% W2   24% | dif W   +6 W2   +9
+  [solana     m2   ] T1 n   57 W   12% W2   11% | T2 n   58 W   21% W2   19% | T3 n   55 W   20% W2   20% | dif W   +8 W2   +9
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   14 W    7% W2    7% *débil | T2 n   39 W   23% W2   21% | T3 n   41 W   22% W2   20% | dif W  +15 W2  +12
+  [MC 50-100k m1   ] T1 n    3 W    0% W2    0% *débil | T2 n   12 W   25% W2   25% *débil | T3 n   19 W   32% W2   26% *débil | dif W  +32 W2  +26
+  [MC 50-100k m2   ] T1 n   11 W    9% W2    9% *débil | T2 n   27 W   22% W2   19% *débil | T3 n   22 W   14% W2   14% *débil | dif W   +5 W2   +5
+  [MC 30-50k] n 20 insuficiente
+
+== org_trad (n con dato 209) cortes 0.01642 / 0.0268
+  [todos      total] T1 n   69 W   26% W2   23% | T2 n   70 W   19% W2   14% | T3 n   70 W   17% W2   17% | dif W   -9 W2   -6
+  [todos      m1   ] T1 n   27 W   30% W2   26% *débil | T2 n   28 W   21% W2   14% *débil | T3 n   28 W   14% W2   14% *débil | dif W  -15 W2  -12
+  [todos      m2   ] T1 n   42 W   24% W2   21% | T2 n   42 W   17% W2   14% | T3 n   42 W   19% W2   19% | dif W   -5 W2   -2
+  -> PISTA (misma dirección W y W2 en ambas mitades)
+  [solana     total] T1 n   69 W   26% W2   23% | T2 n   70 W   19% W2   14% | T3 n   70 W   17% W2   17% | dif W   -9 W2   -6
+  [solana     m1   ] T1 n   27 W   30% W2   26% *débil | T2 n   28 W   21% W2   14% *débil | T3 n   28 W   14% W2   14% *débil | dif W  -15 W2  -12
+  [solana     m2   ] T1 n   42 W   24% W2   21% | T2 n   42 W   17% W2   14% | T3 n   42 W   19% W2   19% | dif W   -5 W2   -2
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   23 W   22% W2   17% *débil | T2 n   20 W   10% W2    5% *débil | T3 n   26 W   23% W2   23% *débil | dif W   +1 W2   +6
+  [MC 50-100k m1   ] T1 n    9 W   33% W2   22% *débil | T2 n    5 W    0% W2    0% *débil | T3 n   11 W   18% W2   18% *débil | dif W  -15 W2   -4
+  [MC 50-100k m2   ] T1 n   14 W   14% W2   14% *débil | T2 n   15 W   13% W2    7% *débil | T3 n   15 W   27% W2   27% *débil | dif W  +12 W2  +12
+  [MC 30-50k] n 14 insuficiente
+
+== netos_hold (n con dato 276) cortes 8.571 / 35.44
+  [todos      total] T1 n   92 W   18% W2   18% | T2 n   92 W   18% W2   18% | T3 n   92 W   23% W2   17% | dif W   +4 W2   -1
+  [todos      m1   ] T1 n   43 W   23% W2   23% | T2 n   27 W   22% W2   22% *débil | T3 n   37 W   24% W2   16% | dif W   +1 W2   -7
+  [todos      m2   ] T1 n   49 W   14% W2   14% | T2 n   65 W   17% W2   17% | T3 n   55 W   22% W2   18% | dif W   +8 W2   +4
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   92 W   18% W2   18% | T2 n   92 W   18% W2   18% | T3 n   92 W   23% W2   17% | dif W   +4 W2   -1
+  [solana     m1   ] T1 n   43 W   23% W2   23% | T2 n   27 W   22% W2   22% *débil | T3 n   37 W   24% W2   16% | dif W   +1 W2   -7
+  [solana     m2   ] T1 n   49 W   14% W2   14% | T2 n   65 W   17% W2   17% | T3 n   55 W   22% W2   18% | dif W   +8 W2   +4
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   28 W   21% W2   21% *débil | T2 n   37 W   19% W2   19% | T3 n   29 W   21% W2   14% *débil | dif W   -1 W2   -8
+  [MC 50-100k m1   ] T1 n   13 W   31% W2   31% *débil | T2 n   11 W   27% W2   27% *débil | T3 n   10 W   20% W2   10% *débil | dif W  -11 W2  -21
+  [MC 50-100k m2   ] T1 n   15 W   13% W2   13% *débil | T2 n   26 W   15% W2   15% *débil | T3 n   19 W   21% W2   16% *débil | dif W   +8 W2   +2
+  [MC 30-50k] n 20 insuficiente
+
+== n_previos (n con dato 1239) cortes 0 / 0
+  [todos      total] T1 n 1091 W   19% W2   17% | T2 n    0 W    0% W2    0% *débil | T3 n  148 W   18% W2   17% | dif W   -1 W2   -0
+  [todos      m1   ] T1 n  368 W   18% W2   16% | T2 n    0 W    0% W2    0% *débil | T3 n   55 W   24% W2   22% | dif W   +6 W2   +6
+  [todos      m2   ] T1 n  723 W   20% W2   18% | T2 n    0 W    0% W2    0% *débil | T3 n   93 W   14% W2   14% | dif W   -6 W2   -4
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n  699 W   20% W2   18% | T2 n    0 W    0% W2    0% *débil | T3 n  138 W   17% W2   17% | dif W   -2 W2   -1
+  [solana     m1   ] T1 n  222 W   18% W2   17% | T2 n    0 W    0% W2    0% *débil | T3 n   51 W   22% W2   20% | dif W   +4 W2   +3
+  [solana     m2   ] T1 n  477 W   20% W2   19% | T2 n    0 W    0% W2    0% *débil | T3 n   87 W   15% W2   15% | dif W   -5 W2   -4
+  [bsc        total] T1 n  346 W   15% W2   13% | T2 n    0 W    0% W2    0% *débil | T3 n    9 W   22% W2   22% *débil | dif W   +7 W2   +9
+  [bsc        m1   ] T1 n  133 W   14% W2   12% | T2 n    0 W    0% W2    0% *débil | T3 n    4 W   50% W2   50% *débil | dif W  +36 W2  +38
+  [bsc        m2   ] T1 n  213 W   16% W2   14% | T2 n    0 W    0% W2    0% *débil | T3 n    5 W    0% W2    0% *débil | dif W  -16 W2  -14
+  [MC 50-100k total] T1 n  265 W   13% W2   12% | T2 n    0 W    0% W2    0% *débil | T3 n   58 W   19% W2   17% | dif W   +6 W2   +6
+  [MC 50-100k m1   ] T1 n   89 W    9% W2    9% | T2 n    0 W    0% W2    0% *débil | T3 n   19 W   32% W2   26% *débil | dif W  +23 W2  +17
+  [MC 50-100k m2   ] T1 n  176 W   15% W2   13% | T2 n    0 W    0% W2    0% *débil | T3 n   39 W   13% W2   13% | dif W   -2 W2   -0
+  [MC 30-50k  total] T1 n   83 W   17% W2   17% | T2 n    0 W    0% W2    0% *débil | T3 n   13 W    0% W2    0% *débil | dif W  -17 W2  -17
+  [MC 30-50k  m1   ] T1 n   23 W   22% W2   22% *débil | T2 n    0 W    0% W2    0% *débil | T3 n    7 W    0% W2    0% *débil | dif W  -22 W2  -22
+  [MC 30-50k  m2   ] T1 n   60 W   15% W2   15% | T2 n    0 W    0% W2    0% *débil | T3 n    6 W    0% W2    0% *débil | dif W  -15 W2  -15
+
+== h_desde_1a (n con dato 1239) cortes 0.008333 / 0.008611
+  [todos      total] T1 n  393 W   19% W2   18% | T2 n  111 W   14% W2   13% | T3 n  735 W   19% W2   17% | dif W   +0 W2   -1
+  [todos      m1   ] T1 n  283 W   18% W2   17% | T2 n   12 W   17% W2   17% *débil | T3 n  128 W   20% W2   16% | dif W   +1 W2   -1
+  [todos      m2   ] T1 n  110 W   22% W2   20% | T2 n   99 W   13% W2   12% | T3 n  607 W   19% W2   17% | dif W   -2 W2   -3
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n  242 W   20% W2   18% | T2 n   71 W   15% W2   14% | T3 n  524 W   19% W2   18% | dif W   -0 W2   -0
+  [solana     m1   ] T1 n  172 W   19% W2   17% | T2 n    4 W    0% W2    0% *débil | T3 n   97 W   20% W2   19% | dif W   +1 W2   +2
+  [solana     m2   ] T1 n   70 W   23% W2   21% | T2 n   67 W   16% W2   15% | T3 n  427 W   19% W2   18% | dif W   -3 W2   -3
+  [bsc        total] T1 n  134 W   14% W2   14% | T2 n   33 W    6% W2    6% | T3 n  188 W   18% W2   14% | dif W   +4 W2   -0
+  [bsc        m1   ] T1 n  101 W   15% W2   15% | T2 n    6 W    0% W2    0% *débil | T3 n   30 W   20% W2   10% | dif W   +5 W2   -5
+  [bsc        m2   ] T1 n   33 W   12% W2   12% | T2 n   27 W    7% W2    7% *débil | T3 n  158 W   18% W2   15% | dif W   +6 W2   +2
+  [MC 50-100k total] T1 n   87 W   15% W2   13% | T2 n   27 W    7% W2    7% *débil | T3 n  209 W   14% W2   13% | dif W   -1 W2   +1
+  [MC 50-100k m1   ] T1 n   61 W   10% W2   10% | T2 n    3 W   33% W2   33% *débil | T3 n   44 W   16% W2   14% | dif W   +6 W2   +4
+  [MC 50-100k m2   ] T1 n   26 W   27% W2   19% *débil | T2 n   24 W    4% W2    4% *débil | T3 n  165 W   14% W2   13% | dif W  -13 W2   -6
+  [MC 30-50k  total] T1 n   34 W   21% W2   21% | T2 n   11 W    0% W2    0% *débil | T3 n   51 W   14% W2   14% | dif W   -7 W2   -7
+  [MC 30-50k  m1   ] T1 n   21 W   24% W2   24% *débil | T2 n    1 W    0% W2    0% *débil | T3 n    8 W    0% W2    0% *débil | dif W  -24 W2  -24
+  [MC 30-50k  m2   ] T1 n   13 W   15% W2   15% *débil | T2 n   10 W    0% W2    0% *débil | T3 n   43 W   16% W2   16% | dif W   +1 W2   +1
+
+== mc_vs_1a (n con dato 143) cortes 42.77 / 189
+  [todos      total] T1 n   47 W   11% W2   11% | T2 n   48 W   19% W2   19% | T3 n   48 W   21% W2   19% | dif W  +10 W2   +8
+  [todos      m1   ] T1 n   15 W   20% W2   20% *débil | T2 n   27 W   19% W2   19% *débil | T3 n   11 W   27% W2   18% *débil | dif W   +7 W2   -2
+  [todos      m2   ] T1 n   32 W    6% W2    6% | T2 n   21 W   19% W2   19% *débil | T3 n   37 W   19% W2   19% | dif W  +13 W2  +13
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   41 W   10% W2   10% | T2 n   46 W   20% W2   20% | T3 n   46 W   20% W2   17% | dif W  +10 W2   +8
+  [solana     m1   ] T1 n   13 W   15% W2   15% *débil | T2 n   26 W   19% W2   19% *débil | T3 n   10 W   20% W2   10% *débil | dif W   +5 W2   -5
+  [solana     m2   ] T1 n   28 W    7% W2    7% *débil | T2 n   20 W   20% W2   20% *débil | T3 n   36 W   19% W2   19% | dif W  +12 W2  +12
+  [bsc] n 9 insuficiente
+  [MC 50-100k total] T1 n   15 W   13% W2   13% *débil | T2 n   26 W   23% W2   23% *débil | T3 n   17 W   18% W2   12% *débil | dif W   +4 W2   -2
+  [MC 50-100k m1   ] T1 n    5 W   20% W2   20% *débil | T2 n   12 W   25% W2   25% *débil | T3 n    2 W  100% W2   50% *débil | dif W  +80 W2  +30
+  [MC 50-100k m2   ] T1 n   10 W   10% W2   10% *débil | T2 n   14 W   21% W2   21% *débil | T3 n   15 W    7% W2    7% *débil | dif W   -3 W2   -3
+  [MC 30-50k] n 13 insuficiente
+
+== hold_vs_1a (n con dato 126) cortes 0 / 45.68
+  [todos      total] T1 n   30 W   17% W2   17% | T2 n   54 W   15% W2   15% | T3 n   42 W   21% W2   19% | dif W   +5 W2   +2
+  [todos      m1   ] T1 n   13 W   31% W2   31% *débil | T2 n   18 W   17% W2   17% *débil | T3 n   16 W   12% W2    6% *débil | dif W  -18 W2  -25
+  [todos      m2   ] T1 n   17 W    6% W2    6% *débil | T2 n   36 W   14% W2   14% | T3 n   26 W   27% W2   27% *débil | dif W  +21 W2  +21
+  -> no se sostiene en ambas mitades
+  [solana     total] T1 n   30 W   17% W2   17% | T2 n   54 W   15% W2   15% | T3 n   42 W   21% W2   19% | dif W   +5 W2   +2
+  [solana     m1   ] T1 n   13 W   31% W2   31% *débil | T2 n   18 W   17% W2   17% *débil | T3 n   16 W   12% W2    6% *débil | dif W  -18 W2  -25
+  [solana     m2   ] T1 n   17 W    6% W2    6% *débil | T2 n   36 W   14% W2   14% | T3 n   26 W   27% W2   27% *débil | dif W  +21 W2  +21
+  [bsc] n 0 insuficiente
+  [MC 50-100k total] T1 n   13 W   15% W2   15% *débil | T2 n   26 W   12% W2   12% *débil | T3 n   17 W   35% W2   29% *débil | dif W  +20 W2  +14
+  [MC 50-100k m1   ] T1 n    5 W   40% W2   40% *débil | T2 n   10 W   20% W2   20% *débil | T3 n    4 W   50% W2   25% *débil | dif W  +10 W2  -15
+  [MC 50-100k m2   ] T1 n    8 W    0% W2    0% *débil | T2 n   16 W    6% W2    6% *débil | T3 n   13 W   31% W2   31% *débil | dif W  +31 W2  +31
+  [MC 30-50k] n 11 insuficiente
+   (si los dos cortes coinciden, T1 = <= corte y T3 = > corte; sin T2)
+
+2) RANKING de pistas por la menor |dif W| entre mitades: liq_mc T1 (19 pp); mc T3 (10 pp); c1 T3 (9 pp); top_holders T3 (6 pp); bs5 T1 (5 pp); org_trad T1 (5 pp); holders T1 (1 pp)
+
+3) CAPTURA trail30, 20 USD, 6 % costos, sin tope
+  BASE sin filtro                        relleno a min(open,nivel)        n 1610 | total  +4510.9 | sin top3  +2954.9 | m1  +2285.5 | m2  +2225.4
+  BASE sin filtro                        relleno b min(open,close,nivel)  n 1610 | total  -3284.8 | sin top3  -4840.8 | m1  -1881.2 | m2  -1403.7
+  liq_mc T1                              relleno a min(open,nivel)        n  536 | total   +513.1 | sin top3   -134.5 | m1   +446.5 | m2    +66.6
+  liq_mc T1                              relleno b min(open,close,nivel)  n  536 | total  -1221.3 | sin top3  -1868.9 | m1   -405.2 | m2   -816.2
+    liq_mc T1 [solana]                   relleno a min(open,nivel)        n  400 | total   -445.9 | sin top3   -637.8 | m1   -292.8 | m2   -153.1
+    liq_mc T1 [solana]                   relleno b min(open,close,nivel)  n  400 | total  -1536.7 | sin top3  -1670.8 | m1   -600.0 | m2   -936.7
+    liq_mc T1 [bsc]                      relleno a min(open,nivel)        n  131 | total   +960.0 | sin top3   +312.4 | m1   +736.2 | m2   +223.8
+    liq_mc T1 [bsc]                      relleno b min(open,close,nivel)  n  131 | total   +317.5 | sin top3   -330.1 | m1   +191.8 | m2   +125.7
+    liq_mc T1 [MC 50-100k]               relleno a min(open,nivel)        n   37 | total   -102.7 | sin top3   -130.2 | m1    -60.9 | m2    -41.8
+    liq_mc T1 [MC 50-100k]               relleno b min(open,close,nivel)  n   37 | total   -154.0 | sin top3   -179.4 | m1    -66.9 | m2    -87.1
+  mc T3                                  relleno a min(open,nivel)        n  537 | total   +826.4 | sin top3   +178.8 | m1   +546.0 | m2   +280.4
+  mc T3                                  relleno b min(open,close,nivel)  n  537 | total   -806.7 | sin top3  -1454.3 | m1   -281.7 | m2   -525.0
+    mc T3 [solana]                       relleno a min(open,nivel)        n  359 | total   -111.5 | sin top3   -266.7 | m1   -183.3 | m2    +71.8
+    mc T3 [solana]                       relleno b min(open,close,nivel)  n  359 | total  -1081.6 | sin top3  -1184.1 | m1   -459.5 | m2   -622.2
+    mc T3 [bsc]                          relleno a min(open,nivel)        n  155 | total   +933.3 | sin top3   +285.7 | m1   +727.9 | m2   +205.5
+    mc T3 [bsc]                          relleno b min(open,close,nivel)  n  155 | total   +281.8 | sin top3   -365.8 | m1   +184.3 | m2    +97.5
+  c1 T3                                  relleno a min(open,nivel)        n  537 | total  +3899.8 | sin top3  +2343.8 | m1  +2032.3 | m2  +1867.5
+  c1 T3                                  relleno b min(open,close,nivel)  n  537 | total   +846.5 | sin top3   -709.5 | m1   +227.5 | m2   +619.0
+    c1 T3 [solana]                       relleno a min(open,nivel)        n  355 | total  +1581.6 | sin top3  +1071.6 | m1   +600.8 | m2   +980.8
+    c1 T3 [solana]                       relleno b min(open,close,nivel)  n  355 | total   +121.0 | sin top3   -296.2 | m1   -121.3 | m2   +242.3
+    c1 T3 [bsc]                          relleno a min(open,nivel)        n  160 | total  +2335.4 | sin top3   +779.4 | m1  +1429.0 | m2   +906.4
+    c1 T3 [bsc]                          relleno b min(open,close,nivel)  n  160 | total   +753.2 | sin top3   -802.8 | m1   +348.7 | m2   +404.5
+    c1 T3 [MC 50-100k]                   relleno a min(open,nivel)        n  146 | total   +501.6 | sin top3   -233.4 | m1   +444.7 | m2    +56.8
+    c1 T3 [MC 50-100k]                   relleno b min(open,close,nivel)  n  146 | total   -124.2 | sin top3   -825.5 | m1    +52.1 | m2   -176.3
+    c1 T3 [MC 30-50k]                    relleno a min(open,nivel)        n   41 | total  +2247.0 | sin top3   +847.0 | m1   +826.7 | m2  +1420.4
+    c1 T3 [MC 30-50k]                    relleno b min(open,close,nivel)  n   41 | total  +1940.4 | sin top3   +540.4 | m1   +767.4 | m2  +1173.0
+  liq_mc T1 y mc T3                      relleno a min(open,nivel)        n  423 | total   +717.7 | sin top3    +70.1 | m1   +575.3 | m2   +142.3
+  liq_mc T1 y mc T3                      relleno b min(open,close,nivel)  n  423 | total   -844.0 | sin top3  -1491.6 | m1   -213.7 | m2   -630.4
+    liq_mc T1 y mc T3 [solana]           relleno a min(open,nivel)        n  288 | total   -247.1 | sin top3   -402.0 | m1   -169.8 | m2    -77.3
+    liq_mc T1 y mc T3 [solana]           relleno b min(open,close,nivel)  n  288 | total  -1179.0 | sin top3  -1267.4 | m1   -428.1 | m2   -750.9
+    liq_mc T1 y mc T3 [bsc]              relleno a min(open,nivel)        n  130 | total   +965.9 | sin top3   +318.3 | m1   +742.1 | m2   +223.8
+    liq_mc T1 y mc T3 [bsc]              relleno b min(open,close,nivel)  n  130 | total   +337.1 | sin top3   -310.5 | m1   +211.4 | m2   +125.7
+     % W / W2 combinado: n  423 W   29% W2   23% | m1 n  223 W   27% W2   22% | m2 n  200 W   30% W2   26%
+  liq_mc T1 y c1 T3                      relleno a min(open,nivel)        n  219 | total   +320.9 | sin top3    -15.2 | m1   +112.6 | m2   +208.3
+  liq_mc T1 y c1 T3                      relleno b min(open,close,nivel)  n  219 | total   -678.5 | sin top3   -933.4 | m1   -458.6 | m2   -219.9
+    liq_mc T1 y c1 T3 [solana]           relleno a min(open,nivel)        n  160 | total    +14.1 | sin top3   -159.1 | m1    -35.2 | m2    +49.3
+    liq_mc T1 y c1 T3 [solana]           relleno b min(open,close,nivel)  n  160 | total   -464.8 | sin top3   -571.2 | m1   -147.8 | m2   -317.0
+    liq_mc T1 y c1 T3 [bsc]              relleno a min(open,nivel)        n   58 | total   +298.6 | sin top3    -37.5 | m1   +139.6 | m2   +159.0
+    liq_mc T1 y c1 T3 [bsc]              relleno b min(open,close,nivel)  n   58 | total   -221.9 | sin top3   -438.6 | m1   -319.0 | m2    +97.1
+     % W / W2 combinado: n  219 W   34% W2   28% | m1 n  108 W   31% W2   22% | m2 n  111 W   37% W2   33%
+  mc T3 y c1 T3                          relleno a min(open,nivel)        n  197 | total   +405.7 | sin top3    +69.6 | m1   +157.7 | m2   +248.0
+  mc T3 y c1 T3                          relleno b min(open,close,nivel)  n  197 | total   -505.2 | sin top3   -748.8 | m1   -399.2 | m2   -106.0
+    mc T3 y c1 T3 [solana]               relleno a min(open,nivel)        n  130 | total   +114.2 | sin top3    -41.0 | m1    +24.0 | m2    +90.2
+    mc T3 y c1 T3 [solana]               relleno b min(open,close,nivel)  n  130 | total   -272.2 | sin top3   -367.3 | m1    -72.4 | m2   -199.8
+    mc T3 y c1 T3 [bsc]                  relleno a min(open,nivel)        n   60 | total   +289.3 | sin top3    -46.8 | m1   +132.4 | m2   +156.9
+    mc T3 y c1 T3 [bsc]                  relleno b min(open,close,nivel)  n   60 | total   -232.5 | sin top3   -449.2 | m1   -327.5 | m2    +95.0
+     % W / W2 combinado: n  197 W   34% W2   28% | m1 n  102 W   32% W2   25% | m2 n   95 W   36% W2   32%
