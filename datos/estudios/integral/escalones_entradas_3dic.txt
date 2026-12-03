@@ -1,0 +1,58 @@
+Muestra sombra 1 min: 1069 tokens, 47447 llegadas. Corte de mechas (mediana m1) por zona: <100k 0.81 %, 100-300k 1.24 %, 300k-1M 0.81 %, 1M+ 0.90 %
+Columnas: n tomadas con tope (saltadas) | USD con tope (m1+m2) | sin top3 | m1 / m2 con tope | gana % | SIN TOPE: USD (n), promedio por entrada, gana %, m1 / m2
+
+Combinaciones probadas: 96 (con >= 15 entradas). Por azar, alguna saldrá positiva; vale lo que es positivo en m1 Y m2 Y sin top3.
+
+1) BASES (sin mechas ni perfil), salida a 1/2/3 escalones:
+   20-100k | mechas todas | perfil ninguno  | sale a 1 escalón(es) | n  26 (709) |   -187 | sin top3   -209 | m1   -95 / m2   -92 | gana  27 % | sin tope  -4374 (735) prom  -6.0 gana  18 % m1 -2500 / m2 -1875
+   20-100k | mechas todas | perfil ninguno  | sale a 2 escalón(es) | n  23 (712) |   -184 | sin top3   -211 | m1   -89 / m2   -95 | gana  17 % | sin tope  -4754 (735) prom  -6.5 gana  17 % m1 -2674 / m2 -2080
+   20-100k | mechas todas | perfil ninguno  | sale a 3 escalón(es) | n  19 (716) |   -187 | sin top3   -192 | m1   -92 / m2   -95 | gana  16 % | sin tope  -4017 (735) prom  -5.5 gana  17 % m1 -2113 / m2 -1904
+   100-300k | mechas todas | perfil ninguno  | sale a 1 escalón(es) | n  64 (499) |   -162 | sin top3   -256 | m1   -80 / m2   -82 | gana  22 % | sin tope  -1752 (563) prom  -3.1 gana  20 % m1 -1126 / m2  -626
+   100-300k | mechas todas | perfil ninguno  | sale a 2 escalón(es) | n  55 (508) |   -167 | sin top3   -248 | m1   -81 / m2   -86 | gana  25 % | sin tope  -1649 (563) prom  -2.9 gana  22 % m1  -971 / m2  -679
+   100-300k | mechas todas | perfil ninguno  | sale a 3 escalón(es) | n 148 (415) |   -174 | sin top3   -606 | m1   -88 / m2   -86 | gana  27 % | sin tope   -948 (563) prom  -1.7 gana  23 % m1  -587 / m2  -360
+   300-1000k | mechas todas | perfil ninguno  | sale a 1 escalón(es) | n 135 (179) |   -102 | sin top3   -334 | m1   -84 / m2   -18 | gana  20 % | sin tope   -373 (314) prom  -1.2 gana  22 % m1  -352 / m2   -21
+   300-1000k | mechas todas | perfil ninguno  | sale a 2 escalón(es) | n 122 (192) |   -112 | sin top3   -385 | m1   -83 / m2   -30 | gana  22 % | sin tope    +26 (314) prom  +0.1 gana  21 % m1  +106 / m2   -80
+   300-1000k | mechas todas | perfil ninguno  | sale a 3 escalón(es) | n  95 (219) |   -173 | sin top3   -399 | m1   -81 / m2   -92 | gana  19 % | sin tope   -368 (314) prom  -1.2 gana  20 % m1  -116 / m2  -252
+   20-1000k | mechas todas | perfil ninguno  | sale a 1 escalón(es) | n  26 (906) |   -188 | sin top3   -199 | m1   -99 / m2   -89 | gana  19 % | sin tope  -4900 (932) prom  -5.3 gana  16 % m1 -3022 / m2 -1878
+   20-1000k | mechas todas | perfil ninguno  | sale a 2 escalón(es) | n  21 (911) |   -171 | sin top3   -170 | m1   -87 / m2   -84 | gana  10 % | sin tope  -4865 (932) prom  -5.2 gana  17 % m1 -2677 / m2 -2188
+   20-1000k | mechas todas | perfil ninguno  | sale a 3 escalón(es) | n  21 (911) |   -170 | sin top3   -175 | m1   -82 / m2   -88 | gana  19 % | sin tope  -4283 (932) prom  -4.6 gana  18 % m1 -2223 / m2 -2060
+
+2) ¿Pocas mechas mejora a la base? (mismo rango, perfil ninguno)
+   20-100k | mechas pocas | perfil ninguno  | sale a 1 escalón(es) | n  17 (517) |   -172 | sin top3   -176 | m1   -86 / m2   -85 | gana  18 % | sin tope  -3236 (534) prom  -6.1 gana  18 % m1 -1924 / m2 -1312
+   20-100k | mechas pocas | perfil ninguno  | sale a 2 escalón(es) | n  15 (519) |   -170 | sin top3   -180 | m1   -90 / m2   -80 | gana  13 % | sin tope  -3272 (534) prom  -6.1 gana  18 % m1 -1809 / m2 -1463
+   20-100k | mechas pocas | perfil ninguno  | sale a 3 escalón(es) | n  21 (513) |   -161 | sin top3   -221 | m1   -80 / m2   -80 | gana  14 % | sin tope  -2206 (534) prom  -4.1 gana  18 % m1 -1090 / m2 -1116
+   100-300k | mechas pocas | perfil ninguno  | sale a 1 escalón(es) | n  55 (389) |   -163 | sin top3   -221 | m1   -82 / m2   -81 | gana  15 % | sin tope  -1557 (444) prom  -3.5 gana  18 % m1  -992 / m2  -565
+   100-300k | mechas pocas | perfil ninguno  | sale a 2 escalón(es) | n  45 (399) |   -176 | sin top3   -230 | m1   -94 / m2   -81 | gana  22 % | sin tope  -1445 (444) prom  -3.3 gana  20 % m1  -838 / m2  -607
+   100-300k | mechas pocas | perfil ninguno  | sale a 3 escalón(es) | n 124 (320) |   -169 | sin top3   -602 | m1   -88 / m2   -81 | gana  21 % | sin tope   -783 (444) prom  -1.8 gana  20 % m1  -472 / m2  -311
+   300-1000k | mechas pocas | perfil ninguno  | sale a 1 escalón(es) | n  94 (144) |   -169 | sin top3   -230 | m1   -80 / m2   -89 | gana  18 % | sin tope   -410 (238) prom  -1.7 gana  20 % m1  -274 / m2  -137
+   300-1000k | mechas pocas | perfil ninguno  | sale a 2 escalón(es) | n  82 (156) |   -180 | sin top3   -291 | m1   -94 / m2   -86 | gana  18 % | sin tope    +66 (238) prom  +0.3 gana  21 % m1  +236 / m2  -170
+   300-1000k | mechas pocas | perfil ninguno  | sale a 3 escalón(es) | n  68 (170) |   -191 | sin top3   -323 | m1   -94 / m2   -97 | gana  18 % | sin tope   -147 (238) prom  -0.6 gana  22 % m1  +101 / m2  -248
+   20-1000k | mechas pocas | perfil ninguno  | sale a 1 escalón(es) | n  22 (755) |   -167 | sin top3   -168 | m1   -82 / m2   -85 | gana   9 % | sin tope  -3901 (777) prom  -5.0 gana  16 % m1 -2293 / m2 -1608
+   20-1000k | mechas pocas | perfil ninguno  | sale a 2 escalón(es) | n  23 (754) |   -176 | sin top3   -183 | m1   -87 / m2   -89 | gana  17 % | sin tope  -3597 (777) prom  -4.6 gana  17 % m1 -1790 / m2 -1806
+   20-1000k | mechas pocas | perfil ninguno  | sale a 3 escalón(es) | n  21 (756) |   -178 | sin top3   -188 | m1   -90 / m2   -88 | gana  14 % | sin tope  -2741 (777) prom  -3.5 gana  18 % m1 -1223 / m2 -1518
+
+3) Mejores 10 elegidas por m1 -> cómo les fue en m2 (fuera de muestra)
+   300-1000k | mechas pocas | perfil c1>=107  | sale a 2 escalón(es) | n  71 | m1  +122 -> m2   +36 | total   +157 | sin top3    -94 | gana  30 % | sin tope   +150 (75) prom  +2.0
+   300-1000k | mechas pocas | perfil c1>=107  | sale a 3 escalón(es) | n  68 | m1   -17 -> m2   +37 | total    +20 | sin top3   -126 | gana  28 % | sin tope   +150 (75) prom  +2.0
+   300-1000k | mechas pocas | perfil c1>=107  | sale a 1 escalón(es) | n  75 | m1   -52 -> m2   -68 | total   -119 | sin top3   -189 | gana  27 % | sin tope   -119 (75) prom  -1.6
+   300-1000k | mechas todas | perfil 2+ de 5  | sale a 2 escalón(es) | n 107 | m1   -80 -> m2   -88 | total   -168 | sin top3   -396 | gana  18 % | sin tope   -139 (285) prom  -0.5
+   20-100k | mechas pocas | perfil ninguno  | sale a 3 escalón(es) | n  21 | m1   -80 -> m2   -80 | total   -161 | sin top3   -221 | gana  14 % | sin tope  -2206 (534) prom  -4.1
+   300-1000k | mechas pocas | perfil ninguno  | sale a 1 escalón(es) | n  94 | m1   -80 -> m2   -89 | total   -169 | sin top3   -230 | gana  18 % | sin tope   -410 (238) prom  -1.7
+   20-1000k | mechas todas | perfil 3+ de 5  | sale a 2 escalón(es) | n  40 | m1   -80 -> m2   -81 | total   -161 | sin top3   -193 | gana  20 % | sin tope   -419 (295) prom  -1.4
+   300-1000k | mechas todas | perfil c1>=107  | sale a 1 escalón(es) | n 100 | m1   -80 -> m2   +57 | total    -23 | sin top3   -260 | gana  30 % | sin tope    -47 (115) prom  -0.4
+   100-300k | mechas pocas | perfil 3+ de 5  | sale a 2 escalón(es) | n  58 | m1   -80 -> m2   -88 | total   -169 | sin top3   -225 | gana  19 % | sin tope   -322 (178) prom  -1.8
+   100-300k | mechas todas | perfil ninguno  | sale a 1 escalón(es) | n  64 | m1   -80 -> m2   -82 | total   -162 | sin top3   -256 | gana  22 % | sin tope  -1752 (563) prom  -3.1
+
+3b) Mejores 10 por promedio por entrada SIN TOPE en m1 -> m2
+   100-300k | mechas pocas | perfil c1>=107  | sale a 3 escalón(es) | n 122 | sin tope m1   +525 -> m2   +266 | prom  +6.5 | gana  30 %
+   20-100k | mechas pocas | perfil c1>=107  | sale a 3 escalón(es) | n 151 | sin tope m1   +623 -> m2   +163 | prom  +5.2 | gana  25 %
+   20-1000k | mechas pocas | perfil c1>=107  | sale a 3 escalón(es) | n 224 | sin tope m1   +598 -> m2     +4 | prom  +2.7 | gana  25 %
+   100-300k | mechas todas | perfil c1>=107  | sale a 3 escalón(es) | n 207 | sin tope m1   +376 -> m2   +227 | prom  +2.9 | gana  31 %
+   300-1000k | mechas pocas | perfil c1>=107  | sale a 2 escalón(es) | n  75 | sin tope m1   +114 -> m2    +36 | prom  +2.0 | gana  28 %
+   300-1000k | mechas pocas | perfil c1>=107  | sale a 3 escalón(es) | n  75 | sin tope m1   +112 -> m2    +37 | prom  +2.0 | gana  28 %
+   300-1000k | mechas pocas | perfil ninguno  | sale a 2 escalón(es) | n 238 | sin tope m1   +236 -> m2   -170 | prom  +0.3 | gana  21 %
+   300-1000k | mechas todas | perfil c1>=107  | sale a 2 escalón(es) | n 115 | sin tope m1    +72 -> m2   +149 | prom  +1.9 | gana  30 %
+   300-1000k | mechas pocas | perfil ninguno  | sale a 3 escalón(es) | n 238 | sin tope m1   +101 -> m2   -248 | prom  -0.6 | gana  22 %
+   300-1000k | mechas todas | perfil ninguno  | sale a 2 escalón(es) | n 314 | sin tope m1   +106 -> m2    -80 | prom  +0.1 | gana  21 %
+
+4) Positivas en m1, m2 y sin top3: 0 de 96
