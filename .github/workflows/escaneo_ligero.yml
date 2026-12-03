@@ -36,9 +36,4 @@ jobs:
           fi
       - name: Guardar
         if: always()
-        run: |
-          git config user.name "desk-bot"
-          git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/universo_ligero.tsv datos/frente_w.tsv datos/frente_w_evaluados.tsv datos/frente_w_resumen.txt || true
-          git commit -m "Escaneo ligero + frente W $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && break; sleep $((RANDOM % 30 + 5)); done
+        run: bash scripts/guardar_frente.sh "Escaneo ligero + frente W $(date -u +%Y-%m-%dT%H:%MZ)" datos/universo_ligero.tsv
