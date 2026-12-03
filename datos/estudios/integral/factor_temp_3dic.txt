@@ -1,0 +1,60 @@
+(1) FACTOR CONSENSO con datos limpios: consensos (2.º operador A) desde 30-nov 00:00 UTC; resultado por velas GT 1 min
+Consensos desde el corte: 317 (filas C_consenso del escucha en el mismo período: 383); con vela GT de entrada: W60 128, W180 125
+
+  Ventana 60 s tras el consenso (n 128; base W   14 %; mitad 2 desde 02-Dec 02:48 UTC)
+   por compradores:   grupo | n  W%  L% | m1 n W% | m2 n W%
+     0 compradores   | n  52 W   19 % L   37 % | m1 n  21 W   19 % | m2 n  31 W   19 %
+     1-10            | n  12 W   17 % L   33 % | m1 n  10 W   10 % | m2 n   2 W   50 % (pista débil)
+     11-30           | n  17 W   12 % L   53 % | m1 n   9 W   11 % | m2 n   8 W   12 % (pista débil)
+     31-60           | n  14 W    7 % L   64 % | m1 n   7 W    0 % | m2 n   7 W   14 % (pista débil)
+     >=61 (frenesí)  | n  33 W    9 % L   76 % | m1 n  17 W    0 % | m2 n  16 W   19 %
+   por SOL comprado:   grupo | n  W%  L% | m1 n W% | m2 n W%
+     <0,15 SOL       | n  37 W   16 % L   41 % | m1 n  14 W   14 % | m2 n  23 W   17 %
+     0,15-1          | n   5 W   20 % L   20 % | m1 n   5 W   20 % | m2 n   0 W    -  (pista débil)
+     1-5             | n  12 W    8 % L   33 % | m1 n   9 W    0 % | m2 n   3 W   33 % (pista débil)
+     5-20            | n  23 W   17 % L   52 % | m1 n  13 W   15 % | m2 n  10 W   20 % (pista débil)
+     >=20 SOL        | n  51 W   12 % L   67 % | m1 n  23 W    4 % | m2 n  28 W   18 %
+   de los 0 compradores: 18 sin ninguna fila 'min' en la 1.ª hora (posible token no seguido, no 'calma'); W en los que sí tenían filas:   21 % (n 34)
+
+  Ventana 180 s tras el consenso (n 125; base W   14 %; mitad 2 desde 02-Dec 01:26 UTC)
+   por compradores:   grupo | n  W%  L% | m1 n W% | m2 n W%
+     0 compradores   | n  46 W   20 % L   28 % | m1 n  20 W   15 % | m2 n  26 W   23 %
+     1-10            | n   8 W    0 % L   12 % | m1 n   5 W    0 % | m2 n   3 W    0 % (pista débil)
+     11-30           | n   9 W   11 % L   44 % | m1 n   6 W   17 % | m2 n   3 W    0 % (pista débil)
+     31-60           | n  10 W   20 % L   50 % | m1 n   5 W   20 % | m2 n   5 W   20 % (pista débil)
+     >=61 (frenesí)  | n  52 W   10 % L   73 % | m1 n  26 W    4 % | m2 n  26 W   15 %
+   por SOL comprado:   grupo | n  W%  L% | m1 n W% | m2 n W%
+     <0,15 SOL       | n  32 W   16 % L   38 % | m1 n  12 W    8 % | m2 n  20 W   20 %
+     0,15-1          | n   2 W    0 % L    0 % | m1 n   1 W    0 % | m2 n   1 W    0 % (pista débil)
+     1-5             | n  10 W    0 % L   30 % | m1 n   7 W    0 % | m2 n   3 W    0 % (pista débil)
+     5-20            | n  13 W   15 % L   46 % | m1 n  10 W   10 % | m2 n   3 W   33 % (pista débil)
+     >=20 SOL        | n  68 W   15 % L   59 % | m1 n  32 W   12 % | m2 n  36 W   17 %
+   de los 0 compradores: 18 sin ninguna fila 'min' en la 1.ª hora (posible token no seguido, no 'calma'); W en los que sí tenían filas:   25 % (n 28)
+
+(2) TEMPERATURA (pump.fun vol de ayer / mediana 30 d previos) como semáforo
+  (a) noentramos: 1110 de 1610 tokens tras filtro; días 2026-11-13 a 2026-12-01 (19 días); mitad 2 desde 22-Nov 00:51 UTC; sin temperatura: 0
+   temperatura por día: 13-Nov 0.81, 14-Nov 0.87, 15-Nov 0.73, 16-Nov 0.72, 17-Nov 0.95, 18-Nov 1.02, 19-Nov 1.14, 20-Nov 0.85, 21-Nov 0.81, 22-Nov 0.77, 23-Nov 0.74, 24-Nov 1.01, 25-Nov 0.92, 26-Nov 0.96, 27-Nov 1.04, 28-Nov 0.91, 29-Nov 0.83, 30-Nov 0.79, 01-Dec 0.98
+  -- todas las cadenas
+   BASE sin filtro        n 1110 días 19 | x2   20 % (m1   20 % n 549, m2   20 % n 561) | trail30 -5715.0 sin top3 -7271.0 (m1 -2366.9 m2 -3348.0) | TPx2/SL50 -8785.4 sin top3 -9048.9 (m1 -4414.6 m2 -4370.9) | por token trail30 -5.15
+   frío <0,88             n  549 días 10 | x2   19 % (m1   20 % n 339, m2   17 % n 210) | trail30 -2982.6 sin top3 -4314.6 (m1 -1305.0 m2 -1677.6) | TPx2/SL50 -4631.2 sin top3 -4884.0 (m1 -2777.1 m2 -1854.1) | por token trail30 -5.43
+   medio 0,88-1,10        n  470 días  8 | x2   22 % (m1   21 % n 119, m2   22 % n 351) | trail30 -2092.4 sin top3 -3261.1 (m1 -422.0 m2 -1670.4) | TPx2/SL50 -3444.5 sin top3 -3558.5 (m1 -927.7 m2 -2516.8) | por token trail30 -4.45
+   caliente >=1,10        n   91 días  1 | x2   20 % (m1   20 % n 91, m2    -  n 0) | trail30  -639.9 sin top3  -716.4 (m1 -639.9 m2   +0.0) | TPx2/SL50  -709.8 sin top3  -832.6 (m1 -709.8 m2   +0.0) | por token trail30 -7.03
+   bajo mediana <1        n  820 días 15 | x2   20 % (m1   20 % n 387, m2   19 % n 433) | trail30 -4118.5 sin top3 -5674.5 (m1 -1332.4 m2 -2786.1) | TPx2/SL50 -6840.9 sin top3 -7093.7 (m1 -3255.9 m2 -3585.0) | por token trail30 -5.02
+   sobre mediana >=1      n  290 días  4 | x2   22 % (m1   22 % n 162, m2   23 % n 128) | trail30 -1596.4 sin top3 -2218.2 (m1 -1034.5 m2 -561.9) | TPx2/SL50 -1944.5 sin top3 -2082.1 (m1 -1158.7 m2 -785.9) | por token trail30 -5.50
+  -- solo Solana
+   BASE sin filtro        n  625 días 19 | x2   22 % (m1   21 % n 311, m2   23 % n 314) | trail30 -2829.4 sin top3 -3077.2 (m1 -1263.7 m2 -1565.7) | TPx2/SL50 -3175.5 sin top3 -3439.0 (m1 -1750.8 m2 -1424.7) | por token trail30 -4.53
+   frío <0,88             n  297 días 10 | x2   20 % (m1   20 % n 189, m2   19 % n 108) | trail30 -1450.5 sin top3 -1642.7 (m1 -799.4 m2 -651.1) | TPx2/SL50 -1707.8 sin top3 -1960.6 (m1 -1158.5 m2 -549.3) | por token trail30 -4.88
+   medio 0,88-1,10        n  273 días  8 | x2   25 % (m1   25 % n 67, m2   25 % n 206) | trail30 -1153.6 sin top3 -1315.6 (m1 -239.0 m2 -914.6) | TPx2/SL50 -1155.0 sin top3 -1262.8 (m1 -279.6 m2 -875.4) | por token trail30 -4.23
+   caliente >=1,10        n   55 días  1 | x2   20 % (m1   20 % n 55, m2    -  n 0) | trail30  -225.3 sin top3  -295.5 (m1 -225.3 m2   +0.0) | TPx2/SL50  -312.7 sin top3  -434.4 (m1 -312.7 m2   +0.0) | por token trail30 -4.10
+   bajo mediana <1        n  446 días 15 | x2   20 % (m1   19 % n 216, m2   21 % n 230) | trail30 -2050.4 sin top3 -2298.2 (m1 -880.9 m2 -1169.5) | TPx2/SL50 -2535.4 sin top3 -2788.1 (m1 -1385.8 m2 -1149.6) | por token trail30 -4.60
+   sobre mediana >=1      n  179 días  4 | x2   27 % (m1   25 % n 95, m2   29 % n 84) | trail30  -779.0 sin top3  -849.2 (m1 -382.8 m2 -396.2) | TPx2/SL50  -640.2 sin top3  -777.7 (m1 -365.0 m2 -275.2) | por token trail30 -4.35
+
+  (b) universo_decision.json (velas 15 min, hasta 10 d; sin velas guardadas: solo tasas): 850 tokens, mitad 2 desde 23-Nov
+   BASE sin filtro        n  850 | x2   22 % (m1   20 % n 424, m2   25 % n 426) | -50 % primero   43 % | 250k+   25 %
+   frío <0,88             n  300 | x2   24 % (m1   24 % n 196, m2   24 % n 104) | -50 % primero   38 % | 250k+   24 %
+   medio 0,88-1,10        n  426 | x2   23 % (m1   16 % n 107, m2   25 % n 319) | -50 % primero   45 % | 250k+   27 %
+   caliente >=1,10        n  121 | x2   17 % (m1   17 % n 121, m2    -  n 0) | -50 % primero   47 % | 250k+   18 %
+   bajo mediana <1        n  525 | x2   25 % (m1   24 % n 196, m2   26 % n 329) | -50 % primero   42 % | 250k+   22 %
+   sobre mediana >=1      n  322 | x2   18 % (m1   16 % n 228, m2   22 % n 94) | -50 % primero   43 % | 250k+   29 %
+
+Avisos: pocos días (la temperatura es una sola variable por día: los n de tokens no son independientes); cortes 0,88/1,10 tomados del estudio de temperatura (calculados con todo su historial); pump.fun mide Solana, se aplica también a BSC/Robinhood. Paper, no regla.
