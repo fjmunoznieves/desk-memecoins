@@ -1,0 +1,71 @@
+Combinaciones probadas: 108 (3 momentos x 3 tamaños x 2 zona media x 2 pisos x 3 tomas de ganancia); cada una con TP al cierre y TP conservador (no es elección).
+Elegida SOLO por m1 sin top3 (TP al cierre). Ventas por regla siempre al llenado realista.
+
+Mejores 10 por m1 sin top3 -> m2 (o = TP al cierre, c = TP conservador):
+  a los  5 min | mejor 25 % | zona media vende   | piso -35 % | TP x2
+     m1 n 114    +30 sin3    -43 tope   -36 gana  39 % | m2 n 158   -115 sin3   -189 tope   -81 gana  34 % | m2 conservador -115 (sin3 -189)
+  a los  5 min | mejor 25 % | zona media aguanta | piso -35 % | TP x2
+     m1 n 114    +13 sin3    -61 tope   -28 gana  36 % | m2 n 158   -116 sin3   -190 tope   -82 gana  33 % | m2 conservador -116 (sin3 -190)
+  a los  5 min | mejor 25 % | zona media vende   | piso -35 % | mitad en x1,5
+     m1 n 114     -6 sin3    -65 tope   -83 gana  45 % | m2 n 158   -238 sin3   -285 tope   -83 gana  34 % | m2 conservador -238 (sin3 -285)
+  a los  5 min | mejor 25 % | zona media vende   | piso -50 % | TP x2
+     m1 n 114     -2 sin3    -75 tope   -33 gana  39 % | m2 n 158   -127 sin3   -202 tope   -88 gana  36 % | m2 conservador -127 (sin3 -202)
+  a los  5 min | mejor 25 % | zona media aguanta | piso -35 % | mitad en x1,5
+     m1 n 114    -32 sin3    -90 tope   -54 gana  42 % | m2 n 158   -273 sin3   -322 tope   -86 gana  34 % | m2 conservador -273 (sin3 -322)
+  a los  5 min | mejor 25 % | zona media vende   | piso -50 % | mitad en x1,5
+     m1 n 114    -39 sin3    -97 tope   -71 gana  45 % | m2 n 158   -246 sin3   -292 tope   -95 gana  36 % | m2 conservador -246 (sin3 -292)
+  a los  5 min | mejor 25 % | zona media aguanta | piso -50 % | TP x2
+     m1 n 114    -25 sin3    -98 tope   -28 gana  36 % | m2 n 158   -150 sin3   -225 tope   -81 gana  35 % | m2 conservador -150 (sin3 -225)
+  a los  5 min | mejor 25 % | zona media aguanta | piso -50 % | mitad en x1,5
+     m1 n 114    -70 sin3   -127 tope   -53 gana  42 % | m2 n 158   -294 sin3   -344 tope   -81 gana  36 % | m2 conservador -294 (sin3 -344)
+  a los  5 min | mejor 25 % | zona media vende   | piso -35 % | sin TP
+     m1 n 114   -124 sin3   -205 tope   -81 gana  38 % | m2 n 158   -361 sin3   -426 tope   -90 gana  32 % | m2 conservador -361 (sin3 -426)
+  a los  5 min | mejor 25 % | zona media vende   | piso -50 % | sin TP
+     m1 n 114   -156 sin3   -237 tope   -73 gana  38 % | m2 n 158   -373 sin3   -438 tope   -85 gana  34 % | m2 conservador -373 (sin3 -438)
+
+Positivas sin top3 en m1 Y m2: 0 de 108. Positivas en m1: 0. Techo en m2 si se eligiera mirando m2 (NO vale): -189
+
+=== ELEGIDA por m1: a los  5 min | mejor 25 % | zona media vende   | piso -35 % | TP x2 (corte del puntaje 0.456) ===
+  m1: n 114    +30 sin3    -43 tope   -36 gana  39 % | conservador n 114    +30 sin3    -43 tope   -36 gana  39 %
+  m2: n 158   -115 sin3   -189 tope   -81 gana  34 % | conservador n 158   -115 sin3   -189 tope   -81 gana  34 %
+  m1 multiplicadores (x1,5 desde el avistamiento): 185 | tomados 63 (34 %) | de los tomados cobran (USD>0) 38, pierden 25 | motivos {'caída rápida': 30, 'caída confirmada': 12, 'TP x2': 17, 'piso': 4}
+     todos los tomados m1: motivos {'caída rápida': 39, 'caída confirmada': 25, 'piso': 27, 'fin 24 h': 6, 'TP x2': 17}; precisión (multiplicadores / tomados) 55 %
+     solana   : n  63    -11 sin3    -81 tope    -7 gana  38 %
+     bsc      : n  28    -22 sin3    -80 tope   -24 gana  36 %
+     robinhood: n  23    +63 sin3     +2 tope   +63 gana  48 %
+  m2 multiplicadores (x1,5 desde el avistamiento): 212 | tomados 96 (45 %) | de los tomados cobran (USD>0) 49, pierden 47 | motivos {'TP x2': 19, 'caída rápida': 31, 'caída confirmada': 30, 'piso': 15, 'fin 24 h': 1}
+     todos los tomados m2: motivos {'TP x2': 19, 'caída rápida': 43, 'piso': 46, 'caída confirmada': 43, 'fin 24 h': 7}; precisión (multiplicadores / tomados) 61 %
+     solana   : n 107   -165 sin3   -239 tope   -82 gana  31 %
+     bsc      : n  19    +27 sin3    -32 tope   +27 gana  53 %
+     robinhood: n  32    +23 sin3    -37 tope   +23 gana  34 %
+
+=== Solo Solana (misma rejilla, elegida por m1 Solana sin top3) ===
+  a los  5 min | mejor 25 % | zona media vende   | piso -35 % | TP x2
+     m1 n  63    -11 sin3    -81 tope    -7 gana  38 % | m2 n 107   -165 sin3   -239 tope   -82 gana  31 %
+  a los  5 min | mejor 25 % | zona media aguanta | piso -35 % | TP x2
+     m1 n  63    -11 sin3    -81 tope   -47 gana  33 % | m2 n 107   -173 sin3   -247 tope   -84 gana  30 %
+  a los  5 min | mejor 25 % | zona media vende   | piso -50 % | TP x2
+     m1 n  63    -40 sin3   -111 tope   -26 gana  38 % | m2 n 107   -198 sin3   -272 tope   -89 gana  33 %
+  a los  5 min | mejor 25 % | zona media aguanta | piso -50 % | TP x2
+     m1 n  63    -43 sin3   -113 tope   -31 gana  33 % | m2 n 107   -225 sin3   -300 tope   -83 gana  32 %
+  a los  5 min | mejor 25 % | zona media vende   | piso -35 % | mitad en x1,5
+     m1 n  63    -59 sin3   -118 tope   -78 gana  38 % | m2 n 107   -220 sin3   -266 tope   -87 gana  31 %
+  Positivas Solana sin top3 en m1 Y m2: 0 de 108
+
+=== Comparación: misma selección (a los 5 min) con la salida anterior SIN regla de sacudida (TP x2, piso -35 % siempre) ===
+  mejor 15 %: m1 n 68 +103 sin3 +20 | m2 n 76 +114 sin3 +34
+  mejor 25 %: m1 n 114 +11 sin3 -76 | m2 n 158 -176 sin3 -256
+  mejor 40 %: m1 n 181 -463 sin3 -551 | m2 n 217 -494 sin3 -575
+  mejor 60 %: m1 n 272 -951 sin3 -1038 | m2 n 302 -981 sin3 -1073
+
+=== Auditoría de la elegida: entradas de m2 que más aportan ===
+  ANSEM | solana | DD23R2DJFKxUCB2CUvogviVhHA7D9RTsjbrFKWBzpump | MC al verlo 223k | TP x2 x2.59 | +28.7 USD
+  SOLCAP | solana | EgcS4g27cbu3CgSRVLKtsTxBuoSRm1D7T4biPfk7pzGZ | MC al verlo 365k | TP x2 x2.30 | +23.2 USD
+  WLFI | bsc | 0x6fdFc210C43480eaD45E60E3d57FaBE94ba57777 | MC al verlo 60679k | TP x2 x2.26 | +22.5 USD DUDOSO (BSC, MC>5M)
+  NORFEATH | solana | 3gmFG4sFDJErDV8pacFrL2uUPXeGJTYLjfRy4hFypump | MC al verlo 219k | TP x2 x2.25 | +22.2 USD
+  Fly | robinhood | 0xAC48b0e86D3cf854f13b103A9494034FcD022a0f | MC al verlo 148k | TP x2 x2.21 | +21.6 USD
+  CINU | robinhood | 0x3C6FCFf6d86F62DA4D10f1bA903698c74a4821fd | MC al verlo 96k | TP x2 x2.11 | +19.6 USD
+  duk | solana | DG2EJSEtPBge5F7zBCTZG78p27LTCiq8tUkJ39qupump | MC al verlo 117k | TP x2 x2.05 | +18.6 USD
+  Kibo | solana | 7XSYaJygcuNe6Q3kPvwsJpg4ZrFL1AEUFb8kCuzppump | MC al verlo 75k | TP x2 x2.05 | +18.5 USD
+  Pompom | robinhood | 0x55a27bA8d88B4315cfB98C6d1fBda6696C5C55e2 | MC al verlo 111k | TP x2 x2.05 | +18.5 USD
+  NBA | solana | AjucUKL3i8wh7SvFL9h5cZbWkd3M9JibLkdvRJKppump | MC al verlo 211k | TP x2 x2.05 | +18.5 USD
