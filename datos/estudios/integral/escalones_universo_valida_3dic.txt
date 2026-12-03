@@ -1,0 +1,36 @@
+Universo 15 min: 29005 llegadas con desenlace, 611 tokens (ninguno está en la sombra donde se hallaron los factores)
+
+=== 10-100k: 1578 llegadas, 444 tokens | base sostiene 65 % (m1 66 / m2 63)
+  Llegada rápida               | bueno  50 % vs malo  57 % | m1  47 vs  58 | m2  52 vs  55 | AL REVÉS
+  Vela de llegada grande       | bueno  63 % vs malo  67 % | m1  63 vs  69 | m2  63 vs  63 | no separa
+  Poco retroceso en el tramo   | bueno  59 % vs malo  48 % | m1  56 vs  52 | m2  62 vs  44 | SE REPITE
+  Pocas mechas de venta        | bueno  75 % vs malo  55 % | m1  75 vs  54 | m2  74 vs  56 | SE REPITE
+  Vela previa verde            | bueno  60 % vs malo  72 % | m1  61 vs  76 | m2  59 vs  66 | AL REVÉS
+
+=== 100-300k: 955 llegadas, 192 tokens | base sostiene 65 % (m1 62 / m2 67)
+  Llegada rápida               | bueno  70 % vs malo  58 % | m1  60 vs  57 | m2  77 vs  61 | no separa
+  Vela de llegada grande       | bueno  60 % vs malo  69 % | m1  50 vs  71 | m2  68 vs  66 | no separa
+  Poco retroceso en el tramo   | bueno  71 % vs malo  57 % | m1  56 vs  59 | m2  85 vs  52 | no separa
+  Pocas mechas de venta        | bueno  69 % vs malo  60 % | m1  65 vs  58 | m2  74 vs  62 | SE REPITE
+  Vela previa verde            | bueno  65 % vs malo  62 % | m1  57 vs  68 | m2  72 vs  49 | no separa
+
+=== 300k-1M: 631 llegadas, 53 tokens | base sostiene 61 % (m1 60 / m2 61)
+  Llegada rápida               | bueno  61 % vs malo  60 % | m1  61 vs  59 | m2  60 vs  62 | no separa
+  Vela de llegada grande       | bueno  55 % vs malo  66 % | m1  53 vs  65 | m2  59 vs  66 | AL REVÉS
+  Poco retroceso en el tramo   | bueno  62 % vs malo  59 % | m1  59 vs  60 | m2  71 vs  56 | no separa
+  Pocas mechas de venta        | bueno  63 % vs malo  58 % | m1  66 vs  54 | m2  54 vs  64 | no separa
+  Vela previa verde            | bueno  63 % vs malo  58 % | m1  63 vs  59 | m2  64 vs  56 | SE REPITE
+
+=== 1M-3M: 814 llegadas, 24 tokens | base sostiene 58 % (m1 60 / m2 49)
+  Llegada rápida               | bueno  60 % vs malo  64 % | m1  62 vs  65 | m2  47 vs  58 | AL REVÉS
+  Vela de llegada grande       | bueno  57 % vs malo  58 % | m1  61 vs  59 | m2  46 vs  54 | no separa
+  Poco retroceso en el tramo   | bueno  64 % vs malo  62 % | m1  65 vs  64 | m2  43 vs  57 | no separa
+  Pocas mechas de venta        | bueno  64 % vs malo  53 % | m1  66 vs  55 | m2  42 vs  50 | no separa
+  Vela previa verde            | bueno  60 % vs malo  57 % | m1  63 vs  58 | m2  49 vs  50 | no separa
+
+=== 3M+: 25027 llegadas, 80 tokens | base sostiene 51 % (m1 50 / m2 55)
+  Llegada rápida               | bueno  49 % vs malo  51 % | m1  50 vs  51 | m2  48 vs  52 | no separa
+  Vela de llegada grande       | bueno  49 % vs malo  51 % | m1  49 vs  50 | m2  50 vs  57 | no separa
+  Poco retroceso en el tramo   | bueno  49 % vs malo  51 % | m1  50 vs  51 | m2  47 vs  52 | no separa
+  Pocas mechas de venta        | bueno  50 % vs malo  51 % | m1  49 vs  50 | m2  54 vs  56 | no separa
+  Vela previa verde            | bueno  51 % vs malo  50 % | m1  50 vs  50 | m2  56 vs  54 | no separa
