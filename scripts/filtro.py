@@ -28,7 +28,7 @@ print('pasan numéricos en ventana A–D:',[(r['chain'],r['sym'],r['addr']) for 
 # 18-nov (Fran, caso JESTER): guardar el universo completo de cada escaneo, para saber qué vimos y por qué no pasó. Solo registro.
 try:
     import os, time
-    U = "datos/universo_escaneos.tsv"
+    U = os.environ.get("UNIVERSO_OUT", "datos/universo_escaneos.tsv")   # 3-dic: el escaneo ligero del frente W escribe aparte
     nuevo = not os.path.exists(U)
     ts = int(os.path.getmtime("rows.json")); hora = time.strftime("%Y-%m-%d %H:%M", time.gmtime(ts))
     with open(U, "a") as fh:

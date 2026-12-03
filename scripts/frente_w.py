@@ -40,7 +40,8 @@ def puntaje(x):
         z += (v - mu) / sd * c
     return 1 / (1 + math.exp(-z))
 # ---------- 1) registrar ----------
-U = [r for r in leer("datos/universo_escaneos.tsv") if (r.get("ts") or "").isdigit()]
+# 3-dic (Fran: escanear cada hora): el escaneo ligero escribe en universo_ligero.tsv para no cambiar lo que leen las hipótesis
+U = [r for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv") for r in leer(f) if (r.get("ts") or "").isdigit()]
 primera = {}
 for r in sorted(U, key=lambda r: int(r["ts"])):
     if r["token"]: primera.setdefault(r["token"], r)
