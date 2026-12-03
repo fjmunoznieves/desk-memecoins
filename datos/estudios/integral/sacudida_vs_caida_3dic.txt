@@ -1,0 +1,13 @@
+Eventos de caída de 20 % desde un máximo (ya sobre +10 % de la entrada): 1529 en 715 tokens | sacudidas 631 (41 %) | caídas reales 898
+En los que multiplicaron x1,5: 1091 eventos, sacudidas 49 %. En los demás: 22 %
+
+Variable | mediana sacudida | mediana caída real | % sacudida por tercil bajo / medio / alto (m1 | m2) | lectura
+  Cuánto había subido (máximo / entrada)                         |     1.52 |     1.58 |  41| 43 /  41| 45 /  37| 41 | no separa
+  Minutos que tardó la caída de 20 %                             |        7 |        4 |  26| 23 /  42| 50 /  49| 52 | CAÍDA si bajo (<3), SACUDIDA si alto (>=9)
+  Minutos desde la entrada                                       |       93 |       65 |  35| 37 /  42| 45 /  42| 45 | no separa
+  Volumen/min de la caída vs de la subida                        |     1.31 |     1.46 |  39| 46 /  47| 48 /  32| 36 | CAÍDA si alto (>=1.75)
+  % velas verdes durante la caída                                |       25 |        0 | nan|nan /  36| 38 /  47| 50 | SACUDIDA si alto (>=28.6)
+  Peor vela de la caída %                                        |    -11.4 |    -16.4 |  21| 21 /  47| 49 /  51| 55 | CAÍDA si bajo (<-18.4), SACUDIDA si alto (>=-10.7)
+  MC en el máximo                                                | 3.93e+05 | 2.55e+05 |  32| 33 /  43| 49 /  44| 46 | CAÍDA si bajo (<1.61e+05)
+  Rebote en 5 min (fracción de la caída recuperada) - confirmación |    0.263 |   0.0861 |  26| 28 /  43| 47 /  64| 65 | CAÍDA si bajo (<0.0447), SACUDIDA si alto (>=0.282)
+  (base % sacudida: m1 40 / m2 43)
