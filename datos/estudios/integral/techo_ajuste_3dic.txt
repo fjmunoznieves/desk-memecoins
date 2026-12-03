@@ -1,0 +1,62 @@
+Reproducir el techo de cada token con señales (sombra). dist = escalón donde disparó − escalón del techo (negativo = antes del techo).
+captura = MC al vender / MC techo (precio de venta realista: peor entre cierre y apertura siguiente). 'evita' = caída del techo al mínimo posterior que se evitó.
+
+##### r = 10 % | tokens con ruta (2+ escalones): 803 de 1110
+  -- techo en 20-100k
+     BASE sin señal: vende en el escalón siguiente        n 202 | ±1 escalón del techo m1  51 % / m2  52 % | muy antes  49/ 48 % | muy tarde   0/  0 % | captura mediana del techo m1  86 % -> m2  86 % | caída posterior al techo mediana 100 %
+     BASE sin señal: aguanta 24 h                         n 202 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1   0 % -> m2   1 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad                                 n 202 | ±1 escalón del techo m1  62 % / m2  58 % | muy antes  38/ 42 % | muy tarde   0/  0 % | captura mediana del techo m1  86 % -> m2  83 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad + cae 2 escalón(es) bajo el máximo n 202 | ±1 escalón del techo m1  57 % / m2  51 % | muy antes  43/ 49 % | muy tarde   0/  0 % | captura mediana del techo m1  83 % -> m2  80 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad + cae 1 escalón(es) bajo el máximo n 202 | ±1 escalón del techo m1  56 % / m2  49 % | muy antes  44/ 51 % | muy tarde   0/  0 % | captura mediana del techo m1  81 % -> m2  79 % | caída posterior al techo mediana 100 %
+     3+ señales debilidad                                 n 202 | ±1 escalón del techo m1  80 % / m2  71 % | muy antes  20/ 29 % | muy tarde   0/  0 % | captura mediana del techo m1  78 % -> m2  79 % | caída posterior al techo mediana 100 %
+  -- techo en 100-300k
+     BASE sin señal: vende en el escalón siguiente        n 265 | ±1 escalón del techo m1  34 % / m2  37 % | muy antes  66/ 63 % | muy tarde   0/  0 % | captura mediana del techo m1  76 % -> m2  73 % | caída posterior al techo mediana  94 %
+     BASE sin señal: aguanta 24 h                         n 265 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1   9 % -> m2   8 % | caída posterior al techo mediana  94 %
+     2+ señales debilidad                                 n 265 | ±1 escalón del techo m1  43 % / m2  48 % | muy antes  57/ 52 % | muy tarde   0/  0 % | captura mediana del techo m1  74 % -> m2  74 % | caída posterior al techo mediana  94 %
+     2+ señales debilidad + cae 2 escalón(es) bajo el máximo n 265 | ±1 escalón del techo m1  39 % / m2  44 % | muy antes  61/ 56 % | muy tarde   0/  0 % | captura mediana del techo m1  72 % -> m2  69 % | caída posterior al techo mediana  94 %
+     2+ señales debilidad + cae 1 escalón(es) bajo el máximo n 265 | ±1 escalón del techo m1  34 % / m2  41 % | muy antes  66/ 59 % | muy tarde   0/  0 % | captura mediana del techo m1  69 % -> m2  68 % | caída posterior al techo mediana  94 %
+     3+ señales debilidad                                 n 265 | ±1 escalón del techo m1  60 % / m2  58 % | muy antes  40/ 42 % | muy tarde   0/  0 % | captura mediana del techo m1  67 % -> m2  67 % | caída posterior al techo mediana  94 %
+  -- techo en 300k-1M
+     BASE sin señal: vende en el escalón siguiente        n 172 | ±1 escalón del techo m1  21 % / m2  21 % | muy antes  79/ 79 % | muy tarde   0/  0 % | captura mediana del techo m1  65 % -> m2  56 % | caída posterior al techo mediana  92 %
+     BASE sin señal: aguanta 24 h                         n 172 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1  10 % -> m2  10 % | caída posterior al techo mediana  92 %
+     3+ señales debilidad                                 n 172 | ±1 escalón del techo m1  48 % / m2  35 % | muy antes  52/ 65 % | muy tarde   0/  0 % | captura mediana del techo m1  71 % -> m2  61 % | caída posterior al techo mediana  92 %
+     2+ señales debilidad                                 n 172 | ±1 escalón del techo m1  31 % / m2  25 % | muy antes  69/ 75 % | muy tarde   0/  0 % | captura mediana del techo m1  67 % -> m2  59 % | caída posterior al techo mediana  92 %
+     3+ señales debilidad + cae 1 escalón(es) bajo el máximo n 172 | ±1 escalón del techo m1  29 % / m2  27 % | muy antes  71/ 73 % | muy tarde   0/  0 % | captura mediana del techo m1  65 % -> m2  57 % | caída posterior al techo mediana  92 %
+     3+ señales debilidad + cae 2 escalón(es) bajo el máximo n 172 | ±1 escalón del techo m1  32 % / m2  27 % | muy antes  68/ 73 % | muy tarde   0/  0 % | captura mediana del techo m1  64 % -> m2  58 % | caída posterior al techo mediana  92 %
+  -- techo en 1M+
+     BASE sin señal: vende en el escalón siguiente        n 164 | ±1 escalón del techo m1  16 % / m2  11 % | muy antes  84/ 89 % | muy tarde   0/  0 % | captura mediana del techo m1  65 % -> m2  54 % | caída posterior al techo mediana 100 %
+     BASE sin señal: aguanta 24 h                         n 164 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1   0 % -> m2   0 % | caída posterior al techo mediana 100 %
+     3+ señales debilidad                                 n 164 | ±1 escalón del techo m1  40 % / m2  20 % | muy antes  60/ 80 % | muy tarde   0/  0 % | captura mediana del techo m1  66 % -> m2  55 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad                                 n 164 | ±1 escalón del techo m1  30 % / m2  12 % | muy antes  70/ 88 % | muy tarde   0/  0 % | captura mediana del techo m1  65 % -> m2  55 % | caída posterior al techo mediana 100 %
+     cae 2 escalón(es) bajo el máximo                     n 164 | ±1 escalón del techo m1  54 % / m2  40 % | muy antes  46/ 60 % | muy tarde   0/  0 % | captura mediana del techo m1  61 % -> m2  44 % | caída posterior al techo mediana 100 %
+     cae 1 escalón(es) bajo el máximo                     n 164 | ±1 escalón del techo m1  39 % / m2  28 % | muy antes  61/ 72 % | muy tarde   0/  0 % | captura mediana del techo m1  61 % -> m2  43 % | caída posterior al techo mediana 100 %
+
+##### r = 20 % | tokens con ruta (2+ escalones): 750 de 1110
+  -- techo en 20-100k
+     BASE sin señal: vende en el escalón siguiente        n 199 | ±1 escalón del techo m1  80 % / m2  80 % | muy antes  20/ 20 % | muy tarde   0/  0 % | captura mediana del techo m1  89 % -> m2  88 % | caída posterior al techo mediana 100 %
+     BASE sin señal: aguanta 24 h                         n 199 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1   0 % -> m2   1 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad                                 n 199 | ±1 escalón del techo m1  88 % / m2  89 % | muy antes  12/ 11 % | muy tarde   0/  0 % | captura mediana del techo m1  85 % -> m2  86 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad + cae 2 escalón(es) bajo el máximo n 199 | ±1 escalón del techo m1  86 % / m2  87 % | muy antes  14/ 13 % | muy tarde   0/  0 % | captura mediana del techo m1  80 % -> m2  85 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad + cae 1 escalón(es) bajo el máximo n 199 | ±1 escalón del techo m1  84 % / m2  80 % | muy antes  16/ 20 % | muy tarde   0/  0 % | captura mediana del techo m1  75 % -> m2  80 % | caída posterior al techo mediana 100 %
+     3+ señales debilidad + cae 1 escalón(es) bajo el máximo n 199 | ±1 escalón del techo m1  88 % / m2  83 % | muy antes  12/ 17 % | muy tarde   0/  0 % | captura mediana del techo m1  65 % -> m2  70 % | caída posterior al techo mediana 100 %
+  -- techo en 100-300k
+     BASE sin señal: vende en el escalón siguiente        n 229 | ±1 escalón del techo m1  58 % / m2  52 % | muy antes  42/ 48 % | muy tarde   0/  0 % | captura mediana del techo m1  79 % -> m2  74 % | caída posterior al techo mediana  94 %
+     BASE sin señal: aguanta 24 h                         n 229 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1   7 % -> m2  10 % | caída posterior al techo mediana  94 %
+     2+ señales debilidad                                 n 229 | ±1 escalón del techo m1  72 % / m2  61 % | muy antes  28/ 39 % | muy tarde   0/  0 % | captura mediana del techo m1  77 % -> m2  75 % | caída posterior al techo mediana  94 %
+     2+ señales debilidad + cae 2 escalón(es) bajo el máximo n 229 | ±1 escalón del techo m1  65 % / m2  54 % | muy antes  35/ 46 % | muy tarde   0/  0 % | captura mediana del techo m1  71 % -> m2  64 % | caída posterior al techo mediana  94 %
+     2+ señales debilidad + cae 1 escalón(es) bajo el máximo n 229 | ±1 escalón del techo m1  61 % / m2  52 % | muy antes  39/ 48 % | muy tarde   0/  0 % | captura mediana del techo m1  68 % -> m2  64 % | caída posterior al techo mediana  94 %
+     3+ señales debilidad + cae 1 escalón(es) bajo el máximo n 229 | ±1 escalón del techo m1  66 % / m2  55 % | muy antes  34/ 45 % | muy tarde   0/  0 % | captura mediana del techo m1  61 % -> m2  62 % | caída posterior al techo mediana  94 %
+  -- techo en 300k-1M
+     BASE sin señal: vende en el escalón siguiente        n 167 | ±1 escalón del techo m1  40 % / m2  35 % | muy antes  60/ 65 % | muy tarde   0/  0 % | captura mediana del techo m1  63 % -> m2  58 % | caída posterior al techo mediana  92 %
+     BASE sin señal: aguanta 24 h                         n 167 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1  13 % -> m2  10 % | caída posterior al techo mediana  92 %
+     3+ señales debilidad                                 n 167 | ±1 escalón del techo m1  66 % / m2  51 % | muy antes  34/ 49 % | muy tarde   0/  0 % | captura mediana del techo m1  69 % -> m2  61 % | caída posterior al techo mediana  92 %
+     2+ señales debilidad                                 n 167 | ±1 escalón del techo m1  47 % / m2  38 % | muy antes  53/ 62 % | muy tarde   0/  0 % | captura mediana del techo m1  68 % -> m2  58 % | caída posterior al techo mediana  92 %
+     3+ señales debilidad + cae 1 escalón(es) bajo el máximo n 167 | ±1 escalón del techo m1  53 % / m2  37 % | muy antes  47/ 63 % | muy tarde   0/  0 % | captura mediana del techo m1  62 % -> m2  56 % | caída posterior al techo mediana  92 %
+     4+ señales debilidad + cae 1 escalón(es) bajo el máximo n 167 | ±1 escalón del techo m1  59 % / m2  48 % | muy antes  41/ 52 % | muy tarde   0/  0 % | captura mediana del techo m1  61 % -> m2  51 % | caída posterior al techo mediana  92 %
+  -- techo en 1M+
+     BASE sin señal: vende en el escalón siguiente        n 155 | ±1 escalón del techo m1  35 % / m2  28 % | muy antes  65/ 72 % | muy tarde   0/  0 % | captura mediana del techo m1  61 % -> m2  53 % | caída posterior al techo mediana 100 %
+     BASE sin señal: aguanta 24 h                         n 155 | ±1 escalón del techo m1 100 % / m2 100 % | muy antes   0/  0 % | muy tarde   0/  0 % | captura mediana del techo m1   0 % -> m2   0 % | caída posterior al techo mediana 100 %
+     cae 1 escalón(es) bajo el máximo                     n 155 | ±1 escalón del techo m1  62 % / m2  46 % | muy antes  38/ 54 % | muy tarde   0/  0 % | captura mediana del techo m1  61 % -> m2  41 % | caída posterior al techo mediana 100 %
+     4+ señales debilidad + cae 1 escalón(es) bajo el máximo n 155 | ±1 escalón del techo m1  55 % / m2  40 % | muy antes  45/ 60 % | muy tarde   0/  0 % | captura mediana del techo m1  59 % -> m2  42 % | caída posterior al techo mediana 100 %
+     3+ señales debilidad + cae 2 escalón(es) bajo el máximo n 155 | ±1 escalón del techo m1  52 % / m2  40 % | muy antes  48/ 60 % | muy tarde   0/  0 % | captura mediana del techo m1  59 % -> m2  51 % | caída posterior al techo mediana 100 %
+     2+ señales debilidad                                 n 155 | ±1 escalón del techo m1  43 % / m2  33 % | muy antes  57/ 67 % | muy tarde   0/  0 % | captura mediana del techo m1  59 % -> m2  57 % | caída posterior al techo mediana 100 %
