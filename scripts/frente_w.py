@@ -14,17 +14,7 @@ M = json.load(open("datos/frente_w_modelo.json"))
 PRE = os.environ.get("FRENTE_PREFIJO", "datos/frente_w")   # para pruebas: otro prefijo, no toca los archivos reales
 SEN = PRE + ".tsv"; EVA = PRE + "_evaluados.tsv"; RES = PRE + "_resumen.txt"
 CAMPOS = ["ts", "hora_utc", "cadena", "token", "sym", "mc", "liq", "edad_h", "puntaje", "estado", "pool", "t_entrada", "p_entrada",
-          "salida", "mult", "usd20", "motivo", "pico24", "medido_utc", "mult_b", "usd20_b", "motivo_b"]
-# Fran 3-dic 20:06 UTC (OK): salida SOMBRA solo para BSC, medida en paralelo sin cambiar la regla congelada:
-# mitad en x2 y el resto con trail 30 % desde el máximo de cierre (estudio scripts/salidas_W.py). Se compara el 20-dic.
-def salida_b(post, p, trail=0.30):
-    rest, acum, mx, armado = 1.0, 0.0, p, False
-    for j in range(1, len(post)):
-        c = post[j][4]; nx = post[j + 1][1] if j + 1 < len(post) else c; fill = min(c, nx) / p; mx = max(mx, c)
-        if not armado and c < 0.65 * p: return acum + rest * fill, "piso -35 %"
-        if not armado and c >= 2 * p: acum += 0.5 * fill; rest = 0.5; armado = True; continue
-        if armado and c < mx * (1 - trail): return acum + rest * fill, f"mitad x2 + trail 30 % (máx x{mx / p:.2f})"
-    return acum + rest * post[-1][4] / p, ("mitad x2 + fin 24 h" if armado else "fin 24 h")
+          "salida", "mult", "usd20", "motivo", "pico24", "medido_utc"]
 num = lambda x: (float(x) if x not in ("", None, "None", "nan") else None)
 def leer(f): return list(csv.DictReader(open(f), delimiter="\t")) if os.path.exists(f) else []
 def escribir(f, filas, campos):
@@ -50,14 +40,13 @@ def puntaje(x):
         z += (v - mu) / sd * c
     return 1 / (1 + math.exp(-z))
 # ---------- 1) registrar ----------
-# 3-dic (Fran: escanear cada hora): el escaneo ligero escribe en universo_ligero.tsv para no cambiar lo que leen las hipótesis
-U = [r for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv") for r in leer(f) if (r.get("ts") or "").isdigit()]
+U = [r for r in leer("datos/universo_escaneos.tsv") if (r.get("ts") or "").isdigit()]
 primera = {}
 for r in sorted(U, key=lambda r: int(r["ts"])):
     if r["token"]: primera.setdefault(r["token"], r)
 sen = leer(SEN); ya = {r["token"] for r in sen}
 eva = leer(EVA); ya_eva = {r["token"] for r in eva}
-nuevas = 0; AVISOS = []   # Fran 3-dic 16:01: avisar cada entrada y salida (issue de GitHub)
+nuevas = 0
 for tok, r in primera.items():
     ts = int(r["ts"])
     if ts < ARRANQUE or tok in ya_eva or r["cadena"] not in ("solana", "bsc", "robinhood"): continue
@@ -83,8 +72,6 @@ for tok, r in primera.items():
     if s is not None and s >= M["corte"] and tok not in ya:
         sen.append(dict(ts=ts, hora_utc=r["hora_utc"], cadena=r["cadena"], token=tok, sym=r["sym"], mc=r["mc"], liq=r["liq"], edad_h=r["edad_h"],
                         puntaje=f"{s:.4f}", estado="pendiente")); ya.add(tok); nuevas += 1
-        AVISOS.append(f"ENTRADA (papel) {r['hora_utc']} UTC | {r['sym']} | {r['cadena']} | `{tok}` | MC {float(r['mc'])/1e3:.0f}k | puntaje {s:.2f} | "
-                      f"TP x2 / piso -35 % | se mide a las 24 h | https://dexscreener.com/{r['cadena']}/{tok}")
 escribir(EVA, eva, ["ts", "token", "cadena", "sym", "mc", "poblacion", "puntaje", "senal"])
 # ---------- 2) medir ----------
 def get(u, tries=5):
@@ -114,15 +101,12 @@ for r in sen:
         else:
             g = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/tokens/{r['token']}/pools?page=1"); time.sleep(2.1)
             if g and g.get("data"): pool = (g["data"][0].get("attributes") or {}).get("address")
-    v = []; fallo = False
+    v = []
     if pool:
         for bt in (ts + 1000 * 60, ts + 1450 * 60):
             d = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token={r['token']}&before_timestamp={bt}")
             if d: v += d["data"]["attributes"]["ohlcv_list"]
-            else: fallo = True
             time.sleep(2.1)
-    # 4-dic: si una llamada a GT falla, la otra puede traer velas que empiezan tarde (抄底: 1.ª vela 49 min después) -> no medir, reintentar la hora siguiente
-    if fallo and v: continue
     v = limpiar(sorted({tuple(c) for c in v if ts - 600 <= c[0] <= ts + 86400}))
     c0 = [c for c in v if c[0] >= ts]
     r["pool"] = pool or ""; r["medido_utc"] = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M")
@@ -138,24 +122,17 @@ for r in sen:
             mult, motivo, t_out = min(c, nx) / p, ("TP x2" if c >= 2 * p else "piso -35 %"), post[j][0]; break
     r.update(estado="medido", t_entrada=post[0][0] + 60, p_entrada=f"{p:.10g}", salida=t_out, mult=f"{mult:.4f}", usd20=f"{20 * mult * 0.94 - 20:.2f}",
              motivo=motivo, pico24=f"{pico:.2f}"); medidas += 1
-    if r["cadena"] == "bsc":
-        mb, mot_b = salida_b(post, p); r.update(mult_b=f"{mb:.4f}", usd20_b=f"{20 * mb * 0.94 - 20:.2f}", motivo_b=mot_b)
-    AVISOS.append(f"SALIDA (papel) {r['sym']} | {r['cadena']} | `{r['token']}` | entrada {dt.datetime.fromtimestamp(post[0][0] + 60, dt.UTC):%d-%b %H:%M} UTC | "
-                  f"salida {dt.datetime.fromtimestamp(t_out, dt.UTC):%d-%b %H:%M} UTC | {motivo} x{mult:.2f} | {20 * mult * 0.94 - 20:+.1f} USD por 20 | pico 24 h x{pico:.2f}"
-                  + (f" | sombra BSC: {r['motivo_b']} {float(r['usd20_b']):+.1f} USD" if r.get("usd20_b") else ""))
 escribir(SEN, sen, CAMPOS)
 # ---------- 3) reporte ----------
-def cartera(L, maxab, div, inicio=100.0):
-    """Fran 3-dic 15:33: cada cartera empieza con 100 USD (Fran 15:40; antes 200). div=None: entradas fijas de 20; div=5: cada entrada 1/5 del capital (mín 20)."""
+def cartera(L, maxab, div):
     L = sorted((int(r["t_entrada"]), int(r["salida"]), float(r["mult"])) for r in L)
-    caja = inicio; ab = []; tom = salt = mx = 0
+    caja = 100.0; ab = []; tom = 0
     for t_in, t_out, m in L:
         for y in [y for y in ab if y[0] <= t_in]: caja += y[1] * y[2] * 0.94; ab.remove(y)
         cap = caja + sum(y[1] for y in ab); tam = 20 if div is None else max(20, cap / div)
-        if len(ab) >= maxab or caja < tam: salt += 1; continue
-        caja -= tam; ab.append((t_out, tam, m)); tom += 1; mx = max(mx, len(ab))
-    return tom, salt, mx, caja + sum(y[1] * y[2] * 0.94 for y in ab)
-CARTERAS = [("1/5 del capital, máx 8", 8, 5), ("1/5 del capital, máx 10", 10, 5), ("20 fijo, máx 8", 8, None), ("20 fijo, máx 10", 10, None)]
+        if len(ab) >= maxab or caja < tam: continue
+        caja -= tam; ab.append((t_out, tam, m)); tom += 1
+    return tom, caja + sum(y[1] * y[2] * 0.94 for y in ab)
 med = [r for r in sen if r["estado"] == "medido"]
 out = []; p_ = out.append
 p_(f"FRENTE W (paper, regla congelada) | actualizado {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC | desde 03-dic 16:10 UTC | decisión 20-dic")
@@ -163,16 +140,12 @@ p_(f"Evaluados {len(eva)} (de la población {sum(r['poblacion'] == '1' or r['pob
    f"esperando 24 h {sum(r['estado'] == 'pendiente' for r in sen)} | sin datos {sum(r['estado'].startswith('sin datos') for r in sen)} | nuevas en esta corrida {nuevas}")
 if med:
     u = sorted((float(r["usd20"]) for r in med), reverse=True); ac = sum(r["motivo"] == "TP x2" for r in med)
+    t5, c5 = cartera(med, 5, None); tq, cq = cartera(med, 5, 5)
     p_(f"Acierto (TP x2) {ac}/{len(med)} = {ac/len(med)*100:.0f} % (equilibrio 33 %) | suma 20 USD c/u {sum(u):+.1f} | sin top3 {sum(u[3:]):+.1f}")
-    p_("Las 4 carteras en papel (cada una empieza con 100 USD; costos 6 %):")
-    for lab, mx_, dv in CARTERAS:
-        t, sl, mx, c = cartera(med, mx_, dv)
-        p_(f"  {lab:24s}: tomadas {t}, saltadas {sl}, máx abiertas {mx} | capital {c:.1f} USD ({c - 100:+.1f})")
+    p_(f"Cartera 100 USD, 5 fijas de 20: tomadas {t5}, caja {c5:.1f} | reinvirtiendo 1/5 del capital: tomadas {tq}, caja {cq:.1f}")
     for cad in ("solana", "bsc", "robinhood"):
         L = [r for r in med if r["cadena"] == cad]
         if L: p_(f"  {cad}: n {len(L)} | acierto {sum(r['motivo'] == 'TP x2' for r in L)/len(L)*100:.0f} % | {sum(float(r['usd20']) for r in L):+.1f} USD")
-    B = [r for r in med if r["cadena"] == "bsc" and r.get("usd20_b")]
-    if B: p_(f"  Salida sombra BSC (mitad x2 + trail 30 %): n {len(B)} | {sum(float(r['usd20_b']) for r in B):+.1f} USD vs regla {sum(float(r['usd20']) for r in B):+.1f} USD")
     cumple = len(med) >= 30 and ac / len(med) >= 0.33 and sum(u[3:]) > 0
     p_(f"Criterio 20-dic (>= 30 medidas, acierto >= 33 %, + sin top3): {'CUMPLE' if cumple else 'no cumple aún'}")
 p_("\nSeñales (más recientes primero):")
@@ -180,6 +153,4 @@ for r in sorted(sen, key=lambda r: -int(r["ts"]))[:40]:
     res = f"{r['motivo']} x{float(r['mult']):.2f} {float(r['usd20']):+.1f} USD (pico 24 h x{r['pico24']})" if r["estado"] == "medido" else r["estado"]
     p_(f"  {r['hora_utc']} UTC | {r['sym']} | {r['cadena']} | {r['token']} | MC {float(r['mc'])/1e3:.0f}k | puntaje {float(r['puntaje']):.2f} | {res} | https://dexscreener.com/{r['cadena']}/{r['token']}")
 open(RES, "w").write("\n".join(out) + "\n")
-if AVISOS:   # el workflow lo publica como comentario en el issue del frente W y lo borra
-    open(PRE + "_avisos.md", "w").write("\n".join(f"- {a}" for a in AVISOS) + "\n\n" + "\n".join(out[:8]) + "\n")
 print("\n".join(out))
