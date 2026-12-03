@@ -1,0 +1,37 @@
+Consensos con velas: 135 (de 137 tokens). Entrada = apertura de la vela de la entrada registrada. 7 días máx.
+
+BASE trail30 (stop −30 desde el máximo):
+  SIN tope : entradas 135 (saltadas   0) gana  31 | USD  -161.3 sin top3  -263.2 | m1 -156.1 m2   -5.2 | abiertas al final 13
+  CON tope : entradas  18 (saltadas 117) gana   5 | USD   -28.5 sin top3   -52.7 | m1  -28.5 m2   +0.0 | abiertas al final 2
+
+(1) Salidas, CON tope 100/20 (y sin tope):
+  trail20   tope: entradas  47 (saltadas  88) gana  11 | USD   -53.3 sin top3  -101.0 | m1  -44.0 m2   -9.4 | abiertas al final 1
+            sin : entradas 135 (saltadas   0) gana  40 | USD   -83.3 sin top3  -135.8 | m1  -82.4 m2   -0.9 | abiertas al final 9
+  trail40   tope: entradas  14 (saltadas 121) gana   3 | USD   -39.9 sin top3   -63.9 | m1  -21.5 m2  -18.5 | abiertas al final 2
+            sin : entradas 135 (saltadas   0) gana  33 | USD  -285.8 sin top3  -392.7 | m1 -181.1 m2 -104.7 | abiertas al final 17
+  trail50   tope: entradas  11 (saltadas 124) gana   2 | USD   -51.7 sin top3   -71.3 | m1  -36.7 m2  -14.9 | abiertas al final 1
+            sin : entradas 135 (saltadas   0) gana  30 | USD  -449.7 sin top3  -566.8 | m1 -249.5 m2 -200.2 | abiertas al final 25
+  parcial   tope: entradas  24 (saltadas 111) gana   6 | USD   -29.5 sin top3   -75.4 | m1  -18.6 m2  -10.9 | abiertas al final 2
+            sin : entradas 135 (saltadas   0) gana  31 | USD  -150.0 sin top3  -227.4 | m1 -137.4 m2  -12.6 | abiertas al final 13
+  ancho     tope: entradas  18 (saltadas 117) gana   5 | USD   -27.6 sin top3   -51.9 | m1  -27.6 m2   +0.0 | abiertas al final 2
+            sin : entradas 135 (saltadas   0) gana  33 | USD  -128.9 sin top3  -244.3 | m1 -108.5 m2  -20.4 | abiertas al final 13
+  tiempo1   tope: entradas  12 (saltadas 123) gana   2 | USD   -83.9 sin top3   -96.7 | m1  -83.9 m2   +0.0 | abiertas al final 0
+            sin : entradas 135 (saltadas   0) gana  26 | USD  -565.9 sin top3  -858.1 | m1 -207.4 m2 -358.5 | abiertas al final 3
+  tiempo6   tope: entradas   8 (saltadas 127) gana   1 | USD   -88.9 sin top3   -81.0 | m1  -75.7 m2  -13.2 | abiertas al final 0
+            sin : entradas 135 (saltadas   0) gana  11 | USD  -838.4 sin top3 -1225.9 | m1 -278.8 m2 -559.7 | abiertas al final 5
+  tiempo24  tope: entradas   6 (saltadas 129) gana   0 | USD   -88.7 sin top3   -53.9 | m1  -70.5 m2  -18.1 | abiertas al final 0
+            sin : entradas 135 (saltadas   0) gana  15 | USD  -874.8 sin top3 -1407.6 | m1 -241.5 m2 -633.4 | abiertas al final 34
+
+(5) Demora tras la entrada registrada (trail30, con tope / sin tope):
+  +   0 s tope: entradas  18 (saltadas 117) gana   5 | USD   -28.5 sin top3   -52.7 | m1  -28.5 m2   +0.0 | abiertas al final 2
+          sin : entradas 135 (saltadas   0) gana  31 | USD  -161.3 sin top3  -263.2 | m1 -156.1 m2   -5.2 | abiertas al final 13
+  +  30 s tope: entradas  17 (saltadas 118) gana   2 | USD   -69.9 sin top3   -70.3 | m1  -69.9 m2   +0.0 | abiertas al final 0
+          sin : entradas 135 (saltadas   0) gana  12 | USD  -453.3 sin top3  -492.5 | m1 -251.6 m2 -201.8 | abiertas al final 13
+  + 120 s tope: entradas  29 (saltadas 106) gana   3 | USD   -83.8 sin top3  -101.0 | m1  -58.9 m2  -24.9 | abiertas al final 2
+          sin : entradas 135 (saltadas   0) gana  12 | USD  -410.4 sin top3  -451.4 | m1 -196.2 m2 -214.1 | abiertas al final 18
+  + 300 s tope: entradas  17 (saltadas 118) gana   1 | USD   -60.1 sin top3   -60.6 | m1  -56.1 m2   -3.9 | abiertas al final 2
+          sin : entradas 135 (saltadas   0) gana  14 | USD  -410.3 sin top3  -464.6 | m1 -229.7 m2 -180.6 | abiertas al final 23
+  + 900 s tope: entradas  18 (saltadas 117) gana   2 | USD   -62.8 sin top3   -65.6 | m1  -39.4 m2  -23.5 | abiertas al final 3
+          sin : entradas 135 (saltadas   0) gana  14 | USD  -378.3 sin top3  -448.0 | m1 -191.2 m2 -187.1 | abiertas al final 33
+
+Notas: precios GT en velas (no de la A); costos 6 %; 'parcial' = vende mitad en x2 y trail30 el resto; 'ancho' = stop −50 % los primeros 30 min, luego trail30; 'tiempoN' = sale a las N h.
