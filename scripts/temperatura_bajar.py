@@ -1,8 +1,7 @@
 """Temperatura del mercado (3-dic, Fran OK). Baja series diarias gratis de DefiLlama (solo lectura).
 Corre en GitHub (el sandbox de Claude no llega a llama.fi)."""
-import json, os, time, urllib.request
+import json, time, urllib.request
 OUT = "datos/estudios/temperatura/"
-os.makedirs(OUT, exist_ok=True)
 U = {
  "stable_solana": "https://stablecoins.llama.fi/stablecoincharts/Solana",
  "stable_bsc": "https://stablecoins.llama.fi/stablecoincharts/BSC",
@@ -11,8 +10,9 @@ U = {
  "pumpfun_vol": "https://api.llama.fi/summary/dexs/pump.fun?dataType=dailyVolume",
  "pumpswap_vol": "https://api.llama.fi/summary/dexs/pumpswap?dataType=dailyVolume",
  "pumpfun_fees": "https://api.llama.fi/summary/fees/pump.fun?dataType=dailyRevenue",
- "bonk_vol": "https://api.llama.fi/summary/dexs/bonk.fun?dataType=dailyVolume",
+ "letsbonk_vol": "https://api.llama.fi/summary/dexs/letsbonk.fun?dataType=dailyVolume",
  "fourmeme_vol": "https://api.llama.fi/summary/dexs/four.meme?dataType=dailyVolume",
+ "bridges": "https://bridges.llama.fi/bridges?includeChains=true",
  "chains_tvl_solana": "https://api.llama.fi/v2/historicalChainTvl/Solana",
  "sol_precio": "https://coins.llama.fi/chart/coingecko:solana?start=1733011200&span=400&period=1d",
 }
