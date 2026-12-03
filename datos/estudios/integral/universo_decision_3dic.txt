@@ -1,0 +1,78 @@
+Series de menos de 1 día (cuentan como 'no llegó' si no llegaron antes): 156
+Tokens con velas 15 min legibles: 850 de 24651 vistos | descargados: 1978 | sin actividad (0-3 velas en 10 d, rug o abandonado): 889 | excluidos por dato absurdo >x200: [('ERGO', 'EYk8cJzDT4WX9vKreZawCbr4NbVA25i2tY4dcaU3aPyo', 26872), ('Avengers', '3B4QMpNoRygSt8oUbL46hUqxBjjs1ZUqQGuBoQsd5CaB', 4465), ('币安数字人生', '0x6b433b9f4e9dD5d251B17Ca95aA7B50Bd19416b5', 49749314), ('KYM', 'Bo7E8aUMFThYFGsrpALGRjzwTmYjUwKH4qZMw9UkQL42', 24056)]
+
+1) POR MC AL VERLO: a qué tramo llegó después (por cierre, hasta 10 d) y cuántos cayeron -50 % antes de hacer x2
+   (los % son sobre los legibles; la última columna agrega los sin actividad y recalcula 250k+ sobre el total)
+   MC al verlo | n | x2+ | llegó 100k+ | 250k+ | 500k+ | 1M+ | -50 % primero | horas hasta 1M (mediana)
+   30-50k      303 |    80 (26.4 %) |    63 (20.8 %) |    24 ( 7.9 %) |     6 ( 2.0 %) |     4 ( 1.3 %) |   162 (53.5 %) | 18.6 | sin actividad 332 -> 250k+ sobre total 3.8 %
+   50-100k     362 |    91 (25.1 %) |   180 (49.7 %) |    29 ( 8.0 %) |     6 ( 1.7 %) |     2 ( 0.6 %) |   160 (44.2 %) | 5.3 | sin actividad 461 -> 250k+ sobre total 3.5 %
+   100-250k     36 |     7 (19.4 %) |    35 (97.2 %) |    13 (36.1 %) |     3 ( 8.3 %) |     0 ( 0.0 %) |    11 (30.6 %) | - | sin actividad 22 -> 250k+ sobre total 22.4 %
+   250k-1M      37 |     6 (16.2 %) |    37 (100.0 %) |    36 (97.3 %) |    18 (48.6 %) |     6 (16.2 %) |    11 (29.7 %) | 14.5 | sin actividad 10 -> 250k+ sobre total 76.6 %
+   1M+         112 |     6 ( 5.4 %) |   110 (98.2 %) |   109 (97.3 %) |   109 (97.3 %) |   109 (97.3 %) |    20 (17.9 %) | 0.1 | sin actividad 54 -> 250k+ sobre total 65.7 %
+
+2) CAPTURA SI SE COMPRA AL VERLO (BASE sin filtro dentro de cada grupo; 20 USD, 6 % costos, sin tope; velas 15 min)
+  BASE sin filtro MC al verlo 30-50k (n 303)
+     trail30 venta al nivel del stop (optimista):  +2279.0 USD | sin top3    +72.5 | sin top10   -560.9 | m1    -61.8 m2  +2340.8 | gana  27 %
+     trail30 venta al cierre de la vela que rompe (pesimista):   +577.8 USD | sin top3  -1124.0 | sin top10  -1518.8 | m1   -347.0 m2   +924.8 | gana  19 %
+     trail50 venta al nivel del stop (optimista):  +1538.5 USD | sin top3   -442.1 | sin top10  -1213.6 | m1   -164.8 m2  +1703.4 | gana  20 %
+     trail50 venta al cierre de la vela que rompe (pesimista):   +296.6 USD | sin top3  -1444.4 | sin top10  -1976.1 | m1   -439.6 m2   +736.2 | gana  17 %
+  BASE sin filtro MC al verlo 50-100k (n 362)
+     trail30 venta al nivel del stop (optimista):  +2387.9 USD | sin top3    -15.6 | sin top10   -349.5 | m1  +1159.1 m2  +1228.8 | gana  36 %
+     trail30 venta al cierre de la vela que rompe (pesimista):   -114.5 USD | sin top3  -1185.3 | sin top10  -1438.7 | m1   -731.3 m2   +616.8 | gana  30 %
+     trail50 venta al nivel del stop (optimista):  +1479.6 USD | sin top3   -496.0 | sin top10   -811.1 | m1   +517.3 m2   +962.3 | gana  32 %
+     trail50 venta al cierre de la vela que rompe (pesimista):   -393.2 USD | sin top3  -1454.1 | sin top10  -1718.4 | m1   -917.7 m2   +524.6 | gana  28 %
+  BASE sin filtro MC al verlo 100-250k (n 36)
+     trail30 venta al nivel del stop (optimista):    -30.8 USD | sin top3    -81.0 | sin top10    -95.9 | m1    -23.1 m2     -7.6 | gana  33 %
+     trail30 venta al cierre de la vela que rompe (pesimista):    -85.4 USD | sin top3   -134.9 | sin top10   -143.3 | m1    -33.7 m2    -51.7 | gana  22 %
+     trail50 venta al nivel del stop (optimista):    -81.1 USD | sin top3   -127.9 | sin top10   -137.7 | m1    -34.2 m2    -46.9 | gana  28 %
+     trail50 venta al cierre de la vela que rompe (pesimista):   -120.1 USD | sin top3   -165.6 | sin top10   -174.8 | m1    -34.2 m2    -85.9 | gana  28 %
+  BASE sin filtro MC al verlo 250k-1M (n 37)
+     trail30 venta al nivel del stop (optimista):   +733.0 USD | sin top3   -116.3 | sin top10   -128.9 | m1   +761.9 m2    -29.0 | gana  24 %
+     trail30 venta al cierre de la vela que rompe (pesimista):   -135.6 USD | sin top3   -163.1 | sin top10   -169.7 | m1    -87.6 m2    -48.1 | gana  22 %
+     trail50 venta al nivel del stop (optimista):   +467.7 USD | sin top3   -139.7 | sin top10   -161.0 | m1   +512.2 m2    -44.5 | gana  24 %
+     trail50 venta al cierre de la vela que rompe (pesimista):   -199.9 USD | sin top3   -229.2 | sin top10   -234.4 | m1   -144.4 m2    -55.5 | gana  19 %
+  BASE sin filtro MC al verlo 1M+ (n 112)
+     trail30 venta al nivel del stop (optimista):   -143.9 USD | sin top3   -259.6 | sin top10   -303.0 | m1   -127.4 m2    -16.5 | gana  15 %
+     trail30 venta al cierre de la vela que rompe (pesimista):   -282.4 USD | sin top3   -373.1 | sin top10   -416.3 | m1   -178.8 m2   -103.7 | gana  13 %
+     trail50 venta al nivel del stop (optimista):   -268.8 USD | sin top3   -340.7 | sin top10   -381.5 | m1   -192.0 m2    -76.8 | gana  15 %
+     trail50 venta al cierre de la vela que rompe (pesimista):   -360.2 USD | sin top3   -421.0 | sin top10   -461.9 | m1   -219.4 m2   -140.9 | gana  15 %
+
+3) GRUPO DE DECISIÓN 50-100k (y 30-50k aparte): qué tenían al verlos los que llegaron a 250k+ / 1M+ vs el resto
+  50-100k: n 362 | llega 250k+ 8.0 % | 1M+ 0.6 % | -50 % primero 44 %
+     edad_h (terciles) | <0.6: n 112 250k+ 10 % (m1 7/m2 11) 1M+ 1 % muere 42 % | 0.6-46.5: n 128 250k+ 10 % (m1 13/m2 9) 1M+ 1 % muere 59 % | >=46.5: n 122 250k+ 4 % (m1 3/m2 7) 1M+ 0 % muere 31 %
+     liq/MC % (terciles) | <27.76: n 120 250k+ 9 % (m1 8/m2 10) 1M+ 0 % muere 59 % | 27.76-44.36: n 120 250k+ 6 % (m1 6/m2 6) 1M+ 0 % muere 52 % | >=44.36: n 120 250k+ 9 % (m1 7/m2 11) 1M+ 2 % muere 20 %
+     vol 5 min (terciles) | <343: n 120 250k+ 6 % (m1 6/m2 5) 1M+ 0 % muere 32 % | 343-1.632e+04: n 121 250k+ 10 % (m1 11/m2 9) 1M+ 1 % muere 64 % | >=1.632e+04: n 121 250k+ 8 % (m1 2/m2 11) 1M+ 1 % muere 36 %
+     cambio 5 min % (terciles) | <0: n 115 250k+ 10 % (m1 8/m2 12) 1M+ 0 % muere 61 % | 0-3.13: n 126 250k+ 6 % (m1 3/m2 8) 1M+ 1 % muere 28 % | >=3.13: n 121 250k+ 9 % (m1 9/m2 9) 1M+ 1 % muere 45 %
+     cambio 1 h % (terciles) | <8.94: n 120 250k+ 8 % (m1 7/m2 9) 1M+ 0 % muere 40 % | 8.94-60.49: n 121 250k+ 3 % (m1 2/m2 5) 1M+ 1 % muere 35 % | >=60.49: n 121 250k+ 13 % (m1 14/m2 13) 1M+ 1 % muere 58 %
+     compras/ventas (terciles) | <1.03: n 117 250k+ 5 % (m1 5/m2 5) 1M+ 0 % muere 49 % | 1.03-1.69: n 124 250k+ 9 % (m1 12/m2 7) 1M+ 0 % muere 52 % | >=1.69: n 121 250k+ 10 % (m1 5/m2 16) 1M+ 2 % muere 31 %
+     holders (terciles) | <479: n 65 250k+ 5 % (m1 4/m2 6) 1M+ 0 % muere 52 % | 479-1140: n 65 250k+ 9 % (m1 9/m2 9) 1M+ 0 % muere 69 % | >=1140: n 65 250k+ 3 % (m1 4/m2 0) 1M+ 0 % muere 26 %
+     holders cambio 1 h % (terciles) | <-0.05079: n 56 250k+ 7 % (m1 8/m2 0) 1M+ 0 % muere 50 % | -0.05079-5.096: n 56 250k+ 4 % (m1 2/m2 7) 1M+ 0 % muere 38 % | >=5.096: n 56 250k+ 9 % (m1 11/m2 8) 1M+ 0 % muere 77 %
+     netos 1 h (terciles) | <10: n 62 250k+ 0 % (m1 0/m2 0) 1M+ 0 % muere 27 % | 10-100: n 65 250k+ 8 % (m1 9/m2 0) 1M+ 0 % muere 38 % | >=100: n 64 250k+ 9 % (m1 8/m2 10) 1M+ 0 % muere 84 %
+     organic score (terciles) | 0-48.57: n 130 250k+ 3 % (m1 2/m2 5) 1M+ 0 % muere 38 % | >=48.57: n 65 250k+ 11 % (m1 14/m2 7) 1M+ 0 % muere 72 %
+     top holders % (terciles) | <23.05: n 65 250k+ 6 % (m1 6/m2 6) 1M+ 0 % muere 62 % | 23.05-27.82: n 65 250k+ 9 % (m1 9/m2 11) 1M+ 0 % muere 54 % | >=27.82: n 65 250k+ 2 % (m1 2/m2 0) 1M+ 0 % muere 32 %
+     cadena | solana: n 327 250k+ 6 % 1M+ 0 % | bsc: n 24 250k+ 21 % 1M+ 4 %
+     fuente del escaneo | trending_pools: n 130 250k+ 8 % 1M+ 1 % | 5m: n 87 250k+ 5 % 1M+ 0 % | 1h: n 41 250k+ 5 % 1M+ 0 % | : n 35 250k+ 23 % 1M+ 3 % | 6h: n 28 250k+ 7 % 1M+ 0 % | new_pools: n 16 250k+ 0 % 1M+ 0 %
+     banda | A: n 137 250k+ 12 % 1M+ 1 % | >7d: n 108 250k+ 3 % 1M+ 0 % | B: n 57 250k+ 11 % 1M+ 0 % | <10m: n 27 250k+ 4 % 1M+ 0 % | C: n 16 250k+ 0 % 1M+ 0 %
+  30-50k: n 303 | llega 250k+ 7.9 % | 1M+ 1.3 % | -50 % primero 53 %
+     edad_h (terciles) | <1.1: n 98 250k+ 11 % (m1 10/m2 12) 1M+ 3 % muere 58 % | 1.1-168.2: n 104 250k+ 9 % (m1 9/m2 9) 1M+ 1 % muere 71 % | >=168.2: n 101 250k+ 4 % (m1 6/m2 2) 1M+ 0 % muere 31 %
+     liq/MC % (terciles) | <35.26: n 96 250k+ 5 % (m1 3/m2 6) 1M+ 0 % muere 65 % | 35.26-42.7: n 96 250k+ 7 % (m1 8/m2 7) 1M+ 0 % muere 65 % | >=42.7: n 96 250k+ 10 % (m1 9/m2 11) 1M+ 3 % muere 32 %
+     vol 5 min (terciles) | <150: n 101 250k+ 4 % (m1 2/m2 5) 1M+ 1 % muere 39 % | 150-2001: n 101 250k+ 9 % (m1 13/m2 6) 1M+ 0 % muere 55 % | >=2001: n 101 250k+ 11 % (m1 8/m2 13) 1M+ 3 % muere 66 %
+     cambio 5 min % (terciles) | <0: n 98 250k+ 8 % (m1 7/m2 9) 1M+ 1 % muere 61 % | 0-4.86: n 104 250k+ 5 % (m1 7/m2 3) 1M+ 1 % muere 40 % | >=4.86: n 101 250k+ 11 % (m1 9/m2 12) 1M+ 2 % muere 59 %
+     cambio 1 h % (terciles) | <3.69: n 101 250k+ 6 % (m1 4/m2 7) 1M+ 1 % muere 56 % | 3.69-28.51: n 101 250k+ 3 % (m1 7/m2 0) 1M+ 0 % muere 44 % | >=28.51: n 101 250k+ 15 % (m1 12/m2 17) 1M+ 3 % muere 60 %
+     compras/ventas (terciles) | <1: n 93 250k+ 9 % (m1 7/m2 10) 1M+ 1 % muere 47 % | 1-1.75: n 109 250k+ 7 % (m1 4/m2 10) 1M+ 2 % muere 67 % | >=1.75: n 101 250k+ 8 % (m1 11/m2 5) 1M+ 1 % muere 45 %
+     holders (terciles) | <294: n 64 250k+ 9 % (m1 7/m2 11) 1M+ 2 % muere 55 % | 294-620: n 64 250k+ 3 % (m1 3/m2 3) 1M+ 0 % muere 69 % | >=620: n 64 250k+ 2 % (m1 3/m2 0) 1M+ 0 % muere 39 %
+     holders cambio 1 h % (terciles) | <0.1261: n 56 250k+ 2 % (m1 0/m2 3) 1M+ 2 % muere 50 % | 0.1261-6.918: n 56 250k+ 7 % (m1 9/m2 5) 1M+ 0 % muere 45 % | >=6.918: n 56 250k+ 5 % (m1 4/m2 6) 1M+ 0 % muere 82 %
+     netos 1 h (terciles) | <14: n 62 250k+ 3 % (m1 3/m2 3) 1M+ 0 % muere 24 % | 14-82: n 63 250k+ 8 % (m1 8/m2 8) 1M+ 2 % muere 51 % | >=82: n 63 250k+ 3 % (m1 0/m2 5) 1M+ 0 % muere 90 %
+     organic score (terciles) | 0-47.93: n 128 250k+ 5 % (m1 6/m2 5) 1M+ 1 % muere 44 % | >=47.93: n 64 250k+ 3 % (m1 0/m2 6) 1M+ 0 % muere 75 %
+     top holders % (terciles) | <24.38: n 64 250k+ 5 % (m1 6/m2 3) 1M+ 2 % muere 64 % | 24.38-29.47: n 64 250k+ 3 % (m1 4/m2 3) 1M+ 0 % muere 50 % | >=29.47: n 64 250k+ 6 % (m1 3/m2 10) 1M+ 0 % muere 48 %
+     cadena | solana: n 260 250k+ 7 % 1M+ 0 % | bsc: n 27 250k+ 22 % 1M+ 11 % | robinhood: n 16 250k+ 0 % 1M+ 0 %
+     fuente del escaneo | 5m: n 99 250k+ 3 % 1M+ 1 % | 1h: n 50 250k+ 4 % 1M+ 0 % | : n 43 250k+ 14 % 1M+ 7 % | trending_pools: n 43 250k+ 7 % 1M+ 0 % | dexscreener_perfil: n 25 250k+ 16 % 1M+ 0 % | 6h: n 23 250k+ 9 % 1M+ 0 %
+     banda | >7d: n 101 250k+ 4 % 1M+ 0 % | A: n 76 250k+ 11 % 1M+ 3 % | B: n 69 250k+ 10 % 1M+ 1 % | <10m: n 22 250k+ 14 % 1M+ 5 % | C: n 16 250k+ 12 % 1M+ 0 %
+
+4) LOS QUE LLEGARON A 1M+ VISTOS ENTRE 30k Y 100k (contrato, cadena, MC al verlo, tope por cierre, horas hasta 1M)
+- GTA6 | 0xC1e1bE0cc2795B4D18E84d342fe8c8A749E2Dd05 | bsc | 20-Nov 02:01 UTC | MC 90k -> 14.83M | 1M a 5.2 h | filtros vol5m,5m>=50 | https://dexscreener.com/bsc/0xC1e1bE0cc2795B4D18E84d342fe8c8A749E2Dd05
+- TESLASI | C7grZBi7qVayT9vymUJ4C6fG41CByoy83jHEBVJMCzcD | solana | 29-Nov 14:47 UTC | MC 99k -> 5.31M | 1M a 5.5 h | filtros ninguno | https://dexscreener.com/solana/C7grZBi7qVayT9vymUJ4C6fG41CByoy83jHEBVJMCzcD
+- 巴菲特人生 | 0x6E880a95Ae52e41aDedDc6d61E8f9Ea9A9cA8c6c | bsc | 02-Dec 06:20 UTC | MC 32k -> 4.04M | 1M a 7.7 h | filtros vol5m,5m>=50 | https://dexscreener.com/bsc/0x6E880a95Ae52e41aDedDc6d61E8f9Ea9A9cA8c6c
+- LEAN | B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111 | solana | 28-Nov 03:07 UTC | MC 36k -> 2.12M | 1M a 106.4 h | filtros liq,vol5m,b/s | https://dexscreener.com/solana/B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111
+- 当年明月 | 0x89da685c9bE432702294158A50e15c84b1d3611a | bsc | 25-Nov 01:38 UTC | MC 42k -> 1.56M | 1M a 14.4 h | filtros vol5m | https://dexscreener.com/bsc/0x89da685c9bE432702294158A50e15c84b1d3611a
+- 黎曼猜想 | 0x891312750094bB215fdE8470dad454B9C4451dab | bsc | 27-Nov 01:13 UTC | MC 42k -> 1.08M | 1M a 22.8 h | filtros vol5m,b/s | https://dexscreener.com/bsc/0x891312750094bB215fdE8470dad454B9C4451dab
