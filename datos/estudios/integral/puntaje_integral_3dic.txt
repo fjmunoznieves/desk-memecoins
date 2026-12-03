@@ -1,0 +1,46 @@
+PUNTAJE INTEGRAL. Entrenado con m1 (fechas viejas), juzgado en m2. Objetivo: x1,5 desde la entrada. Series completas de la sombra.
+
+##### Decisión a los 0 min de verlo | n 1028 (m1 506, m2 522) | multiplican x1,5 desde ahí: m1 38 % m2 41 %
+  Modelo árboles: tomando el X % de mejor puntaje en m2 (corte del puntaje fijado con m1)
+     toma % | n m2 | de los que multiplican, atrapa % | de lo tomado, multiplica % | USD salida ancha50 (sin top3 / tope100) | USD salida armada (sin top3 / tope100) | USD salida tp15 (sin top3 / tope100) | USD salida tp15_35 (sin top3 / tope100)
+      100 % |  522 |   100 % |    41 % |  -3482 ( -4618 /   -84) |  -3305 ( -4441 /   -82) |  -2726 ( -2912 /   -87) |  -2607 ( -2794 /   -81)
+       60 % |  339 |    76 % |    47 % |  -1536 ( -2541 /   -87) |  -1476 ( -2412 /   -84) |  -1286 ( -1353 /   -82) |  -1151 ( -1219 /   -87)
+       40 % |  228 |    51 % |    48 % |   -969 ( -1906 /   -84) |   -903 ( -1796 /   -85) |  -1021 ( -1063 /   -90) |   -861 (  -903 /   -84)
+       25 % |  147 |    37 % |    53 % |   -764 ( -1225 /   -85) |   -746 ( -1162 /   -90) |   -543 (  -584 /   -81) |   -460 (  -501 /   -95)
+  Modelo logística: tomando el X % de mejor puntaje en m2 (corte del puntaje fijado con m1)
+     toma % | n m2 | de los que multiplican, atrapa % | de lo tomado, multiplica % | USD salida ancha50 (sin top3 / tope100) | USD salida armada (sin top3 / tope100) | USD salida tp15 (sin top3 / tope100) | USD salida tp15_35 (sin top3 / tope100)
+      100 % |  522 |   100 % |    41 % |  -3482 ( -4618 /   -84) |  -3305 ( -4441 /   -82) |  -2726 ( -2912 /   -87) |  -2607 ( -2794 /   -81)
+       60 % |  319 |    77 % |    52 % |  -1799 ( -2097 /   -82) |  -1703 ( -1876 /   -89) |   -697 (  -768 /   -90) |   -616 (  -688 /   -82)
+       40 % |  254 |    64 % |    54 % |  -1239 ( -1537 /   -86) |  -1144 ( -1317 /   -82) |   -456 (  -509 /   -80) |   -400 (  -454 /   -99)
+       25 % |  156 |    43 % |    58 % |   -829 (  -980 /   -80) |   -719 (  -817 /   -85) |   -205 (  -254 /   -51) |   -160 (  -209 /   -45)
+  Lo que más pesa (logística, + = más probable multiplicar): liq_mc -0.58, sol -0.53, bsc -0.34, bs5 -0.30, hip -0.25, v5mc +0.24, c5 +0.20, oscore +0.19, hip_reciente +0.16, holders +0.11
+
+##### Decisión a los 10 min de verlo | n 870 (m1 417, m2 453) | multiplican x1,5 desde ahí: m1 37 % m2 41 %
+  Modelo árboles: tomando el X % de mejor puntaje en m2 (corte del puntaje fijado con m1)
+     toma % | n m2 | de los que multiplican, atrapa % | de lo tomado, multiplica % | USD salida ancha50 (sin top3 / tope100) | USD salida armada (sin top3 / tope100) | USD salida tp15 (sin top3 / tope100) | USD salida tp15_35 (sin top3 / tope100)
+      100 % |  453 |   100 % |    41 % |  -2274 ( -3384 /   -99) |  -1855 ( -2964 /   -89) |  -1832 ( -1961 /   -98) |  -1874 ( -1994 /   -90)
+       60 % |  287 |    74 % |    47 % |  -1598 ( -2084 /   -92) |  -1427 ( -1801 /   -83) |   -783 (  -829 /   -94) |   -790 (  -836 /   -87)
+       40 % |  180 |    48 % |    49 % |   -889 ( -1351 /   -95) |   -767 ( -1141 /   -92) |   -429 (  -472 /   -91) |   -448 (  -490 /   -80)
+       25 % |  108 |    29 % |    49 % |   -682 (  -883 /   -90) |   -650 (  -762 /   -83) |   -324 (  -363 /   -93) |   -272 (  -311 /   -86)
+  Modelo logística: tomando el X % de mejor puntaje en m2 (corte del puntaje fijado con m1)
+     toma % | n m2 | de los que multiplican, atrapa % | de lo tomado, multiplica % | USD salida ancha50 (sin top3 / tope100) | USD salida armada (sin top3 / tope100) | USD salida tp15 (sin top3 / tope100) | USD salida tp15_35 (sin top3 / tope100)
+      100 % |  453 |   100 % |    41 % |  -2274 ( -3384 /   -99) |  -1855 ( -2964 /   -89) |  -1832 ( -1961 /   -98) |  -1874 ( -1994 /   -90)
+       60 % |  261 |    70 % |    49 % |  -1198 ( -1631 /   -93) |   -775 ( -1334 /   -96) |   -429 (  -488 /   -82) |   -462 (  -510 /   -80)
+       40 % |  203 |    56 % |    51 % |   -876 ( -1309 /   -86) |   -693 ( -1042 /   -88) |   -302 (  -350 /   -80) |   -289 (  -337 /   -84)
+       25 % |  145 |    37 % |    48 % |   -513 (  -923 /   -86) |   -433 (  -781 /   -84) |   -338 (  -383 /   -86) |   -263 (  -308 /   -83)
+  Lo que más pesa (logística, + = más probable multiplicar): liq_mc -0.41, hip -0.27, v5mc +0.25, sol -0.24, hchg1h -0.23, max_k -0.22, oscore +0.19, hip_reciente +0.15, top +0.14, holders +0.12
+
+##### Decisión a los 30 min de verlo | n 727 (m1 355, m2 372) | multiplican x1,5 desde ahí: m1 40 % m2 46 %
+  Modelo árboles: tomando el X % de mejor puntaje en m2 (corte del puntaje fijado con m1)
+     toma % | n m2 | de los que multiplican, atrapa % | de lo tomado, multiplica % | USD salida ancha50 (sin top3 / tope100) | USD salida armada (sin top3 / tope100) | USD salida tp15 (sin top3 / tope100) | USD salida tp15_35 (sin top3 / tope100)
+      100 % |  372 |   100 % |    46 % |  -1224 ( -2041 /   -89) |   -883 ( -1699 /   -92) |   -781 (  -895 /   -82) |   -810 (  -924 /   -81)
+       60 % |  302 |    84 % |    48 % |  -1787 ( -2032 /   -89) |  -1406 ( -1647 /   -92) |   -643 (  -693 /   -85) |   -690 (  -740 /   -82)
+       40 % |  208 |    62 % |    51 % |  -1067 ( -1277 /   -87) |   -763 ( -1005 /   -84) |   -280 (  -330 /   -87) |   -292 (  -342 /   -86)
+       25 % |   76 |    22 % |    49 % |   -325 (  -498 /   -92) |   -135 (  -377 /   -83) |   -158 (  -192 /   -91) |   -170 (  -203 /   -84)
+  Modelo logística: tomando el X % de mejor puntaje en m2 (corte del puntaje fijado con m1)
+     toma % | n m2 | de los que multiplican, atrapa % | de lo tomado, multiplica % | USD salida ancha50 (sin top3 / tope100) | USD salida armada (sin top3 / tope100) | USD salida tp15 (sin top3 / tope100) | USD salida tp15_35 (sin top3 / tope100)
+      100 % |  372 |   100 % |    46 % |  -1224 ( -2041 /   -89) |   -883 ( -1699 /   -92) |   -781 (  -895 /   -82) |   -810 (  -924 /   -81)
+       60 % |  236 |    68 % |    49 % |   -770 ( -1435 /   -80) |   -459 ( -1162 /   -81) |   -475 (  -522 /   -85) |   -417 (  -464 /   -87)
+       40 % |  173 |    51 % |    50 % |   -856 ( -1126 /   -91) |   -659 (  -914 /   -82) |   -319 (  -367 /   -90) |   -330 (  -377 /   -85)
+       25 % |  136 |    39 % |    49 % |   -666 (  -936 /   -92) |   -499 (  -748 /   -86) |   -266 (  -313 /   -84) |   -248 (  -296 /   -89)
+  Lo que más pesa (logística, + = más probable multiplicar): volmc_k -0.34, dd_k -0.33, hip_reciente +0.32, ret_k +0.31, max_k -0.30, sol -0.27, hip -0.27, org1h -0.25, netos1h +0.24, v5mc +0.22
