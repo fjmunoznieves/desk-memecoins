@@ -124,15 +124,17 @@ for r in sen:
              motivo=motivo, pico24=f"{pico:.2f}"); medidas += 1
 escribir(SEN, sen, CAMPOS)
 # ---------- 3) reporte ----------
-def cartera(L, maxab, div):
+def cartera(L, maxab, div, inicio=200.0):
+    """Fran 3-dic 15:33: cada cartera empieza con 200 USD. div=None: entradas fijas de 20; div=5: cada entrada 1/5 del capital (mín 20)."""
     L = sorted((int(r["t_entrada"]), int(r["salida"]), float(r["mult"])) for r in L)
-    caja = 100.0; ab = []; tom = 0
+    caja = inicio; ab = []; tom = salt = mx = 0
     for t_in, t_out, m in L:
         for y in [y for y in ab if y[0] <= t_in]: caja += y[1] * y[2] * 0.94; ab.remove(y)
         cap = caja + sum(y[1] for y in ab); tam = 20 if div is None else max(20, cap / div)
-        if len(ab) >= maxab or caja < tam: continue
-        caja -= tam; ab.append((t_out, tam, m)); tom += 1
-    return tom, caja + sum(y[1] * y[2] * 0.94 for y in ab)
+        if len(ab) >= maxab or caja < tam: salt += 1; continue
+        caja -= tam; ab.append((t_out, tam, m)); tom += 1; mx = max(mx, len(ab))
+    return tom, salt, mx, caja + sum(y[1] * y[2] * 0.94 for y in ab)
+CARTERAS = [("1/5 del capital, máx 8", 8, 5), ("1/5 del capital, máx 10", 10, 5), ("20 fijo, máx 8", 8, None), ("20 fijo, máx 10", 10, None)]
 med = [r for r in sen if r["estado"] == "medido"]
 out = []; p_ = out.append
 p_(f"FRENTE W (paper, regla congelada) | actualizado {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC | desde 03-dic 16:10 UTC | decisión 20-dic")
@@ -140,9 +142,11 @@ p_(f"Evaluados {len(eva)} (de la población {sum(r['poblacion'] == '1' or r['pob
    f"esperando 24 h {sum(r['estado'] == 'pendiente' for r in sen)} | sin datos {sum(r['estado'].startswith('sin datos') for r in sen)} | nuevas en esta corrida {nuevas}")
 if med:
     u = sorted((float(r["usd20"]) for r in med), reverse=True); ac = sum(r["motivo"] == "TP x2" for r in med)
-    t5, c5 = cartera(med, 5, None); tq, cq = cartera(med, 5, 5)
     p_(f"Acierto (TP x2) {ac}/{len(med)} = {ac/len(med)*100:.0f} % (equilibrio 33 %) | suma 20 USD c/u {sum(u):+.1f} | sin top3 {sum(u[3:]):+.1f}")
-    p_(f"Cartera 100 USD, 5 fijas de 20: tomadas {t5}, caja {c5:.1f} | reinvirtiendo 1/5 del capital: tomadas {tq}, caja {cq:.1f}")
+    p_("Las 4 carteras en papel (cada una empieza con 200 USD; costos 6 %):")
+    for lab, mx_, dv in CARTERAS:
+        t, sl, mx, c = cartera(med, mx_, dv)
+        p_(f"  {lab:24s}: tomadas {t}, saltadas {sl}, máx abiertas {mx} | capital {c:.1f} USD ({c - 200:+.1f})")
     for cad in ("solana", "bsc", "robinhood"):
         L = [r for r in med if r["cadena"] == cad]
         if L: p_(f"  {cad}: n {len(L)} | acierto {sum(r['motivo'] == 'TP x2' for r in L)/len(L)*100:.0f} % | {sum(float(r['usd20']) for r in L):+.1f} USD")
