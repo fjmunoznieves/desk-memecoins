@@ -1,0 +1,33 @@
+name: Escaneo ligero cada hora (frente W, paper)
+# 3-dic, Fran: detectar tokens jóvenes cada hora para el frente W. Solo scan.py + filtro.py (GeckoTerminal, DexScreener,
+# Jupiter lite, DexPaprika: gratis sin clave) y registro del frente W. No corre sombra, Helius, hipótesis ni billeteras.
+# Escribe en datos/universo_ligero.tsv (no en universo_escaneos.tsv) para no alterar lo que leen las hipótesis.
+on:
+  schedule:
+    - cron: "5 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: h16
+  cancel-in-progress: false
+jobs:
+  ligero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/scan.py
+      - run: UNIVERSO_OUT=datos/universo_ligero.tsv python3 scripts/filtro.py
+      - run: python3 scripts/frente_w.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/universo_ligero.tsv datos/frente_w.tsv datos/frente_w_evaluados.tsv datos/frente_w_resumen.txt || true
+          git commit -m "Escaneo ligero + frente W $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && break; sleep $((RANDOM % 30 + 5)); done

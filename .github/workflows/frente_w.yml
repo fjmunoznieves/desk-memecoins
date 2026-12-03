@@ -5,8 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 concurrency:
-  group: frente_w
+  group: h16
   cancel-in-progress: false
 jobs:
   frente:
@@ -21,6 +22,17 @@ jobs:
         run: |
           if [ "$(date -u +%H)" = "06" ] || [ ! -s datos/estudios/temperatura/pumpfun_vol.json ]; then python scripts/temperatura_bajar.py || true; fi
       - run: python scripts/frente_w.py
+      - name: Aviso diario por GitHub (sin Claude) 7:55 PM Bogotá
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%H)" = "00" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            N=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=frente-w&per_page=1" --jq '.[0].number' 2>/dev/null)
+            if [ -z "$N" ]; then N=$(gh api -X POST "repos/${{ github.repository }}/issues" -f title="Frente W: resumen diario (paper)" -f body="Resumen diario automático del frente W. Paper, solo registro." -f "labels[]=frente-w" --jq .number); fi
+            { echo '```'; cat datos/frente_w_resumen.txt; echo '```'; } > /tmp/cuerpo.md
+            gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -F body=@/tmp/cuerpo.md > /dev/null && echo "comentado issue $N"
+          fi
       - name: Guardar
         if: always()
         run: |
