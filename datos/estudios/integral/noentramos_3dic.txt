@@ -1,0 +1,106 @@
+Tokens vistos y no comprados, medidos: 1664 (primera detección) | x2 en 24 h: 381 (23 %) | 2026-11-13 16:31 a 2026-12-01 21:24
+  x2+: 381
+  x3+: 194
+  x4+: 126
+  x5+: 95
+  x10+: 30
+  x20+: 10
+  fin a 24 h de los x2 (mediana): -66 %  | simulación sombra de los x2 (mediana): -20 %
+
+MEDIANAS al momento de verlos: x2 vs resto
+  MC USD                   x2   1.25e+05 (n 381)   resto   8.62e+04 (n 1283)
+  liquidez USD             x2   3.86e+04 (n 381)   resto   4.89e+04 (n 1283)
+  liquidez/MC %            x2         27 (n 381)   resto        102 (n 1283)
+  volumen 5 min USD        x2   1.71e+04 (n 381)   resto   9.67e+03 (n 1283)
+  compras/ventas 5 min     x2       1.52 (n 381)   resto       1.68 (n 1283)
+  cambio 5 min %           x2       3.25 (n 381)   resto       2.31 (n 1283)
+  cambio 1 h %             x2       86.8 (n 381)   resto       41.2 (n 1283)
+  holders                  x2   1.96e+03 (n 38)   resto   1.57e+03 (n 192)
+
+POR GRUPO (x2 % = probabilidad de hacer x2 en 24 h; mitades por fecha)
+ cadena:
+  solana                         n 1064 | x2  25 % (m1  26 %, m2  25 %) | sim sombra media  -28.0 %
+  bsc                            n  534 | x2  15 % (m1  15 %, m2  16 %) | sim sombra media  -27.6 %
+  robinhood                      n   66 | x2  45 % (m1  44 %, m2  47 %) | sim sombra media  -28.1 %
+ banda:
+  A                              n  962 | x2  20 % (m1  19 %, m2  21 %) | sim sombra media  -37.1 %
+  B                              n  395 | x2  30 % (m1  30 %, m2  31 %) | sim sombra media  -23.6 %
+  C                              n  148 | x2  23 % (m1  25 %, m2  21 %) | sim sombra media   -7.3 %
+  E                              n   63 | x2  19 % (m1  30 %, m2   4 %) | sim sombra media   -1.8 %
+  D                              n   50 | x2  24 % (m1  28 %, m2  20 %) | sim sombra media   -2.1 %
+  >7d                            n   46 | x2  20 % (m1  22 %, m2  17 %) | sim sombra media   -0.6 %
+ filtros:
+  liq+vol5m                      n  379 | x2  18 % (m1  19 %, m2  18 %) | sim sombra media  -16.0 %
+  vol5m                          n  338 | x2  22 % (m1  20 %, m2  24 %) | sim sombra media  -25.2 %
+  lp                             n  177 | x2  10 % (m1   3 %, m2  14 %) | sim sombra media  -52.6 %
+  b/s                            n  169 | x2  31 % (m1  31 %, m2  31 %) | sim sombra media  -41.8 %
+  vol5m+b/s                      n  156 | x2  24 % (m1  21 %, m2  27 %) | sim sombra media  -22.9 %
+  liq                            n  100 | x2  37 % (m1  45 %, m2  27 %) | sim sombra media  -39.7 %
+  ninguno                        n   52 | x2  25 % (m1  18 %, m2  33 %) | sim sombra media  -15.6 %
+  vol5m+pool                     n   46 | x2  26 % (m1  28 %, m2  21 %) | sim sombra media   -5.6 %
+  top10+lp                       n   36 | x2  17 % (m1   5 %, m2  33 %) | sim sombra media  -40.9 %
+  liq+b/s                        n   35 | x2  29 % (m1  38 %, m2  14 %) | sim sombra media  -35.4 %
+  top10                          n   26 | x2  38 % (m1  40 %, m2  36 %) | sim sombra media  -20.0 %
+  5m>=50                         n   25 | x2  40 % (m1  37 %, m2  50 %) | sim sombra media  -36.0 %
+ hora Bogotá:
+  0-6 h                          n  313 | x2  25 % (m1  23 %, m2  26 %) | sim sombra media  -30.4 %
+  6-12 h                         n  353 | x2  20 % (m1  18 %, m2  23 %) | sim sombra media  -31.4 %
+  12-18 h                        n  554 | x2  21 % (m1  23 %, m2  19 %) | sim sombra media  -22.8 %
+  18-24 h                        n  444 | x2  26 % (m1  26 %, m2  26 %) | sim sombra media  -29.6 %
+ cortes por mediana:
+  mc >= 9.12e+04                 n  832 | x2  28 % (m1  28 %, m2  28 %) | sim sombra media  -19.7 %
+  mc <  9.12e+04                 n  832 | x2  18 % (m1  18 %, m2  18 %) | sim sombra media  -36.0 %
+  liq >= 4.44e+04                n  832 | x2  19 % (m1  16 %, m2  22 %) | sim sombra media  -31.7 %
+  liq <  4.44e+04                n  832 | x2  26 % (m1  28 %, m2  24 %) | sim sombra media  -24.0 %
+  liq_mc >= 48.5                 n  832 | x2  15 % (m1  14 %, m2  16 %) | sim sombra media  -41.7 %
+  liq_mc <  48.5                 n  832 | x2  31 % (m1  31 %, m2  31 %) | sim sombra media  -14.1 %
+  v5 >= 1.18e+04                 n  832 | x2  27 % (m1  28 %, m2  26 %) | sim sombra media  -36.5 %
+  v5 <  1.18e+04                 n  832 | x2  19 % (m1  18 %, m2  21 %) | sim sombra media  -19.2 %
+  bs5 >= 1.65                    n  832 | x2  21 % (m1  20 %, m2  22 %) | sim sombra media  -25.5 %
+  bs5 <  1.65                    n  832 | x2  25 % (m1  26 %, m2  24 %) | sim sombra media  -30.3 %
+  c5 >= 2.42                     n  832 | x2  25 % (m1  22 %, m2  28 %) | sim sombra media  -33.1 %
+  c5 <  2.42                     n  832 | x2  21 % (m1  23 %, m2  19 %) | sim sombra media  -22.7 %
+  c1 >= 50.8                     n  832 | x2  28 % (m1  26 %, m2  31 %) | sim sombra media  -32.4 %
+  c1 <  50.8                     n  832 | x2  18 % (m1  18 %, m2  17 %) | sim sombra media  -23.3 %
+  holders >= 1.59e+03            n  115 | x2  22 % (m1  15 %, m2  25 %) | sim sombra media  -35.2 %
+  holders <  1.59e+03            n  115 | x2  11 % (m1   7 %, m2  14 %) | sim sombra media  -53.0 %
+ MC al verlos:
+  0-50k                          n  459 | x2  18 % (m1  18 %, m2  18 %) | sim sombra media  -40.6 %
+  50-100k                        n  425 | x2  17 % (m1  17 %, m2  18 %) | sim sombra media  -30.4 %
+  100-150k                       n  224 | x2  21 % (m1  22 %, m2  20 %) | sim sombra media  -22.4 %
+  150-250k                       n  141 | x2  35 % (m1  30 %, m2  40 %) | sim sombra media  -16.9 %
+  250-500k                       n  134 | x2  29 % (m1  36 %, m2  23 %) | sim sombra media  -15.5 %
+  500-1000k                      n   69 | x2  38 % (m1  29 %, m2  46 %) | sim sombra media  -10.1 %
+  1000-1000000000k               n  211 | x2  29 % (m1  29 %, m2  30 %) | sim sombra media  -21.9 %
+
+LOS 30 x10+ (contrato, cadena, MC al verlos, filtros que los frenaron, máximo 24 h)
+- APEC | 6Qz1VKUSkA1WZb2p7d49ug8hBcGiMmZcoaXw778EnsR | solana | 2026-11-16 14:19 UTC | MC 55k | banda A | filtros b/s | x47.1 | https://dexscreener.com/solana/6Qz1VKUSkA1WZb2p7d49ug8hBcGiMmZcoaXw778EnsR
+- GrokBOT | 8AAxej3FXYAKKSgqHtmgJKRuwY8cMT9TMxmrCYKsb4ga | solana | 2026-11-24 05:09 UTC | MC 85k | banda B | filtros b/s | x44.1 | https://dexscreener.com/solana/8AAxej3FXYAKKSgqHtmgJKRuwY8cMT9TMxmrCYKsb4ga
+- DCTY | 0xAb67ecb998dB8ae035999433C575074B36e07777 | bsc | 2026-11-19 02:06 UTC | MC 3184k | banda A | filtros vol5m+b/s | x40.9 | https://dexscreener.com/bsc/0xAb67ecb998dB8ae035999433C575074B36e07777
+- 花 | qb3Lm7mGhjoqtgjAbrAS7pwiPc3jzdy8FYXRxTsyGVS | solana | 2026-11-17 09:09 UTC | MC 12k | banda A | filtros liq+b/s | x36.9 | https://dexscreener.com/solana/qb3Lm7mGhjoqtgjAbrAS7pwiPc3jzdy8FYXRxTsyGVS
+- GTA6 | 0xC1e1bE0cc2795B4D18E84d342fe8c8A749E2Dd05 | bsc | 2026-11-20 02:01 UTC | MC 90k | banda A | filtros vol5m+5m>=50 | x35.9 | https://dexscreener.com/bsc/0xC1e1bE0cc2795B4D18E84d342fe8c8A749E2Dd05
+- 明日边缘 | 0xA4e72A3289BdB08CeC448Fc64BB236d0bca9410B | bsc | 2026-11-17 14:29 UTC | MC 37k | banda A | filtros vol5m+b/s | x35.8 | https://dexscreener.com/bsc/0xA4e72A3289BdB08CeC448Fc64BB236d0bca9410B
+- 当年明月 | 0x89da685c9bE432702294158A50e15c84b1d3611a | bsc | 2026-11-25 01:38 UTC | MC 42k | banda A | filtros vol5m | x30.7 | https://dexscreener.com/bsc/0x89da685c9bE432702294158A50e15c84b1d3611a
+- 黎曼猜想 | 0x891312750094bB215fdE8470dad454B9C4451dab | bsc | 2026-11-27 01:14 UTC | MC 42k | banda A | filtros vol5m+b/s | x26.5 | https://dexscreener.com/bsc/0x891312750094bB215fdE8470dad454B9C4451dab
+- ZVIDIA | 0x922fe2A4e087Db4daA0300b2B202E0f15B91E41f | bsc | 2026-11-20 14:29 UTC | MC 44k | banda A | filtros vol5m+5m>=50 | x26.5 | https://dexscreener.com/bsc/0x922fe2A4e087Db4daA0300b2B202E0f15B91E41f
+- Rings | G4MwNXFJkJTNj53DiL2GKezHUZ5QeMr5GCKmxJZaNhxv | solana | 2026-11-22 20:51 UTC | MC 583k | banda B | filtros b/s | x23.1 | https://dexscreener.com/solana/G4MwNXFJkJTNj53DiL2GKezHUZ5QeMr5GCKmxJZaNhxv
+- DCTY | BHuwFCFKnYuKenUJauqVxwScsu9NDjYmcP96XMycPAN1 | solana | 2026-11-20 02:01 UTC | MC 14k | banda A | filtros liq | x19.1 | https://dexscreener.com/solana/BHuwFCFKnYuKenUJauqVxwScsu9NDjYmcP96XMycPAN1
+- 蚂蚁 | 0xBAb2701D3C30Ff32c773AA4F4A72ED6935D47777 | bsc | 2026-11-23 09:13 UTC | MC 216k | banda C | filtros ninguno | x18.9 | https://dexscreener.com/bsc/0xBAb2701D3C30Ff32c773AA4F4A72ED6935D47777
+- NAX | 0xECDe6b3a371B5b8c0641Bbb4C36b68e17d74128a | bsc | 2026-11-22 14:33 UTC | MC 652k | banda A | filtros liq+vol5m | x18.3 | https://dexscreener.com/bsc/0xECDe6b3a371B5b8c0641Bbb4C36b68e17d74128a
+- 莫达 | 8Vmv4MyGAb5h8rZJeebyk1k6ad3weJkxXNFvoEcPirVa | solana | 2026-11-26 09:24 UTC | MC 19k | banda A | filtros vol5m | x16.1 | https://dexscreener.com/solana/8Vmv4MyGAb5h8rZJeebyk1k6ad3weJkxXNFvoEcPirVa
+- Cowboy Cat | EKK17jAsfmq5QYqiAy1jdFRfvWzXzvg8y22R35eoeYks | solana | 2026-11-20 09:09 UTC | MC 23k | banda A | filtros vol5m | x15.9 | https://dexscreener.com/solana/EKK17jAsfmq5QYqiAy1jdFRfvWzXzvg8y22R35eoeYks
+- Leonida | 6vgtRCme1TQTChunmGzJMFL26sHh2c4AdiY97izL9SgP | solana | 2026-11-21 09:13 UTC | MC 11k | banda A | filtros liq | x15.4 | https://dexscreener.com/solana/6vgtRCme1TQTChunmGzJMFL26sHh2c4AdiY97izL9SgP
+- BULLISH | DxgP5oRhtc94ZGiYijgUhp3DegEnK28GKG6SzaRGTz4U | solana | 2026-12-01 07:59 UTC | MC 23k | banda A | filtros vol5m | x13.7 | https://dexscreener.com/solana/DxgP5oRhtc94ZGiYijgUhp3DegEnK28GKG6SzaRGTz4U
+- AMD | GtpB8pdYeCBfuGkFNY1jhRZjMTHLLbiUdDHGvPNK7CrA | solana | 2026-11-19 21:08 UTC | MC 15k | banda A | filtros liq | x13.6 | https://dexscreener.com/solana/GtpB8pdYeCBfuGkFNY1jhRZjMTHLLbiUdDHGvPNK7CrA
+- GTA$ | H4FuCCkTJxPodQQEmXeA5cEh8USL2Lz93EjusjexMX2U | solana | 2026-11-16 14:19 UTC | MC 162k | banda B | filtros 5m>=50 | x13.4 | https://dexscreener.com/solana/H4FuCCkTJxPodQQEmXeA5cEh8USL2Lz93EjusjexMX2U
+- 呱呱 | AoGFfMP5x4f8Uw1v6e6ZHN6tTbSpLW5J3yJYtcNw2QTY | solana | 2026-11-30 13:40 UTC | MC 22k | banda A | filtros vol5m | x12.5 | https://dexscreener.com/solana/AoGFfMP5x4f8Uw1v6e6ZHN6tTbSpLW5J3yJYtcNw2QTY
+- BROCCOLI | 0xaD9CD29366EefE3Dd5b40B0bA690aa5B1f3c69DB | bsc | 2026-11-18 21:58 UTC | MC 1042324k | banda A | filtros liq | x12.5 | https://dexscreener.com/bsc/0xaD9CD29366EefE3Dd5b40B0bA690aa5B1f3c69DB
+- ANT | 0x6916a29EBE1C3FdF756D856cBd8Ac30B1A877777 | bsc | 2026-11-17 14:29 UTC | MC 12040k | banda A | filtros b/s | x12.3 | https://dexscreener.com/bsc/0x6916a29EBE1C3FdF756D856cBd8Ac30B1A877777
+- USFF | BRJtuuQJquUvB4ZAJzJVke2uFR18xCsMKA7TbSz2HWRh | solana | 2026-11-27 21:19 UTC | MC 44k | banda A | filtros top10+lp | x12.1 | https://dexscreener.com/solana/BRJtuuQJquUvB4ZAJzJVke2uFR18xCsMKA7TbSz2HWRh
+- DRAV | 0x3885570421BE7Fe07733a03cc35938c25ef0075D | bsc | 2026-11-18 17:41 UTC | MC 2139k | banda B | filtros liq+vol5m | x12.0 | https://dexscreener.com/bsc/0x3885570421BE7Fe07733a03cc35938c25ef0075D
+- Jimmies | GisWWjhwrSud4aFGSHvTMt85Ky14sY7LeBFCpfoFpump | solana | 2026-11-24 23:37 UTC | MC 159k | banda A | filtros liq+vol5m | x11.4 | https://dexscreener.com/solana/GisWWjhwrSud4aFGSHvTMt85Ky14sY7LeBFCpfoFpump
+- JENSEN | ZeKpt3PBnfBixyEWRpq8bxYibYsa3tPP8iFo459X9sf | solana | 2026-11-29 17:22 UTC | MC 120k | banda B | filtros lp | x11.2 | https://dexscreener.com/solana/ZeKpt3PBnfBixyEWRpq8bxYibYsa3tPP8iFo459X9sf
+- Extended | 2zRLQeZ5VzvAPGHWVqgy1zXHs7JYCRh6XW7opF1ydDDu | solana | 2026-11-29 14:48 UTC | MC 122k | banda A | filtros top10+lp | x11.2 | https://dexscreener.com/solana/2zRLQeZ5VzvAPGHWVqgy1zXHs7JYCRh6XW7opF1ydDDu
+- K线人生 | 0xB66F884a6c6AAffDCBc352Df3BF4fc123e1f723F | bsc | 2026-11-14 23:38 UTC | MC 15k | banda A | filtros liq+vol5m | x10.6 | https://dexscreener.com/bsc/0xB66F884a6c6AAffDCBc352Df3BF4fc123e1f723F
+- GROKIA | 3cL47ohWa2HApLYKtqPsqkjaxJ6HLvT5Ri1KvWdXpump | solana | 2026-11-24 03:34 UTC | MC 469k | banda B | filtros vol5m | x10.5 | https://dexscreener.com/solana/3cL47ohWa2HApLYKtqPsqkjaxJ6HLvT5Ri1KvWdXpump
+- DPMC | 0xAECd070d8D280d73F38e7Bd3a0EC69F9b7aFa67a | bsc | 2026-11-28 17:22 UTC | MC 11663k | banda B | filtros vol5m | x10.4 | https://dexscreener.com/bsc/0xAECd070d8D280d73F38e7Bd3a0EC69F9b7aFa67a

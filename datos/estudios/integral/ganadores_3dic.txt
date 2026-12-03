@@ -1,0 +1,74 @@
+Consensos con velas: 135 | ganadores (trail30 GT > 0) 31 | perdedores 104 | x2 en 24 h desde la entrada: 30
+
+Medianas, ganadores vs perdedores (n con dato):
+  MC al entrar (USD)                         G  2.72e+04 (n  28) | P   3.6e+04 (n  89)
+  edad del par (h)                           G     0.513 (n  28) | P      1.25 (n  90)
+  subida 5 min antes                         G         - (n   0) | P         - (n   0)
+  subida 15 min antes                        G         - (n   0) | P         - (n   0)
+  subida 60 min antes                        G         - (n   0) | P         - (n   0)
+  volumen GT 60 min antes (USD)              G  7.66e+03 (n  31) | P  2.67e+03 (n 104)
+  trades 2 min antes (escucha)               G         0 (n  18) | P         0 (n  70)
+  SOL 2 min antes (escucha)                  G         0 (n  18) | P         0 (n  70)
+  billeteras A dentro                        G         1 (n  31) | P         1 (n 104)
+  temperatura pump.fun ayer                  G     0.942 (n  31) | P     0.825 (n 104)
+  redes sociales (hoy)                       G         1 (n  28) | P         1 (n  90)
+  trades 2 min DESPUÉS (no usable al entrar) G        10 (n  18) | P         1 (n  70)
+
+Cortes por mediana de cada variable (al entrar). Base: n 135 gana 31 (23%) USD  -161.3 sin top3 -263.2 | m1 -153.3 m2   -8.0
+  mc       < 3.11e+04: n  58 gana 16 (28%) USD   +26.9 sin top3  -75.1 | m1  -51.2 m2  +78.1
+  mc       >= 3.11e+04: n  59 gana 12 (20%) USD  -143.1 sin top3 -185.0 | m1  -70.0 m2  -73.1
+  age_h    < 0.859: n  59 gana 16 (27%) USD   -50.6 sin top3  -99.8 | m1  -37.1 m2  -13.6
+  age_h    >= 0.859: n  59 gana 12 (20%) USD   -66.9 sin top3 -167.3 | m1  -85.5 m2  +18.6
+  vol60    < 3.48e+03: n  67 gana  8 (12%) USD  -175.1 sin top3 -218.2 | m1 -143.2 m2  -32.0
+  vol60    >= 3.48e+03: n  68 gana 23 (34%) USD   +13.9 sin top3  -88.1 | m1  -10.1 m2  +24.0
+  pre_n    < 0: -
+  pre_n    >= 0: n  88 gana 18 (20%) USD  -113.0 sin top3 -213.4 | m1 -105.8 m2   -7.2
+  pre_sol  < 0: -
+  pre_sol  >= 0: n  88 gana 18 (20%) USD  -113.0 sin top3 -213.4 | m1 -105.8 m2   -7.2
+  nA       < 1: n  58 gana 14 (24%) USD   -82.5 sin top3 -129.0 | m1  -77.3 m2   -5.2
+  nA       >= 1: n  77 gana 17 (22%) USD   -78.8 sin top3 -179.2 | m1  -76.0 m2   -2.8
+  temp     < 0.825: n  52 gana 12 (23%) USD   -88.0 sin top3 -129.2 | m1  -73.9 m2  -14.1
+  temp     >= 0.825: n  83 gana 19 (23%) USD   -73.3 sin top3 -173.7 | m1  -79.4 m2   +6.1
+  soc      < 1: n  37 gana 13 (35%) USD   +27.0 sin top3  -23.6 | m1   +4.7 m2  +22.3
+  soc      >= 1: n  81 gana 15 (19%) USD  -144.5 sin top3 -243.6 | m1 -127.3 m2  -17.3
+
+Dex:
+  None: n  17 gana  3 (18%) USD   -43.7 sin top3  -58.9 | m1  -30.7 m2  -13.0
+  orca: n   1 gana  0 ( 0%) USD    -1.4 sin top3   +0.0 | m1   -1.4 m2   +0.0
+  pumpfun: n  29 gana 10 (34%) USD    -3.6 sin top3  -46.5 | m1   -8.9 m2   +5.3
+  pumpswap: n  88 gana 18 (20%) USD  -112.6 sin top3 -213.1 | m1 -112.3 m2   -0.3
+
+Ganadores (a precio GT):
+  Mirumi       hZNL4q5VJnT2xKMeFPZni7U9gzHZRsRdGxPGvDSpump USD  +67.0 máx24h x6.6 MC      3875 edad 8.7 h  5m antes None %  https://dexscreener.com/solana/hZNL4q5VJnT2xKMeFPZni7U9gzHZRsRdGxPGvDSpump
+  SEAL         3DVt8unhPxuwciE1KWagu4QrsEhDCrfTFbrJWVaNpump USD  +18.3 máx24h x3.2 MC      6188 edad 0.1 h  5m antes None %  https://dexscreener.com/solana/3DVt8unhPxuwciE1KWagu4QrsEhDCrfTFbrJWVaNpump
+  Slingoor     ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump USD  +16.7 máx24h x2.8 MC     28165 edad 161.8 h  5m antes None %  https://dexscreener.com/solana/ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump
+  HOGE         FVzqGqRmr4UH1Fif6dewmwbJ1p4YUZCu8dcw4Efopump USD  +16.7 máx24h x3.3 MC    173025 edad 407.6 h  5m antes None %  https://dexscreener.com/solana/FVzqGqRmr4UH1Fif6dewmwbJ1p4YUZCu8dcw4Efopump
+  FORTFINITE   DDLgQGL6RffzriJkvaCWSzY7FypoiHx84ZaLHqe8pump USD  +15.6 máx24h x2.7 MC     66601 edad 0.5 h  5m antes None %  https://dexscreener.com/solana/DDLgQGL6RffzriJkvaCWSzY7FypoiHx84ZaLHqe8pump
+  BILL         NqivfDoKhGF5nJAcbuDNpLzfLhUEt12CPykcLg4pump USD  +15.4 máx24h x3.5 MC     29182 edad -0.1 h  5m antes None %  https://dexscreener.com/solana/NqivfDoKhGF5nJAcbuDNpLzfLhUEt12CPykcLg4pump
+  Hanukkah     FcjP3GCZYyWVUgGXtAXP686AG6C8wUpqTY1BZPEopump USD  +12.9 máx24h x2.5 MC      6753 edad 0.1 h  5m antes None %  https://dexscreener.com/solana/FcjP3GCZYyWVUgGXtAXP686AG6C8wUpqTY1BZPEopump
+  Omochi       7ztZqbze3fQzeRA38jQt6iCQ7TuZxpmphQJiRPjZpump USD  +11.8 máx24h x4.3 MC      6175 edad 0.2 h  5m antes None %  https://dexscreener.com/solana/7ztZqbze3fQzeRA38jQt6iCQ7TuZxpmphQJiRPjZpump
+  RIFTPAD      AzKjLTsqg2exY9BUgLwmywwT54YmbbrGmYnnC5T3pump USD  +11.2 máx24h x2.4 MC      9175 edad 0.2 h  5m antes None %  https://dexscreener.com/solana/AzKjLTsqg2exY9BUgLwmywwT54YmbbrGmYnnC5T3pump
+  Chan         GWbX9FLHLLjUQ9zVB2V2PiSS2RQAdmT7xWSrmAsvpump USD  +11.0 máx24h x3.0 MC      None edad None h  5m antes None %  https://dexscreener.com/solana/GWbX9FLHLLjUQ9zVB2V2PiSS2RQAdmT7xWSrmAsvpump
+  RIPTRUMP     EKRiXc64mZ3YfGzAbKxBM3iW1enGKsXaXcBHPiYSpump USD  +10.9 máx24h x1.7 MC     10911 edad 2151.5 h  5m antes None %  https://dexscreener.com/solana/EKRiXc64mZ3YfGzAbKxBM3iW1enGKsXaXcBHPiYSpump
+  tremps       BcjHFnDv8uw32RQhLPrkezBPNajQoJJHi7dnbeHmpump USD   +9.6 máx24h x2.2 MC     31143 edad 0.5 h  5m antes None %  https://dexscreener.com/solana/BcjHFnDv8uw32RQhLPrkezBPNajQoJJHi7dnbeHmpump
+  TheManager   3qPX1JoPmDXvTkfJhGcREDkkLrKKbffwMUS7S4m4pump USD   +9.4 máx24h x2.2 MC      4354 edad 0.6 h  5m antes None %  https://dexscreener.com/solana/3qPX1JoPmDXvTkfJhGcREDkkLrKKbffwMUS7S4m4pump
+  30           9gkkMxxfz6Xyj8a2Sj98cJgMMS1Por8z3ou59ghRpump USD   +6.5 máx24h x2.0 MC      6264 edad 7.5 h  5m antes None %  https://dexscreener.com/solana/9gkkMxxfz6Xyj8a2Sj98cJgMMS1Por8z3ou59ghRpump
+  worth        7mH4PaR9BMxAid2i1QNDBmziAwxyXBsPNKSMiWySpump USD   +6.0 máx24h x1.4 MC     69008 edad 411.3 h  5m antes None %  https://dexscreener.com/solana/7mH4PaR9BMxAid2i1QNDBmziAwxyXBsPNKSMiWySpump
+  TRENCZ       9CM8WFfBQwsiXZUzT5eqvASzHD84MsWGv1LY25nJpump USD   +5.3 máx24h x1.9 MC      3173 edad 0.1 h  5m antes None %  https://dexscreener.com/solana/9CM8WFfBQwsiXZUzT5eqvASzHD84MsWGv1LY25nJpump
+  SCRAP        BTbP7QckBbsEqnkynYF4BcmAz8CQAnxYsuPHbtXYpump USD   +4.2 máx24h x1.8 MC    107073 edad 1.7 h  5m antes None %  https://dexscreener.com/solana/BTbP7QckBbsEqnkynYF4BcmAz8CQAnxYsuPHbtXYpump
+  Hold         4wwpWcVhjqMPhujQTwFKaFmjSybj6oRmrN5aqT4kpump USD   +4.1 máx24h x1.8 MC     13917 edad 0.0 h  5m antes None %  https://dexscreener.com/solana/4wwpWcVhjqMPhujQTwFKaFmjSybj6oRmrN5aqT4kpump
+  CATE         Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump USD   +3.7 máx24h x1.1 MC  17061251 edad 3044.0 h  5m antes None %  https://dexscreener.com/solana/Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump
+  SOLBRO       FsptCEtQKEefuPXt78Pe7L2xXLdeB2YuCeiJxWh3pump USD   +3.4 máx24h x1.8 MC    165629 edad 0.2 h  5m antes None %  https://dexscreener.com/solana/FsptCEtQKEefuPXt78Pe7L2xXLdeB2YuCeiJxWh3pump
+  shit         B2Y2WJaW4nhVma6krUWFQqX2LMca8FcoDVt2iXrNpump USD   +3.3 máx24h x1.8 MC      8045 edad 0.1 h  5m antes None %  https://dexscreener.com/solana/B2Y2WJaW4nhVma6krUWFQqX2LMca8FcoDVt2iXrNpump
+  PNC          8yiEG7y7o9CxTPjKX3quC1ZRWpFRJcNXVwpKdbzApump USD   +2.6 máx24h x2.7 MC      None edad None h  5m antes None %  https://dexscreener.com/solana/8yiEG7y7o9CxTPjKX3quC1ZRWpFRJcNXVwpKdbzApump
+  DELIA        3gZmTYQwXBLj9cH1DCbH6xrv2xchP7DvpwoxnLx1z3q6 USD   +2.4 máx24h x1.9 MC    162633 edad 26.7 h  5m antes None %  https://dexscreener.com/solana/3gZmTYQwXBLj9cH1DCbH6xrv2xchP7DvpwoxnLx1z3q6
+  INFINITE     Fu1qKCAtSg9ZPuNSG7RY64kriAXWAx2UDx42NFQqpump USD   +2.3 máx24h x1.7 MC    204280 edad 0.1 h  5m antes None %  https://dexscreener.com/solana/Fu1qKCAtSg9ZPuNSG7RY64kriAXWAx2UDx42NFQqpump
+  OFFCUT       Debu7uyAvPXCugLVR9p8UPfhnP3iMiEw63dJJfBNpump USD   +2.1 máx24h x1.9 MC    102451 edad 1.1 h  5m antes None %  https://dexscreener.com/solana/Debu7uyAvPXCugLVR9p8UPfhnP3iMiEw63dJJfBNpump
+  Haruka       5w3Te7vWqfKkz2P16arcjCD5Eu44oE2FdZGQyXtqpump USD   +1.9 máx24h x2.6 MC      2959 edad 0.0 h  5m antes None %  https://dexscreener.com/solana/5w3Te7vWqfKkz2P16arcjCD5Eu44oE2FdZGQyXtqpump
+  LIMINAL      9ofcVigkgQ91GMyHvf7UGtGmxy2o3SaRgHSAsRxYpump USD   +1.6 máx24h x1.6 MC      None edad None h  5m antes None %  https://dexscreener.com/solana/9ofcVigkgQ91GMyHvf7UGtGmxy2o3SaRgHSAsRxYpump
+  OAlgo        GdT415G2bF9gemWNeYYMua6gy8RwyGcfGSsP7dxmpump USD   +1.2 máx24h x1.6 MC     62756 edad 145.6 h  5m antes None %  https://dexscreener.com/solana/GdT415G2bF9gemWNeYYMua6gy8RwyGcfGSsP7dxmpump
+  RAID         GYuWxw6vdr9Zot6PjpgNqEVmV1NvHh5znJYFyLeZpump USD   +1.0 máx24h x2.2 MC      4668 edad 0.1 h  5m antes None %  https://dexscreener.com/solana/GYuWxw6vdr9Zot6PjpgNqEVmV1NvHh5znJYFyLeZpump
+  PUMP         pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn USD   +0.4 máx24h x1.1 MC 2155794556 edad 12094.1 h  5m antes None %  https://dexscreener.com/solana/pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn
+  miu          Fb1PSWSuAzXQ7WhptrtAhK2tuaJKZJmpMfJx2GMKU5J6 USD   +0.3 máx24h x1.7 MC     26319 edad 0.0 h  5m antes None %  https://dexscreener.com/solana/Fb1PSWSuAzXQ7WhptrtAhK2tuaJKZJmpMfJx2GMKU5J6
+
+Aviso: n chico (135), muchas variables probadas -> riesgo de azar; mitades por fecha.
