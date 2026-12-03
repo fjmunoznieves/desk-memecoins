@@ -32,14 +32,15 @@ for f in sorted(glob.glob("datos/estudios/noentramos/velas_*.jsonl.gz")):
         pc = max(post, key=lambda x: x[4]); ph = max(post, key=lambda x: x[2])
         mc = num(r["mc"]); liq = num(r["liq"])
         if pc[4] / p0 > 200 or ph[2] / p0 > 200: RAROS.append((r["simbolo"], d["tok"], round(pc[4] / p0))); continue
-        T.append(dict(tok=d["tok"], sym=r["simbolo"], cad=r["cadena"], ts=ts, t0=t0, p0=p0, v=post, e0=entrada(0),
+        cob = (post[-1][0] - t0) / 3600   # horas de velas tras la entrada (pool fijo de la detección: puede cortarse si migra)
+        T.append(dict(cob=cob, viva=post[-1][4] / p0 >= 0.5, tok=d["tok"], sym=r["simbolo"], cad=r["cadena"], ts=ts, t0=t0, p0=p0, v=post, e0=entrada(0),
                       x_cierre=pc[4] / p0, x_mecha=ph[2] / p0, t_pico=(pc[0] - t0) / 60, fin=post[-1][4] / p0,
                       mc=mc, liq=liq, liq_mc=(liq / mc * 100 if mc and liq else None), v5=num(r["v5"]), bs5=num(r["bs5"]), c5=num(r["c5"]), c1=num(r["c1"]),
                       banda=r["banda"], fallos=r["fallos"] or "ninguno", hora_bog=(dt.datetime.fromtimestamp(ts, dt.UTC).hour - 5) % 24))
 def salir(e, regla, t0=None, p0=None):
     t0 = t0 or e["t0"]; p0 = p0 or e["p0"]; mx = p0; mitad = None
     for c in e["v"]:
-        if c[0] <= t0: continue
+        if c[0] < t0: continue   # t0 = inicio de la vela siguiente a la de entrada: esa vela cuenta
         o, h, l, cl = c[1:5]; age = c[0] - t0
         if regla.startswith("tiempo"):
             if age >= float(regla[6:]) * 3600: return c[0], o / p0
@@ -72,6 +73,7 @@ def sim(L, regla, tope):
     return res
 out = []; p = lambda *a: out.append(" ".join(str(x) for x in a))
 corte = sorted(e["ts"] for e in T)[len(T) // 2] if T else 0
+p(f"Series cortadas: {sum(e['cob'] < 6 for e in T)} con menos de 6 h de velas, {sum(e['cob'] < 6 and e['viva'] for e in T)} de ellas aún vivas (>=0,5x) al cortarse. Con tope: si la caja baja de 20 USD queda quebrada (no recarga).")
 p(f"Tokens con velas GT 1 min: {len(T)} de {len(S)} medidos por la sombra | excluidos por dato absurdo (>x200): {len(RAROS)} {RAROS}")
 p("")
 p("1) DISTRIBUCIÓN del máximo en 24 h desde la entrada (precio GT; cierre de vela vs mecha), cada token en un solo grupo")
@@ -96,6 +98,7 @@ def bloque(lab, L):
         p(f"     {rg:10s} sin tope {s:+8.1f} USD | sin top3 {s3:+8.1f} | sin top10 {s10:+8.1f} | mediana {st.median(u for e, u in a):+5.2f} | m1 {m1:+8.1f} m2 {m2:+8.1f} | gana {sum(u > 0 for e, u in a)/len(a)*100:3.0f} % | con tope {sb:+7.1f} ({len(b)} entradas)")
 p("2) QUÉ CAPTURA CADA SALIDA (entrada 1 min después de verlo, precio GT, 6 % costos)")
 bloque("BASE sin filtro: todos los vistos y no comprados", T)
+bloque("BASE con velas >= 20 h o ya muerto (sin series cortadas vivas)", [e for e in T if e["cob"] >= 20 or not e["viva"]])
 bloque("Solo Solana", [e for e in T if e["cad"] == "solana"])
 bloque("Solo BSC", [e for e in T if e["cad"] == "bsc"])
 bloque("Solo Robinhood", [e for e in T if e["cad"] == "robinhood"])
