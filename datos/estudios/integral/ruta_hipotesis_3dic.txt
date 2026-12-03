@@ -1,0 +1,15 @@
+Tokens: 1110; con ruta (2+ escalones nuevos): 774. Escalones nuevos subidos desde que los vimos = n_esc (0-1 = cayó enseguida).
+OJO: 'escalones nuevos' favorece a MC alto (10k es menos % a 200k que a 30k). Por eso también: máximo escalón / MC al verlo (x1,5 y x2).
+Grupo | n | % sube 3+ escalones (m1 / m2) | % sube 6+ (m1 / m2) | mediana escalones | % cae enseguida | % llega a x1,5 (m1/m2) | % x2 (m1/m2)
+  todos (BASE sin filtro)                        | 1110 |  52 % ( 52 /  53) |  27 % ( 26 /  29) | 3 |  30 % |  33 % ( 31/ 34) |  18 % ( 18/ 18)
+  señal c1                                       |  358 |  56 % ( 54 /  58) |  32 % ( 28 /  36) | 3 |  28 % |  40 % ( 40/ 40) |  25 % ( 24/ 25)
+  señal liq                                      |  382 |  73 % ( 73 /  72) |  42 % ( 40 /  44) | 4 |  13 % |  43 % ( 39/ 47) |  26 % ( 25/ 27)
+  señal mc                                       |  359 |  74 % ( 73 /  75) |  43 % ( 40 /  47) | 5 |  13 % |  44 % ( 39/ 50) |  28 % ( 26/ 30)
+  señal c5                                       |  376 |  64 % ( 65 /  63) |  35 % ( 33 /  38) | 4 |  22 % |  40 % ( 38/ 42) |  24 % ( 22/ 25)
+  señal bs5                                      |  380 |  63 % ( 62 /  64) |  37 % ( 37 /  38) | 4 |  20 % |  42 % ( 41/ 43) |  23 % ( 23/ 23)
+  2+ señales                                     |  568 |  67 % ( 66 /  67) |  39 % ( 37 /  41) | 4 |  19 % |  42 % ( 40/ 44) |  25 % ( 25/ 25)
+  3+ señales                                     |  343 |  71 % ( 72 /  70) |  43 % ( 40 /  46) | 4 |  16 % |  45 % ( 41/ 48) |  27 % ( 26/ 28)
+  sin señales                                    |  309 |  27 % ( 27 /  26) |   9 % (  8 /   9) | 0 |  52 % |  13 % ( 12/ 14) |   6 % (  6/  6)
+  está en alguna hipótesis nuestra (sombras H/A) |  266 |  69 % ( 67 /  71) |  39 % ( 36 /  44) | 4 |  12 % |  41 % ( 40/ 44) |  22 % ( 24/ 19)
+
+Fuentes encontradas: [('h28', 404), ('h31s', 280), ('h32', 217), ('h33', 132), ('h34rt', 104), ('h34', 90), ('h27', 89), ('h30', 56), ('h31p', 27), ('h25', 23), ('h29', 20), ('h31', 11), ('h26', 1), ('h34j', 1)]
