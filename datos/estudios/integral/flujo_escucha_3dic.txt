@@ -1,0 +1,113 @@
+Pools con filas 'min': 2369 | con velas GT: 937
+
+=== Primeros 3 min de flujo | n 429 (m1 214, m2 215) | BASE sin filtro W m1 14 % m2 23 %
+  Una variable (terciles de m1): W en m1 -> m2
+   nc<10                    m1 n   71 W   3 % | m2 n   56 W  23 %
+   nc>=122                  m1 n   72 W  19 % | m2 n   84 W  24 %
+   nv<8                     m1 n   70 W   4 % | m2 n   53 W  26 %
+   nv>=83                   m1 n   72 W  21 % | m2 n   87 W  23 %
+   nuevos<6                 m1 n   68 W   3 % | m2 n   56 W  23 %
+   nuevos>=73               m1 n   72 W  19 % | m2 n   75 W  28 %
+   neto<-0.611              m1 n   71 W  21 % | m2 n   76 W  16 %
+   neto>=2.47               m1 n   72 W  14 % | m2 n   93 W  26 %
+   sol<3.79                 m1 n   71 W   4 % | m2 n   42 W  26 %
+   sol>=41.5                m1 n   72 W  19 % | m2 n  116 W  25 %
+   pct_compra<0.51          m1 n   71 W  11 % | m2 n   68 W  22 %
+   pct_compra>=0.593        m1 n   72 W  11 % | m2 n   74 W  30 %
+   nuevos_pc<0.541          m1 n   66 W  18 % | m2 n  111 W  20 %
+   nuevos_pc>=0.806         m1 n   67 W   9 % | m2 n   35 W  34 %
+   act<1                    m1 n   50 W  10 % | m2 n   25 W  28 %
+   act>=1                   m1 n  164 W  15 % | m2 n  190 W  23 %
+   ret_ventana<-0.0102      m1 n   44 W  18 % | m2 n   41 W  12 %
+   ret_ventana>=0.0548      m1 n   45 W  13 % | m2 n   53 W  19 %
+  Mejores 6 combinaciones elegidas en m1 -> m2 fuera de muestra, captura en m2 (20 USD, 6 %, TP x2 / SL -50 % por cierre, vende en la apertura siguiente si es peor):
+   neto<-0.611 y act>=1                               | m1 n  60 W  23 % | m2 n  67 W  16 % (base 23 %) | captura m2 -385 sin top3 -456
+   neto<-0.611 y ret_ventana<-0.0102                  | m1 n  31 W  23 % | m2 n  26 W  12 % (base 23 %) | captura m2 -229 sin top3 -287
+   act>=1 y ret_ventana<-0.0102                       | m1 n  36 W  22 % | m2 n  39 W  10 % (base 23 %) | captura m2 -355 sin top3 -413
+   neto<-0.611 y pct_compra<0.51                      | m1 n  32 W  22 % | m2 n  37 W  14 % (base 23 %) | captura m2 -202 sin top3 -293
+   nuevos_pc<0.541 y act>=1                           | m1 n  57 W  21 % | m2 n 100 W  20 % (base 23 %) | captura m2 -440 sin top3 -515
+   nc>=122 y nv>=83 y nuevos>=73                      | m1 n  62 W  21 % | m2 n  60 W  27 % (base 23 %) | captura m2 -168 sin top3 -247
+
+=== Primeros 5 min de flujo | n 405 (m1 202, m2 203) | BASE sin filtro W m1 13 % m2 22 %
+  Una variable (terciles de m1): W en m1 -> m2
+   nc<11                    m1 n   65 W   5 % | m2 n   45 W  29 %
+   nc>=186                  m1 n   68 W  21 % | m2 n   89 W  22 %
+   nv<9                     m1 n   64 W   8 % | m2 n   42 W  29 %
+   nv>=123                  m1 n   69 W  19 % | m2 n   92 W  24 %
+   nuevos<7                 m1 n   64 W   8 % | m2 n   45 W  29 %
+   nuevos>=104              m1 n   69 W  19 % | m2 n   89 W  22 %
+   neto<-0.175              m1 n   67 W  19 % | m2 n   76 W  18 %
+   neto>=3.46               m1 n   68 W  12 % | m2 n   90 W  23 %
+   sol<5.28                 m1 n   67 W   6 % | m2 n   38 W  29 %
+   sol>=61                  m1 n   68 W  18 % | m2 n  112 W  23 %
+   pct_compra<0.5           m1 n   60 W  13 % | m2 n   38 W  24 %
+   pct_compra>=0.581        m1 n   68 W  13 % | m2 n   76 W  28 %
+   nuevos_pc<0.53           m1 n   64 W  14 % | m2 n  104 W  22 %
+   nuevos_pc>=0.757         m1 n   64 W   8 % | m2 n   36 W  25 %
+   act<0.8                  m1 n   50 W  10 % | m2 n   30 W  27 %
+   act>=1                   m1 n  134 W  16 % | m2 n  163 W  22 %
+   ret_ventana<-0.00186     m1 n   42 W  17 % | m2 n   40 W  18 %
+   ret_ventana>=0.0651      m1 n   43 W  14 % | m2 n   47 W  11 %
+  Mejores 6 combinaciones elegidas en m1 -> m2 fuera de muestra, captura en m2 (20 USD, 6 %, TP x2 / SL -50 % por cierre, vende en la apertura siguiente si es peor):
+   neto<-0.175 y act>=1                               | m1 n  48 W  25 % | m2 n  58 W  17 % (base 22 %) | captura m2 -343 sin top3 -414
+   nc>=186 y sol>=61                                  | m1 n  58 W  21 % | m2 n  81 W  22 % (base 22 %) | captura m2 -375 sin top3 -446
+   nc>=186 y nv>=123 y sol>=61                        | m1 n  58 W  21 % | m2 n  78 W  23 % (base 22 %) | captura m2 -322 sin top3 -394
+   nc>=186 y act>=1                                   | m1 n  63 W  21 % | m2 n  83 W  22 % (base 22 %) | captura m2 -380 sin top3 -453
+   nc>=186 y sol>=61 y act>=1                         | m1 n  54 W  20 % | m2 n  75 W  21 % (base 22 %) | captura m2 -353 sin top3 -424
+   nc>=186 y nv>=123 y act>=1                         | m1 n  59 W  20 % | m2 n  79 W  23 % (base 22 %) | captura m2 -330 sin top3 -404
+
+=== Primeros 10 min de flujo | n 375 (m1 187, m2 188) | BASE sin filtro W m1 11 % m2 23 %
+  Una variable (terciles de m1): W en m1 -> m2
+   nc<16                    m1 n   61 W   7 % | m2 n   37 W  27 %
+   nc>=208                  m1 n   63 W  13 % | m2 n  105 W  26 %
+   nv<13                    m1 n   62 W   8 % | m2 n   39 W  28 %
+   nv>=135                  m1 n   63 W  13 % | m2 n  107 W  26 %
+   nuevos<9                 m1 n   60 W   8 % | m2 n   40 W  28 %
+   nuevos>=109              m1 n   63 W  13 % | m2 n   96 W  28 %
+   neto<-0.713              m1 n   62 W  15 % | m2 n   69 W  29 %
+   neto>=4.43               m1 n   63 W  16 % | m2 n   82 W  18 %
+   sol<7.51                 m1 n   62 W   6 % | m2 n   30 W  23 %
+   sol>=90.9                m1 n   63 W  13 % | m2 n  111 W  25 %
+   pct_compra<0.504         m1 n   62 W  13 % | m2 n   51 W  29 %
+   pct_compra>=0.585        m1 n   63 W  11 % | m2 n   54 W  26 %
+   nuevos_pc<0.498          m1 n   59 W  14 % | m2 n   99 W  24 %
+   nuevos_pc>=0.667         m1 n   63 W   5 % | m2 n   37 W  19 %
+   act<0.7                  m1 n   62 W   6 % | m2 n   37 W  24 %
+   act>=1                   m1 n   94 W  13 % | m2 n  136 W  25 %
+   ret_ventana<-0.017       m1 n   38 W  21 % | m2 n   45 W  29 %
+   ret_ventana>=0.0377      m1 n   39 W  10 % | m2 n   38 W   5 %
+  Mejores 6 combinaciones elegidas en m1 -> m2 fuera de muestra, captura en m2 (20 USD, 6 %, TP x2 / SL -50 % por cierre, vende en la apertura siguiente si es peor):
+   nuevos>=109 y neto>=4.43 y act>=1                  | m1 n  30 W  20 % | m2 n  48 W  21 % (base 23 %) | captura m2 -198 sin top3 -267
+   nc>=208 y nuevos>=109 y neto>=4.43                 | m1 n  31 W  19 % | m2 n  54 W  22 % (base 23 %) | captura m2 -225 sin top3 -296
+   nv>=135 y neto>=4.43 y sol>=90.9                   | m1 n  31 W  19 % | m2 n  55 W  20 % (base 23 %) | captura m2 -287 sin top3 -358
+   neto>=4.43 y sol>=90.9 y act>=1                    | m1 n  31 W  19 % | m2 n  52 W  19 % (base 23 %) | captura m2 -271 sin top3 -339
+   nc>=208 y neto>=4.43                               | m1 n  32 W  19 % | m2 n  58 W  21 % (base 23 %) | captura m2 -286 sin top3 -357
+   nv>=135 y neto>=4.43                               | m1 n  33 W  18 % | m2 n  57 W  21 % (base 23 %) | captura m2 -279 sin top3 -350
+
+=== Primeros 15 min de flujo | n 352 (m1 176, m2 176) | BASE sin filtro W m1 12 % m2 23 %
+  Una variable (terciles de m1): W en m1 -> m2
+   nc<19                    m1 n   56 W   9 % | m2 n   36 W  28 %
+   nc>=270                  m1 n   59 W  15 % | m2 n   94 W  26 %
+   nv<15                    m1 n   56 W   9 % | m2 n   33 W  27 %
+   nv>=179                  m1 n   59 W  15 % | m2 n  102 W  25 %
+   nuevos<11                m1 n   58 W   9 % | m2 n   39 W  26 %
+   nuevos>=134              m1 n   59 W  15 % | m2 n   92 W  25 %
+   neto<-1.76               m1 n   58 W  19 % | m2 n   66 W  23 %
+   neto>=4.19               m1 n   59 W  15 % | m2 n   70 W  20 %
+   sol<8.99                 m1 n   58 W   9 % | m2 n   33 W  24 %
+   sol>=116                 m1 n   59 W  15 % | m2 n   99 W  26 %
+   pct_compra<0.503         m1 n   58 W  10 % | m2 n   42 W  33 %
+   pct_compra>=0.576        m1 n   59 W  15 % | m2 n   52 W  17 %
+   nuevos_pc<0.47           m1 n   56 W  11 % | m2 n   92 W  28 %
+   nuevos_pc>=0.6           m1 n   60 W   7 % | m2 n   36 W  11 %
+   act<0.533                m1 n   53 W  11 % | m2 n   34 W  21 %
+   act>=1                   m1 n   78 W  17 % | m2 n  115 W  24 %
+   ret_ventana<-0.0284      m1 n   36 W  22 % | m2 n   42 W  26 %
+   ret_ventana>=0.0415      m1 n   37 W  19 % | m2 n   32 W  16 %
+  Mejores 6 combinaciones elegidas en m1 -> m2 fuera de muestra, captura en m2 (20 USD, 6 %, TP x2 / SL -50 % por cierre, vende en la apertura siguiente si es peor):
+   neto<-1.76 y act>=1                                | m1 n  31 W  23 % | m2 n  43 W  21 % (base 23 %) | captura m2 -172 sin top3 -258
+   nv>=179 y nuevos>=134 y act>=1                     | m1 n  37 W  22 % | m2 n  77 W  26 % (base 23 %) | captura m2 -213 sin top3 -312
+   nuevos>=134 y sol>=116 y act>=1                    | m1 n  37 W  22 % | m2 n  70 W  26 % (base 23 %) | captura m2 -207 sin top3 -306
+   nc>=270 y nv>=179 y act>=1                         | m1 n  39 W  21 % | m2 n  81 W  26 % (base 23 %) | captura m2 -246 sin top3 -345
+   nc>=270 y sol>=116 y act>=1                        | m1 n  39 W  21 % | m2 n  72 W  25 % (base 23 %) | captura m2 -238 sin top3 -338
+   nv>=179 y sol>=116 y act>=1                        | m1 n  39 W  21 % | m2 n  73 W  26 % (base 23 %) | captura m2 -219 sin top3 -319
