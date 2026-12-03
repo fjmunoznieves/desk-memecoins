@@ -1,0 +1,44 @@
+=== Ventana de confirmación 5 min | n 1065 (m1 524, m2 541) | BASE sin filtro W m1 18 % m2 19 %
+  Mejores 8 combinaciones elegidas en m1 -> juzgadas en m2 (fuera de muestra):
+   c1>=104 y liq_mc<20 y mc>=1.9e+05                       | m1 n  47 W  34 % | m2 n  58 W  33 % (base 19 %) | captura m2: opt +56 sin top3 -69 | real -270 sin top3 -317
+   c1>=104 y mc>=1.9e+05                                   | m1 n  51 W  33 % | m2 n  62 W  32 % (base 19 %) | captura m2: opt +64 sin top3 -61 | real -263 sin top3 -310
+   minutos>=1 y c1>=104 y mc>=1.9e+05                      | m1 n  51 W  33 % | m2 n  56 W  30 % (base 19 %) | captura m2: opt -44 sin top3 -102 | real -225 sin top3 -270
+   dd<-0.0915 y c1>=104 y liq_mc<20                        | m1 n  33 W  33 % | m2 n  45 W  18 % (base 19 %) | captura m2: opt -84 sin top3 -140 | real -193 sin top3 -238
+   vol>=1.87e+04 y c1>=104 y mc>=1.9e+05                   | m1 n  37 W  32 % | m2 n  35 W  20 % (base 19 %) | captura m2: opt -54 sin top3 -103 | real -191 sin top3 -216
+   c1>=104 y liq_mc<20                                     | m1 n  59 W  31 % | m2 n  76 W  29 % (base 19 %) | captura m2: opt +13 sin top3 -111 | real -344 sin top3 -391
+   minutos>=1 y c1>=104 y liq_mc<20                        | m1 n  59 W  31 % | m2 n  70 W  26 % (base 19 %) | captura m2: opt -105 sin top3 -162 | real -305 sin top3 -350
+   verdes>=0.6 y c1>=104 y liq_mc<20                       | m1 n  30 W  30 % | m2 n  36 W  25 % (base 19 %) | captura m2: opt -89 sin top3 -115 | real -191 sin top3 -217
+  BASE sin filtro m2 captura real -2189 sin top3 -3287
+=== Ventana de confirmación 10 min | n 991 (m1 483, m2 508) | BASE sin filtro W m1 16 % m2 19 %
+  Mejores 8 combinaciones elegidas en m1 -> juzgadas en m2 (fuera de muestra):
+   c1>=104 y liq_mc<18.7 y mc>=2.31e+05                    | m1 n  42 W  31 % | m2 n  51 W  31 % (base 19 %) | captura m2: opt +146 sin top3 -51 | real -161 sin top3 -246
+   verdes>=0.6 y c1>=104 y liq_mc>=41.3                    | m1 n  33 W  30 % | m2 n  21 W  24 % (base 19 %) | captura m2: opt +856 sin top3 +0 | real +511 sin top3 -278
+   volmc>=22.3 y verdes>=0.6 y dd<-0.153                   | m1 n  30 W  30 % | m2 n  17 W  18 % (base 19 %) | captura m2: opt +23 sin top3 -59 | real -87 sin top3 -112
+   vol<5.22e+03 y liq_mc<18.7                              | m1 n  37 W  30 % | m2 n  28 W  36 % (base 19 %) | captura m2: opt +356 sin top3 -45 | real +202 sin top3 -124
+   vol<5.22e+03 y volmc<3.26 y liq_mc<18.7                 | m1 n  37 W  30 % | m2 n  28 W  36 % (base 19 %) | captura m2: opt +356 sin top3 -45 | real +202 sin top3 -124
+   ret<-0.0334 y dd<-0.153 y c1>=104                       | m1 n  65 W  29 % | m2 n  61 W  21 % (base 19 %) | captura m2: opt +118 sin top3 -114 | real -93 sin top3 -231
+   minutos>=1 y c1>=104 y mc>=2.31e+05                     | m1 n  45 W  29 % | m2 n  47 W  28 % (base 19 %) | captura m2: opt +50 sin top3 -78 | real -112 sin top3 -197
+   dd>=-0.0226 y liq_mc<18.7                               | m1 n  46 W  28 % | m2 n  36 W  36 % (base 19 %) | captura m2: opt +395 sin top3 -6 | real +182 sin top3 -150
+  BASE sin filtro m2 captura real -1632 sin top3 -2697
+=== Ventana de confirmación 15 min | n 947 (m1 462, m2 485) | BASE sin filtro W m1 19 % m2 21 %
+  Mejores 8 combinaciones elegidas en m1 -> juzgadas en m2 (fuera de muestra):
+   minutos>=1 y c1>=101 y liq_mc>=36                       | m1 n  32 W  44 % | m2 n  35 W  23 % (base 21 %) | captura m2: opt +729 sin top3 -89 | real +338 sin top3 -419
+   c1>=101 y liq_mc>=36                                    | m1 n  47 W  40 % | m2 n  38 W  24 % (base 21 %) | captura m2: opt +859 sin top3 -19 | real +434 sin top3 -423
+   minutos>=1 y c1>=101 y mc<7.4e+04                       | m1 n  33 W  39 % | m2 n  30 W  13 % (base 21 %) | captura m2: opt +659 sin top3 -125 | real +356 sin top3 -400
+   c1>=101 y liq_mc>=36 y mc<7.4e+04                       | m1 n  37 W  38 % | m2 n  28 W  18 % (base 21 %) | captura m2: opt +813 sin top3 -66 | real +479 sin top3 -378
+   verdes>=0.6 y minutos>=1 y dd<-0.213                    | m1 n  30 W  37 % | m2 n  22 W  18 % (base 21 %) | captura m2: opt -35 sin top3 -74 | real -145 sin top3 -151
+   vol<9.04e+03 y liq_mc<18.1                              | m1 n  36 W  36 % | m2 n  30 W  30 % (base 21 %) | captura m2: opt +350 sin top3 -50 | real +196 sin top3 -127
+   vol<9.04e+03 y volmc<4.65 y liq_mc<18.1                 | m1 n  36 W  36 % | m2 n  29 W  31 % (base 21 %) | captura m2: opt +356 sin top3 -44 | real +202 sin top3 -121
+   verdes>=0.6 y dd<-0.213                                 | m1 n  34 W  35 % | m2 n  22 W  18 % (base 21 %) | captura m2: opt -35 sin top3 -74 | real -145 sin top3 -151
+  BASE sin filtro m2 captura real -1265 sin top3 -2296
+=== Ventana de confirmación 30 min | n 866 (m1 423, m2 443) | BASE sin filtro W m1 16 % m2 20 %
+  Mejores 8 combinaciones elegidas en m1 -> juzgadas en m2 (fuera de muestra):
+   vol<1.73e+04 y liq_mc<16.7                              | m1 n  34 W  32 % | m2 n  22 W  23 % (base 20 %) | captura m2: opt +284 sin top3 -36 | real +252 sin top3 -60
+   vol<1.73e+04 y volmc<7.17 y liq_mc<16.7                 | m1 n  34 W  32 % | m2 n  22 W  23 % (base 20 %) | captura m2: opt +284 sin top3 -36 | real +252 sin top3 -60
+   ret<-0.137 y minutos>=1 y c1>=104                       | m1 n  39 W  31 % | m2 n  34 W  24 % (base 20 %) | captura m2: opt -63 sin top3 -102 | real -117 sin top3 -154
+   ret<-0.137 y minutos>=1 y dd<-0.317                     | m1 n  67 W  30 % | m2 n  63 W  24 % (base 20 %) | captura m2: opt -118 sin top3 -160 | real -202 sin top3 -241
+   ret<-0.137 y volmc>=64.1 y minutos>=1                   | m1 n  43 W  28 % | m2 n  30 W  17 % (base 20 %) | captura m2: opt -70 sin top3 -99 | real -107 sin top3 -133
+   c1>=104 y liq_mc>=30.6                                  | m1 n  44 W  27 % | m2 n  31 W  32 % (base 20 %) | captura m2: opt +799 sin top3 +38 | real +630 sin top3 -109
+   minutos>=1 y dd<-0.317 y c1>=104                        | m1 n  48 W  27 % | m2 n  47 W  21 % (base 20 %) | captura m2: opt -77 sin top3 -115 | real -173 sin top3 -209
+   volmc>=64.1 y minutos>=1 y dd<-0.317                    | m1 n  53 W  26 % | m2 n  42 W  14 % (base 20 %) | captura m2: opt -100 sin top3 -129 | real -176 sin top3 -204
+  BASE sin filtro m2 captura real -623 sin top3 -1527
