@@ -1,0 +1,16 @@
+Series completas: 1110 tokens. Multiplicó = techo por cierre >= x1,5 desde la entrada. Venta realista. 20 USD/entrada, 6 %.
+Salida | filtro | multiplicaron n | % de ellos vendidos >= +50 % | vendió mediana / techo mediano | USD de los que multiplicaron | USD de los demás | neto | sin top3 | m1 / m2
+  trail 30 % | todos             | 403 |  14 % | 0.93x / 2.15x |  +2263 |  -7498 (660) |  -5236 |  -6790 | -2199 / -3037
+  trail 30 % | sin las 0 señales | 349 |  14 % | 0.95x / 2.18x |  +2478 |  -3907 (437) |  -1429 |  -2983 |  -429 /  -999
+  trail 40 % | todos             | 403 |  16 % | 0.90x / 2.15x |  +2456 |  -8214 (660) |  -5759 |  -7508 | -2276 / -3483
+  trail 40 % | sin las 0 señales | 349 |  16 % | 0.91x / 2.18x |  +2689 |  -4550 (437) |  -1860 |  -3609 |  -450 / -1410
+  trail 50 % | todos             | 403 |  15 % | 0.79x / 2.15x |  +2146 |  -8872 (660) |  -6726 |  -8475 | -2929 / -3797
+  trail 50 % | sin las 0 señales | 349 |  15 % | 0.81x / 2.18x |  +2398 |  -5137 (437) |  -2738 |  -4487 | -1027 / -1712
+  trail_armado 25 % | todos             | 403 |  23 % | 1.20x / 2.15x |  +3477 |  -9274 (660) |  -5797 |  -7352 | -2625 / -3172
+  trail_armado 25 % | sin las 0 señales | 349 |  23 % | 1.20x / 2.18x |  +3516 |  -5509 (437) |  -1993 |  -3548 |  -802 / -1192
+  trail_armado 35 % | todos             | 403 |  19 % | 1.06x / 2.15x |  +3126 |  -9274 (660) |  -6148 |  -7897 | -2528 / -3620
+  trail_armado 35 % | sin las 0 señales | 349 |  19 % | 1.06x / 2.18x |  +3223 |  -5509 (437) |  -2286 |  -4035 |  -685 / -1601
+  escalonado 25 % | todos             | 403 |  28 % | 0.82x / 2.15x |  +2522 |  -8872 (660) |  -6350 |  -7905 | -2824 / -3526
+  escalonado 25 % | sin las 0 señales | 349 |  29 % | 0.83x / 2.18x |  +2731 |  -5137 (437) |  -2405 |  -3960 |  -960 / -1446
+  escalonado 35 % | todos             | 403 |  20 % | 0.81x / 2.15x |  +2520 |  -8872 (660) |  -6352 |  -8100 | -2548 / -3803
+  escalonado 35 % | sin las 0 señales | 349 |  20 % | 0.81x / 2.18x |  +2747 |  -5137 (437) |  -2390 |  -4139 |  -679 / -1711
