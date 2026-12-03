@@ -7,7 +7,11 @@ OUT = f"datos/estudios/universo/velas15_{SH:02d}.jsonl.gz"
 first = {}
 for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
     if r["token"] and r["cadena"] in ("solana", "bsc", "robinhood"): first.setdefault(r["token"], r)
-toks = sorted(first)[SH::NS]
+def _mc(t):
+    try: return float(first[t]["mc"] or 0)
+    except ValueError: return 0
+# grupo de interés de Fran (MC >= 50k al verlos) primero; el resto después
+toks = sorted(first, key=lambda t: (_mc(t) < 50000, t))[SH::NS]
 hecho = set()
 if os.path.exists(OUT):
     for l in gzip.open(OUT, "rt"): hecho.add(json.loads(l)["tok"])
