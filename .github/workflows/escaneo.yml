@@ -72,6 +72,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/resurreccion.py
+      - name: Foto DexScreener Metas (meta del momento; solo guarda datos)
+        continue-on-error: true
+        timeout-minutes: 1
+        run: python3 scripts/metas_foto.py
       - name: Radar de narrativas H17-H19 (solo 3:47 y 9:07; nunca tumba la corrida)
         if: steps.freno.outputs.corre == 'true' && (github.event.schedule == '47 8 * * *' || github.event.schedule == '7 14 * * *' || github.event_name == 'workflow_dispatch')
         continue-on-error: true
