@@ -1,0 +1,96 @@
+REPARTO Y HOLDERS AL VERLOS vs x2 (antes de -50 %, 24 h) | 3-dic | paper, solo estudio
+
+A) reparto_compra_*.tsv: 1970 tokens con foto RugCheck sin error (227 con informe vacío fuera). Momento = t_foto.
+[reparto] filas 1743 | válidas 284 (velas 1m 243, 15m 41) | fuera: sin velas 1136, incompleto (<6 h viva) 199, sin velas cerca 118, liq/MC<1 % 6
+   resultados: -50 170, nada 50, x2 48, muerto 16
+  reparto todos BASE sin filtro: total n 284 W  17%  | m1 n 142 W  14%  | m2 n 142 W  20%    (* = pista débil, n<30)
+    holders        | <108: m1 n  46 W  15%  m2 n  40 W  22%  | 108-1051: m1 n  48 W   8%  m2 n  52 W  17%  | >=1051: m1 n  48 W  19%  m2 n  50 W  20% 
+    top10          | <35.59: m1 n  47 W  19%  m2 n  45 W  16%  | 35.59-75.65: m1 n  47 W   4%  m2 n  61 W  21%  | >=75.65: m1 n  48 W  19%  m2 n  36 W  22% 
+    top1           | <14.95: m1 n  47 W  21%  m2 n  53 W  15%  | 14.95-49.29: m1 n  47 W   2%  m2 n  47 W  21%  | >=49.29: m1 n  48 W  19%  m2 n  42 W  24% 
+    insiders_top   | <=0: m1 n 142 W  14%  m2 n 142 W  20%  | >0: m1 n   0 W   0%* m2 n   0 W   0%*
+    insiders_grafo | <=0: m1 n 113 W  16%  m2 n  98 W  23%  | >0: m1 n  29 W   7%* m2 n  44 W  11% 
+    creador_saldo  | <=0: m1 n 107 W  12%  m2 n 110 W  22%  | >0: m1 n  35 W  20%  m2 n  32 W  12% 
+    liq_usd        | <3920: m1 n  47 W  13%  m2 n  44 W  14%  | 3920-1.527e+04: m1 n  47 W  15%  m2 n  31 W  26%  | >=1.527e+04: m1 n  48 W  15%  m2 n  67 W  21% 
+    score          | <=1: m1 n 120 W  12%  m2 n 121 W  17%  | >1: m1 n  22 W  23%* m2 n  21 W  33%*
+    edad_min       | <4.636: m1 n  47 W  13%  m2 n  43 W  21%  | 4.636-46.01: m1 n  47 W  19%  m2 n  40 W  22%  | >=46.01: m1 n  48 W  10%  m2 n  59 W  17% 
+  reparto origen A BASE sin filtro: total n 155 W  15%  | m1 n  77 W  10%  | m2 n  78 W  19%    (* = pista débil, n<30)
+    holders        | <50: m1 n  24 W  12%* m2 n  30 W  23%  | 50-145: m1 n  26 W  12%* m2 n  20 W  15%* | >=145: m1 n  27 W   7%* m2 n  28 W  18%*
+    top10          | <63.97: m1 n  25 W  20%* m2 n  27 W  15%* | 63.97-81.58: m1 n  26 W   4%* m2 n  22 W  27%* | >=81.58: m1 n  26 W   8%* m2 n  29 W  17%*
+    top1           | <41.13: m1 n  25 W  20%* m2 n  25 W  20%* | 41.13-56.53: m1 n  26 W   0%* m2 n  20 W  25%* | >=56.53: m1 n  26 W  12%* m2 n  33 W  15% 
+    insiders_top   | <=0: m1 n  77 W  10%  m2 n  78 W  19%  | >0: m1 n   0 W   0%* m2 n   0 W   0%*
+    insiders_grafo | <=0: m1 n  71 W  10%  m2 n  68 W  21%  | >0: m1 n   6 W  17%* m2 n  10 W  10%*
+    creador_saldo  | <=0: m1 n  61 W  11%  m2 n  62 W  19%  | >0: m1 n  16 W   6%* m2 n  16 W  19%*
+    liq_usd        | <2734: m1 n  25 W   8%* m2 n  24 W  17%* | 2734-4164: m1 n  26 W  12%* m2 n  31 W  16%  | >=4164: m1 n  26 W  12%* m2 n  23 W  26%*
+    score          | <=1: m1 n  69 W  12%  m2 n  69 W  20%  | >1: m1 n   8 W   0%* m2 n   9 W  11%*
+    edad_min       | <1.707: m1 n  25 W  12%* m2 n  31 W  16%  | 1.707-8.333: m1 n  26 W   8%* m2 n  24 W  33%* | >=8.333: m1 n  26 W  12%* m2 n  23 W   9%*
+  reparto origen X BASE sin filtro: total n 129 W  19%  | m1 n  64 W  20%  | m2 n  65 W  18%    (* = pista débil, n<30)
+    holders        | <1404: m1 n  21 W  14%* m2 n  27 W  22%* | 1404-2381: m1 n  21 W  33%* m2 n  16 W  31%* | >=2381: m1 n  22 W  14%* m2 n  22 W   5%*
+    top10          | <27.27: m1 n  21 W  24%* m2 n  18 W  17%* | 27.27-41.73: m1 n  21 W   0%* m2 n  26 W  19%* | >=41.73: m1 n  22 W  36%* m2 n  21 W  19%*
+    top1           | <12.53: m1 n  21 W  29%* m2 n  31 W   6%  | 12.53-17.94: m1 n  21 W   0%* m2 n  17 W  29%* | >=17.94: m1 n  22 W  32%* m2 n  17 W  29%*
+    insiders_top   | <=0: m1 n  64 W  20%  m2 n  65 W  18%  | >0: m1 n   0 W   0%* m2 n   0 W   0%*
+    insiders_grafo | <0: m1 n   0 W   0%* m2 n   0 W   0%* | 0-4: m1 n  40 W  30%  m2 n  33 W  24%  | >=4: m1 n  24 W   4%* m2 n  32 W  12% 
+    creador_saldo  | <=0: m1 n  45 W  16%  m2 n  49 W  22%  | >0: m1 n  19 W  32%* m2 n  16 W   6%*
+    liq_usd        | <1.787e+04: m1 n  21 W  24%* m2 n   8 W  25%* | 1.787e+04-2.408e+04: m1 n  21 W  14%* m2 n  16 W  25%* | >=2.408e+04: m1 n  22 W  23%* m2 n  41 W  15% 
+    score          | <=1: m1 n  47 W  13%  m2 n  56 W  14%  | >1: m1 n  17 W  41%* m2 n   9 W  44%*
+    edad_min       | <34.58: m1 n  21 W  29%* m2 n  13 W  31%* | 34.58-677.9: m1 n  21 W  29%* m2 n  23 W  26%* | >=677.9: m1 n  22 W   5%* m2 n  29 W   7%*
+
+  Re-chequeo pista vieja 'holders <50 en la compra A -> 41 % x2 (n 29)':
+    origen A holders <50   total n  54 W  19%  | m1 n  24 W  12%* | m2 n  30 W  23% 
+    origen A holders >=50  total n 101 W  13%  | m1 n  53 W   9%  | m2 n  48 W  17% 
+    todos    holders <50   total n  54 W  19% 
+
+B) meta_tokens.tsv: 1296 tokens. Momento = consulta_ts (suele ser horas después de la compra A).
+[meta] filas 1062 | válidas 47 (velas 1m 22, 15m 25) | fuera: sin velas 932, sin velas cerca 71, incompleto (<6 h viva) 12
+   resultados: nada 26, -50 18, x2 3
+  meta todos BASE sin filtro: total n  47 W   6%  | m1 n  23 W   4%* | m2 n  24 W   8%*   (* = pista débil, n<30)
+    holders        | <1451: m1 n   7 W  14%* m2 n  10 W  20%* | 1451-6537: m1 n   8 W   0%* m2 n   9 W   0%* | >=6537: m1 n   8 W   0%* m2 n   5 W   0%*
+    top10          | <25.23: m1 n   7 W  14%* m2 n   3 W   0%* | 25.23-47.98: m1 n   8 W   0%* m2 n  12 W  17%* | >=47.98: m1 n   8 W   0%* m2 n   9 W   0%*
+    insiders_grafo | <0: m1 n   0 W   0%* m2 n   0 W   0%* | 0-9: m1 n  15 W   7%* m2 n  13 W  15%* | >=9: m1 n   8 W   0%* m2 n  11 W   0%*
+    n_tok_creador  | <=0: m1 n  23 W   4%* m2 n  24 W   8%* | >0: m1 n   0 W   0%* m2 n   0 W   0%*
+    redes_insiders | <0: m1 n   0 W   0%* m2 n   0 W   0%* | 0-1: m1 n  14 W   7%* m2 n   7 W   0%* | >=1: m1 n   9 W   0%* m2 n  17 W  12%*
+    score          | <1: m1 n   0 W   0%* m2 n   0 W   0%* | 1-21: m1 n  15 W   0%* m2 n  17 W  12%* | >=21: m1 n   8 W  12%* m2 n   7 W   0%*
+    edad_min       | <1021: m1 n   7 W  14%* m2 n  12 W  17%* | 1021-2997: m1 n   8 W   0%* m2 n   3 W   0%* | >=2997: m1 n   8 W   0%* m2 n   9 W   0%*
+
+C) universo_escaneos.tsv: 4727 tokens con holders (1.ª fila con holders). Momento = ts del escaneo.
+[universo] filas 4727 | válidas 572 (velas 1m 217, 15m 355) | fuera: sin velas 3734, sin velas cerca 348, incompleto (<6 h viva) 47, liq/MC<1 % 26
+   resultados: nada 261, -50 257, x2 54
+  universo todos BASE sin filtro: total n 572 W   9%  | m1 n 286 W   8%  | m2 n 286 W  10%    (* = pista débil, n<30)
+    holders        | <474: m1 n  95 W  14%  m2 n 102 W  10%  | 474-1575: m1 n  95 W   4%  m2 n 107 W  11%  | >=1575: m1 n  96 W   7%  m2 n  77 W  10% 
+    top_holders    | <22.16: m1 n  95 W   9%  m2 n 110 W  10%  | 22.16-28.18: m1 n  95 W   9%  m2 n  86 W  10%  | >=28.18: m1 n  96 W   6%  m2 n  90 W  11% 
+    hold_chg1h     | <-0.00617: m1 n  82 W   9%  m2 n  44 W  14%  | -0.00617-5.143: m1 n  82 W   6%  m2 n  69 W   7%  | >=5.143: m1 n  82 W  13%  m2 n 140 W  14% 
+    hold_chg5m     | <-0.0603: m1 n  64 W  14%  m2 n  86 W  13%  | -0.0603-0.6623: m1 n  64 W   8%  m2 n  37 W   8%  | >=0.6623: m1 n  65 W  12%  m2 n  92 W  17% 
+    netos1h        | <9: m1 n  92 W   0%  m2 n  59 W   3%  | 9-70: m1 n  96 W  10%  m2 n  46 W   9%  | >=70: m1 n  95 W  15%  m2 n 172 W  14% 
+    organic_score  | <0: m1 n   0 W   0%* m2 n   0 W   0%* | 0-49.15: m1 n 190 W   6%  m2 n 172 W   5%  | >=49.15: m1 n  96 W  12%  m2 n 114 W  18% 
+    org_trad       | <0.01989: m1 n  45 W  18%  m2 n  80 W  12%  | 0.01989-0.03509: m1 n  46 W  11%  m2 n  44 W  14%  | >=0.03509: m1 n  46 W  11%  m2 n  23 W  22%*
+
+D) CAPTURA (solo velas 1 min; entrada cierre del minuto siguiente; 20 USD, 6 % costos). Mejores 2 celdas por min(dif W vs base en m1, en m2) con n>=30 en CADA mitad:
+    BASE sin filtro [reparto todos]              trail30 real  n 243 | total  -838.0 | sin top3  -951.5 | m1  -487.0 | m2  -351.0
+    BASE sin filtro [reparto todos]              TP x2/SL -50  n 243 | total -1131.7 | sin top3 -1291.7 | m1  -704.7 | m2  -427.1
+    BASE sin filtro [meta todos]                 trail30 real  n  22 | total   -83.8 | sin top3   -90.2 | m1   -65.1 | m2   -18.6
+    BASE sin filtro [meta todos]                 TP x2/SL -50  n  22 | total  -121.3 | sin top3  -144.8 | m1   -85.2 | m2   -36.1
+    BASE sin filtro [universo todos]             trail30 real  n 217 | total  -615.2 | sin top3  -682.9 | m1  -203.6 | m2  -411.6
+    BASE sin filtro [universo todos]             TP x2/SL -50  n 217 | total  -880.2 | sin top3  -975.0 | m1  -300.9 | m2  -579.2
+   celda: [reparto origen X] insiders_grafo 0-4 (m1 n 40, m2 n 33, peor dif vs base +6 pp)
+    [reparto origen X] insiders_grafo 0-4        trail30 real  n  56 | total   -43.0 | sin top3  -120.6 | m1   -12.1 | m2   -30.9
+    [reparto origen X] insiders_grafo 0-4        TP x2/SL -50  n  56 | total   -65.6 | sin top3  -143.4 | m1   -18.5 | m2   -47.1
+   celda: [universo todos] organic_score >=49.15 (m1 n 96, m2 n 114, peor dif vs base +4 pp)
+    [universo todos] organic_score >=49.15       trail30 real  n 129 | total  -343.9 | sin top3  -411.7 | m1  -131.2 | m2  -212.7
+    [universo todos] organic_score >=49.15       TP x2/SL -50  n 129 | total  -425.4 | sin top3  -519.2 | m1  -203.0 | m2  -222.3
+
+   Ranking de celdas (peor dif W vs base entre mitades, n>=15 por mitad), top 10:
+     +13 pp  [reparto origen X] holders 1404-2381 (n 21/16) pista débil (n<30 en alguna mitad)
+     +11 pp  [reparto origen X] top1 >=17.94 (n 22/17) pista débil (n<30 en alguna mitad)
+      +9 pp  [reparto todos] score >1 (n 22/21) pista débil (n<30 en alguna mitad)
+      +8 pp  [reparto origen X] edad_min 34.58-677.9 (n 21/23) pista débil (n<30 en alguna mitad)
+      +6 pp  [reparto origen X] insiders_grafo 0-4 (n 40/33)
+      +4 pp  [universo todos] organic_score >=49.15 (n 96/114)
+      +4 pp  [reparto todos] top1 >=49.29 (n 48/42)
+      +4 pp  [universo todos] hold_chg5m >=0.6623 (n 65/92)
+      +3 pp  [universo todos] netos1h >=70 (n 95/172)
+      +3 pp  [universo todos] hold_chg1h >=5.143 (n 82/140)
+
+   Captura pista vieja:
+    [reparto origen A] holders <50               trail30 real  n  54 | total  -227.0 | sin top3  -322.2 | m1  -123.1 | m2  -103.9
+    [reparto origen A] holders <50               TP x2/SL -50  n  54 | total  -193.2 | sin top3  -346.5 | m1  -136.2 | m2   -57.1
+    BASE sin filtro [reparto origen A]           trail30 real  n 154 | total  -673.7 | sin top3  -768.9 | m1  -359.9 | m2  -313.8
+    BASE sin filtro [reparto origen A]           TP x2/SL -50  n 154 | total  -884.5 | sin top3 -1043.8 | m1  -529.2 | m2  -355.3
