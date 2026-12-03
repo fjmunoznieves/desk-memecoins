@@ -124,8 +124,8 @@ for r in sen:
              motivo=motivo, pico24=f"{pico:.2f}"); medidas += 1
 escribir(SEN, sen, CAMPOS)
 # ---------- 3) reporte ----------
-def cartera(L, maxab, div, inicio=200.0):
-    """Fran 3-dic 15:33: cada cartera empieza con 200 USD. div=None: entradas fijas de 20; div=5: cada entrada 1/5 del capital (mín 20)."""
+def cartera(L, maxab, div, inicio=100.0):
+    """Fran 3-dic 15:33: cada cartera empieza con 100 USD (Fran 15:40; antes 200). div=None: entradas fijas de 20; div=5: cada entrada 1/5 del capital (mín 20)."""
     L = sorted((int(r["t_entrada"]), int(r["salida"]), float(r["mult"])) for r in L)
     caja = inicio; ab = []; tom = salt = mx = 0
     for t_in, t_out, m in L:
@@ -143,10 +143,10 @@ p_(f"Evaluados {len(eva)} (de la población {sum(r['poblacion'] == '1' or r['pob
 if med:
     u = sorted((float(r["usd20"]) for r in med), reverse=True); ac = sum(r["motivo"] == "TP x2" for r in med)
     p_(f"Acierto (TP x2) {ac}/{len(med)} = {ac/len(med)*100:.0f} % (equilibrio 33 %) | suma 20 USD c/u {sum(u):+.1f} | sin top3 {sum(u[3:]):+.1f}")
-    p_("Las 4 carteras en papel (cada una empieza con 200 USD; costos 6 %):")
+    p_("Las 4 carteras en papel (cada una empieza con 100 USD; costos 6 %):")
     for lab, mx_, dv in CARTERAS:
         t, sl, mx, c = cartera(med, mx_, dv)
-        p_(f"  {lab:24s}: tomadas {t}, saltadas {sl}, máx abiertas {mx} | capital {c:.1f} USD ({c - 200:+.1f})")
+        p_(f"  {lab:24s}: tomadas {t}, saltadas {sl}, máx abiertas {mx} | capital {c:.1f} USD ({c - 100:+.1f})")
     for cad in ("solana", "bsc", "robinhood"):
         L = [r for r in med if r["cadena"] == cad]
         if L: p_(f"  {cad}: n {len(L)} | acierto {sum(r['motivo'] == 'TP x2' for r in L)/len(L)*100:.0f} % | {sum(float(r['usd20']) for r in L):+.1f} USD")
