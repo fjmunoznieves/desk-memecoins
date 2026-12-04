@@ -32,8 +32,28 @@ def sec(x):
     try: return dt.datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp()
     except ValueError: return None
 G = "https://api.geckoterminal.com/api/v2/networks/solana"
+MODO = os.environ.get("MODO", "minuto")
 f = gzip.open(OUT, "at"); n = 0
 for t in toks:
+    if MODO == "hora":
+        # Fran 4-dic 23:27 UTC: "24 h es poco, analiza el token como un todo hasta su pico, caídas y subidas, con holders y temática".
+        # Velas de 1 HORA de toda su vida (hasta 1000 h ≈ 41 días, cubre desde el 18-nov) del pool principal + info del token
+        # (holders hoy y su reparto, categorías GT, autoridad de mint/freeze, gt_score) + estado del pool hoy (liquidez, trades 24 h).
+        if time.time() > FIN: break
+        d = get(f"{G}/tokens/{t}/pools?page=1"); time.sleep(PAUSA)
+        P = []
+        for p in (d or {}).get("data") or []:
+            a = p.get("attributes") or {}; dex = (((p.get("relationships") or {}).get("dex") or {}).get("data") or {}).get("id")
+            P.append(dict(pool=a.get("address"), dex=dex, creado=sec(a.get("pool_created_at")), liq=float(a.get("reserve_in_usd") or 0),
+                          fdv=float(a.get("fdv_usd") or 0), tx24=(a.get("transactions") or {}).get("h24"), vol24=(a.get("volume_usd") or {}).get("h24")))
+        P = [p for p in P if p["pool"] and p["creado"]]
+        for p in sorted(P, key=lambda p: -p["liq"])[:2]:
+            v = get(f"{G}/pools/{p['pool']}/ohlcv/hour?aggregate=1&limit=1000&currency=usd&token={t}"); time.sleep(PAUSA)
+            p["vh"] = sorted(((v or {}).get("data") or {}).get("attributes", {}).get("ohlcv_list", []))
+        info = (get(f"{G}/tokens/{t}/info") or {}).get("data", {}).get("attributes", {}); time.sleep(PAUSA)
+        info = {k: info.get(k) for k in ("name", "holders", "categories", "mint_authority", "freeze_authority", "gt_score", "description", "twitter_handle", "websites")}
+        f.write(json.dumps({"tok": t, "sym": first[t]["sym"], "visto_ts": int(first[t]["ts"]), "edad_visto_h": first[t]["edad_h"], "pools": P, "info": info}) + "\n"); f.flush(); n += 1
+        continue
     if time.time() > FIN: break
     d = get(f"{G}/tokens/{t}/pools?page=1"); time.sleep(PAUSA)
     P = []
