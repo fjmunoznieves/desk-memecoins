@@ -20,7 +20,7 @@ E = leer("datos/frente_w_evaluados.tsv"); SEN = {r["token"]: r for r in leer("da
 # señales recuperadas a mano (QUANTUM, 抄底: conflicto al guardar 3-dic) no están en evaluados: se agregan como población tomada
 _ev = {r["token"]: r for r in E}
 for t, r in SEN.items():
-    if t in _ev: _ev[t].update(ts=r["ts"], mc=r["mc"], puntaje=r["puntaje"], senal="1", poblacion="1")   # la señal manda (抄底: fila evaluada 1 h después)
+    if t in _ev: _ev[t]["senal"] = "1"; _ev[t]["poblacion"] = "1"
     else: E.append(dict(ts=r["ts"], token=t, cadena=r["cadena"], sym=r["sym"], mc=r["mc"], poblacion="1", puntaje=r["puntaje"], senal="1"))
 CAD = ("solana", "bsc", "robinhood")
 ahora = int(time.time())
