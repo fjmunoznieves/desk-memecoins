@@ -5,7 +5,9 @@ on:
     inputs:
       minutos: { default: "340" }
       turno: { default: "a" }
-concurrency: { group: grabador-solana-${{ inputs.turno }}, cancel-in-progress: false }
+concurrency:
+  group: grabador-solana-${{ inputs.turno }}
+  cancel-in-progress: false
 jobs:
   grabar:
     runs-on: ubuntu-latest
