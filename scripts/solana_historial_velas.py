@@ -12,6 +12,15 @@ first = {}
 for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
     if r["token"] and r["cadena"] == "solana": first.setdefault(r["token"], r)
 toks = sorted(first)
+if os.environ.get("MODO") == "hora":
+    # prioridad (4-dic): primero los que el escaneo vio con MC >= 30k alguna vez (~4.050), luego el resto en orden aleatorio fijo
+    mx = {}
+    for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
+        if r["cadena"] == "solana" and r["token"]:
+            try: mx[r["token"]] = max(mx.get(r["token"], 0), float(r["mc"] or 0))
+            except ValueError: pass
+    resto = [t for t in toks if mx.get(t, 0) < 30000]; random.Random(11).shuffle(resto)
+    toks = sorted([t for t in toks if mx.get(t, 0) >= 30000], key=lambda t: -mx[t]) + resto
 if MUESTRA: random.Random(7).shuffle(toks); toks = toks[:MUESTRA]
 toks = toks[SH::NS]
 hecho = set()
