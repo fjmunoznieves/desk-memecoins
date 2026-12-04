@@ -8,6 +8,15 @@ MINUTOS = float(os.environ.get("MINUTOS", 340)); VENTANA = float(os.environ.get(
 TURNO = os.environ.get("TURNO", "x"); BASE = "datos/estudios/solana_min/"
 CAMPOS = ("txType", "mint", "traderPublicKey", "solAmount", "tokenAmount", "marketCapSol", "vSolInBondingCurve", "vTokensInBondingCurve",
           "newTokenBalance", "pool", "name", "symbol", "initialBuy", "bondingCurveKey", "signature")
+# 4-dic: la prueba de 15 min dio 112 create y 0 trades: PumpPortal acepta subscribeTokenTrade pero no manda trades gratis.
+# Los trades salen de los logs del programa pump.fun (logsSubscribe en el RPC público, sin clave, sin Helius) con el mismo
+# decodificador de la escucha (scripts/escucha_A.py, verificado 28-nov). Solo se guardan trades de tokens nacidos en el turno.
+import base64, struct, hashlib
+_src = open("scripts/escucha_A.py").read()
+_ns = dict(base64=base64, struct=struct, hashlib=hashlib, time=time)
+exec(_src[_src.index("PUMP = "):_src.index("class Conexion")], _ns)
+decodificar, PUMP = _ns["decodificar"], _ns["PUMP"]
+RPC = os.environ.get("GRAB_WS", "wss://api.mainnet-beta.solana.com")
 n = collections.Counter(); vivos = {}; t0 = time.time(); f = None; hora_f = None
 def archivo():
     global f, hora_f
@@ -21,7 +30,6 @@ async def sesion():
     import websockets
     async with websockets.connect("wss://pumpportal.fun/api/data", open_timeout=20, max_size=2**22, ping_interval=20) as ws:
         await ws.send(json.dumps({"method": "subscribeNewToken"})); await ws.send(json.dumps({"method": "subscribeMigration"}))
-        if vivos: await ws.send(json.dumps({"method": "subscribeTokenTrade", "keys": list(vivos)}))   # reconexión: volver a suscribir
         ult_limpieza = time.time()
         while time.time() - t0 < MINUTOS * 60:
             try: m = json.loads(await asyncio.wait_for(ws.recv(), 60))
@@ -32,17 +40,35 @@ async def sesion():
             e = {k: m[k] for k in CAMPOS if k in m}; e["t"] = round(ahora, 2)
             archivo().write(json.dumps(e, separators=(",", ":")) + "\n")
             if tipo == "create" and m.get("mint"):
-                vivos[m["mint"]] = ahora; await ws.send(json.dumps({"method": "subscribeTokenTrade", "keys": [m["mint"]]}))
+                vivos[m["mint"]] = ahora
             elif tipo in ("buy", "sell"): n["trades"] += 1
             if ahora - ult_limpieza > 60:   # dejar de seguir los que pasaron su ventana
                 viejos = [k for k, t in vivos.items() if ahora - t > VENTANA]
-                if viejos: await ws.send(json.dumps({"method": "unsubscribeTokenTrade", "keys": viejos}))
                 for k in viejos: vivos.pop(k)
                 ult_limpieza = ahora; n["max_seguidos"] = max(n["max_seguidos"], len(vivos))
-async def main():
+async def logs():
+    import websockets
+    async with websockets.connect(RPC, open_timeout=20, max_size=2**24, ping_interval=20) as ws:
+        await ws.send(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "logsSubscribe", "params": [{"mentions": [PUMP]}, {"commitment": "confirmed"}]}))
+        while time.time() - t0 < MINUTOS * 60:
+            try: m = json.loads(await asyncio.wait_for(ws.recv(), 60))
+            except asyncio.TimeoutError: n["logs_silencio_60s"] += 1; continue
+            v = (((m.get("params") or {}).get("result") or {}).get("value") or {})
+            if not v or v.get("err"): continue
+            n["logs_tx"] += 1
+            for e in decodificar(v.get("logs")):
+                if e["dex"] != "pf": continue
+                n["logs_trades_pf"] += 1
+                if e["clave"] in vivos:
+                    n["trades"] += 1
+                    archivo().write(json.dumps(dict(txType="buy" if e["compra"] else "sell", mint=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
+                                                    precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=v.get("signature")), separators=(",", ":")) + "\n")
+async def bucle(f_, etiqueta):
     while time.time() - t0 < MINUTOS * 60 - 30:
-        try: await sesion()
-        except Exception as ex: n["reconexiones"] += 1; n["error " + type(ex).__name__] += 1; await asyncio.sleep(5)
+        try: await f_()
+        except Exception as ex: n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1; await asyncio.sleep(5)
+async def main():
+    await asyncio.gather(bucle(sesion, "pp"), bucle(logs, "rpc"))
 asyncio.run(main())
 if f: f.close()
 res = dict(turno=TURNO, inicio=dt.datetime.fromtimestamp(t0, dt.UTC).strftime("%Y-%m-%d %H:%M"), minutos=round((time.time() - t0) / 60, 1), **n)
