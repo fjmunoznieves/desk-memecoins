@@ -16,13 +16,9 @@ for e in E:
         if k in vistos: continue          # turnos solapados: sin duplicar
         vistos.add(k); tr[e["mint"]].append(e)
 F = []
-VENT = 60 * 60   # ventana igual para todos: primeros 60 min desde el 1.er trade (evita sesgo de tokens vistos más o menos tiempo)
-t_fin = max(e["ts"] for L in tr.values() for e in L)
 for m, L in tr.items():
-    L.sort(key=lambda e: (e["ts"], e["t"])); t0 = L[0]["ts"]; p0 = L[0]["precio"]
-    if t_fin - t0 < VENT: continue                 # sin 60 min observados todavía
-    L = [e for e in L if e["ts"] - t0 <= VENT]
     if len(L) < 30: continue
+    L.sort(key=lambda e: (e["ts"], e["t"])); t0 = L[0]["ts"]; p0 = L[0]["precio"]
     comp = [e for e in L if e["txType"] == "buy"]; vent = [e for e in L if e["txType"] == "sell"]
     sol_c = sum(e["sol"] for e in comp) or 1e-9; sol_v = sum(e["sol"] for e in vent) or 1e-9
     b = [e for e in comp if e["ts"] - t0 <= 2]
@@ -35,7 +31,7 @@ for m, L in tr.items():
                   sinc_pct=sum(e["sol"] for e in seg) / sol_v * 100, sinc_n=len({e["trader"] for e in seg}),
                   pico=pk / p0, caida=(1 - ult / pk) * 100, min_vida=(L[-1]["ts"] - t0) / 60))
 out = []; o = out.append
-o(f"CLUSTERS SOLANA (estudio aparte, paper) | ventana igual 60 min desde el 1.er trade | tokens con >= 30 trades: {len(F)} | trades {sum(f['n'] for f in F)}")
+o(f"CLUSTERS SOLANA (estudio aparte, paper) | tokens con >= 30 trades: {len(F)} | trades {sum(f['n'] for f in F)}")
 if len(F) < 20: o("Pocos tokens todavía."); print("\n".join(out)); sys.exit()
 for k, lab in (("bundle_pct", "% del SOL comprado en los 2 primeros segundos (bundle)"), ("sinc_pct", "% del SOL vendido en un solo segundo (salida sincronizada)")):
     xs = sorted(f[k] for f in F); q = [xs[int(len(xs) * i / 5)] for i in range(1, 5)]
