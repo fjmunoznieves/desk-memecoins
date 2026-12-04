@@ -1,0 +1,51 @@
+SOLANA: HIPÓTESIS AMPLIAS (estudio aparte, paper) | tokens con foto + velas 24 h: 1591 | mitad 1 797 / mitad 2 794 | con holders: 1175 | fuera por serie cortada viva: 269
+Universo: Solana vistos por el escaneo con MC ≥50k (no toda la red). Entrada realista, costos 6 %, 20 USD.
+BASE sin filtro, salida W (TP x2 / piso −35 % por cierre): -4443 USD, sin top3 -4496, sin top10 -4619, ganan 19 %
+
+[Salidas] rejilla elegida en mitad 1 por SIN TOP10 → probada en mitad 2 (BASE sin filtro)
+  TP 2 piso −15 % trail None tiempo 30 min → mitad 1 sin top10 -1097 | mitad 2 -1378, sin top3 -1431, sin top10 -1554
+  TP 3 piso −35 % trail None tiempo 30 min → mitad 1 sin top10 -1099 | mitad 2 -1465, sin top3 -1577, sin top10 -1832
+  TP 2 piso −35 % trail None tiempo 30 min → mitad 1 sin top10 -1101 | mitad 2 -1487, sin top3 -1540, sin top10 -1663
+  TP 2 piso −25 % trail None tiempo 30 min → mitad 1 sin top10 -1101 | mitad 2 -1434, sin top3 -1487, sin top10 -1610
+  TP 2 piso −15 % trail 0.4 tiempo 30 min → mitad 1 sin top10 -1111 | mitad 2 -1374, sin top3 -1427, sin top10 -1550
+
+[Rasgos al verlos] % que llega a x2 antes de −35 % (mitad 1/mitad 2) y USD con salida W | equilibrio ~33 %
+  mc (n 1591): Q1≤7.16e+04: 13 % (13/13) -1497 | Q2≤1.37e+05: 16 % (11/19) -874 | Q3≤3.65e+05: 14 % (11/17) -662 | Q4≤1.64e+06: 8 % (5/12) -768 | Q5≤1.84e+11: 2 % (0/6) -642
+  liq_mc (n 1589): Q1≤5.97: 7 % (5/11) -524 | Q2≤15.7: 11 % (7/16) -630 | Q3≤23.8: 11 % (6/15) -1201 | Q4≤33: 13 % (9/15) -1120 | Q5≤587: 11 % (6/15) -966
+  edad_h (n 1589): Q1≤1.1: 26 % (31/25) -1243 | Q2≤35.3: 16 % (21/14) -1468 | Q3≤1.39e+03: 7 % (7/5) -833 | Q4≤8.42e+03: 1 % (0/3) -507 | Q5≤3.51e+04: 3 % (0/7) -389
+  c5 (n 1591): Q1≤-1.28: 15 % (16/15) -1381 | Q2≤0: 5 % (3/8) -791 | Q3≤0.14: 2 % (0/4) -143 | Q4≤3.74: 8 % (5/10) -881 | Q5≤235: 21 % (16/23) -1247
+  c1 (n 1591): Q1≤-0.47: 9 % (7/12) -1028 | Q2≤1: 1 % (1/2) -539 | Q3≤8.28: 4 % (3/5) -477 | Q4≤66.7: 15 % (13/17) -1014 | Q5≤3.47e+05: 23 % (25/23) -1385
+  v5 (n 1591): Q1≤0: 5 % (3/8) -451 | Q2≤112: 4 % (3/7) -506 | Q3≤1.12e+03: 9 % (7/12) -645 | Q4≤9.76e+03: 13 % (12/13) -1303 | Q5≤6.79e+05: 22 % (17/24) -1539
+  bs (n 1591): Q1≤0: 5 % (3/8) -622 | Q2≤0.78: 8 % (6/10) -427 | Q3≤1.38: 13 % (9/15) -1724 | Q4≤3.28: 21 % (17/23) -942 | Q5≤157: 8 % (6/11) -728
+  holders (n 1175): Q1≤627: 14 % (15/14) -524 | Q2≤1.47e+03: 6 % (3/8) -886 | Q3≤3.69e+03: 6 % (4/7) -626 | Q4≤1.37e+04: 4 % (4/4) -330 | Q5≤5.25e+06: 0 % (1/0) -336
+  hold_chg5m (n 637): Q1≤-0.178: 14 % (18/11) -484 | Q2≤-0.005: 7 % (7/6) -200 | Q3≤0.0503: 2 % (1/4) -166 | Q4≤0.804: 9 % (10/6) -461 | Q5≤379: 17 % (12/19) -536
+  hold_chg1h (n 935): Q1≤-0.109: 10 % (10/11) -485 | Q2≤-0.00317: 1 % (1/0) -353 | Q3≤0.113: 2 % (2/4) -228 | Q4≤5.23: 9 % (7/12) -375 | Q5≤4.68e+05: 13 % (15/12) -1002
+  netos_x_trader (n 1169): Q1≤0.225: 0 % (0/0) -424 | Q2≤0.368: 5 % (4/6) -629 | Q3≤0.458: 11 % (10/12) -735 | Q4≤0.6: 8 % (6/11) -631 | Q5≤1: 6 % (5/8) -272
+  organicos_x_trader (n 1169): Q1≤0: 4 % (2/6) -1242 | Q3≤0.00952: 13 % (12/15) -96 | Q4≤0.0294: 11 % (10/12) -869 | Q5≤0.667: 6 % (5/11) -485
+  organic_score (n 1175): Q1≤0: 4 % (2/6) -928 | Q3≤49.1: 10 % (8/14) -404 | Q4≤60.4: 7 % (5/12) -703 | Q5≤100: 7 % (6/8) -667
+  top_holders (n 1174): Q1≤18.7: 6 % (6/7) -663 | Q2≤23.5: 8 % (6/10) -744 | Q3≤27.9: 9 % (9/10) -529 | Q4≤46.6: 3 % (2/6) -539 | Q5≤100: 3 % (1/7) -243
+  holders_x_mc (n 1175): Q1≤1.83: 4 % (2/8) -188 | Q2≤5.21: 7 % (4/12) -481 | Q3≤9.63: 9 % (9/8) -847 | Q4≤22.8: 8 % (5/10) -680 | Q5≤7.36e+03: 3 % (3/2) -504
+  hora_utc (n 1591): Q1≤9: 12 % (10/14) -1351 | Q2≤14: 14 % (11/16) -525 | Q3≤17: 5 % (3/15) -946 | Q4≤21: 11 % (9/13) -942 | Q5≤23: 13 % (7/16) -680
+  dia_sem: 0: n 113 -396 (sin top3 -449) | 1: n 123 -465 (sin top3 -518) | 2: n 499 -1070 (sin top3 -1122) | 3: n 336 -1021 (sin top3 -1073) | 4: n 208 -631 (sin top3 -684) | 5: n 161 -485 (sin top3 -538) | 6: n 151 -376 (sin top3 -429)
+  fuente: gt_trending: n 393 -1811 (sin top3 -1864) | jupiter: n 1015 -2068 (sin top3 -2121) | otra: n 183 -565 (sin top3 -617)
+
+[Combinaciones] 2 rasgos, elegidas en mitad 1 por sin top3, probadas en mitad 2 con la salida W y con la mejor salida de la rejilla
+  combinaciones de mitad 1 que siguen positivas sin top3 en mitad 2: 0 de 0 (si la mayoría se cae, era ruido)
+
+[Cada 5 min después de entrar] mediana del cambio en el bloque y del volumen (vs el 1.er bloque): llegan a x2 vs caen −35 % primero
+  min  0-5 : x2 → precio x1.03, vol 11,628, min activos 4 | caen → precio x1.00, vol 4,689, min activos 4
+  min  5-10: x2 → precio x1.08, vol 13,551, min activos 5 | caen → precio x0.99, vol 5,909, min activos 5
+  min 10-15: x2 → precio x1.11, vol 14,155, min activos 5 | caen → precio x0.98, vol 5,024, min activos 5
+  min 15-20: x2 → precio x1.14, vol 15,376, min activos 5 | caen → precio x0.95, vol 4,858, min activos 5
+  min 20-25: x2 → precio x1.12, vol 13,575, min activos 5 | caen → precio x0.91, vol 3,936, min activos 5
+  min 25-30: x2 → precio x1.14, vol 9,898, min activos 5 | caen → precio x0.93, vol 3,710, min activos 5
+  min 30-35: x2 → precio x1.11, vol 9,228, min activos 5 | caen → precio x0.92, vol 3,345, min activos 5
+  min 35-40: x2 → precio x1.15, vol 10,614, min activos 5 | caen → precio x0.89, vol 3,127, min activos 5
+  min 40-45: x2 → precio x1.12, vol 8,354, min activos 5 | caen → precio x0.91, vol 2,731, min activos 5
+  min 45-50: x2 → precio x1.10, vol 7,575, min activos 5 | caen → precio x0.91, vol 2,626, min activos 5
+  min 50-55: x2 → precio x1.09, vol 7,669, min activos 5 | caen → precio x0.89, vol 2,597, min activos 5
+  min 55-60: x2 → precio x1.10, vol 5,902, min activos 5 | caen → precio x0.89, vol 1,898, min activos 5
+  (x2 n 212, caen n 589)
+
+[Cartera BASE sin filtro, salida W] 100 USD tope 5: final 12.7 (tomadas 48, saltadas 1543) | reinvirtiendo: 12.7
+Regla: una pista vale solo si supera 33 % (o positivo sin top3) en ambas mitades. Nada de esto activa reglas.
