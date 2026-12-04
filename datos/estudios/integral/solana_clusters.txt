@@ -1,22 +1,22 @@
-CLUSTERS SOLANA (estudio aparte, paper) | tokens con >= 30 trades: 273 | trades 50706
+CLUSTERS SOLANA (estudio aparte, paper) | ventana igual 60 min desde el 1.er trade | tokens con >= 30 trades: 275 | trades 51252
 
-% del SOL comprado en los 2 primeros segundos (bundle): mediana 18.6 %
-  Q1 (0.0-6.5 %): n 55 | caída desde pico mediana 88 % | se derrumban (>=80 % desde pico) 56 % | x2 desde 1.er trade 51 %
-  Q2 (6.5-14.4 %): n 55 | caída desde pico mediana 87 % | se derrumban (>=80 % desde pico) 60 % | x2 desde 1.er trade 42 %
-  Q3 (14.4-23.0 %): n 54 | caída desde pico mediana 75 % | se derrumban (>=80 % desde pico) 39 % | x2 desde 1.er trade 52 %
-  Q4 (23.0-48.7 %): n 55 | caída desde pico mediana 78 % | se derrumban (>=80 % desde pico) 45 % | x2 desde 1.er trade 29 %
-  Q5 (48.7-100.0 %): n 54 | caída desde pico mediana 55 % | se derrumban (>=80 % desde pico) 6 % | x2 desde 1.er trade 35 %
+% del SOL comprado en los 2 primeros segundos (bundle): mediana 17.8 %
+  Q1 (0.0-6.2 %): n 56 | caída desde pico mediana 87 % | se derrumban (>=80 % desde pico) 55 % | x2 desde 1.er trade 54 %
+  Q2 (6.2-13.9 %): n 55 | caída desde pico mediana 87 % | se derrumban (>=80 % desde pico) 60 % | x2 desde 1.er trade 40 %
+  Q3 (13.9-23.0 %): n 55 | caída desde pico mediana 75 % | se derrumban (>=80 % desde pico) 40 % | x2 desde 1.er trade 53 %
+  Q4 (23.0-48.3 %): n 55 | caída desde pico mediana 78 % | se derrumban (>=80 % desde pico) 45 % | x2 desde 1.er trade 29 %
+  Q5 (48.3-100.0 %): n 54 | caída desde pico mediana 57 % | se derrumban (>=80 % desde pico) 7 % | x2 desde 1.er trade 35 %
 
-% del SOL vendido en un solo segundo (salida sincronizada): mediana 21.8 %
-  Q1 (0.0-11.4 %): n 55 | caída desde pico mediana 81 % | se derrumban (>=80 % desde pico) 53 % | x2 desde 1.er trade 55 %
-  Q2 (11.4-17.8 %): n 55 | caída desde pico mediana 91 % | se derrumban (>=80 % desde pico) 62 % | x2 desde 1.er trade 29 %
-  Q3 (17.8-26.7 %): n 54 | caída desde pico mediana 71 % | se derrumban (>=80 % desde pico) 43 % | x2 desde 1.er trade 30 %
-  Q4 (26.7-47.9 %): n 55 | caída desde pico mediana 52 % | se derrumban (>=80 % desde pico) 22 % | x2 desde 1.er trade 35 %
-  Q5 (47.9-100.0 %): n 54 | caída desde pico mediana 70 % | se derrumban (>=80 % desde pico) 28 % | x2 desde 1.er trade 61 %
+% del SOL vendido en un solo segundo (salida sincronizada): mediana 21.6 %
+  Q1 (0.0-11.5 %): n 56 | caída desde pico mediana 82 % | se derrumban (>=80 % desde pico) 55 % | x2 desde 1.er trade 55 %
+  Q2 (11.5-17.8 %): n 55 | caída desde pico mediana 88 % | se derrumban (>=80 % desde pico) 62 % | x2 desde 1.er trade 29 %
+  Q3 (17.8-26.7 %): n 55 | caída desde pico mediana 71 % | se derrumban (>=80 % desde pico) 42 % | x2 desde 1.er trade 29 %
+  Q4 (26.7-47.7 %): n 55 | caída desde pico mediana 52 % | se derrumban (>=80 % desde pico) 22 % | x2 desde 1.er trade 36 %
+  Q5 (47.7-100.0 %): n 54 | caída desde pico mediana 70 % | se derrumban (>=80 % desde pico) 28 % | x2 desde 1.er trade 61 %
 
 Ejemplos de salida sincronizada más fuerte:
   Barron | solana | A4w28itzLUA6V48xjswoRHHBfHHRG7uRu8LqynFKpump | 11 billeteras vendieron 98 % del SOL vendido en 1 segundo | de 18 billeteras | caída 47 % | https://dexscreener.com/solana/A4w28itzLUA6V48xjswoRHHBfHHRG7uRu8LqynFKpump
   MRDN | solana | 6EkbSQgTK7JBXjYrx3AGL4SWAcpCSqRkmjvNQZiopump | 1 billeteras vendieron 97 % del SOL vendido en 1 segundo | de 41 billeteras | caída 89 % | https://dexscreener.com/solana/6EkbSQgTK7JBXjYrx3AGL4SWAcpCSqRkmjvNQZiopump
   HANUKKOIN | solana | EPGkwA1fiUoLztXZPxCSigQjVjfPfzqwC2h7g4Fapump | 18 billeteras vendieron 95 % del SOL vendido en 1 segundo | de 39 billeteras | caída 91 % | https://dexscreener.com/solana/EPGkwA1fiUoLztXZPxCSigQjVjfPfzqwC2h7g4Fapump
-  Rockstar | solana | HgPJZDzngsFPGK9WXpkXH6ZX4Ncj7WYcWDunQ12jpump | 1 billeteras vendieron 93 % del SOL vendido en 1 segundo | de 18 billeteras | caída 27 % | https://dexscreener.com/solana/HgPJZDzngsFPGK9WXpkXH6ZX4Ncj7WYcWDunQ12jpump
   PINKJAK6900 | solana | 3P3B5PQWz3qLbCwXDFVNjQzvTcNfxGQQB5wuqDjppump | 3 billeteras vendieron 92 % del SOL vendido en 1 segundo | de 69 billeteras | caída 0 % | https://dexscreener.com/solana/3P3B5PQWz3qLbCwXDFVNjQzvTcNfxGQQB5wuqDjppump
+  FEAR | solana | 2iYPYsfmEbuwg1J5sG5Zvmsnrcdpt3Bgzm63oJfvpump | 48 billeteras vendieron 89 % del SOL vendido en 1 segundo | de 62 billeteras | caída 74 % | https://dexscreener.com/solana/2iYPYsfmEbuwg1J5sG5Zvmsnrcdpt3Bgzm63oJfvpump
