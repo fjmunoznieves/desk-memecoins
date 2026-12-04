@@ -5,9 +5,7 @@ on:
     inputs:
       minutos: { default: "340" }
       turno: { default: "a" }
-concurrency:
-  group: grabador-solana-${{ inputs.turno }}
-  cancel-in-progress: false
+concurrency: { group: grabador-solana-${{ inputs.turno }}, cancel-in-progress: false }
 jobs:
   grabar:
     runs-on: ubuntu-latest
@@ -19,21 +17,12 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q websockets
       - run: MINUTOS="${{ inputs.minutos }}" TURNO="${{ inputs.turno }}" python scripts/grabador_solana.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Guardar (rama aparte datos-solana-min, para no engordar main)
+      - name: Guardar
         if: always()
         run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           du -sh datos/estudios/solana_min || true
-          rm -rf /tmp/sm && cp -r datos/estudios/solana_min /tmp/sm || { echo "::error::Grabador Solana: sin datos"; exit 1; }
-          for i in 1 2 3 4 5 6; do
-            rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$(cd $GITHUB_WORKSPACE && git remote get-url origin)"
-            git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
-            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
-            mkdir -p solana_min && cp -r /tmp/sm/* solana_min/ && git add solana_min
-            git diff --cached --quiet || git commit -q -m "Grabador Solana turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
-            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" push -q origin datos-solana-min && exit 0
-            cd $GITHUB_WORKSPACE; sleep $((i*5))
-          done
+          git add datos/estudios/solana_min || true
+          git diff --cached --quiet || git commit -q -m "Grabador Solana turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
           echo "::error::Grabador Solana: no pudo guardar"; exit 1

@@ -8,65 +8,7 @@ MINUTOS = float(os.environ.get("MINUTOS", 340)); VENTANA = float(os.environ.get(
 TURNO = os.environ.get("TURNO", "x"); BASE = "datos/estudios/solana_min/"
 CAMPOS = ("txType", "mint", "traderPublicKey", "solAmount", "tokenAmount", "marketCapSol", "vSolInBondingCurve", "vTokensInBondingCurve",
           "newTokenBalance", "pool", "name", "symbol", "initialBuy", "bondingCurveKey", "signature")
-# 4-dic: la prueba de 15 min dio 112 create y 0 trades: PumpPortal acepta subscribeTokenTrade pero no manda trades gratis.
-# Los trades salen de los logs del programa pump.fun (logsSubscribe en el RPC público, sin clave, sin Helius) con el mismo
-# decodificador de la escucha (scripts/escucha_A.py, verificado 28-nov). Solo se guardan trades de tokens nacidos en el turno.
-import base64, struct, hashlib
-_src = open("scripts/escucha_A.py").read()
-_ns = dict(base64=base64, struct=struct, hashlib=hashlib, time=time)
-exec(_src[_src.index("PUMP = "):_src.index("class Conexion")], _ns)
-decodificar, PUMP, PSWAP = _ns["decodificar"], _ns["PUMP"], _ns["PSWAP"]
-# 4-dic prueba2: mainnet-beta cortó 14 veces en 15 min -> dos servidores a la vez, sin duplicar (por firma)
-RPCS = [u for u in os.environ.get("GRAB_WS", "wss://api.mainnet-beta.solana.com,wss://solana-rpc.publicnode.com").split(",") if u]
-VISTAS = collections.OrderedDict()
 n = collections.Counter(); vivos = {}; t0 = time.time(); f = None; hora_f = None
-# 6-dic 13:46 UTC (Fran OK "1 y 2 procede"): seguir también los trades de PumpSwap de cada token MIGRADO durante SEGUIR_PS horas
-# (para medir al cruce de 0,1M/0,15M quién compra/vende, creador, concentración). Pool del token: se detecta "Instruction: CreatePool"
-# en los logs de PumpSwap y se lee la transacción (dueño de la cuenta del token base con mayor saldo = pool). Los pools se comparten entre
-# turnos en la rama datos-solana-min (pools/<turno>.json, API de GitHub cada 10 min) para no perder el seguimiento entre turnos.
-SEGUIR_PS = float(os.environ.get("SEGUIR_PS_H", 6)) * 3600
-POOLS = {}   # pool -> (mint, t_creado)
-import urllib.request, base64 as _b64
-REPO = os.environ.get("GITHUB_REPOSITORY", ""); GTOKEN = os.environ.get("GITHUB_TOKEN", "")
-def _api(metodo, ruta, cuerpo=None):
-    q = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{ruta}", data=json.dumps(cuerpo).encode() if cuerpo else None, method=metodo,
-                               headers={"Authorization": f"Bearer {GTOKEN}", "Accept": "application/vnd.github+json", "User-Agent": "desk-grabador"})
-    return json.load(urllib.request.urlopen(q, timeout=30))
-def pools_previos():
-    if not (REPO and GTOKEN): return
-    try:
-        for it in _api("GET", "contents/pools?ref=datos-solana-min"):
-            try:
-                d = json.loads(_b64.b64decode(_api("GET", f"contents/pools/{it['name']}?ref=datos-solana-min")["content"]))
-                for pool, (mint, tc) in d.items():
-                    if time.time() - tc < SEGUIR_PS: POOLS.setdefault(pool, (mint, tc))
-            except Exception as e: n["pools_previos_error"] += 1
-        n["pools_previos"] = len(POOLS)
-    except Exception as e: n["pools_previos_error " + type(e).__name__] += 1
-def pools_subir():
-    if not (REPO and GTOKEN): return
-    ruta = f"contents/pools/{TURNO}.json"; propios = {k: v for k, v in POOLS.items() if v[1] >= t0 - 60}
-    cuerpo = {"message": f"pools PumpSwap turno {TURNO}", "branch": "datos-solana-min", "content": _b64.b64encode(json.dumps(propios).encode()).decode()}
-    try:
-        try: cuerpo["sha"] = _api("GET", f"{ruta}?ref=datos-solana-min")["sha"]
-        except Exception: pass
-        _api("PUT", ruta, cuerpo); n["pools_subidos"] += 1
-    except Exception as e: n["pools_subir_error " + type(e).__name__] += 1
-RPC_HTTP = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"]
-def pool_de_tx(sig):
-    for i in range(6):
-        try:
-            q = urllib.request.Request(RPC_HTTP[i % 2], data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getTransaction", "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0, "commitment": "confirmed"}]}).encode(),
-                                       headers={"Content-Type": "application/json", "User-Agent": "desk-grabador"})
-            r = json.load(urllib.request.urlopen(q, timeout=20)).get("result")
-            if r:
-                bal = [b for b in (r.get("meta", {}).get("postTokenBalances") or []) if b.get("mint", "").endswith("pump") and b.get("owner")]
-                if not bal: return None
-                b = max(bal, key=lambda b: float((b.get("uiTokenAmount") or {}).get("uiAmount") or 0))
-                return b["mint"], b["owner"]
-        except Exception: pass
-        time.sleep(3 + 2 * i)
-    return None
 def archivo():
     global f, hora_f
     h = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d/%H")
@@ -79,6 +21,7 @@ async def sesion():
     import websockets
     async with websockets.connect("wss://pumpportal.fun/api/data", open_timeout=20, max_size=2**22, ping_interval=20) as ws:
         await ws.send(json.dumps({"method": "subscribeNewToken"})); await ws.send(json.dumps({"method": "subscribeMigration"}))
+        if vivos: await ws.send(json.dumps({"method": "subscribeTokenTrade", "keys": list(vivos)}))   # reconexión: volver a suscribir
         ult_limpieza = time.time()
         while time.time() - t0 < MINUTOS * 60:
             try: m = json.loads(await asyncio.wait_for(ws.recv(), 60))
@@ -89,88 +32,22 @@ async def sesion():
             e = {k: m[k] for k in CAMPOS if k in m}; e["t"] = round(ahora, 2)
             archivo().write(json.dumps(e, separators=(",", ":")) + "\n")
             if tipo == "create" and m.get("mint"):
-                vivos[m["mint"]] = ahora
+                vivos[m["mint"]] = ahora; await ws.send(json.dumps({"method": "subscribeTokenTrade", "keys": [m["mint"]]}))
             elif tipo in ("buy", "sell"): n["trades"] += 1
             if ahora - ult_limpieza > 60:   # dejar de seguir los que pasaron su ventana
                 viejos = [k for k, t in vivos.items() if ahora - t > VENTANA]
+                if viejos: await ws.send(json.dumps({"method": "unsubscribeTokenTrade", "keys": viejos}))
                 for k in viejos: vivos.pop(k)
                 ult_limpieza = ahora; n["max_seguidos"] = max(n["max_seguidos"], len(vivos))
-async def logs(RPC):
-    import websockets
-    async with websockets.connect(RPC, open_timeout=20, max_size=2**24, ping_interval=20) as ws:
-        await ws.send(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "logsSubscribe", "params": [{"mentions": [PUMP]}, {"commitment": "confirmed"}]}))
-        while time.time() - t0 < MINUTOS * 60:
-            try: m = json.loads(await asyncio.wait_for(ws.recv(), 60))
-            except asyncio.TimeoutError: n["logs_silencio_60s"] += 1; continue
-            v = (((m.get("params") or {}).get("result") or {}).get("value") or {})
-            if not v or v.get("err"): continue
-            sig = v.get("signature"); n["logs_tx_" + RPC.split("//")[1].split(".")[0]] += 1
-            if sig in VISTAS: continue
-            VISTAS[sig] = 1
-            if len(VISTAS) > 200000: VISTAS.popitem(last=False)
-            n["logs_tx"] += 1
-            for e in decodificar(v.get("logs")):
-                if e["dex"] != "pf": continue
-                n["logs_trades_pf"] += 1
-                if e["clave"] in vivos:
-                    n["trades"] += 1
-                    archivo().write(json.dumps(dict(txType="buy" if e["compra"] else "sell", mint=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
-                                                    precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=v.get("signature")), separators=(",", ":")) + "\n")
-async def logs_ps(RPC):
-    import websockets
-    async with websockets.connect(RPC, open_timeout=20, max_size=2**24, ping_interval=20) as ws:
-        await ws.send(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "logsSubscribe", "params": [{"mentions": [PSWAP]}, {"commitment": "confirmed"}]}))
-        while time.time() - t0 < MINUTOS * 60:
-            try: m = json.loads(await asyncio.wait_for(ws.recv(), 60))
-            except asyncio.TimeoutError: n["ps_silencio_60s"] += 1; continue
-            v = (((m.get("params") or {}).get("result") or {}).get("value") or {})
-            if not v or v.get("err"): continue
-            sig = v.get("signature"); n["ps_tx_" + RPC.split("//")[1].split(".")[0]] += 1
-            if ("ps", sig) in VISTAS: continue
-            VISTAS[("ps", sig)] = 1
-            if len(VISTAS) > 200000: VISTAS.popitem(last=False)
-            lg = v.get("logs") or []
-            if any("Instruction: CreatePool" in l for l in lg):
-                n["ps_createpool"] += 1
-                r = await asyncio.to_thread(pool_de_tx, sig)
-                if r:
-                    mint, pool = r; POOLS[pool] = (mint, time.time()); n["ps_pools_nuevos"] += 1
-                    archivo().write(json.dumps(dict(txType="ps_pool", mint=mint, pool=pool, t=round(time.time(), 2), sig=sig), separators=(",", ":")) + "\n")
-            for e in decodificar(lg):
-                if e["dex"] != "ps" or e["clave"] not in POOLS: continue
-                mint, tc = POOLS[e["clave"]]
-                if time.time() - tc > SEGUIR_PS: continue
-                n["ps_trades"] += 1
-                archivo().write(json.dumps(dict(txType="ps_buy" if e["compra"] else "ps_sell", mint=mint, pool=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
-                                                precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=sig), separators=(",", ":")) + "\n")
-async def pools_cada_10min():
-    while time.time() - t0 < MINUTOS * 60 - 30:
-        await asyncio.sleep(600); await asyncio.to_thread(pools_subir)
-async def bucle(f_, etiqueta):
-    # 6-dic: con la 2.ª conexión (PumpSwap) mainnet-beta responde 429 (InvalidStatus) y reintentar a 1 s lo empeoraba
-    # (h16: 126 cortes). Ante 429 se espera 5, 10, 20, 40, 60 s; se vuelve a 1 s si la sesión duró > 60 s.
-    k = 0
-    while time.time() - t0 < MINUTOS * 60 - 30:
-        ini = time.time()
-        try: await f_()
-        except Exception as ex:
-            n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1
-            rc, sc = getattr(ex, "rcvd", None), getattr(ex, "sent", None)
-            if isinstance(ex, Exception) and type(ex).__name__.startswith("ConnectionClosed"):
-                n[f"cierre {etiqueta} rcvd={getattr(rc, 'code', None)} sent={getattr(sc, 'code', None)} {str(getattr(sc, 'reason', '') or getattr(rc, 'reason', ''))[:40]}"] += 1
-            if time.time() - ini > 60: k = 0
-            if type(ex).__name__ == "InvalidStatus": k += 1; await asyncio.sleep(min(60, 5 * 2 ** (k - 1)))
-            else: await asyncio.sleep(0.2 if type(ex).__name__ == "ConnectionClosedError" else 1)
 async def main():
-    await asyncio.to_thread(pools_previos)
-    await asyncio.gather(bucle(sesion, "pp"), *[bucle(lambda u=u: logs(u), "rpc" + str(i)) for i, u in enumerate(RPCS)],
-                         *[bucle(lambda u=u: logs_ps(u), "ps" + str(i)) for i, u in enumerate(RPCS)], pools_cada_10min())
+    while time.time() - t0 < MINUTOS * 60 - 30:
+        try: await sesion()
+        except Exception as ex: n["reconexiones"] += 1; n["error " + type(ex).__name__] += 1; await asyncio.sleep(5)
 asyncio.run(main())
 if f: f.close()
-pools_subir()
 res = dict(turno=TURNO, inicio=dt.datetime.fromtimestamp(t0, dt.UTC).strftime("%Y-%m-%d %H:%M"), minutos=round((time.time() - t0) / 60, 1), **n)
-os.makedirs(BASE + "turnos", exist_ok=True)   # un archivo por turno (los turnos se solapan; sin choques al guardar)
-json.dump(res, open(BASE + f"turnos/{dt.datetime.fromtimestamp(t0, dt.UTC):%Y-%m-%d_%H%M}_{TURNO}.json", "w"))
+os.makedirs(BASE, exist_ok=True)
+with open(BASE + "turnos.tsv", "a") as g: g.write(json.dumps(res) + "\n")
 print(json.dumps(res))
 # CONTROL: un turno sin trades o con pocos create es FALLA (se ve en el resumen)
 if n["create"] < 10 * res["minutos"] / 60 or n["trades"] == 0: print("::warning::CONTROL grabador: pocos create o 0 trades")
