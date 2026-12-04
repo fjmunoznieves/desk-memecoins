@@ -1,0 +1,53 @@
+"""Estudio Solana (aparte, paper). Fran 4-dic 22:39 UTC: "estudia los que duraron más de 20 minutos en todo el historial de la red solana".
+Universo: TODOS los tokens Solana que vio el escaneo (datos/universo_escaneos.tsv, 18-nov → hoy), sin filtrar por resultado.
+Para cada uno baja velas GT de 1 min DESDE SU NACIMIENTO: pool pump-fun (curva) y pool principal después (pumpswap/raydium/meteora),
+cada uno hasta 1000 min desde su creación. Así se sabe quién duró más de 20 min y qué pasó después. Sharded y reanudable.
+Salida: datos/estudios/solana_hist/velas_XX.jsonl.gz {tok, sym, visto_ts, pools:[{pool, dex, creado, v}]}. Solo lectura."""
+import csv, json, os, time, gzip, random, urllib.request, urllib.error, datetime as dt
+SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 3000))
+MUESTRA = int(os.environ.get("MUESTRA", 0)); PAUSA = float(os.environ.get("PAUSA", 2.1))
+os.makedirs("datos/estudios/solana_hist", exist_ok=True)
+OUT = f"datos/estudios/solana_hist/velas_{SH:02d}.jsonl.gz"
+first = {}
+for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
+    if r["token"] and r["cadena"] == "solana": first.setdefault(r["token"], r)
+toks = sorted(first)
+if MUESTRA: random.Random(7).shuffle(toks); toks = toks[:MUESTRA]
+toks = toks[SH::NS]
+hecho = set()
+if os.path.exists(OUT):
+    try:
+        for l in gzip.open(OUT, "rt"): hecho.add(json.loads(l)["tok"])
+    except (EOFError, OSError, ValueError): pass
+toks = [t for t in toks if t not in hecho]
+def get(u, tries=6):
+    for i in range(tries):
+        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-estudio", "Accept": "application/json"}), timeout=25))
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            time.sleep(6 * (i + 1))
+        except Exception: time.sleep(4)
+    return None
+def sec(x):
+    try: return dt.datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp()
+    except ValueError: return None
+G = "https://api.geckoterminal.com/api/v2/networks/solana"
+f = gzip.open(OUT, "at"); n = 0
+for t in toks:
+    if time.time() > FIN: break
+    d = get(f"{G}/tokens/{t}/pools?page=1"); time.sleep(PAUSA)
+    P = []
+    for p in (d or {}).get("data") or []:
+        a = p.get("attributes") or {}; dex = (((p.get("relationships") or {}).get("dex") or {}).get("data") or {}).get("id")
+        P.append(dict(pool=a.get("address"), dex=dex, creado=sec(a.get("pool_created_at")), liq=float(a.get("reserve_in_usd") or 0)))
+    P = [p for p in P if p["pool"] and p["creado"]]
+    elegidos = []
+    curva = sorted([p for p in P if p["dex"] == "pump-fun"], key=lambda p: p["creado"])[:1]
+    resto = sorted([p for p in P if p["dex"] != "pump-fun"], key=lambda p: -p["liq"])[:1]
+    for p in curva + resto:
+        v = get(f"{G}/pools/{p['pool']}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token={t}&before_timestamp={int(p['creado']) + 1000 * 60}")
+        time.sleep(PAUSA)
+        p["v"] = sorted(c for c in ((v or {}).get("data") or {}).get("attributes", {}).get("ohlcv_list", []) if c[0] >= p["creado"] - 60)
+        elegidos.append(p)
+    f.write(json.dumps({"tok": t, "sym": first[t]["sym"], "visto_ts": int(first[t]["ts"]), "edad_visto_h": first[t]["edad_h"], "pools": elegidos}) + "\n"); f.flush(); n += 1
+f.close(); print("shard", SH, "nuevos", n, "pendientes", len(toks) - n)
