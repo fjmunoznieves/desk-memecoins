@@ -114,12 +114,15 @@ for r in sen:
         else:
             g = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/tokens/{r['token']}/pools?page=1"); time.sleep(2.1)
             if g and g.get("data"): pool = (g["data"][0].get("attributes") or {}).get("address")
-    v = []
+    v = []; fallo = False
     if pool:
         for bt in (ts + 1000 * 60, ts + 1450 * 60):
             d = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token={r['token']}&before_timestamp={bt}")
             if d: v += d["data"]["attributes"]["ohlcv_list"]
+            else: fallo = True
             time.sleep(2.1)
+    # 4-dic: si una llamada a GT falla, la otra puede traer velas que empiezan tarde (抄底: 1.ª vela 49 min después) -> no medir, reintentar la hora siguiente
+    if fallo and v: continue
     v = limpiar(sorted({tuple(c) for c in v if ts - 600 <= c[0] <= ts + 86400}))
     c0 = [c for c in v if c[0] >= ts]
     r["pool"] = pool or ""; r["medido_utc"] = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M")
