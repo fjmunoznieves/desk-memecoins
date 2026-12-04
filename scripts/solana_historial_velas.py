@@ -6,8 +6,8 @@ Salida: datos/estudios/solana_hist/velas_XX.jsonl.gz {tok, sym, visto_ts, pools:
 import csv, json, os, time, gzip, random, urllib.request, urllib.error, datetime as dt
 SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 3000))
 MUESTRA = int(os.environ.get("MUESTRA", 0)); PAUSA = float(os.environ.get("PAUSA", 2.1))
-os.makedirs("datos/estudios/solana_hist", exist_ok=True)
-OUT = f"datos/estudios/solana_hist/velas_{SH:02d}.jsonl.gz"
+DIR = os.environ.get("SALIDA", "datos/estudios/solana_hist"); os.makedirs(DIR, exist_ok=True)
+OUT = f"{DIR}/velas_{SH:02d}.jsonl.gz"
 first = {}
 for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
     if r["token"] and r["cadena"] == "solana": first.setdefault(r["token"], r)
