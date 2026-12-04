@@ -16,7 +16,9 @@ _src = open("scripts/escucha_A.py").read()
 _ns = dict(base64=base64, struct=struct, hashlib=hashlib, time=time)
 exec(_src[_src.index("PUMP = "):_src.index("class Conexion")], _ns)
 decodificar, PUMP = _ns["decodificar"], _ns["PUMP"]
-RPC = os.environ.get("GRAB_WS", "wss://api.mainnet-beta.solana.com")
+# 4-dic prueba2: mainnet-beta cortó 14 veces en 15 min -> dos servidores a la vez, sin duplicar (por firma)
+RPCS = [u for u in os.environ.get("GRAB_WS", "wss://api.mainnet-beta.solana.com,wss://solana-rpc.publicnode.com").split(",") if u]
+VISTAS = collections.OrderedDict()
 n = collections.Counter(); vivos = {}; t0 = time.time(); f = None; hora_f = None
 def archivo():
     global f, hora_f
@@ -46,7 +48,7 @@ async def sesion():
                 viejos = [k for k, t in vivos.items() if ahora - t > VENTANA]
                 for k in viejos: vivos.pop(k)
                 ult_limpieza = ahora; n["max_seguidos"] = max(n["max_seguidos"], len(vivos))
-async def logs():
+async def logs(RPC):
     import websockets
     async with websockets.connect(RPC, open_timeout=20, max_size=2**24, ping_interval=20) as ws:
         await ws.send(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "logsSubscribe", "params": [{"mentions": [PUMP]}, {"commitment": "confirmed"}]}))
@@ -55,6 +57,10 @@ async def logs():
             except asyncio.TimeoutError: n["logs_silencio_60s"] += 1; continue
             v = (((m.get("params") or {}).get("result") or {}).get("value") or {})
             if not v or v.get("err"): continue
+            sig = v.get("signature"); n["logs_tx_" + RPC.split("//")[1].split(".")[0]] += 1
+            if sig in VISTAS: continue
+            VISTAS[sig] = 1
+            if len(VISTAS) > 200000: VISTAS.popitem(last=False)
             n["logs_tx"] += 1
             for e in decodificar(v.get("logs")):
                 if e["dex"] != "pf": continue
@@ -66,14 +72,14 @@ async def logs():
 async def bucle(f_, etiqueta):
     while time.time() - t0 < MINUTOS * 60 - 30:
         try: await f_()
-        except Exception as ex: n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1; await asyncio.sleep(5)
+        except Exception as ex: n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1; await asyncio.sleep(1)
 async def main():
-    await asyncio.gather(bucle(sesion, "pp"), bucle(logs, "rpc"))
+    await asyncio.gather(bucle(sesion, "pp"), *[bucle(lambda u=u: logs(u), "rpc" + str(i)) for i, u in enumerate(RPCS)])
 asyncio.run(main())
 if f: f.close()
 res = dict(turno=TURNO, inicio=dt.datetime.fromtimestamp(t0, dt.UTC).strftime("%Y-%m-%d %H:%M"), minutos=round((time.time() - t0) / 60, 1), **n)
-os.makedirs(BASE, exist_ok=True)
-with open(BASE + "turnos.tsv", "a") as g: g.write(json.dumps(res) + "\n")
+os.makedirs(BASE + "turnos", exist_ok=True)   # un archivo por turno (los turnos se solapan; sin choques al guardar)
+json.dump(res, open(BASE + f"turnos/{dt.datetime.fromtimestamp(t0, dt.UTC):%Y-%m-%d_%H%M}_{TURNO}.json", "w"))
 print(json.dumps(res))
 # CONTROL: un turno sin trades o con pocos create es FALLA (se ve en el resumen)
 if n["create"] < 10 * res["minutos"] / 60 or n["trades"] == 0: print("::warning::CONTROL grabador: pocos create o 0 trades")
