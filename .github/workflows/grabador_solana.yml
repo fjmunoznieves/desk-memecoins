@@ -1,0 +1,28 @@
+name: Grabador Solana al minuto (estudio aparte, paper)
+# Fran OK 4-dic 17:23 UTC: estudio aparte, no toca frente W, escaneos ni escucha. Graba desde el nacimiento los tokens de pump.fun (PumpPortal).
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { default: "340" }
+      turno: { default: "a" }
+concurrency: { group: grabador-solana-${{ inputs.turno }}, cancel-in-progress: false }
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q websockets
+      - run: MINUTOS="${{ inputs.minutos }}" TURNO="${{ inputs.turno }}" python scripts/grabador_solana.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          du -sh datos/estudios/solana_min || true
+          git add datos/estudios/solana_min || true
+          git diff --cached --quiet || git commit -q -m "Grabador Solana turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          echo "::error::Grabador Solana: no pudo guardar"; exit 1
