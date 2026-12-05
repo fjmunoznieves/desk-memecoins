@@ -32,17 +32,25 @@ def limpia(v):
         sost = max(min(o[i][4], o[i + 1][4]) for i in range(len(o) - 1))
         o = [x for x in o if x[4] <= 3 * sost and x[1] <= 3 * sost]
     return o
-def serie(tok, u, t0, v, desde=None):
+def serie(tok, u, t0, v, desde=None, sup=1e9):
     v = limpia(v)
     if desde: v = [x for x in v if x[0] >= desde - 300]
     if len(v) < 5: return None
     a = np.array(v, dtype=float)
-    return dict(tok=tok, u=u, t0=t0, ts=a[:, 0], o=a[:, 1], c=a[:, 4], vo=a[:, 5], mc=a[:, 4] * 1e9 / 1e6)
-T = []
+    return dict(tok=tok, u=u, t0=t0, ts=a[:, 0], o=a[:, 1], c=a[:, 4], vo=a[:, 5], mc=a[:, 4] * sup / 1e6)
+# suministro: pump/bonk/moon = 1e9; si no, fdv / último cierre horario del pool (datos hora, como solana_grupos_mc.py)
+SUP = {}
+for d in leer("datos/estudios/solana_hist/hora/velas_*.jsonl.gz"):
+    for p in d.get("pools") or []:
+        vh = p.get("vh") or []
+        if p.get("fdv") and vh and vh[-1][4]: SUP.setdefault(d["tok"], p["fdv"] / vh[-1][4]); break
+def sup_de(t): return 1e9 if re.search(r"(pump|bonk|moon)$", t) else SUP.get(t)
+T = []; sin_sup = 0
 for d in leer("datos/estudios/solana_hist/vida/velas_*.jsonl.gz"):
-    if not d["tok"].endswith("pump") or not d["pools"]: continue
+    if not d["pools"]: continue
+    if not sup_de(d["tok"]): sin_sup += 1; continue
     p = d["pools"][0]; v = (p.get("v") or []) + (p.get("v5") or [])
-    s = serie(d["tok"], "V", p["creado"], v)
+    s = serie(d["tok"], "V", p["creado"], v, sup=sup_de(d["tok"]))
     if s: s["visto"] = d["visto_ts"]; s["sym"] = d["sym"]; T.append(s)
 vistos = {s["tok"] for s in T}
 for d in leer("datos/estudios/creadores_min/velas_*.jsonl.gz"):
@@ -56,7 +64,8 @@ for d in leer("datos/estudios/solana_migraciones/velas.jsonl.gz"):
     if s: s["visto"] = 0; s["sym"] = d.get("sym", "?"); T.append(s); vistos.add(d["tok"])
 for s in T: s["mx"] = s["mc"].max()
 U = collections.Counter(s["u"] for s in T)
-pr(f"SOLANA VIDA COMPLETA: tokens con velas {len(T)} | V escaneo pasaron 0,1M {U['V']} | C creadores (sin sesgo) {U['C']} | M migraciones grabador {U['M']}")
+pr(f"SOLANA VIDA COMPLETA: tokens con velas {len(T)} | V escaneo pasaron 0,1M {U['V']} | C creadores (SESGADO, solo descriptivo) {U['C']} | M migraciones grabador {U['M']}")
+pr(f"V sin suministro conocido (fuera): {sin_sup}")
 pr(f"Costos {COST*100:.0f} % | entrada apertura de la vela siguiente | salidas en cierres | V entra solo desde que el escaneo lo vio")
 
 # 1) Descriptivo: de los que cruzan cada nivel, cuántos llegan al siguiente (todo junto y por universo)
@@ -95,6 +104,7 @@ for s in T:
         if not m.any(): continue
         k = int(np.argmax(m))
         if k + 1 >= len(s["c"]) or (s["u"] == "V" and s["ts"][k] < s["visto"]): continue
+        if s["u"] == "V" and L < 0.1: continue  # V se eligió por llegar a 0,1M: cruces menores a 0,1M en V tienen el resultado adentro
         S.append(dict(s=s, k=k, L=L, **rasgos(s, k)))
 pr(f"\n2) SEÑALES (primer cruce de nivel, solo V y M; C sesgado queda fuera): {len(S)} | V {sum(x['s']['u'] == 'V' for x in S)} | M {sum(x['s']['u'] == 'M' for x in S)}")
 def sal(s, k, tp=None, fl=None, tr=None, tm=None):
@@ -189,6 +199,24 @@ for c in CAND[:25]:
     RR = [(x["s"]["tok"], r[0]) for x, r in zip(X, R)]
     pr(f"   {L:g}M | {fn} | {en} | ambas + {100*ok/NPART:.0f} % | peor mitad mediana {st.median(peor):+.0f} | sin top3 {sintop3(RR):+.0f}")
 VAL = [c for c in CAND[:25]]
+# 6) Fuera de muestra honesto: en cada partición se ELIGE la mejor combinación con la mitad A y se mide en la mitad B (corrige el sesgo
+# de elegir la mejor entre miles de combinaciones con los mismos datos).
+pr(f"\n6) FUERA DE MUESTRA: en cada una de 200 particiones al azar se elige la mejor combinación (n >= 15) con la mitad A y se mide en la B")
+TOKS = sorted({x["s"]["tok"] for x in S}); oos = []; elegidas = collections.Counter()
+CC = CAND  # todas, no solo las positivas con todo (eso filtraría con el futuro)
+for _ in range(200):
+    A = set(rng.sample(TOKS, len(TOKS) // 2)); mejor = None
+    for tot, L, fn, en, X, R in CC:
+        ra = [20 * r[0] for x, r in zip(X, R) if x["s"]["tok"] in A]
+        if len(ra) < 15: continue
+        if mejor is None or sum(ra) > mejor[0]: mejor = (sum(ra), L, fn, en, X, R)
+    if not mejor: continue
+    _, L, fn, en, X, R = mejor; elegidas[(L, fn, en)] += 1
+    oos.append((mejor[0], sum(20 * r[0] for x, r in zip(X, R) if x["s"]["tok"] not in A)))
+if oos:
+    pr(f"   particiones {len(oos)} | mitad A (donde se eligió) mediana {st.median(a for a, b in oos):+.0f} | mitad B (nueva) mediana {st.median(b for a, b in oos):+.0f}"
+       f" | B positiva en {100*sum(b > 0 for a, b in oos)/len(oos):.0f} %")
+    for (L, fn, en), k in elegidas.most_common(5): pr(f"   elegida {k} veces: {L:g}M | {fn} | {en}")
 # 5) Línea base (rótulo obligatorio)
 pr("\n5) BASE sin filtro (comprar todo cruce de nivel), para comparar: mejor salida por nivel")
 for L in NIV:
