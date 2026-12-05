@@ -12,6 +12,14 @@ first = {}
 for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
     if r["token"] and r["cadena"] == "solana": first.setdefault(r["token"], r)
 toks = sorted(first)
+if os.environ.get("MODO") == "creadores":
+    # Fran 5-dic 15:59 UTC: histórico más largo. Tokens del estudio de creadores (historial de un año de las billeteras A) nacidos en los
+    # últimos 175 días (GeckoTerminal público solo da 180 días). Incluye los que murieron: sin el sesgo del escaneo.
+    toks = []
+    for r in csv.DictReader(open("datos/estudios/creadores/pools.tsv"), delimiter="\t"):
+        if r["creado"] and float(r["creado"]) / 1000 >= time.time() - 175 * 86400:
+            toks.append(r["token"]); first.setdefault(r["token"], {"sym": r["sym"], "ts": int(float(r["creado"]) / 1000), "edad_h": ""})
+    toks = sorted(set(toks))
 if os.environ.get("MODO") == "hora":
     # prioridad (4-dic): primero los que el escaneo vio con MC >= 30k alguna vez (~4.050), luego el resto en orden aleatorio fijo
     mx = {}

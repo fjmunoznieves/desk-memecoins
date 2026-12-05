@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "minuto | minuto_prio | hora | seg (velas de las señales consenso A Solana, Fran OK 5-dic 12:58 UTC)"
+        description: "minuto | minuto_prio | hora | creadores | seg (velas de las señales consenso A Solana, Fran OK 5-dic 12:58 UTC)"
         default: "minuto"
       paralelo:
         description: "trabajos a la vez (regla: estudios <= 12 en total entre todas las corridas)"
@@ -31,13 +31,13 @@ jobs:
           if [ "${{ inputs.modo }}" = "seg" ]; then
             SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=12600 python scripts/seg_velas.py || true
           else
-            SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=12600 MODO=${{ inputs.modo }} SALIDA=datos/estudios/solana_hist/${{ inputs.modo == 'hora' && 'hora' || 'gh' }} python scripts/solana_historial_velas.py || true
+            SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=12600 MODO=${{ inputs.modo }} SALIDA=${{ inputs.modo == 'hora' && 'datos/estudios/solana_hist/hora' || (inputs.modo == 'creadores' && 'datos/estudios/creadores_min' || 'datos/estudios/solana_hist/gh') }} python scripts/solana_historial_velas.py || true
           fi
       - name: Guardar
         if: always()
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/estudios/solana_hist/ datos/estudios/seg_solana/ || true
+          git add datos/estudios/solana_hist/ datos/estudios/seg_solana/ datos/estudios/creadores_min/ || true
           git commit -m "Solana historial shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
           for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
