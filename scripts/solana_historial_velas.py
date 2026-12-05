@@ -27,6 +27,18 @@ if PRIO and os.path.exists(PRIO):
     toks = [t for t in open(PRIO).read().split() if t in first]
 if MUESTRA: random.Random(7).shuffle(toks); toks = toks[:MUESTRA]
 toks = toks[SH::NS]
+def _repara(fn):
+    """5-dic: un corte deja el último bloque gzip truncado y todo lo que se agrega después queda ilegible; se reescribe limpio."""
+    if not os.path.exists(fn): return
+    ok = []
+    try:
+        for l in gzip.open(fn, "rt"): ok.append(l)
+        return
+    except Exception: pass
+    with gzip.open(fn, "wt") as g:
+        for l in ok:
+            if l.endswith("\n"): g.write(l)
+_repara(OUT)
 hecho = set()
 import glob as _g
 for fn in _g.glob(f"{DIR}/velas_*.jsonl.gz"):  # lo ya bajado en cualquier shard
@@ -34,7 +46,7 @@ for fn in _g.glob(f"{DIR}/velas_*.jsonl.gz"):  # lo ya bajado en cualquier shard
         for l in gzip.open(fn, "rt"):
             try: hecho.add(json.loads(l)["tok"])
             except ValueError: pass
-    except (EOFError, OSError): pass
+    except Exception: pass
 toks = [t for t in toks if t not in hecho]
 def get(u, tries=6):
     for i in range(tries):
