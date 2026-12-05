@@ -1,13 +1,65 @@
-SOLANA HISTORIAL (estudio aparte, paper) | tokens con velas: 8 | vivos al minuto 20/30/60/120: {20: 3, 30: 2, 60: 2, 120: 1}
+SOLANA HISTORIAL (estudio aparte, paper) | tokens con velas: 2464 | vivos al minuto 20/30/60/120: {20: 692, 30: 620, 60: 480, 120: 329}
 Sesgo: universo = Solana que vio nuestro escaneo (18-nov → 4-dic), no toda la red. Salida regla W (TP x2 / piso −35 % por cierre, llenado realista), costos 6 %.
 
-D = 20 min: pocos (3)
+=== D = 20 min | vivos 692 | x2 antes de −35 %: 29 % (mitades 33/25) | sostenidos 14 % | equilibrio ~33 % | BASE sin filtro +1221 USD (sin top3 +1168; mitades +689/+532)
+  migrado en D: sí 29 % de 474 | no 29 % de 218
+  ya subió (x desde nacer): Q1≤1.01: 18 % (26/9) +66 | Q2≤1.43: 28 % (41/20) +703 | Q3≤2.22: 26 % (30/22) +276 | Q4≤5.03: 38 % (35/41) +173 | Q5≤6.64e+04: 36 % (36/37) +3
+  % bajo su pico: Q1≤1.24: 32 % (35/31) +834 | Q2≤12.9: 32 % (29/34) +449 | Q3≤32.2: 36 % (41/29) +134 | Q4≤61.6: 30 % (39/20) -59 | Q5≤100: 16 % (21/10) -136
+  MC USD: Q1≤2.78e+03: 8 % (13/4) -116 | Q2≤9.59e+03: 36 % (44/29) +355 | Q3≤2.97e+04: 36 % (35/37) +221 | Q4≤8.79e+04: 30 % (32/29) +404 | Q5≤1.18e+11: 36 % (39/30) +357
+  vol USD últimos 5 min: Q1≤88.8: 17 % (17/16) -126 | Q2≤2.75e+03: 31 % (38/23) +233 | Q3≤1.49e+04: 37 % (42/31) +167 | Q4≤1.24e+05: 33 % (33/34) +8 | Q5≤7.22e+05: 28 % (35/24) +938
+  aceleración vol (5 min vs 15 previos): Q1≤0.107: 17 % (24/10) -53 | Q2≤0.448: 37 % (45/26) +296 | Q3≤0.94: 34 % (32/36) +187 | Q4≤1.14: 31 % (37/28) +520 | Q5≤3.7e+12: 28 % (28/26) +270
+  min con trades de los últimos 10: Q1≤7: 18 % (22/13) +74 | Q2≤10: 32 % (37/28) +1147 | - | - | -
+  fracción velas verdes últimos 10: Q1≤0.333: 19 % (23/15) -47 | Q2≤0.5: 29 % (34/24) -25 | Q3≤0.6: 33 % (33/32) +82 | Q4≤0.8: 34 % (44/23) +479 | Q5≤1: 33 % (28/37) +731
+  vol USD desde nacer: Q1≤1.08e+04: 25 % (25/25) +83 | Q2≤3.95e+04: 30 % (36/24) +78 | Q3≤1.05e+05: 31 % (34/28) +161 | Q4≤6.82e+05: 30 % (35/23) -87 | Q5≤3.06e+06: 29 % (35/25) +987
+  OOS (quintiles ≥33 % en mitad 1: [('ya_x', 45), ('ya_x', 36), ('ya_x', 33), ('bajo_pico', 38), ('bajo_pico', 41), ('bajo_pico', 36), ('mc_usd', 42), ('mc_usd', 38), ('mc_usd', 45), ('vol5', 38), ('vol5', 43), ('vol5', 39), ('vol_acel', 46), ('vol_acel', 39), ('min_activos10', 36), ('verdes10', 34), ('verdes10', 33), ('verdes10', 43), ('verdes10', 35), ('vol_total', 36), ('vol_total', 35), ('vol_total', 36), ('vol_total', 33)]) → mitad 2 con ≥2: 324 entradas, x2 27 %, +562 USD, sin top3 +509
+  cartera 100 USD (20 por entrada, BASE sin filtro): tomadas 692, final 1321.1 USD
 
-D = 30 min: pocos (2)
+=== D = 30 min | vivos 620 | x2 antes de −35 %: 27 % (mitades 31/24) | sostenidos 13 % | equilibrio ~33 % | BASE sin filtro +848 USD (sin top3 +795; mitades +403/+445)
+  migrado en D: sí 26 % de 439 | no 30 % de 181
+  ya subió (x desde nacer): Q1≤1.04: 16 % (21/11) +22 | Q2≤1.46: 23 % (40/12) +452 | Q3≤2.24: 29 % (28/30) +322 | Q4≤5.05: 37 % (40/34) +181 | Q5≤6.34e+03: 32 % (26/38) -129
+  % bajo su pico: Q1≤1.16: 27 % (33/24) +705 | Q2≤11.6: 28 % (24/33) +205 | Q3≤34.4: 34 % (36/31) +75 | Q4≤66.9: 30 % (37/20) -2 | Q5≤100: 17 % (22/12) -134
+  MC USD: Q1≤3.1e+03: 8 % (12/5) -89 | Q2≤1.05e+04: 33 % (39/27) +217 | Q3≤3.76e+04: 35 % (31/41) +167 | Q4≤9.45e+04: 26 % (28/24) +264 | Q5≤1.18e+11: 34 % (38/29) +287
+  vol USD últimos 5 min: Q1≤75.2: 14 % (20/9) -157 | Q2≤2.26e+03: 32 % (40/24) +185 | Q3≤1.56e+04: 36 % (36/37) +53 | Q4≤2.08e+05: 31 % (27/36) +37 | Q5≤7.7e+05: 24 % (27/22) +730
+  aceleración vol (5 min vs 15 previos): Q1≤0.26: 19 % (31/9) -57 | Q2≤0.712: 35 % (37/34) +133 | Q3≤1.01: 34 % (42/28) +388 | Q4≤1.29: 26 % (22/30) +438 | Q5≤3.5e+12: 22 % (24/19) -54
+  min con trades de los últimos 10: Q1≤6: 17 % (22/11) +63 | Q2≤10: 30 % (33/27) +785 | - | - | -
+  fracción velas verdes últimos 10: Q1≤0.3: 18 % (20/17) -112 | Q2≤0.5: 28 % (31/24) -42 | Q3≤0.6: 36 % (43/28) +106 | Q4≤0.8: 28 % (29/26) +367 | Q5≤1: 30 % (34/27) +528
+  vol USD desde nacer: Q1≤1.89e+04: 25 % (31/20) +59 | Q2≤6.04e+04: 29 % (31/27) +62 | Q3≤1.55e+05: 25 % (27/22) -118 | Q4≤1.35e+06: 33 % (34/32) +110 | Q5≤4.45e+06: 24 % (29/22) +734
+  OOS (quintiles ≥33 % en mitad 1: [('ya_x', 40), ('ya_x', 40), ('bajo_pico', 34), ('bajo_pico', 35), ('mc_usd', 44), ('mc_usd', 41), ('vol5', 44), ('vol5', 34), ('vol5', 34), ('vol_acel', 37), ('vol_acel', 39), ('min_activos10', 33), ('verdes10', 43), ('verdes10', 37), ('vol_total', 35), ('vol_total', 35)]) → mitad 2 con ≥2: 265 entradas, x2 27 %, +486 USD, sin top3 +434
+  cartera 100 USD (20 por entrada, BASE sin filtro): tomadas 605, final 870.6 USD
 
-D = 60 min: pocos (2)
+=== D = 60 min | vivos 480 | x2 antes de −35 %: 24 % (mitades 28/19) | sostenidos 10 % | equilibrio ~33 % | BASE sin filtro +184 USD (sin top3 +131; mitades +36/+147)
+  migrado en D: sí 22 % de 358 | no 28 % de 122
+  ya subió (x desde nacer): Q1≤1.01: 19 % (27/9) +21 | Q2≤1.56: 24 % (32/18) +319 | Q3≤2.48: 27 % (32/22) +126 | Q4≤6.41: 29 % (34/24) -73 | Q5≤611: 20 % (17/23) -209
+  % bajo su pico: Q1≤1.17: 23 % (33/18) +334 | Q2≤15.3: 26 % (20/35) +79 | Q3≤43.9: 24 % (31/14) -175 | Q4≤75.4: 24 % (29/16) -92 | Q5≤100: 22 % (31/15) +36
+  MC USD: Q1≤3.54e+03: 13 % (20/9) +28 | Q2≤1.31e+04: 35 % (44/24) +152 | Q3≤5.57e+04: 26 % (22/31) -194 | Q4≤1.1e+05: 22 % (27/19) +244 | Q5≤9.19e+10: 22 % (25/18) -46
+  vol USD últimos 5 min: Q1≤75.7: 16 % (26/8) +12 | Q2≤1.07e+03: 30 % (31/30) +64 | Q3≤8.85e+03: 28 % (35/19) -127 | Q4≤3.37e+05: 24 % (26/21) -158 | Q5≤8.11e+05: 20 % (21/19) +392
+  aceleración vol (5 min vs 15 previos): Q1≤0.348: 22 % (31/11) -18 | Q2≤0.808: 30 % (30/31) -10 | Q3≤1.01: 19 % (17/20) +139 | Q4≤1.43: 26 % (28/25) +118 | Q5≤1.98e+13: 22 % (33/11) -45
+  min con trades de los últimos 10: Q1≤5: 24 % (38/7) +203 | Q2≤10: 24 % (26/22) -19 | - | - | -
+  fracción velas verdes últimos 10: Q1≤0.3: 28 % (40/12) +191 | Q2≤0.5: 23 % (23/23) -156 | Q3≤0.6: 23 % (23/22) -94 | Q4≤0.8: 25 % (29/22) +71 | Q5≤1: 19 % (26/16) +172
+  vol USD desde nacer: Q1≤3.4e+04: 27 % (28/26) +123 | Q2≤9.66e+04: 24 % (31/19) -137 | Q3≤2.58e+05: 27 % (39/10) -59 | Q4≤3.66e+06: 19 % (19/18) -165 | Q5≤8.98e+06: 22 % (24/21) +421
+  OOS (quintiles ≥33 % en mitad 1: [('ya_x', 33), ('ya_x', 33), ('bajo_pico', 34), ('mc_usd', 44), ('vol5', 33), ('min_activos10', 38), ('verdes10', 40), ('vol_total', 33), ('vol_total', 40)]) → mitad 2 con ≥2: 117 entradas, x2 18 %, -148 USD, sin top3 -201
+  cartera 100 USD (20 por entrada, BASE sin filtro): tomadas 377, final 289.8 USD
 
-D = 120 min: pocos (1)
+=== D = 120 min | vivos 329 | x2 antes de −35 %: 25 % (mitades 27/23) | sostenidos 12 % | equilibrio ~33 % | BASE sin filtro +26 USD (sin top3 -27; mitades +13/+12)
+  migrado en D: sí 23 % de 253 | no 33 % de 76
+  ya subió (x desde nacer): Q1≤1.01: 20 % (25/12) +83 | Q2≤1.66: 23 % (31/18) +26 | Q3≤2.94: 30 % (33/27) +74 | Q4≤8.45: 32 % (33/30) +28 | Q5≤6.69e+04: 20 % (15/25) -186
+  % bajo su pico: Q1≤6.19: 23 % (19/24) +158 | Q2≤33.4: 18 % (17/21) -184 | Q3≤54.8: 27 % (28/26) -61 | Q4≤82.4: 32 % (38/26) +36 | Q5≤99.6: 25 % (35/15) +76
+  MC USD: Q1≤4.39e+03: 17 % (23/12) +27 | Q2≤1.22e+04: 44 % (53/34) +212 | Q3≤4.72e+04: 27 % (28/26) -42 | Q4≤1.51e+05: 15 % (9/19) -121 | Q5≤7.33e+10: 22 % (19/27) -51
+  vol USD últimos 5 min: Q1≤28.3: 14 % (18/11) -38 | Q2≤451: 33 % (38/28) +131 | Q3≤2.33e+03: 27 % (26/29) -88 | Q4≤2.17e+04: 27 % (32/21) -96 | Q5≤8.3e+05: 23 % (19/26) +116
+  aceleración vol (5 min vs 15 previos): Q1≤0.345: 24 % (37/15) +6 | Q2≤0.725: 23 % (18/31) -142 | Q3≤1.01: 20 % (21/18) -44 | Q4≤2.19: 38 % (34/43) +163 | Q5≤1.24e+12: 20 % (28/12) +43
+  min con trades de los últimos 10: Q1≤3: 17 % (21/13) +16 | Q2≤8: 34 % (36/31) +165 | Q3≤10: 25 % (26/24) -156 | - | -
+  fracción velas verdes últimos 10: Q1≤0.25: 25 % (35/15) +105 | Q2≤0.4: 29 % (37/19) -13 | Q3≤0.571: 24 % (16/33) -45 | Q4≤0.8: 26 % (27/25) -20 | Q5≤1: 19 % (18/19) -2
+  vol USD desde nacer: Q1≤4.29e+04: 21 % (24/19) +7 | Q2≤1.17e+05: 27 % (31/24) +29 | Q3≤2.67e+05: 26 % (25/27) -55 | Q4≤1.11e+06: 26 % (32/17) -101 | Q5≤1.72e+07: 25 % (24/25) +146
+  OOS (quintiles ≥33 % en mitad 1: [('ya_x', 36), ('bajo_pico', 36), ('bajo_pico', 38), ('mc_usd', 45), ('vol5', 36), ('vol_acel', 38), ('vol_acel', 33), ('min_activos10', 39), ('verdes10', 35), ('verdes10', 37)]) → mitad 2 con ≥2: 102 entradas, x2 23 %, -123 USD, sin top3 -176
+  cartera 100 USD (20 por entrada, BASE sin filtro): tomadas 172, final 19.8 USD
 
 Sostenidos desde el minuto 20 (x2 y siguen ≥ x1,5 al final), los de más ganancia:
+  JINGWA | solana | 2dMrSegJwz1cuUdL54QZUaisoqqyPWfRop6yeWzykFJD | en min 20 ya x1.1, MC 94,528 USD, migrado sí | https://dexscreener.com/solana/2dMrSegJwz1cuUdL54QZUaisoqqyPWfRop6yeWzykFJD
+  Avengers | solana | 3B4QMpNoRygSt8oUbL46hUqxBjjs1ZUqQGuBoQsd5CaB | en min 20 ya x1.3, MC 75,837 USD, migrado sí | https://dexscreener.com/solana/3B4QMpNoRygSt8oUbL46hUqxBjjs1ZUqQGuBoQsd5CaB
+  康业伟 | solana | 3yggyHyBy51xBtMNBu3n9cEX5Ae26TXakkD4fkPWrysq | en min 20 ya x13.3, MC 83,030 USD, migrado sí | https://dexscreener.com/solana/3yggyHyBy51xBtMNBu3n9cEX5Ae26TXakkD4fkPWrysq
+  Where Ai | solana | 27Sr6qeikD14MrmeYojNaoXRTcy3D5YjPYLrBPo1bVLr | en min 20 ya x1.1, MC 20,704 USD, migrado sí | https://dexscreener.com/solana/27Sr6qeikD14MrmeYojNaoXRTcy3D5YjPYLrBPo1bVLr
+  SuperJense | solana | 2eRz2GUQozCxFdmjdjYG7FUY3U3WSB2FfPrxJWR4Lu8J | en min 20 ya x1.3, MC 74,578 USD, migrado sí | https://dexscreener.com/solana/2eRz2GUQozCxFdmjdjYG7FUY3U3WSB2FfPrxJWR4Lu8J
+  TBB | solana | 42cXQvAAr7hcPBPWAS4ocVtDyeJ4Fa6gRR2uG4gppump | en min 20 ya x3.6, MC 108,713 USD, migrado sí | https://dexscreener.com/solana/42cXQvAAr7hcPBPWAS4ocVtDyeJ4Fa6gRR2uG4gppump
+  C&C | solana | 4Cv5yBhkZj4CCjPwAM2Aq5LiJCe8uuMnECtPnVzQBCbg | en min 20 ya x1.4, MC 5,772 USD, migrado no | https://dexscreener.com/solana/4Cv5yBhkZj4CCjPwAM2Aq5LiJCe8uuMnECtPnVzQBCbg
+  FLOAT | solana | 23S8EwFDvV6ShX5i1BdVLUAtYtuQFgNAcff46yujZs45 | en min 20 ya x2.6, MC 14,370 USD, migrado sí | https://dexscreener.com/solana/23S8EwFDvV6ShX5i1BdVLUAtYtuQFgNAcff46yujZs45
 (Entre paréntesis: % x2 en mitad 1 / mitad 2. Una pista sirve solo si supera 33 % en ambas mitades.)
