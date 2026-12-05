@@ -1,124 +1,114 @@
-SOLANA VIDA COMPLETA: tokens con velas 2762 | V escaneo pasaron 0,1M 598 | C creadores (SESGADO, solo descriptivo) 1967 | M migraciones grabador 197
-V sin suministro conocido (fuera): 4
+SOLANA VIDA COMPLETA: tokens con velas 2976 | V escaneo pasaron 0,1M 596 | C creadores (SESGADO, solo descriptivo) 2226 | M migraciones grabador 154
+V sin suministro conocido (fuera): 4 | M con 1.ª vela > 0,15M (no es migración fresca, fuera): 47
+Un CRUCE exige ver el nivel cruzado: la vela anterior por debajo (si la serie ya arranca arriba, no cuenta)
 Costos 6 % | entrada apertura de la vela siguiente | salidas en cierres | V entra solo desde que el escaneo lo vio
 
 1) EMBUDO: de los que CRUZAN un nivel (cierre), % que llega después a cada nivel (V solo cruces después de visto)
    nivel | n | >=0.2M | >=0.5M | >=1M | >=2M | >=4M | horas al pico (mediana)
-   0.03M [V] | 29 | 55 % | 14 % | 3 % | 0 % | 0 % | 3.6 h
-   0.03M [M] | 147 | 33 % | 24 % | 22 % | 18 % | 12 % | 0.3 h
-   0.03M [C sesgado] | 1516 | 43 % | 25 % | 13 % | 5 % | 3 % | 0.9 h
-   0.05M [V] | 42 | 60 % | 17 % | 2 % | 0 % | 0 % | 6.1 h
-   0.05M [M] | 92 | 52 % | 38 % | 35 % | 28 % | 18 % | 0.6 h
-   0.05M [C sesgado] | 1184 | 54 % | 32 % | 17 % | 7 % | 4 % | 1.2 h
-   0.1M [V] | 87 | 55 % | 13 % | 2 % | 0 % | 0 % | 2.8 h
-   0.1M [M] | 66 | 73 % | 53 % | 48 % | 39 % | 26 % | 0.6 h
-   0.1M [C sesgado] | 888 | 73 % | 43 % | 23 % | 9 % | 5 % | 1.3 h
-   0.2M [V] | 105 | - | 22 % | 7 % | 1 % | 1 % | 1.0 h
-   0.2M [M] | 48 | - | 73 % | 67 % | 54 % | 35 % | 4.8 h
-   0.2M [C sesgado] | 645 | - | 59 % | 31 % | 13 % | 7 % | 1.2 h
-   0.3M [V] | 92 | - | 42 % | 13 % | 3 % | 1 % | 0.8 h
-   0.3M [M] | 41 | - | 85 % | 78 % | 63 % | 41 % | 7.3 h
-   0.3M [C sesgado] | 518 | - | 74 % | 39 % | 16 % | 9 % | 1.2 h
-   0.5M [V] | 72 | - | - | 29 % | 10 % | 1 % | 1.0 h
-   0.5M [M] | 35 | - | - | 91 % | 74 % | 49 % | 10.1 h
-   0.5M [C sesgado] | 383 | - | - | 52 % | 21 % | 12 % | 1.0 h
+   0.03M [M] | 67 | 3 % | 1 % | 1 % | 0 % | 0 % | 0.2 h
+   0.03M [C sesgado] | 1148 | 27 % | 13 % | 6 % | 2 % | 1 % | 0.6 h
+   0.05M [V] | 24 | 50 % | 12 % | 0 % | 0 % | 0 % | 29.2 h
+   0.05M [M] | 44 | 9 % | 5 % | 5 % | 0 % | 0 % | 0.4 h
+   0.05M [C sesgado] | 1007 | 45 % | 21 % | 10 % | 3 % | 1 % | 1.1 h
+   0.1M [V] | 74 | 50 % | 11 % | 3 % | 0 % | 0 % | 3.3 h
+   0.1M [M] | 22 | 18 % | 9 % | 9 % | 0 % | 0 % | 0.3 h
+   0.1M [C sesgado] | 781 | 67 % | 34 % | 16 % | 5 % | 2 % | 1.2 h
+   0.2M [V] | 97 | - | 22 % | 7 % | 1 % | 1 % | 1.1 h
+   0.2M [C sesgado] | 602 | - | 52 % | 24 % | 8 % | 4 % | 1.0 h
+   0.3M [V] | 89 | - | 42 % | 13 % | 3 % | 1 % | 0.8 h
+   0.3M [C sesgado] | 498 | - | 69 % | 34 % | 12 % | 6 % | 1.0 h
+   0.5M [V] | 71 | - | - | 30 % | 10 % | 1 % | 1.1 h
+   0.5M [C sesgado] | 378 | - | - | 50 % | 20 % | 10 % | 1.0 h
    0.8M [V] | 55 | - | - | 58 % | 18 % | 4 % | 0.7 h
-   0.8M [M] | 34 | - | - | 94 % | 76 % | 50 % | 9.9 h
-   0.8M [C sesgado] | 269 | - | - | 74 % | 30 % | 17 % | 0.8 h
+   0.8M [C sesgado] | 271 | - | - | 73 % | 29 % | 15 % | 0.8 h
    1M [V] | 39 | - | - | - | 31 % | 8 % | 1.4 h
-   1M [M] | 32 | - | - | - | 81 % | 53 % | 9.9 h
-   1M [C sesgado] | 200 | - | - | - | 41 % | 22 % | 1.0 h
+   1M [C sesgado] | 201 | - | - | - | 39 % | 20 % | 1.0 h
    1.5M [V] | 34 | - | - | - | 62 % | 18 % | 1.4 h
-   1.5M [M] | 28 | - | - | - | 93 % | 61 % | 9.1 h
-   1.5M [C sesgado] | 128 | - | - | - | 64 % | 35 % | 1.1 h
+   1.5M [C sesgado] | 128 | - | - | - | 62 % | 31 % | 1.0 h
    2M [V] | 34 | - | - | - | - | 29 % | 0.9 h
-   2M [M] | 26 | - | - | - | - | 65 % | 9.1 h
-   2M [C sesgado] | 82 | - | - | - | - | 55 % | 1.5 h
+   2M [C sesgado] | 83 | - | - | - | - | 52 % | 1.5 h
    3M [V] | 24 | - | - | - | - | 54 % | 0.6 h
-   3M [M] | 22 | - | - | - | - | 77 % | 4.8 h
-   3M [C sesgado] | 53 | - | - | - | - | 85 % | 1.3 h
+   3M [C sesgado] | 54 | - | - | - | - | 80 % | 1.5 h
    4M [V] | 14 | - | - | - | - | - | 0.3 h
-   4M [M] | 17 | - | - | - | - | - | 9.8 h
-   4M [C sesgado] | 45 | - | - | - | - | - | 0.8 h
+   4M [C sesgado] | 46 | - | - | - | - | - | 0.9 h
 
-2) SEÑALES (primer cruce de nivel, solo V y M; C sesgado queda fuera): 1141 | V 555 | M 586
+2) SEÑALES (primer cruce de nivel, solo V y M; C sesgado queda fuera): 828 | V 530 | M 298
    salidas probadas: 63
    filtros: 39 (terciles de cada rasgo con todos los datos + 20 cruces de dos rasgos) | niveles 12 | combinaciones 29484
-   combinaciones con n >= 30: 7056 | positivas en total: 638
+   combinaciones con n >= 30: 3654 | positivas en total: 1112
 
 3) PATRÓN (medido con TODO junto): las 25 mejores por total 20 USD c/u
    nivel | filtro | salida | n (tokens) | acierto | total 20 USD | sin top3 | cartera 100 (5x20) | reinvirtiendo | por universo V/C/M
-   0.03M | vol60 medio | TP x3 / piso -50 % / máx 24 h | 76 (76) | 49 % | +352 | +235 | +131 | -285 | V +0 C +0 M +352
-   0.03M | vol60 medio | TP x3 / piso -50 % | 76 (76) | 49 % | +352 | +235 | +131 | -285 | V +0 C +0 M +352
-   0.03M | vol60 medio | TP x3 / piso -35 % / máx 24 h | 76 (76) | 47 % | +344 | +227 | +189 | -33 | V +0 C +0 M +344
-   0.03M | vol60 medio | TP x3 / piso -35 % | 76 (76) | 47 % | +344 | +227 | +189 | -33 | V +0 C +0 M +344
-   0.03M | sube60 medio | TP x3 / piso -35 % / máx 24 h | 57 (57) | 56 % | +320 | +204 | +243 | +398 | V +0 C +0 M +320
-   0.03M | sube60 medio | TP x3 / piso -35 % | 57 (57) | 56 % | +320 | +204 | +243 | +398 | V +0 C +0 M +320
-   0.03M | vol60 medio | TP x3 / piso -20 % / máx 24 h | 76 (76) | 42 % | +302 | +185 | +208 | +114 | V +0 C +0 M +302
-   0.03M | vol60 medio | TP x3 / piso -20 % | 76 (76) | 42 % | +302 | +185 | +208 | +114 | V +0 C +0 M +302
-   0.03M | dd medio | TP x3 / piso -35 % / máx 24 h | 34 (34) | 59 % | +299 | +183 | +299 | +1454 | V +0 C +0 M +299
-   0.03M | dd medio | TP x3 / piso -35 % | 34 (34) | 59 % | +299 | +183 | +299 | +1454 | V +0 C +0 M +299
-   0.03M | dd medio | TP x3 / piso -20 % / máx 24 h | 34 (34) | 56 % | +292 | +176 | +292 | +1413 | V +0 C +0 M +292
-   0.03M | dd medio | TP x3 / piso -20 % | 34 (34) | 56 % | +292 | +176 | +292 | +1413 | V +0 C +0 M +292
-   0.03M | sube60 medio | TP x3 / piso -50 % / máx 24 h | 57 (57) | 56 % | +287 | +171 | +210 | +128 | V +0 C +0 M +287
-   0.03M | sube60 medio | TP x3 / piso -50 % | 57 (57) | 56 % | +287 | +171 | +210 | +128 | V +0 C +0 M +287
-   0.03M | sube60 medio | TP x3 / piso -20 % / máx 24 h | 57 (57) | 51 % | +284 | +168 | +246 | +686 | V +0 C +0 M +284
-   0.03M | sube60 medio | TP x3 / piso -20 % | 57 (57) | 51 % | +284 | +168 | +246 | +686 | V +0 C +0 M +284
-   0.03M | vol60 medio | TP x3 / piso -50 % / máx 1 h | 76 (76) | 51 % | +280 | +164 | +204 | +0 | V +0 C +0 M +280
-   0.03M | dd medio | TP x3 / piso -50 % / máx 24 h | 34 (34) | 59 % | +278 | +161 | +278 | +1108 | V +0 C +0 M +278
-   0.03M | dd medio | TP x3 / piso -50 % | 34 (34) | 59 % | +278 | +161 | +278 | +1108 | V +0 C +0 M +278
-   0.03M | vol60 medio | TP x3 / piso -35 % / máx 1 h | 76 (76) | 50 % | +271 | +155 | +161 | -222 | V +0 C +0 M +271
-   0.03M | vol15 medio | TP x3 / piso -50 % / máx 24 h | 57 (57) | 54 % | +261 | +144 | +163 | +470 | V +0 C +0 M +261
-   0.03M | vol15 medio | TP x3 / piso -50 % | 57 (57) | 54 % | +261 | +144 | +163 | +470 | V +0 C +0 M +261
-   0.03M | vol15 medio | TP x3 / piso -35 % / máx 24 h | 57 (57) | 53 % | +253 | +137 | +171 | +543 | V +0 C +0 M +253
-   0.03M | vol15 medio | TP x3 / piso -35 % | 57 (57) | 53 % | +253 | +137 | +171 | +543 | V +0 C +0 M +253
-   0.03M | vol15 medio | TP x3 / piso -50 % / máx 1 h | 57 (57) | 53 % | +250 | +133 | +177 | +600 | V +0 C +0 M +250
+   0M | vol15<=0.0564 | TP x3 / piso -20 % / máx 24 h | 71 (71) | 58 % | +614 | +498 | +469 | +10759 | V +0 C +0 M +614
+   0M | vol15<=0.0564 | TP x3 / piso -20 % | 71 (71) | 58 % | +614 | +498 | +469 | +10759 | V +0 C +0 M +614
+   0M | vol15<=0.0564 | TP x3 / piso -35 % / máx 24 h | 71 (71) | 59 % | +610 | +494 | +426 | +7271 | V +0 C +0 M +610
+   0M | vol15<=0.0564 | TP x3 / piso -35 % | 71 (71) | 59 % | +610 | +494 | +426 | +7271 | V +0 C +0 M +610
+   0.03M | edad<=0.295 | trailing 30 % desde x3 / piso -35 % | 58 (58) | 52 % | +580 | -61 | +529 | +170 | V +0 C +0 M +580
+   0M | vol15<=0.0564 | TP x3 / piso -50 % / máx 24 h | 71 (71) | 59 % | +576 | +460 | +406 | +4620 | V +0 C +0 M +576
+   0M | vol15<=0.0564 | TP x3 / piso -50 % | 71 (71) | 59 % | +576 | +460 | +406 | +4620 | V +0 C +0 M +576
+   0.03M | dd<=0.0635 | trailing 30 % desde x3 / piso -35 % | 39 (39) | 59 % | +576 | -43 | +567 | +483 | V +0 C +0 M +576
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x3 / piso -35 % | 37 (37) | 57 % | +570 | -49 | +561 | +464 | V +0 C +0 M +570
+   0.03M | dd<=0.0635 | trailing 30 % desde x3 / piso -50 % | 39 (39) | 59 % | +562 | -57 | +553 | +380 | V +0 C +0 M +562
+   0M | vol60<=0.104 | TP x3 / piso -20 % / máx 24 h | 82 (82) | 54 % | +562 | +445 | +433 | +5239 | V +0 C +0 M +562
+   0M | vol60<=0.104 | TP x3 / piso -20 % | 82 (82) | 54 % | +562 | +445 | +433 | +5239 | V +0 C +0 M +562
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x3 / piso -50 % | 37 (37) | 57 % | +556 | -62 | +548 | +369 | V +0 C +0 M +556
+   0.03M | dd<=0.0635 | trailing 30 % desde x1.3 / piso -35 % | 39 (39) | 59 % | +555 | -50 | +547 | +440 | V +0 C +0 M +555
+   0.03M | dd<=0.0635 | trailing 30 % desde x2 / piso -35 % | 39 (39) | 62 % | +555 | -50 | +546 | +439 | V +0 C +0 M +555
+   0.03M | edad<=0.295 | trailing 30 % desde x3 / piso -50 % | 58 (58) | 52 % | +552 | -89 | +521 | +146 | V +0 C +0 M +552
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x1.3 / piso -35 % | 37 (37) | 57 % | +550 | -55 | +541 | +423 | V +0 C +0 M +550
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x2 / piso -35 % | 37 (37) | 59 % | +549 | -56 | +541 | +421 | V +0 C +0 M +549
+   0.03M | dd<=0.0635 | trailing 30 % desde x1.3 / piso -50 % | 39 (39) | 59 % | +546 | -59 | +538 | +380 | V +0 C +0 M +546
+   0.03M | dd<=0.0635 | trailing 30 % desde x2 / piso -50 % | 39 (39) | 62 % | +546 | -59 | +537 | +379 | V +0 C +0 M +546
+   0.03M | edad<=0.295 | trailing 30 % desde x2 / piso -35 % | 58 (58) | 55 % | +542 | -99 | +524 | +238 | V +0 C +0 M +542
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x1.3 / piso -50 % | 37 (37) | 57 % | +541 | -64 | +532 | +368 | V +0 C +0 M +541
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x2 / piso -50 % | 37 (37) | 59 % | +540 | -65 | +532 | +367 | V +0 C +0 M +540
+   0M | vol60<=0.104 | TP x3 / piso -35 % / máx 24 h | 82 (82) | 55 % | +540 | +423 | +413 | +4209 | V +0 C +0 M +540
+   0M | vol60<=0.104 | TP x3 / piso -35 % | 82 (82) | 55 % | +540 | +423 | +413 | +4209 | V +0 C +0 M +540
 
 4) VALIDACIÓN de las 25 mejores: 1000 particiones al azar por token (mitad A / mitad B). % de particiones con AMBAS mitades positivas; mediana de la peor mitad; y sin top3 del total
-   0.03M | vol60 medio | TP x3 / piso -50 % / máx 24 h | ambas + 96 % | peor mitad mediana +115 | sin top3 +235
-   0.03M | vol60 medio | TP x3 / piso -50 % | ambas + 96 % | peor mitad mediana +121 | sin top3 +235
-   0.03M | vol60 medio | TP x3 / piso -35 % / máx 24 h | ambas + 96 % | peor mitad mediana +113 | sin top3 +227
-   0.03M | vol60 medio | TP x3 / piso -35 % | ambas + 95 % | peor mitad mediana +111 | sin top3 +227
-   0.03M | sube60 medio | TP x3 / piso -35 % / máx 24 h | ambas + 96 % | peor mitad mediana +109 | sin top3 +204
-   0.03M | sube60 medio | TP x3 / piso -35 % | ambas + 98 % | peor mitad mediana +110 | sin top3 +204
-   0.03M | vol60 medio | TP x3 / piso -20 % / máx 24 h | ambas + 93 % | peor mitad mediana +96 | sin top3 +185
-   0.03M | vol60 medio | TP x3 / piso -20 % | ambas + 93 % | peor mitad mediana +96 | sin top3 +185
-   0.03M | dd medio | TP x3 / piso -35 % / máx 24 h | ambas + 98 % | peor mitad mediana +108 | sin top3 +183
-   0.03M | dd medio | TP x3 / piso -35 % | ambas + 98 % | peor mitad mediana +106 | sin top3 +183
-   0.03M | dd medio | TP x3 / piso -20 % / máx 24 h | ambas + 99 % | peor mitad mediana +104 | sin top3 +176
-   0.03M | dd medio | TP x3 / piso -20 % | ambas + 98 % | peor mitad mediana +104 | sin top3 +176
-   0.03M | sube60 medio | TP x3 / piso -50 % / máx 24 h | ambas + 93 % | peor mitad mediana +91 | sin top3 +171
-   0.03M | sube60 medio | TP x3 / piso -50 % | ambas + 92 % | peor mitad mediana +89 | sin top3 +171
-   0.03M | sube60 medio | TP x3 / piso -20 % / máx 24 h | ambas + 95 % | peor mitad mediana +95 | sin top3 +168
-   0.03M | sube60 medio | TP x3 / piso -20 % | ambas + 95 % | peor mitad mediana +92 | sin top3 +168
-   0.03M | vol60 medio | TP x3 / piso -50 % / máx 1 h | ambas + 89 % | peor mitad mediana +82 | sin top3 +164
-   0.03M | dd medio | TP x3 / piso -50 % / máx 24 h | ambas + 97 % | peor mitad mediana +96 | sin top3 +161
-   0.03M | dd medio | TP x3 / piso -50 % | ambas + 96 % | peor mitad mediana +93 | sin top3 +161
-   0.03M | vol60 medio | TP x3 / piso -35 % / máx 1 h | ambas + 91 % | peor mitad mediana +80 | sin top3 +155
-   0.03M | vol15 medio | TP x3 / piso -50 % / máx 24 h | ambas + 90 % | peor mitad mediana +75 | sin top3 +144
-   0.03M | vol15 medio | TP x3 / piso -50 % | ambas + 90 % | peor mitad mediana +77 | sin top3 +144
-   0.03M | vol15 medio | TP x3 / piso -35 % / máx 24 h | ambas + 90 % | peor mitad mediana +74 | sin top3 +137
-   0.03M | vol15 medio | TP x3 / piso -35 % | ambas + 90 % | peor mitad mediana +70 | sin top3 +137
-   0.03M | vol15 medio | TP x3 / piso -50 % / máx 1 h | ambas + 92 % | peor mitad mediana +77 | sin top3 +133
+   0M | vol15<=0.0564 | TP x3 / piso -20 % / máx 24 h | ambas + 100 % | peor mitad mediana +247 | sin top3 +498
+   0M | vol15<=0.0564 | TP x3 / piso -20 % | ambas + 100 % | peor mitad mediana +250 | sin top3 +498
+   0M | vol15<=0.0564 | TP x3 / piso -35 % / máx 24 h | ambas + 100 % | peor mitad mediana +246 | sin top3 +494
+   0M | vol15<=0.0564 | TP x3 / piso -35 % | ambas + 100 % | peor mitad mediana +247 | sin top3 +494
+   0.03M | edad<=0.295 | trailing 30 % desde x3 / piso -35 % | ambas + 59 % | peor mitad mediana +14 | sin top3 -61
+   0M | vol15<=0.0564 | TP x3 / piso -50 % / máx 24 h | ambas + 100 % | peor mitad mediana +229 | sin top3 +460
+   0M | vol15<=0.0564 | TP x3 / piso -50 % | ambas + 100 % | peor mitad mediana +227 | sin top3 +460
+   0.03M | dd<=0.0635 | trailing 30 % desde x3 / piso -35 % | ambas + 63 % | peor mitad mediana +16 | sin top3 -43
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x3 / piso -35 % | ambas + 60 % | peor mitad mediana +12 | sin top3 -49
+   0.03M | dd<=0.0635 | trailing 30 % desde x3 / piso -50 % | ambas + 56 % | peor mitad mediana +6 | sin top3 -57
+   0M | vol60<=0.104 | TP x3 / piso -20 % / máx 24 h | ambas + 100 % | peor mitad mediana +221 | sin top3 +445
+   0M | vol60<=0.104 | TP x3 / piso -20 % | ambas + 100 % | peor mitad mediana +222 | sin top3 +445
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x3 / piso -50 % | ambas + 55 % | peor mitad mediana +5 | sin top3 -62
+   0.03M | dd<=0.0635 | trailing 30 % desde x1.3 / piso -35 % | ambas + 55 % | peor mitad mediana +5 | sin top3 -50
+   0.03M | dd<=0.0635 | trailing 30 % desde x2 / piso -35 % | ambas + 54 % | peor mitad mediana +3 | sin top3 -50
+   0.03M | edad<=0.295 | trailing 30 % desde x3 / piso -50 % | ambas + 52 % | peor mitad mediana +2 | sin top3 -89
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x1.3 / piso -35 % | ambas + 49 % | peor mitad mediana -1 | sin top3 -55
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x2 / piso -35 % | ambas + 50 % | peor mitad mediana -0 | sin top3 -56
+   0.03M | dd<=0.0635 | trailing 30 % desde x1.3 / piso -50 % | ambas + 48 % | peor mitad mediana -2 | sin top3 -59
+   0.03M | dd<=0.0635 | trailing 30 % desde x2 / piso -50 % | ambas + 51 % | peor mitad mediana +2 | sin top3 -59
+   0.03M | edad<=0.295 | trailing 30 % desde x2 / piso -35 % | ambas + 48 % | peor mitad mediana -4 | sin top3 -99
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x1.3 / piso -50 % | ambas + 46 % | peor mitad mediana -3 | sin top3 -64
+   0.03M | edad<=0.295 y dd<=0.0635 | trailing 30 % desde x2 / piso -50 % | ambas + 45 % | peor mitad mediana -5 | sin top3 -65
+   0M | vol60<=0.104 | TP x3 / piso -35 % / máx 24 h | ambas + 100 % | peor mitad mediana +206 | sin top3 +423
+   0M | vol60<=0.104 | TP x3 / piso -35 % | ambas + 100 % | peor mitad mediana +208 | sin top3 +423
 
 6) FUERA DE MUESTRA: en cada una de 200 particiones al azar se elige la mejor combinación (n >= 15) con la mitad A y se mide en la B
-   particiones 200 | mitad A (donde se eligió) mediana +224 | mitad B (nueva) mediana +9 | B positiva en 54 %
-   elegida 25 veces: 0.03M | vol60 medio | TP x3 / piso -50 % / máx 24 h
-   elegida 19 veces: 0.03M | sube60 medio | TP x3 / piso -35 % / máx 24 h
-   elegida 18 veces: 0.03M | vol60 medio | TP x3 / piso -35 % / máx 24 h
-   elegida 15 veces: 0.2M | edad medio | TP x5 / piso -35 % / máx 24 h
-   elegida 10 veces: 0.5M | vol15>=0.137 | TP x5 / piso -20 % / máx 24 h
+   particiones 200 | mitad A (donde se eligió) mediana +550 | mitad B (nueva) mediana -74 | B positiva en 44 %
+   elegida 34 veces: 0M | vol15>=0.251 | trailing 30 % desde x1.3 / piso -20 %
+   elegida 25 veces: 0M | vol15<=0.0564 | TP x3 / piso -20 % / máx 24 h
+   elegida 24 veces: 0M | todos | trailing 30 % desde x2 / piso -20 %
+   elegida 18 veces: 0M | vol15<=0.0564 | TP x3 / piso -35 % / máx 24 h
+   elegida 17 veces: 0M | vol15<=0.0564 | TP x5 / piso -35 % / máx 24 h
 
 5) BASE sin filtro (comprar todo cruce de nivel), para comparar: mejor salida por nivel
-   BASE sin filtro 0.03M | TP x3 / piso -20 % / máx 1 h | n 145 | total -11
-   BASE sin filtro 0.05M | TP x1.5 / piso -20 % / máx 1 h | n 92 | total -155
-   BASE sin filtro 0.1M | TP x3 / piso -50 % / máx 1 h | n 153 | total -139
-   BASE sin filtro 0.2M | trailing 30 % desde x2 / piso -35 % | n 153 | total -346
-   BASE sin filtro 0.3M | TP x5 / piso -20 % / máx 1 h | n 133 | total -125
-   BASE sin filtro 0.5M | trailing 30 % desde x1.3 / piso -20 % | n 107 | total +77
-   BASE sin filtro 0.8M | TP x2 / piso -20 % / máx 1 h | n 88 | total -93
-   BASE sin filtro 1M | TP x3 / piso -50 % / máx 1 h | n 71 | total -33
-   BASE sin filtro 1.5M | TP x2 / piso -50 % / máx 1 h | n 62 | total -89
-   BASE sin filtro 2M | TP x5 / piso -50 % / máx 1 h | n 60 | total -129
-   BASE sin filtro 3M | TP x1.5 / piso -20 % / máx 1 h | n 46 | total -61
-   BASE sin filtro 4M | TP x5 / piso -20 % | n 31 | total -114
+   BASE sin filtro 0M | trailing 30 % desde x2 / piso -20 % | n 154 | total +523
+   BASE sin filtro 0.03M | trailing 30 % desde x3 / piso -35 % | n 65 | total +527
+   BASE sin filtro 0.05M | trailing 30 % desde x1.3 / piso -20 % | n 44 | total +199
+   BASE sin filtro 0.1M | TP x5 / piso -50 % / máx 1 h | n 96 | total +159
+   BASE sin filtro 0.2M | trailing 30 % desde x2 / piso -35 % | n 101 | total +55
+   BASE sin filtro 0.3M | TP x5 / piso -20 % / máx 1 h | n 92 | total +61
+   BASE sin filtro 0.5M | trailing 30 % desde x1.3 / piso -20 % | n 73 | total +224
+   BASE sin filtro 0.8M | trailing 30 % desde x1.3 / piso -20 % | n 56 | total -9
+   BASE sin filtro 1M | TP x3 / piso -50 % / máx 1 h | n 41 | total -2
+   BASE sin filtro 1.5M | TP x2 / piso -35 % / máx 1 h | n 34 | total -92
+   BASE sin filtro 2M | TP x5 / piso -20 % / máx 1 h | n 34 | total -109
