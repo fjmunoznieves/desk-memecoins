@@ -37,3 +37,26 @@ MC en la 1.ª vela: mediana 0.028M
    cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x2 / piso -50 %: n 26 acierta 46 % | m1 +262 m2 +11 | sin top3 -105 | cartera 100 +273
    cruza 0.05M + vol 15 min >= 30 % del MC + TP x3 / piso -50 % / máx 15 min: n 26 acierta 46 % | m1 +58 m2 +3 | sin top3 -56 | cartera 100 +61
    cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x1.5 / piso -50 %: n 26 acierta 42 % | m1 +268 m2 +0 | sin top3 -109 | cartera 100 +269
+
+4) MITADES AL AZAR (1.000 particiones): % de particiones en que la regla gana en las dos mitades, y además sin top3 (total) > 0
+   combinaciones con >= 50 % de particiones ganadoras en ambas mitades: 1 de 870; con >= 50 % y sin top3 > 0: 0
+   55 % | cruza 0.05M + vol 15 min >= 30 % del MC + TP x3 / piso -50 % / máx 15 min: n 26 | total +61 | sin top3 -56
+   44 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x2 / piso -50 %: n 26 | total +161 | sin top3 -78
+   41 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x1.5 / piso -50 %: n 26 | total +156 | sin top3 -84
+   37 % | cruza 0.05M + vol 15 min >= 30 % del MC + TP x3 / piso -35 % / máx 15 min: n 26 | total +43 | sin top3 -73
+   33 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x1.2 / piso -50 %: n 26 | total +144 | sin top3 -93
+   32 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x1.2 / piso -20 %: n 26 | total +144 | sin top3 -93
+   31 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x2 / piso -50 %: n 26 | total +273 | sin top3 -105
+   31 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x1.5 / piso -20 %: n 26 | total +146 | sin top3 -91
+   31 % | cruza 0.05M + vol 15 min >= 30 % del MC + TP x1.5 / piso -50 % / máx 15 min: n 26 | total +20 | sin top3 -7
+   30 % | cruza 0.05M + vol 15 min >= 30 % del MC + TP x3 / piso -15 % / máx 15 min: n 26 | total +35 | sin top3 -82
+   30 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x1.2 / piso -35 %: n 26 | total +134 | sin top3 -103
+   25 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x1.5 / piso -50 %: n 26 | total +269 | sin top3 -109
+   25 % | cruza 0.05M + vol 15 min >= 30 % del MC + TP x3 / piso -20 % / máx 15 min: n 26 | total +28 | sin top3 -88
+   25 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x1.2 / piso -50 %: n 26 | total +264 | sin top3 -114
+   24 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x2 / piso -35 %: n 26 | total +116 | sin top3 -120
+   24 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x1.5 / piso -20 %: n 26 | total +273 | sin top3 -105
+   22 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x1.2 / piso -20 %: n 26 | total +271 | sin top3 -107
+   21 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x2 / piso -20 %: n 26 | total +125 | sin top3 -112
+   19 % | cruza 0.05M (2 cierres) + TP x2 / piso -50 %: n 49 | total +26 | sin top3 -31
+   19 % | cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x1.5 / piso -35 %: n 26 | total +117 | sin top3 -120

@@ -72,7 +72,8 @@ for e in (0.05, 0.1):
             return None
         SEN[f"cruza {e:g}M + vol 15 min >= {round(vv*100)} % del MC"] = f
 pr("\n2) ENTRADAS x SALIDAS (20 USD, costos %d %%): por señal, la mejor salida elegida en mitad 1 y su resultado en mitad 2; y cuántas combinaciones son positivas en las dos mitades" % round(COST * 100))
-tot = 0; ambas = []
+tot = 0; ambas = []; VEC = []
+rng = np.random.default_rng(7)
 for sn, sf in SEN.items():
     ks = [(d, sf(d)) for d in D]; ks = [(d, k) for d, k in ks if k is not None]
     if len(ks) < 20: pr(f"   {sn}: pocos (n {len(ks)})"); continue
@@ -81,6 +82,7 @@ for sn, sf in SEN.items():
         r = [s for d, k in ks for s in [sal(d, k, **kw)] if s]
         h = len(r) // 2; r.sort(key=lambda x: x[1])
         a = sum(20 * x[0] for x in r[:h]); b = sum(20 * x[0] for x in r[h:]); s3 = sum(sorted(20 * x[0] for x in r)[:-3]); tot += 1
+        VEC.append((sn, en, np.array([20 * x[0] for x in r])))
         if a > 0 and b > 0: ambas.append((min(a, b), sn, en, len(r), a, b, s3, cartera(r), 100 * np.mean([x[0] > 0 for x in r])))
         if best is None or a > best[1]: best = (en, a, b, s3, len(r), 100 * np.mean([x[0] > 0 for x in r]), cartera(r))
     en, a, b, s3, n, p, cv = best
@@ -88,4 +90,16 @@ for sn, sf in SEN.items():
 pr(f"\n3) COMBINACIONES POSITIVAS EN LAS DOS MITADES: {len(ambas)} de {tot} (y además sin top3 > 0: {sum(x[6] > 0 for x in ambas)})")
 for m, sn, en, n, a, b, s3, cv, p in sorted(ambas, reverse=True)[:25]:
     pr(f"   {sn} + {en}: n {n} acierta {p:.0f} % | m1 {a:+.0f} m2 {b:+.0f} | sin top3 {s3:+.0f} | cartera 100 {cv:+.0f}")
+# 4) Fran 5-dic 15:59: con pocos días, mitades al azar repetidas (1.000 particiones de tokens) en vez de una sola por fecha
+pr("\n4) MITADES AL AZAR (1.000 particiones): % de particiones en que la regla gana en las dos mitades, y además sin top3 (total) > 0")
+P = []
+for sn, en, x in VEC:
+    if len(x) < 20: continue
+    n = len(x); idx = np.argsort(rng.random((1000, n)), axis=1); h = n // 2
+    a = x[idx[:, :h]].sum(1); b = x[idx[:, h:]].sum(1)
+    P.append((100 * np.mean((a > 0) & (b > 0)), sn, en, n, x.sum(), np.sort(x)[:-3].sum()))
+P.sort(reverse=True)
+pr(f"   combinaciones con >= 50 % de particiones ganadoras en ambas mitades: {sum(p[0] >= 50 for p in P)} de {len(P)}; con >= 50 % y sin top3 > 0: {sum(p[0] >= 50 and p[5] > 0 for p in P)}")
+for q, sn, en, n, t, s3 in P[:20]:
+    pr(f"   {q:.0f} % | {sn} + {en}: n {n} | total {t:+.0f} | sin top3 {s3:+.0f}")
 open(f"datos/estudios/integral/solana_migraciones_limpio{os.environ.get('SUF', '')}.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out))
