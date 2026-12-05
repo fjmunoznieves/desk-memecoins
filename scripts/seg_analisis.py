@@ -2,8 +2,8 @@
 Entrada: apertura de la 1.ª vela de 1 min que empieza >= señal + 60 s (1-2 min de demora). Serie: velas 1 min (1000 min) y después velas 1 h hasta 7 días.
 Salidas por CIERRE, llenado = min(cierre, apertura siguiente). Costos 6 %. Velas con volumen < 50 USD o > 5x / < 1/5 de ambos vecinos fuera.
 Mitades por fecha, sin top3, cartera 100 USD (5 x 20) y reinvirtiendo (cupos = caja/20). Una entrada por token (la 1.ª señal). Paper."""
-import glob, gzip, json, os, statistics as st
-COST = float(os.environ.get("COST", .06))
+import glob, gzip, json, statistics as st
+COST = .06
 D = {}
 for fn in glob.glob("datos/estudios/seg_solana/velas*.jsonl.gz"):
     try:
@@ -13,25 +13,22 @@ for fn in glob.glob("datos/estudios/seg_solana/velas*.jsonl.gz"):
             if d["tok"] not in D or d["ts"] < D[d["tok"]]["ts"]: D[d["tok"]] = d
     except (EOFError, OSError): pass
 def limpia(v):
-    # 6-dic 08:45 UTC (auditoría MIG-V): antes se quitaban TODAS las velas con volumen < 50 USD y toda caída > 5x frente a un solo
-    # vecino; tras un rug las velas siguientes tienen poco volumen → la caída final DESAPARECÍA (29/71 tokens en x0,04 contados como x1).
-    # Ahora: velas de poco volumen se quitan solo si SUBEN (picos de una compra chica); las caídas se conservan salvo que estén aisladas
-    # con vecinos a AMBOS lados que vuelven > 5x arriba.
-    v = sorted({x[0]: x for x in v if x[4] > 0 and x[1] > 0}.values()); w = []
-    for x in v:
-        if x[5] < 50 and w and x[4] > w[-1][4]: continue
-        w.append(x)
-    o = []
-    for i, x in enumerate(w):
-        a = w[i - 1][4] if i else None; b = w[i + 1][4] if i + 1 < len(w) else None
-        vec = [y for y in (a, b) if y]
-        if vec and max(x[4], x[1]) > 5 * max(vec): continue
-        if a and b and x[4] < min(a, b) / 5: continue
+    v = [x for x in v if x[5] >= 50 and x[4] > 0 and x[1] > 0]; o = []
+    for i, x in enumerate(v):
+        vec = [y[4] for y in (v[i - 1] if i else None, v[i + 1] if i + 1 < len(v) else None) if y]
+        if vec and (max(x[4], x[1]) > 5 * max(vec) or x[4] < min(vec) / 5): continue
         o.append(x)
-    if len(o) > 2:
-        sost = max(min(o[i][4], o[i + 1][4]) for i in range(len(o) - 1))
-        o = [x for x in o if x[4] <= 3 * sost and x[1] <= 3 * sost]
     return o
+OPS = []
+sin = 0
+for t, d in D.items():
+    t0 = d["ts"]; vm = limpia(d["vm"]); 
+    i = next((k for k, x in enumerate(vm) if x[0] >= t0 + 60), None)
+    if i is None: sin += 1; continue
+    fin_m = vm[-1][0]
+    ser = vm[i:] + [x for x in limpia(d["vh"]) if x[0] > fin_m + 3600 and x[0] <= t0 + 7 * 86400]
+    p_sen = float(d["precio"] or 0)
+    OPS.append(dict(tok=t, sym=d["sym"], ts=t0, ser=ser, ent=ser[0][1], dif=ser[0][1] / p_sen if p_sen else None))
 def sal(o, tp=None, fl=None, tr=None, tm=None):
     s = o["ser"]; e = o["ent"]; mx = e; t1 = s[0][0]
     for j, x in enumerate(s):
@@ -72,4 +69,4 @@ pr(f"Salidas probadas: {len(res)} | positivas en las dos mitades: {sum(z[4] > 0 
 pr("\nTODAS LAS SALIDAS (ordenadas por la peor mitad, 20 USD por señal):")
 for m, nm, n, p, a, b, s3, c1, c2 in res:
     pr(f"   {nm}: n {n} acierta {p:.0f} % | m1 {a:+.0f} m2 {b:+.0f} | sin top3 {s3:+.0f} | cartera 100: {c1[0]:+.0f} ({c1[2]} tomadas) | reinvirtiendo: caja {c2[1]:.0f}")
-open(f"datos/estudios/integral/seg_solana{'_solo_minuto' if os.environ.get('SOLO_MIN') else ''}.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out[:30]))
+open("datos/estudios/integral/seg_solana.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out[:30]))
