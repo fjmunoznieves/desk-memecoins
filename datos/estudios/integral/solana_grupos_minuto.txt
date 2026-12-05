@@ -1,0 +1,66 @@
+SOLANA GRUPOS MINUTO A MINUTO: 731 tokens de la ventana con velas de 1 min (sin falsos ni viejos).
+Grupo = pico sostenido en velas de 1 h (toda la vida). Velas de 1 min: primeras ~16 h de cada pool.
+
+   OJO: tokens cuya 1.ª vela de 1 min ya está en >= 0,1M (GT no guarda la curva o el pool nació arriba): 93; de ellos 1M+: 29 de 42
+1) RUTA POR GRUPO: % que cruza cada escalón (2 cierres seguidos) y mediana de minutos desde la 1.ª vela
+   <0,1M (n 474): 0.03M 58 % (11 min) | 0.05M 44 % (33 min) | 0.07M 31 % (35 min) | 0.1M 15 % (63 min) | 0.15M 5 % (66 min) | 0.2M 1 % (94 min)
+   0,1-0,5M (n 180): 0.03M 99 % (1 min) | 0.05M 95 % (4 min) | 0.07M 93 % (9 min) | 0.1M 88 % (26 min) | 0.15M 74 % (42 min) | 0.2M 59 % (54 min) | 0.3M 38 % (61 min) | 0.5M 14 % (54 min) | 0.8M 2 % (70 min) | 1M 2 % (75 min)
+   0,5-1M (n 35): 0.03M 100 % (1 min) | 0.05M 97 % (1 min) | 0.07M 97 % (1 min) | 0.1M 97 % (1 min) | 0.15M 94 % (7 min) | 0.2M 89 % (7 min) | 0.3M 89 % (16 min) | 0.5M 86 % (40 min) | 0.8M 63 % (61 min) | 1M 43 % (46 min)
+   1-2M (n 23): 0.03M 100 % (1 min) | 0.05M 100 % (1 min) | 0.07M 100 % (1 min) | 0.1M 96 % (1 min) | 0.15M 91 % (1 min) | 0.2M 91 % (1 min) | 0.3M 91 % (5 min) | 0.5M 83 % (8 min) | 0.8M 74 % (19 min) | 1M 70 % (36 min)
+   2-4M (n 11): 0.03M 100 % (1 min) | 0.05M 100 % (1 min) | 0.07M 100 % (1 min) | 0.1M 100 % (1 min) | 0.15M 100 % (1 min) | 0.2M 100 % (1 min) | 0.3M 100 % (2 min) | 0.5M 100 % (18 min) | 0.8M 100 % (24 min) | 1M 100 % (27 min)
+   4M+ (n 8): 0.03M 100 % (1 min) | 0.05M 100 % (1 min) | 0.07M 100 % (1 min) | 0.1M 100 % (1 min) | 0.15M 100 % (3 min) | 0.2M 100 % (4 min) | 0.3M 100 % (4 min) | 0.5M 100 % (7 min) | 0.8M 100 % (9 min) | 1M 88 % (15 min)
+
+2) RASGOS AL CRUZAR 0.05M (mediana por grupo) y TERCILES -> % que llega a 1M+ (mitad 1 / mitad 2 por fecha)
+   (con >= 15 velas antes del cruce: 127; sin historia: 261, de ellos 1M+: 38)
+   grupo (n) | minutos | vol5 | vol15 | vol60 | sube15 | sube60 | caida_max | verdes10 | velas_vol | dd_previo
+   <0,1M (55) | 85.00 | 0.22 | 0.37 | 0.81 | 0.80 | 1.72 | 0.00 | 0.70 | 1.00 | 0.51
+   0,1-0,5M (64) | 40.00 | 0.27 | 0.53 | 1.08 | 0.76 | 2.14 | 0.00 | 0.60 | 1.00 | 0.45
+   0,5-1M (4) | 148.00 | 0.19 | 0.39 | 0.56 | 1.03 | 1.79 | 0.00 | 0.65 | 1.00 | 0.57
+   1-2M (3) | 43.00 | 0.04 | 0.07 | 2.09 | 0.18 | 0.28 | 0.00 | 0.60 | 1.00 | 0.43
+   2-4M (1) | 18.00 | 0.45 | 1.83 | 3.55 | 0.17 | 0.15 | 0.00 | 0.80 | 1.00 | 0.71
+   base: llegan a 1M+ 3 % / 3 % (n 127)
+   minutos: bajo <30|1.1e+02> 1M+ 5/6 %, muere<0,1M 25/31 % (n 20/16) || medio 1M+ 0/4 %, muere 50/40 % (n 22/25) || alto 1M+ 5/0 %, muere 52/57 % (n 21/23)
+   vol5: bajo <0.13|0.36> 1M+ 5/4 %, muere<0,1M 52/43 % (n 21/23) || medio 1M+ 0/0 %, muere 48/21 % (n 21/14) || alto 1M+ 5/4 %, muere 29/56 % (n 21/27)
+   vol15: bajo <0.26|1> 1M+ 5/4 %, muere<0,1M 52/40 % (n 21/25) || medio 1M+ 0/0 %, muere 52/45 % (n 21/20) || alto 1M+ 5/5 %, muere 24/47 % (n 21/19)
+   vol60: bajo <0.57|2> 1M+ 5/0 %, muere<0,1M 52/42 % (n 21/26) || medio 1M+ 0/0 %, muere 48/45 % (n 21/20) || alto 1M+ 5/11 %, muere 29/44 % (n 21/18)
+   sube15: bajo <0.46|1.2> 1M+ 5/8 %, muere<0,1M 48/42 % (n 21/24) || medio 1M+ 5/0 %, muere 43/35 % (n 21/17) || alto 1M+ 0/0 %, muere 38/52 % (n 21/23)
+   sube60: bajo <0.99|2.4> 1M+ 5/11 %, muere<0,1M 62/44 % (n 21/18) || medio 1M+ 5/0 %, muere 33/43 % (n 21/14) || alto 1M+ 0/0 %, muere 33/44 % (n 21/32)
+   caida_max: bajo <0|0> 1M+ 0/0 %, muere<0,1M 0/0 % (n 0/0) || medio 1M+ 0/0 %, muere 0/0 % (n 0/0) || alto 1M+ 3/3 %, muere 43/44 % (n 63/64)
+   verdes10: bajo <0.6|0.7> 1M+ 0/6 %, muere<0,1M 40/31 % (n 15/16) || medio 1M+ 8/0 %, muere 23/36 % (n 13/11) || alto 1M+ 3/3 %, muere 51/51 % (n 35/37)
+   velas_vol: bajo <1|1> 1M+ 0/0 %, muere<0,1M 0/0 % (n 0/0) || medio 1M+ 0/0 %, muere 0/0 % (n 0/0) || alto 1M+ 3/3 %, muere 43/44 % (n 63/64)
+   dd_previo: bajo <0.35|0.6> 1M+ 5/0 %, muere<0,1M 38/48 % (n 21/25) || medio 1M+ 5/6 %, muere 52/35 % (n 21/17) || alto 1M+ 0/5 %, muere 38/45 % (n 21/22)
+
+2) RASGOS AL CRUZAR 0.1M (mediana por grupo) y TERCILES -> % que llega a 1M+ (mitad 1 / mitad 2 por fecha)
+   (con >= 15 velas antes del cruce: 102; sin historia: 144, de ellos 1M+: 35)
+   grupo (n) | minutos | vol5 | vol15 | vol60 | sube15 | sube60 | caida_max | verdes10 | velas_vol | dd_previo
+   0,1-0,5M (89) | 69.00 | 0.43 | 0.79 | 1.80 | 0.56 | 1.65 | 0.00 | 0.70 | 1.00 | 0.41
+   0,5-1M (7) | 27.00 | 0.31 | 0.47 | 0.65 | 1.20 | 2.82 | 0.00 | 0.70 | 1.00 | 0.37
+   1-2M (4) | 38.50 | 0.40 | 0.80 | 1.56 | 2.15 | 3.40 | 0.00 | 0.65 | 1.00 | 0.43
+   2-4M (2) | 20.50 | 0.73 | 1.99 | 2.83 | 1.20 | 1.09 | 0.01 | 0.70 | 1.00 | 0.53
+   base: llegan a 1M+ 10 % / 2 % (n 102)
+   minutos: bajo <33|78> 1M+ 18/9 %, muere<0,1M 0/0 % (n 17/11) || medio 1M+ 6/0 %, muere 0/0 % (n 16/15) || alto 1M+ 6/0 %, muere 0/0 % (n 18/25)
+   vol5: bajo <0.26|0.64> 1M+ 6/0 %, muere<0,1M 0/0 % (n 17/23) || medio 1M+ 12/9 %, muere 0/0 % (n 17/11) || alto 1M+ 12/0 %, muere 0/0 % (n 17/17)
+   vol15: bajo <0.53|1.4> 1M+ 6/0 %, muere<0,1M 0/0 % (n 17/22) || medio 1M+ 12/8 %, muere 0/0 % (n 17/12) || alto 1M+ 12/0 %, muere 0/0 % (n 17/17)
+   vol60: bajo <1.3|2.9> 1M+ 12/0 %, muere<0,1M 0/0 % (n 17/24) || medio 1M+ 18/0 %, muere 0/0 % (n 17/10) || alto 1M+ 0/6 %, muere 0/0 % (n 17/17)
+   sube15: bajo <0.34|1> 1M+ 6/0 %, muere<0,1M 0/0 % (n 17/18) || medio 1M+ 0/0 %, muere 0/0 % (n 17/14) || alto 1M+ 24/5 %, muere 0/0 % (n 17/19)
+   sube60: bajo <0.72|2.8> 1M+ 6/0 %, muere<0,1M 0/0 % (n 17/13) || medio 1M+ 6/6 %, muere 0/0 % (n 17/17) || alto 1M+ 18/0 %, muere 0/0 % (n 17/21)
+   caida_max: bajo <0|0.00016> 1M+ 0/0 %, muere<0,1M 0/0 % (n 0/0) || medio 1M+ 9/0 %, muere 0/0 % (n 34/35) || alto 1M+ 12/6 %, muere 0/0 % (n 17/16)
+   verdes10: bajo <0.6|0.7> 1M+ 0/0 %, muere<0,1M 0/0 % (n 10/9) || medio 1M+ 13/0 %, muere 0/0 % (n 15/11) || alto 1M+ 12/3 %, muere 0/0 % (n 26/31)
+   velas_vol: bajo <1|1> 1M+ 0/0 %, muere<0,1M 0/0 % (n 0/0) || medio 1M+ 0/0 %, muere 0/0 % (n 0/0) || alto 1M+ 10/2 %, muere 0/0 % (n 51/51)
+   dd_previo: bajo <0.27|0.53> 1M+ 6/0 %, muere<0,1M 0/0 % (n 17/20) || medio 1M+ 18/0 %, muere 0/0 % (n 17/14) || alto 1M+ 6/6 %, muere 0/0 % (n 17/17)
+
+3) ENTRAR AL CRUZAR EL ESCALÓN (apertura minuto siguiente, costos 6 %, 20 USD): mejor salida elegida en mitad 1 -> mitad 2
+   0.03M todos (sesgo: el escaneo pudo verlo después): n 528 | trailing 50 % desde x2 / piso -50 %: m1 +5507 -> m2 +5503 | acierta 54 % | sin top3 +7506 | cartera 100 +8268
+   0.03M visto antes: n 50 | trailing 50 % desde x2 / piso -50 %: m1 +93 -> m2 +24 | acierta 40 % | sin top3 -174 | cartera 100 +117
+   0.05M todos (sesgo: el escaneo pudo verlo después): n 455 | trailing 50 % desde x1.3 / piso -50 %: m1 +4517 -> m2 +4171 | acierta 53 % | sin top3 +5185 | cartera 100 +6885
+   0.05M visto antes: n 63 | TP x1.5 / piso -50 %: m1 -21 -> m2 -3 | acierta 54 % | sin top3 -50 | cartera 100 -23
+   0.07M todos (sesgo: el escaneo pudo verlo después): n 392 | trailing 50 % desde x1.3 / piso -50 %: m1 +3920 -> m2 +3390 | acierta 48 % | sin top3 +3806 | cartera 100 +6792
+   0.07M visto antes: n 60 | TP x2 / piso -35 %: m1 -74 -> m2 -57 | acierta 28 % | sin top3 -187 | cartera 100 -131
+   0.1M todos (sesgo: el escaneo pudo verlo después): n 303 | trailing 50 % desde x1.3 / piso -50 %: m1 +3649 -> m2 +2727 | acierta 49 % | sin top3 +2872 | cartera 100 +6151
+   0.1M visto antes: n 56 | TP x3 / piso -50 %: m1 -31 -> m2 -171 | acierta 29 % | sin top3 -318 | cartera 100 -202
+   0.2M todos (sesgo: el escaneo pudo verlo después): n 182 | trailing 50 % desde x1.3 / piso -50 %: m1 +2336 -> m2 +1040 | acierta 42 % | sin top3 +1093 | cartera 100 +2729
+   0.2M visto antes: n 41 | trailing 30 % desde x1.3 / piso -35 %: m1 +33 -> m2 +23 | acierta 29 % | sin top3 -150 | cartera 100 +56
+   0.3M todos (sesgo: el escaneo pudo verlo después): n 140 | trailing 50 % desde x1.3 / piso -35 %: m1 +1542 -> m2 +633 | acierta 44 % | sin top3 +424 | cartera 100 +2175
+   0.3M visto antes: n 29 | TP x1.3 / piso -20 %: m1 -51 -> m2 -5 | acierta 41 % | sin top3 -71 | cartera 100 -57
+   0.5M todos (sesgo: el escaneo pudo verlo después): n 94 | trailing 50 % desde x2 / piso -50 %: m1 +743 -> m2 +136 | acierta 46 % | sin top3 +62 | cartera 100 +700
+   0.5M visto antes: pocos (n 19)
