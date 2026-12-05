@@ -1,0 +1,39 @@
+PRUEBA LIMPIA: migraciones pump.fun del grabador con velas: 242 de 526 (sin velas o sin volumen: 284). Horizonte 1000 min desde la migración.
+MC en la 1.ª vela: mediana 0.028M
+
+1) ¿HASTA DÓNDE LLEGAN? (máximo cierre en 16 h, de TODAS las migraciones)
+   (sobre las 526 migraciones: las sin pool en GT o sin volumen cuentan como que no llegan)
+   >= 0.05M: 110 (21 %)
+   >= 0.07M: 92 (17 %)
+   >= 0.1M: 78 (15 %)
+   >= 0.2M: 56 (11 %)
+   >= 0.3M: 48 (9 %)
+   >= 0.5M: 42 (8 %)
+   >= 1M: 38 (7 %)
+   >= 2M: 30 (6 %)
+
+2) ENTRADAS x SALIDAS (20 USD, costos 6 %): por señal, la mejor salida elegida en mitad 1 y su resultado en mitad 2; y cuántas combinaciones son positivas en las dos mitades
+   migración + 1 min: n 240 | mejor en m1: trailing 30 % desde x1.2 / piso -35 % | m1 +485 -> m2 -459 | acierta 35 % | sin top3 -741 | cartera 100 -49
+   migración + 3 min: n 235 | mejor en m1: trailing 30 % desde x1.2 / piso -35 % | m1 +766 -> m2 -477 | acierta 36 % | sin top3 -662 | cartera 100 +98
+   migración + 5 min: n 210 | mejor en m1: trailing 30 % desde x1.2 / piso -20 % | m1 +287 -> m2 -257 | acierta 32 % | sin top3 -565 | cartera 100 +416
+   migración + 15 min: n 176 | mejor en m1: TP x1.5 / piso -50 % / máx 15 min | m1 -136 -> m2 -263 | acierta 36 % | sin top3 -426 | cartera 100 -207
+   migración + 30 min: n 156 | mejor en m1: TP x2 / piso -15 % / máx 60 min | m1 -131 -> m2 -159 | acierta 24 % | sin top3 -346 | cartera 100 -168
+   migración + 60 min: n 142 | mejor en m1: TP x1.2 / piso -20 % / máx 60 min | m1 -203 -> m2 -105 | acierta 35 % | sin top3 -316 | cartera 100 -227
+   cruza 0.05M (2 cierres): n 49 | mejor en m1: trailing 30 % desde x1.2 / piso -20 % | m1 +278 -> m2 -145 | acierta 24 % | sin top3 -245 | cartera 100 +133
+   cruza 0.07M (2 cierres): n 36 | mejor en m1: TP x3 / piso -20 % / máx 15 min | m1 +59 -> m2 -57 | acierta 44 % | sin top3 -115 | cartera 100 +1
+   cruza 0.1M (2 cierres): n 23 | mejor en m1: TP x2 / piso -35 % / máx 15 min | m1 +23 -> m2 -34 | acierta 52 % | sin top3 -67 | cartera 100 -11
+   cruza 0.15M (2 cierres): pocos (n 11)
+   cruza 0.2M (2 cierres): pocos (n 5)
+   cruza 0.3M (2 cierres): pocos (n 10)
+   cruza 0.5M (2 cierres): pocos (n 8)
+   cruza 0.05M + vol 15 min >= 30 % del MC: n 26 | mejor en m1: trailing 30 % desde x1.5 / piso -20 % | m1 +292 -> m2 -20 | acierta 31 % | sin top3 -105 | cartera 100 +273
+   cruza 0.05M + vol 15 min >= 100 % del MC: pocos (n 15)
+   cruza 0.1M + vol 15 min >= 30 % del MC: pocos (n 12)
+   cruza 0.1M + vol 15 min >= 100 % del MC: pocos (n 4)
+
+3) COMBINACIONES POSITIVAS EN LAS DOS MITADES: 5 de 870 (y además sin top3 > 0: 0)
+   cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x2 / piso -50 %: n 26 acierta 46 % | m1 +129 m2 +33 | sin top3 -78 | cartera 100 +161
+   cruza 0.05M + vol 15 min >= 30 % del MC + trailing 20 % desde x1.5 / piso -50 %: n 26 acierta 54 % | m1 +137 m2 +19 | sin top3 -84 | cartera 100 +156
+   cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x2 / piso -50 %: n 26 acierta 46 % | m1 +262 m2 +11 | sin top3 -105 | cartera 100 +273
+   cruza 0.05M + vol 15 min >= 30 % del MC + TP x3 / piso -50 % / máx 15 min: n 26 acierta 46 % | m1 +58 m2 +3 | sin top3 -56 | cartera 100 +61
+   cruza 0.05M + vol 15 min >= 30 % del MC + trailing 30 % desde x1.5 / piso -50 %: n 26 acierta 42 % | m1 +268 m2 +0 | sin top3 -109 | cartera 100 +269
