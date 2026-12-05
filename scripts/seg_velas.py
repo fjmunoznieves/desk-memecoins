@@ -3,6 +3,7 @@ SEG (consenso A en vivo) de Solana de datos/salidas_sombra.tsv. Baja por señal 
 Salida datos/estudios/seg_solana/velas.jsonl.gz {tok, sym, ts, pool, precio, vm, vh}. Reanudable, solo lectura."""
 import csv, gzip, json, os, time, urllib.request, urllib.error
 import glob
+os.makedirs("datos/estudios/seg_solana", exist_ok=True)
 SH = int(os.environ.get("SHARD", -1)); NS = int(os.environ.get("NSHARDS", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 10 ** 7))
 OUT = "datos/estudios/seg_solana/velas.jsonl.gz" if SH < 0 else f"datos/estudios/seg_solana/velas_{SH:02d}.jsonl.gz"; hecho = set()
 def _repara(fn):
