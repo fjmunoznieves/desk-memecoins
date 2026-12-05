@@ -58,14 +58,22 @@ for d in leer("datos/estudios/creadores_min/velas_*.jsonl.gz"):
     v = sum([(p.get("v") or []) for p in d["pools"]], []); t0 = min((p["creado"] for p in d["pools"] if p.get("creado")), default=None)
     s = serie(d["tok"], "C", t0, v) if t0 else None
     if s: s["visto"] = 0; s["sym"] = d["sym"]; T.append(s); vistos.add(d["tok"])
+m_raras = []
 for d in leer("datos/estudios/solana_migraciones/velas.jsonl.gz"):
-    if not d["tok"].endswith("pump") or d["tok"] in vistos: continue
+    # M COMPLETO: no se quita ningún token que también esté en V o C (quitarlos sesga M; auditoría 5-dic 23:35 UTC). En V se quitan los de M.
+    if not d["tok"].endswith("pump"): continue
     s = serie(d["tok"], "M", int(d["mig_ts"]), d["v"], desde=int(d["mig_ts"]))
+    # auditoría 5-dic 23:55 UTC: algunas "migraciones" traen velas que arrancan en 1-90M (no es un token recién migrado, ~0,03M):
+    # se dejan fuera (si la 1.ª vela pasa 0,15M no es una migración fresca).
+    if s and s["mc"][0] > 0.15: m_raras.append(d["tok"]); continue
     if s: s["visto"] = 0; s["sym"] = d.get("sym", "?"); T.append(s); vistos.add(d["tok"])
+enM = {s["tok"] for s in T if s["u"] == "M"}
+T = [s for s in T if not (s["u"] in "VC" and s["tok"] in enM)]
 for s in T: s["mx"] = s["mc"].max()
 U = collections.Counter(s["u"] for s in T)
 pr(f"SOLANA VIDA COMPLETA: tokens con velas {len(T)} | V escaneo pasaron 0,1M {U['V']} | C creadores (SESGADO, solo descriptivo) {U['C']} | M migraciones grabador {U['M']}")
-pr(f"V sin suministro conocido (fuera): {sin_sup}")
+pr(f"V sin suministro conocido (fuera): {sin_sup} | M con 1.ª vela > 0,15M (no es migración fresca, fuera): {len(m_raras)}")
+pr("Un CRUCE exige ver el nivel cruzado: la vela anterior por debajo (si la serie ya arranca arriba, no cuenta)")
 pr(f"Costos {COST*100:.0f} % | entrada apertura de la vela siguiente | salidas en cierres | V entra solo desde que el escaneo lo vio")
 
 # 1) Descriptivo: de los que cruzan cada nivel, cuántos llegan al siguiente (todo junto y por universo)
@@ -77,8 +85,8 @@ for L in NIV:
         X = []
         for s in T:
             if s["u"] != u[0]: continue
-            k = np.argmax(s["mc"] >= L) if (s["mc"] >= L).any() else None
-            if k is None or (s["u"] == "V" and s["ts"][k] < s["visto"]): continue
+            k = int(np.argmax(s["mc"] >= L)) if (s["mc"] >= L).any() else None
+            if k is None or k == 0 or (s["u"] == "V" and s["ts"][k] < s["visto"]): continue
             X.append((s, k))
         if len(X) < 10: continue
         cel = []
@@ -99,10 +107,12 @@ def rasgos(s, k):
 S = []
 for s in T:
     if s["u"] == "C": continue  # sesgado: fuera del patrón
+    if s["u"] == "M" and len(s["c"]) > 2: S.append(dict(s=s, k=0, L=0.0, **rasgos(s, 0)))  # señal "migración" (nivel 0 = al migrar, el grabador la ve en vivo)
     for L in NIV:
         m = s["mc"] >= L
         if not m.any(): continue
         k = int(np.argmax(m))
+        if k == 0: continue  # ya arrancaba arriba: no hubo cruce visible
         if k + 1 >= len(s["c"]) or (s["u"] == "V" and s["ts"][k] < s["visto"]): continue
         if s["u"] == "V" and L < 0.1: continue  # V se eligió por llegar a 0,1M: cruces menores a 0,1M en V tienen el resultado adentro
         S.append(dict(s=s, k=k, L=L, **rasgos(s, k)))
@@ -161,7 +171,7 @@ def sintop3(R):
     top = sorted(by, key=lambda t: -by[t])[:3]
     return sum(20 * x for tok, x in R if tok not in top)
 CAND = []
-for L in NIV:
+for L in [0.0] + NIV:
     SL = [x for x in S if x["L"] == L]
     vistos_f = set()
     for fn, f in FIL.items():
@@ -219,7 +229,7 @@ if oos:
     for (L, fn, en), k in elegidas.most_common(5): pr(f"   elegida {k} veces: {L:g}M | {fn} | {en}")
 # 5) Línea base (rótulo obligatorio)
 pr("\n5) BASE sin filtro (comprar todo cruce de nivel), para comparar: mejor salida por nivel")
-for L in NIV:
+for L in [0.0] + NIV:
     B = [c for c in CAND if c[1] == L and c[2] == "todos"]
     if B: b = B[0]; pr(f"   BASE sin filtro {L:g}M | {b[3]} | n {len(b[4])} | total {b[0]:+.0f}")
 os.makedirs(os.path.dirname(SAL), exist_ok=True); open(SAL, "w").write("\n".join(out) + "\n")
