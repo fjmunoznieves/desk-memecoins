@@ -8,7 +8,9 @@ T = sorted(glob.glob(f"{D}/solana_min/turnos/*.json"))
 if not T: print("Grabador: sin turnos guardados todavía"); sys.exit()
 t = json.load(open(T[-1])); turno = os.path.basename(T[-1])[:-5]
 fecha, hhmm, et = turno.split("_")[0], turno.split("_")[1], turno.split("_")[2]
-F = sorted(glob.glob(f"{D}/solana_min/{fecha}/*_{et}.jsonl.gz"))
+import datetime as _dt   # el turno puede cruzar medianoche (5-dic): su día y el siguiente
+_sig = (_dt.date.fromisoformat(fecha) + _dt.timedelta(days=1)).isoformat()
+F = sorted(glob.glob(f"{D}/solana_min/{fecha}/*_{et}.jsonl.gz") + glob.glob(f"{D}/solana_min/{_sig}/0[0-1]_{et}.jsonl.gz"))
 E = [json.loads(l) for f in F for l in gzip.open(f, "rt")]
 cre = {e["mint"]: e for e in E if e.get("txType") == "create"}
 tr = collections.defaultdict(list)
