@@ -1,0 +1,76 @@
+SOLANA x1,5 (Fran 5-dic). Tokens pump con velas 1 min: 1640 | migrados con velas del pool post-migración: 266
+Equilibrio con costos 6 %: x1,3/piso -25 % necesita 49 % de aciertos; x1,5/piso -35 % 48 %; x2/piso -35 % 33 %.
+
+=== TODOS (incluye tokens que el escaneo vio después: sesgo de futuro) ===
+
+A) ENTRAR EN LA MIGRACIÓN (minutos después de que nace el pool nuevo):
+   espera 1 min, TP x1.3 piso -25 %: n 266 | aciertan 52 % | 20 USD c/u -467 (mitad1 -124, mitad2 -342, sin top3 -481) | pérdida media -44 % ganancia media 23 % | cartera 100 USD -467 | reinvirtiendo 0 USD
+   espera 1 min, TP x1.5 piso -35 %: n 266 | aciertan 47 % | 20 USD c/u -388 (mitad1 -121, mitad2 -267, sin top3 -415) | pérdida media -51 % ganancia media 42 % | cartera 100 USD -388 | reinvirtiendo 1 USD
+   espera 1 min, TP x2 piso -35 %: n 266 | aciertan 39 % | 20 USD c/u +134 (mitad1 +257, mitad2 -123, sin top3 +77) | pérdida media -52 % ganancia media 88 % | cartera 100 USD +134 | reinvirtiendo 29 USD
+   espera 5 min, TP x1.3 piso -25 %: n 264 | aciertan 49 % | 20 USD c/u -511 (mitad1 -213, mitad2 -298, sin top3 -525) | pérdida media -42 % ganancia media 23 % | cartera 100 USD -511 | reinvirtiendo 0 USD
+   espera 5 min, TP x1.5 piso -35 %: n 264 | aciertan 45 % | 20 USD c/u -450 (mitad1 -226, mitad2 -224, sin top3 -476) | pérdida media -51 % ganancia media 43 % | cartera 100 USD -450 | reinvirtiendo 0 USD
+   espera 5 min, TP x2 piso -35 %: n 264 | aciertan 37 % | 20 USD c/u +6 (mitad1 +60, mitad2 -54, sin top3 -50) | pérdida media -52 % ganancia media 88 % | cartera 100 USD +12 | reinvirtiendo 9 USD
+   espera 15 min, TP x1.3 piso -25 %: n 263 | aciertan 43 % | 20 USD c/u -516 (mitad1 -242, mitad2 -274, sin top3 -530) | pérdida media -35 % ganancia media 23 % | cartera 100 USD -512 | reinvirtiendo 0 USD
+   espera 15 min, TP x1.5 piso -35 %: n 263 | aciertan 42 % | 20 USD c/u -342 (mitad1 -198, mitad2 -144, sin top3 -368) | pérdida media -42 % ganancia media 43 % | cartera 100 USD -345 | reinvirtiendo 1 USD
+   espera 15 min, TP x2 piso -35 %: n 263 | aciertan 33 % | 20 USD c/u -70 (mitad1 +2, mitad2 -72, sin top3 -127) | pérdida media -45 % ganancia media 88 % | cartera 100 USD -94 | reinvirtiendo 4 USD
+   espera 30 min, TP x1.3 piso -25 %: n 260 | aciertan 40 % | 20 USD c/u -511 (mitad1 -326, mitad2 -185, sin top3 -526) | pérdida media -32 % ganancia media 23 % | cartera 100 USD -520 | reinvirtiendo 0 USD
+   espera 30 min, TP x1.5 piso -35 %: n 260 | aciertan 37 % | 20 USD c/u -453 (mitad1 -292, mitad2 -161, sin top3 -479) | pérdida media -39 % ganancia media 42 % | cartera 100 USD -460 | reinvirtiendo 0 USD
+   espera 30 min, TP x2 piso -35 %: n 260 | aciertan 28 % | 20 USD c/u -324 (mitad1 -189, mitad2 -135, sin top3 -380) | pérdida media -41 % ganancia media 83 % | cartera 100 USD -327 | reinvirtiendo 1 USD
+   espera 60 min, TP x1.3 piso -25 %: n 248 | aciertan 34 % | 20 USD c/u -601 (mitad1 -252, mitad2 -349, sin top3 -615) | pérdida media -31 % ganancia media 23 % | cartera 100 USD -582 | reinvirtiendo 0 USD
+   espera 60 min, TP x1.5 piso -35 %: n 248 | aciertan 31 % | 20 USD c/u -602 (mitad1 -273, mitad2 -330, sin top3 -629) | pérdida media -36 % ganancia media 41 % | cartera 100 USD -564 | reinvirtiendo 0 USD
+   espera 60 min, TP x2 piso -35 %: n 248 | aciertan 21 % | 20 USD c/u -614 (mitad1 -190, mitad2 -425, sin top3 -671) | pérdida media -38 % ganancia media 81 % | cartera 100 USD -594 | reinvirtiendo 0 USD
+
+B) ESCALONES AL MINUTO (curva + pool, desde el nacimiento; entrar al confirmar 2 cierres sobre el escalón):
+   escalón 0.03M, TP x1.3 piso -25 %: n 183 | aciertan 62 % | 20 USD c/u -92 (mitad1 -11, mitad2 -81, sin top3 -106) | pérdida media -44 % ganancia media 23 % | cartera 100 USD -92 | reinvirtiendo 25 USD
+   escalón 0.03M, TP x1.5 piso -35 %: n 183 | aciertan 60 % | 20 USD c/u +91 (mitad1 +144, mitad2 -53, sin top3 +64) | pérdida media -54 % ganancia media 41 % | cartera 100 USD +91 | reinvirtiendo 100 USD
+   escalón 0.05M, TP x1.3 piso -25 %: n 156 | aciertan 56 % | 20 USD c/u -197 (mitad1 -62, mitad2 -135, sin top3 -211) | pérdida media -44 % ganancia media 23 % | cartera 100 USD -197 | reinvirtiendo 9 USD
+   escalón 0.05M, TP x1.5 piso -35 %: n 156 | aciertan 50 % | 20 USD c/u -167 (mitad1 -57, mitad2 -110, sin top3 -193) | pérdida media -52 % ganancia media 41 % | cartera 100 USD -167 | reinvirtiendo 9 USD
+   escalón 0.1M, TP x1.3 piso -25 %: n 103 | aciertan 53 % | 20 USD c/u -154 (mitad1 -24, mitad2 -130, sin top3 -169) | pérdida media -42 % ganancia media 22 % | cartera 100 USD -154 | reinvirtiendo 16 USD
+   escalón 0.1M, TP x1.5 piso -35 %: n 103 | aciertan 54 % | 20 USD c/u -44 (mitad1 +15, mitad2 -59, sin top3 -71) | pérdida media -53 % ganancia media 40 % | cartera 100 USD -44 | reinvirtiendo 38 USD
+   escalón 0.2M, TP x1.3 piso -25 %: n 68 | aciertan 51 % | 20 USD c/u -155 (mitad1 -36, mitad2 -120, sin top3 -170) | pérdida media -46 % ganancia media 22 % | cartera 100 USD -155 | reinvirtiendo 17 USD
+   escalón 0.2M, TP x1.5 piso -35 %: n 68 | aciertan 54 % | 20 USD c/u -80 (mitad1 +21, mitad2 -101, sin top3 -107) | pérdida media -59 % ganancia media 39 % | cartera 100 USD -80 | reinvirtiendo 30 USD
+   escalón 0.3M, TP x1.3 piso -25 %: n 55 | aciertan 64 % | 20 USD c/u -24 (mitad1 +32, mitad2 -56, sin top3 -39) | pérdida media -45 % ganancia media 22 % | cartera 100 USD -24 | reinvirtiendo 67 USD
+   escalón 0.3M, TP x1.5 piso -35 %: n 55 | aciertan 64 % | 20 USD c/u +56 (mitad1 +83, mitad2 -27, sin top3 +30) | pérdida media -55 % ganancia media 39 % | cartera 100 USD +56 | reinvirtiendo 134 USD
+   escalón 0.5M, TP x1.3 piso -25 %: n 43 | aciertan 53 % | 20 USD c/u -82 (mitad1 -11, mitad2 -71, sin top3 -96) | pérdida media -45 % ganancia media 21 % | cartera 100 USD -82 | reinvirtiendo 39 USD
+   escalón 0.5M, TP x1.5 piso -35 %: n 43 | aciertan 51 % | 20 USD c/u -72 (mitad1 -43, mitad2 -29, sin top3 -98) | pérdida media -54 % ganancia media 35 % | cartera 100 USD -72 | reinvirtiendo 39 USD
+   escalón 0.8M, TP x1.3 piso -25 %: n 28 | aciertan 61 % | 20 USD c/u -7 (mitad1 -18, mitad2 +10, sin top3 -22) | pérdida media -35 % ganancia media 20 % | cartera 100 USD -7 | reinvirtiendo 89 USD
+   escalón 0.8M, TP x1.5 piso -35 %: n 28 | aciertan 61 % | 20 USD c/u +15 (mitad1 -9, mitad2 +24, sin top3 -11) | pérdida media -48 % ganancia media 36 % | cartera 100 USD +15 | reinvirtiendo 105 USD
+   escalón 1M, TP x1.3 piso -25 %: n 24 | aciertan 46 % | 20 USD c/u -51 (mitad1 -17, mitad2 -34, sin top3 -65) | pérdida media -35 % ganancia media 18 % | cartera 100 USD -51 | reinvirtiendo 58 USD
+   escalón 1M, TP x1.5 piso -35 %: n 24 | aciertan 54 % | 20 USD c/u -23 (mitad1 +2, mitad2 -25, sin top3 -49) | pérdida media -49 % ganancia media 33 % | cartera 100 USD -23 | reinvirtiendo 73 USD
+
+=== SOLO tokens que el escaneo ya había visto al momento de entrar (sin sesgo de futuro) ===
+
+A) ENTRAR EN LA MIGRACIÓN (minutos después de que nace el pool nuevo):
+   espera 1 min, TP x1.3 piso -25 %: n 30 | aciertan 30 % | 20 USD c/u -111 (mitad1 -47, mitad2 -64, sin top3 -125) | pérdida media -37 % ganancia media 24 % | cartera 100 USD -111 | reinvirtiendo 30 USD
+   espera 1 min, TP x1.5 piso -35 %: n 30 | aciertan 30 % | 20 USD c/u -91 (mitad1 -58, mitad2 -33, sin top3 -117) | pérdida media -40 % ganancia media 44 % | cartera 100 USD -91 | reinvirtiendo 36 USD
+   espera 1 min, TP x2 piso -35 %: n 30 | aciertan 23 % | 20 USD c/u -58 (mitad1 -28, mitad2 -30, sin top3 -114) | pérdida media -41 % ganancia media 94 % | cartera 100 USD -58 | reinvirtiendo 46 USD
+   espera 5 min, TP x1.3 piso -25 %: n 40 | aciertan 32 % | 20 USD c/u -138 (mitad1 -61, mitad2 -77, sin top3 -153) | pérdida media -37 % ganancia media 24 % | cartera 100 USD -138 | reinvirtiendo 22 USD
+   espera 5 min, TP x1.5 piso -35 %: n 40 | aciertan 32 % | 20 USD c/u -115 (mitad1 -49, mitad2 -67, sin top3 -142) | pérdida media -43 % ganancia media 44 % | cartera 100 USD -115 | reinvirtiendo 27 USD
+   espera 5 min, TP x2 piso -35 %: n 40 | aciertan 20 % | 20 USD c/u -146 (mitad1 -45, mitad2 -101, sin top3 -203) | pérdida media -45 % ganancia media 89 % | cartera 100 USD -146 | reinvirtiendo 17 USD
+   espera 15 min, TP x1.3 piso -25 %: n 71 | aciertan 30 % | 20 USD c/u -219 (mitad1 -133, mitad2 -86, sin top3 -233) | pérdida media -32 % ganancia media 24 % | cartera 100 USD -219 | reinvirtiendo 10 USD
+   espera 15 min, TP x1.5 piso -35 %: n 71 | aciertan 23 % | 20 USD c/u -255 (mitad1 -146, mitad2 -109, sin top3 -282) | pérdida media -36 % ganancia media 44 % | cartera 100 USD -255 | reinvirtiendo 6 USD
+   espera 15 min, TP x2 piso -35 %: n 71 | aciertan 15 % | 20 USD c/u -267 (mitad1 -210, mitad2 -57, sin top3 -323) | pérdida media -39 % ganancia media 90 % | cartera 100 USD -267 | reinvirtiendo 5 USD
+   espera 30 min, TP x1.3 piso -25 %: n 94 | aciertan 28 % | 20 USD c/u -252 (mitad1 -165, mitad2 -87, sin top3 -266) | pérdida media -28 % ganancia media 24 % | cartera 100 USD -237 | reinvirtiendo 8 USD
+   espera 30 min, TP x1.5 piso -35 %: n 94 | aciertan 22 % | 20 USD c/u -267 (mitad1 -171, mitad2 -96, sin top3 -293) | pérdida media -31 % ganancia media 44 % | cartera 100 USD -254 | reinvirtiendo 6 USD
+   espera 30 min, TP x2 piso -35 %: n 94 | aciertan 16 % | 20 USD c/u -269 (mitad1 -163, mitad2 -106, sin top3 -326) | pérdida media -33 % ganancia media 85 % | cartera 100 USD -266 | reinvirtiendo 4 USD
+   espera 60 min, TP x1.3 piso -25 %: n 111 | aciertan 26 % | 20 USD c/u -301 (mitad1 -120, mitad2 -181, sin top3 -315) | pérdida media -27 % ganancia media 24 % | cartera 100 USD -301 | reinvirtiendo 4 USD
+   espera 60 min, TP x1.5 piso -35 %: n 111 | aciertan 23 % | 20 USD c/u -312 (mitad1 -160, mitad2 -152, sin top3 -338) | pérdida media -31 % ganancia media 43 % | cartera 100 USD -310 | reinvirtiendo 3 USD
+   espera 60 min, TP x2 piso -35 %: n 111 | aciertan 14 % | 20 USD c/u -370 (mitad1 -159, mitad2 -211, sin top3 -426) | pérdida media -33 % ganancia media 89 % | cartera 100 USD -378 | reinvirtiendo 1 USD
+
+B) ESCALONES AL MINUTO (curva + pool, desde el nacimiento; entrar al confirmar 2 cierres sobre el escalón):
+   escalón 0.03M, TP x1.3 piso -25 %: n 20 | aciertan 50 % | 20 USD c/u -34 (mitad1 -24, mitad2 -10, sin top3 -48) | pérdida media -41 % ganancia media 24 % | cartera 100 USD -34 | reinvirtiendo 68 USD
+   escalón 0.03M, TP x1.5 piso -35 %: n 20 | aciertan 50 % | 20 USD c/u -11 (mitad1 -14, mitad2 +3, sin top3 -37) | pérdida media -50 % ganancia media 44 % | cartera 100 USD -11 | reinvirtiendo 81 USD
+   escalón 0.05M, TP x1.3 piso -25 %: n 25 | aciertan 52 % | 20 USD c/u -31 (mitad1 +14, mitad2 -45, sin top3 -45) | pérdida media -37 % ganancia media 22 % | cartera 100 USD -31 | reinvirtiendo 69 USD
+   escalón 0.05M, TP x1.5 piso -35 %: n 25 | aciertan 44 % | 20 USD c/u -43 (mitad1 +2, mitad2 -45, sin top3 -69) | pérdida media -47 % ganancia media 40 % | cartera 100 USD -43 | reinvirtiendo 58 USD
+   escalón 0.1M, TP x1.3 piso -25 %: n 13 | aciertan 46 % | 20 USD c/u -34 (mitad1 -19, mitad2 -15, sin top3 -48) | pérdida media -45 % ganancia media 24 % | cartera 100 USD -34 | reinvirtiendo 68 USD
+   escalón 0.1M, TP x1.5 piso -35 %: n 13 | aciertan 38 % | 20 USD c/u -42 (mitad1 -29, mitad2 -13, sin top3 -68) | pérdida media -54 % ganancia media 44 % | cartera 100 USD -42 | reinvirtiendo 61 USD
+   escalón 0.2M, TP x1.3 piso -25 %: n 8 (pocos)
+   escalón 0.2M, TP x1.5 piso -35 %: n 8 (pocos)
+   escalón 0.3M, TP x1.3 piso -25 %: n 7 (pocos)
+   escalón 0.3M, TP x1.5 piso -35 %: n 7 (pocos)
+   escalón 0.5M, TP x1.3 piso -25 %: n 3 (pocos)
+   escalón 0.5M, TP x1.5 piso -35 %: n 3 (pocos)
+   escalón 0.8M, TP x1.3 piso -25 %: n 1 (pocos)
+   escalón 0.8M, TP x1.5 piso -35 %: n 1 (pocos)
+   escalón 1M, TP x1.3 piso -25 %: n 1 (pocos)
+   escalón 1M, TP x1.5 piso -35 %: n 1 (pocos)
