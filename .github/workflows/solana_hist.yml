@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "minuto | minuto_prio | hora | creadores | dias14 (14 días al minuto de los que pasaron 0,1M, Fran 5-dic 18:14 UTC) | seg (velas de las señales consenso A Solana, Fran OK 5-dic 12:58 UTC)"
+        description: "minuto | minuto_prio | hora | creadores | vida (los que pasaron 0,1M: 4 días al minuto + resto de la vida en 5 min, Fran 5-dic 18:22 UTC) | seg (velas de las señales consenso A Solana, Fran OK 5-dic 12:58 UTC)"
         default: "minuto"
       paralelo:
         description: "trabajos a la vez (regla: estudios <= 12 en total entre todas las corridas)"
@@ -31,7 +31,7 @@ jobs:
           if [ "${{ inputs.modo }}" = "seg" ]; then
             SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=12600 python scripts/seg_velas.py || true
           else
-            SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=12600 MODO=${{ inputs.modo }} SALIDA=${{ inputs.modo == 'hora' && 'datos/estudios/solana_hist/hora' || (inputs.modo == 'dias14' && 'datos/estudios/solana_hist/d14') || (inputs.modo == 'creadores' && 'datos/estudios/creadores_min' || 'datos/estudios/solana_hist/gh') }} python scripts/solana_historial_velas.py || true
+            SHARD=${{ matrix.shard }} NSHARDS=20 SEGUNDOS=12600 MODO=${{ inputs.modo }} SALIDA=${{ inputs.modo == 'hora' && 'datos/estudios/solana_hist/hora' || (inputs.modo == 'vida' && 'datos/estudios/solana_hist/vida') || (inputs.modo == 'creadores' && 'datos/estudios/creadores_min' || 'datos/estudios/solana_hist/gh') }} python scripts/solana_historial_velas.py || true
           fi
       - name: Guardar
         if: always()
