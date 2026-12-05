@@ -5,7 +5,7 @@ Entrada = precio del primer trade >= señal + LAT s (latencia realista); salida 
 Costos 6 % ida y vuelta (comisión pump.fun 1 % x2 + prioridad + deslizamiento, criterio). Mitades por hora del lanzamiento.
 Uso: python3 scripts/solana_segundos.py <dir con *.jsonl.gz del grabador>. Paper, solo lectura."""
 import sys, glob, gzip, json, collections, itertools, statistics as st
-D = sys.argv[1]; LAT = 2.0; COST = .06
+import os; D = sys.argv[1]; LAT = float(os.environ.get("LAT", 2)); COST = float(os.environ.get("COST", .06))
 tr = collections.defaultdict(list); creado = {}
 for fn in sorted(glob.glob(f"{D}/*.jsonl.gz")):
     try:
@@ -94,4 +94,4 @@ for f in filas:
     if k not in best or f["sa"] > best[k]["sa"]: best[k] = f
 for k, f in sorted(best.items(), key=lambda kv: -kv[1]["sb"])[:30]:
     pr(f"   a los {k[0]} s [{k[1]}] {fx(f['k'][2])}: m1 {f['sa']:+.0f} ({f['na']}) | m2 {f['sb']:+.0f} ({f['nb']}, acierta {f['pb']:.0f} %)")
-open("/home/user/desk-memecoins/datos/estudios/integral/solana_segundos.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out))
+open(f"/home/user/desk-memecoins/datos/estudios/integral/solana_segundos{os.environ.get('SUF', '')}.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out))

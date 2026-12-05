@@ -1,0 +1,36 @@
+SOLANA PRIMEROS SEGUNDOS (grabador, TODOS los lanzamientos con nacimiento visto: 6261). Latencia 1 s, costos 6 %. Combinaciones con n>=15 por mitad: 5400
+Positivas mitad 1: 30 | de esas positivas en mitad 2: 0 | positivas en mitad 2 entre todas: 3 %
+
+A) POSITIVAS EN LAS DOS MITADES (ordenadas por la peor mitad):
+
+B) MEJOR SALIDA POR (segundo, condición) elegida en mitad 1 -> mitad 2:
+   a los 5 s [SOL neto >= 10 y compras >= 3x ventas] TP x2 / piso -15 % / máx 30 s: m1 -54 (79) | m2 +89 (120, acierta 44 %)
+   a los 10 s [SOL neto >= 10 y compras >= 3x ventas] TP x1.5 / piso -15 % / máx 120 s: m1 -83 (75) | m2 +40 (57, acierta 51 %)
+   a los 20 s [SOL neto >= 10 y compras >= 3x ventas] TP x2 / piso -15 % / máx 600 s: m1 -137 (68) | m2 +36 (35, acierta 46 %)
+   a los 10 s [ya subió x3] TP x1.2 / piso -15 % / máx 120 s: m1 -57 (72) | m2 +9 (32, acierta 59 %)
+   a los 20 s [SOL neto >= 20] TP x1.2 / piso -15 % / máx 120 s: m1 -150 (65) | m2 +6 (85, acierta 58 %)
+   a los 3 s [SOL neto >= 20] TP x2 / piso -15 % / máx 30 s: m1 -26 (43) | m2 +2 (83, acierta 42 %)
+   a los 30 s [SOL neto >= 10 y compras >= 3x ventas] TP x2 / piso -25 % / máx 120 s: m1 +3 (48) | m2 -3 (33, acierta 52 %)
+   a los 120 s [20+ compras y compras >= 2x ventas] TP x1.3 / piso -35 % / máx 120 s: m1 +3 (61) | m2 -11 (64, acierta 31 %)
+   a los 5 s [40+ compras] TP x1.5 / piso -15 % / máx 120 s: m1 -10 (32) | m2 -21 (50, acierta 32 %)
+   a los 5 s [10+ compradores únicos y ya subió x1.5] TP x1.5 / piso -15 % / máx 120 s: m1 -49 (122) | m2 -21 (95, acierta 32 %)
+   a los 60 s [SOL neto >= 10 y compras >= 3x ventas] TP x1.5 / piso -15 % / máx 30 s: m1 +43 (30) | m2 -28 (25, acierta 36 %)
+   a los 120 s [SOL neto >= 20] TP x2 / piso -25 % / máx 30 s: m1 -7 (64) | m2 -34 (70, acierta 43 %)
+   a los 3 s [20+ compras y compras >= 2x ventas] TP x1.2 / piso -15 % / máx 30 s: m1 -85 (85) | m2 -35 (126, acierta 41 %)
+   a los 5 s [SOL neto >= 20] TP x1.2 / piso -15 % / máx 120 s: m1 -30 (46) | m2 -40 (80, acierta 54 %)
+   a los 3 s [10+ compradores únicos y ya subió x1.5] TP x1.5 / piso -15 % / máx 30 s: m1 -34 (109) | m2 -45 (80, acierta 32 %)
+   a los 30 s [SOL neto >= 20] TP x1.3 / piso -25 % / máx 30 s: m1 -88 (76) | m2 -54 (86, acierta 50 %)
+   a los 120 s [ya subió x3] TP x2 / piso -25 % / máx 30 s: m1 +5 (31) | m2 -56 (45, acierta 24 %)
+   a los 3 s [ya subió x2] TP x1.2 / piso -35 % / máx 30 s: m1 -91 (102) | m2 -66 (53, acierta 42 %)
+   a los 60 s [ya subió x3] TP x1.3 / piso -35 % / máx 30 s: m1 -48 (60) | m2 -79 (53, acierta 30 %)
+   a los 20 s [ya subió x3] TP x2 / piso -25 % / máx 30 s: m1 -29 (78) | m2 -89 (54, acierta 33 %)
+   a los 3 s [SOL neto >= 10 y compras >= 3x ventas] TP x1.2 / piso -15 % / máx 120 s: m1 -101 (96) | m2 -89 (153, acierta 50 %)
+   a los 5 s [20+ compras y compras >= 2x ventas] TP x1.5 / piso -15 % / máx 120 s: m1 -142 (126) | m2 -89 (137, acierta 32 %)
+   a los 60 s [20+ compras y compras >= 2x ventas] TP x1.5 / piso -35 % / máx 120 s: m1 +12 (77) | m2 -94 (75, acierta 28 %)
+   a los 3 s [20+ compradores únicos] TP x1.2 / piso -15 % / máx 120 s: m1 -82 (88) | m2 -96 (132, acierta 42 %)
+   a los 5 s [ya subió x2] TP x1.5 / piso -35 % / máx 30 s: m1 -21 (124) | m2 -101 (71, acierta 37 %)
+   a los 120 s [ya subió x2] TP x2 / piso -25 % / máx 30 s: m1 -12 (55) | m2 -104 (87, acierta 31 %)
+   a los 3 s [20+ compras] TP x1.2 / piso -15 % / máx 120 s: m1 -79 (96) | m2 -113 (142, acierta 41 %)
+   a los 120 s [ya subió x1.5] TP x2 / piso -35 % / máx 30 s: m1 -30 (82) | m2 -113 (137, acierta 34 %)
+   a los 10 s [40+ compras] TP x1.2 / piso -15 % / máx 120 s: m1 -106 (108) | m2 -117 (145, acierta 39 %)
+   a los 30 s [ya subió x3] TP x1.2 / piso -35 % / máx 30 s: m1 -94 (74) | m2 -117 (60, acierta 43 %)

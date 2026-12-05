@@ -31,7 +31,7 @@ for tok, rows in fotos.items():
                  verdes6=int(sum(1 for j in range(max(0, i - 5), i + 1) if c[j] > o[j])),
                  holders=f(r["holders"]), hchg1h=f(r["hold_chg1h"]), hchg5m=f(r["hold_chg5m"]), netos=f(r["netos1h"]), organicos=f(r["organicos1h"]), traders=f(r["traders1h"]),
                  org=f(r["organic_score"]), top=f(r["top_holders"]), liqmc=(f(r["liq"]) or 0) / max(f(r["mc"]) or 1, 1), c1=f(r["c1"]), c5=f(r["c5"]), v5=f(r["v5"]), bs=f(r["bs"]),
-                 web=t["web"], tw=t["tw"], pumpf=t["pumpf"], sinmint=t["mint"] and t["freeze"], hora=dt.datetime.fromtimestamp(tf, dt.timezone.utc).hour, i=i, ser=(ts, c, o))
+                 web=t["web"], tw=t["tw"], pumpf=t["pumpf"], sinmint=t["mint"] and t["freeze"], hora=dt.datetime.fromtimestamp(tf, dt.timezone.utc).hour, i=i, ser=(ts, c, o), tope=3 * (t["mcmax"] or 0) * 1e6 / sup)  # tope: velas > 3x el pico sostenido son datos rotos (criterio; 5-dic WLFI/JINGWA daban x36.000)
         g["hold_por_100k"] = g["holders"] / (g["mc"] * 10) if g["holders"] else None
         g["netos_por_trader"] = g["netos"] / g["traders"] if g["netos"] is not None and g["traders"] else None
         F.append(g); break  # primera foto en el rango
@@ -84,11 +84,13 @@ def salida(g, tp, fl, trail=None):
     if not ent or ent <= 0: return None
     mx = 0
     for j in range(i + 1, len(c)):
+        if c[j] > g["tope"]: continue
         p = c[j] / ent; mx = max(mx, p)
         if trail and mx >= trail[0] and p <= mx * (1 - trail[1]): return min(p, o[j + 1] / ent if j + 1 < len(o) else p) - 1 - COST
         if tp and p >= tp: return tp - 1 - COST
         if p <= fl: return min(p, o[j + 1] / ent if j + 1 < len(o) else p) - 1 - COST
-    return c[-1] / ent - 1 - COST
+    ok = [x for x in c[i + 1:] if x <= g["tope"]]
+    return (ok[-1] if ok else ent) / ent - 1 - COST
 EX = [("TP x2 / piso -35 %", 2, .65, None), ("TP x3 / piso -35 %", 3, .65, None), ("TP x5 / piso -50 %", 5, .5, None), ("TP x1,5 / piso -35 %", 1.5, .65, None),
       ("deja correr: tras x2, trailing 40 %; piso -50 %", None, .5, (2, .4)), ("deja correr: tras x1,5, trailing 30 %; piso -35 %", None, .65, (1.5, .3))]
 pr("\n3) ENTRAR EN ESA FOTO CON LAS MEJORES CONDICIONES (apertura de la vela siguiente, costos 6 %, 20 USD):")
