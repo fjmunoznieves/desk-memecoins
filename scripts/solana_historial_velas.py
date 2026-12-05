@@ -33,6 +33,10 @@ PRIO = "datos/estudios/solana_hist/prioridad_minuto.txt" if os.environ.get("MODO
 if PRIO and os.path.exists(PRIO):
     # 5-dic (embudo Fran 12:31-12:33): solo la lista priorizada (picos >= 0,04M nacidos en la ventana, sin falsos), en su orden
     toks = [t for t in open(PRIO).read().split() if t in first]
+if os.environ.get("MODO") == "dias14":
+    # Fran 5-dic 18:14 UTC: "extender a 14 días al minuto solo los tokens que pasaron 0,1M" (embudo 0,1-0,5/0,5-1/1-2/2-4M+).
+    # Lista: memes nacidos en la ventana, sin falsos, MC máx sostenido >= 0,1M (solana_grupos_mc.py) -> prioridad_14d.txt (mayor MC primero).
+    toks = [t for t in open("datos/estudios/solana_hist/prioridad_14d.txt").read().split() if t in first]
 if MUESTRA: random.Random(7).shuffle(toks); toks = toks[:MUESTRA]
 toks = toks[SH::NS]
 def _repara(fn):
@@ -89,6 +93,31 @@ for t in toks:
         info = (get(f"{G}/tokens/{t}/info") or {}).get("data", {}).get("attributes", {}); time.sleep(PAUSA)
         info = {k: info.get(k) for k in ("name", "holders", "categories", "mint_authority", "freeze_authority", "gt_score", "description", "twitter_handle", "websites")}
         f.write(json.dumps({"tok": t, "sym": first[t]["sym"], "visto_ts": int(first[t]["ts"]), "edad_visto_h": first[t]["edad_h"], "pools": P, "info": info}) + "\n"); f.flush(); n += 1
+        continue
+    if MODO == "dias14":
+        # pool principal (no curva pump-fun, mayor liquidez): velas 1 min desde su creación hasta 14 días, en páginas de 1000 min hacia
+        # adelante. Corta si 4 páginas seguidas vienen vacías (~2,8 días sin trades; criterio) o si se llega a hoy.
+        if time.time() > FIN: break
+        d = get(f"{G}/tokens/{t}/pools?page=1"); time.sleep(PAUSA)
+        P = []
+        for p in (d or {}).get("data") or []:
+            a = p.get("attributes") or {}; dex = (((p.get("relationships") or {}).get("dex") or {}).get("data") or {}).get("id")
+            P.append(dict(pool=a.get("address"), dex=dex, creado=sec(a.get("pool_created_at")), liq=float(a.get("reserve_in_usd") or 0)))
+        P = [p for p in P if p["pool"] and p["creado"]]
+        P = sorted([p for p in P if p["dex"] != "pump-fun"] or P, key=lambda p: -p["liq"])[:1]
+        for p in P:
+            V, vacias, paginas = {}, 0, 0
+            for k in range(1, 21):
+                hasta = int(p["creado"]) + k * 1000 * 60
+                if hasta - 1000 * 60 > time.time(): break
+                v = get(f"{G}/pools/{p['pool']}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token={t}&before_timestamp={hasta}")
+                time.sleep(PAUSA); paginas += 1
+                L = [c for c in ((v or {}).get("data") or {}).get("attributes", {}).get("ohlcv_list", []) if hasta - 1000 * 60 <= c[0] < hasta]
+                for c in L: V[c[0]] = c
+                vacias = 0 if L else vacias + 1
+                if vacias >= 4: break
+            p["v"] = [V[k] for k in sorted(V)]; p["paginas"] = paginas
+        f.write(json.dumps({"tok": t, "sym": first[t]["sym"], "visto_ts": int(first[t]["ts"]), "edad_visto_h": first[t]["edad_h"], "pools": P}) + "\n"); f.flush(); n += 1
         continue
     if time.time() > FIN: break
     d = get(f"{G}/tokens/{t}/pools?page=1"); time.sleep(PAUSA)
