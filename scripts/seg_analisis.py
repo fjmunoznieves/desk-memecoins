@@ -2,7 +2,7 @@
 Entrada: apertura de la 1.ª vela de 1 min que empieza >= señal + 60 s (1-2 min de demora). Serie: velas 1 min (1000 min) y después velas 1 h hasta 7 días.
 Salidas por CIERRE, llenado = min(cierre, apertura siguiente). Costos 6 %. Velas con volumen < 50 USD o > 5x / < 1/5 de ambos vecinos fuera.
 Mitades por fecha, sin top3, cartera 100 USD (5 x 20) y reinvirtiendo (cupos = caja/20). Una entrada por token (la 1.ª señal). Paper."""
-import glob, gzip, json, statistics as st
+import glob, gzip, json, os, statistics as st
 COST = .06
 D = {}
 for fn in glob.glob("datos/estudios/seg_solana/velas*.jsonl.gz"):
@@ -26,7 +26,7 @@ for t, d in D.items():
     i = next((k for k, x in enumerate(vm) if x[0] >= t0 + 60), None)
     if i is None: sin += 1; continue
     fin_m = vm[-1][0]
-    ser = vm[i:] + [x for x in limpia(d["vh"]) if x[0] > fin_m + 3600 and x[0] <= t0 + 7 * 86400]
+    ser = vm[i:] + ([] if os.environ.get("SOLO_MIN") else [x for x in limpia(d["vh"]) if x[0] > fin_m + 3600 and x[0] <= t0 + 7 * 86400])
     p_sen = float(d["precio"] or 0)
     OPS.append(dict(tok=t, sym=d["sym"], ts=t0, ser=ser, ent=ser[0][1], dif=ser[0][1] / p_sen if p_sen else None))
 def sal(o, tp=None, fl=None, tr=None, tm=None):
@@ -69,4 +69,4 @@ pr(f"Salidas probadas: {len(res)} | positivas en las dos mitades: {sum(z[4] > 0 
 pr("\nTODAS LAS SALIDAS (ordenadas por la peor mitad, 20 USD por señal):")
 for m, nm, n, p, a, b, s3, c1, c2 in res:
     pr(f"   {nm}: n {n} acierta {p:.0f} % | m1 {a:+.0f} m2 {b:+.0f} | sin top3 {s3:+.0f} | cartera 100: {c1[0]:+.0f} ({c1[2]} tomadas) | reinvirtiendo: caja {c2[1]:.0f}")
-open("datos/estudios/integral/seg_solana.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out[:30]))
+open(f"datos/estudios/integral/seg_solana{'_solo_minuto' if os.environ.get('SOLO_MIN') else ''}.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out[:30]))
