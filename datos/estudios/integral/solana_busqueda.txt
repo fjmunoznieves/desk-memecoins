@@ -1,0 +1,53 @@
+SOLANA BÚSQUEDA DE ENTRADAS Y SALIDAS (velas 1 h, toda la vida, solo después de que el escaneo lo vio). Tokens 2360 | combinaciones con n>=15 por mitad: 18423
+Corte de mitades: 26-Nov 07:00 UTC. Costos 6 %. Una entrada por token por combinación.
+Positivas en mitad 1: 24 | de esas, positivas también en mitad 2: 4 (17 %) | positivas en mitad 2 entre TODAS: 2 %
+
+A) LAS QUE GANAN EN LAS DOS MITADES Y SIN TOP3 (ordenadas por la peor mitad):
+
+B) POR FAMILIA DE ENTRADA: mejor salida elegida en mitad 1 y su resultado en mitad 2 (sin filtro y con el mejor filtro):
+   3 velas verdes seguidas: sin filtro -> TP x3 / piso -50 % / máx 6 h: m1 -1063 (508) | m2 -844 (472, acierta 18 %)   ||   mejor filtro [MC >1M] TP x3 / piso -15 % / máx 6 h: m1 -39 | m2 -56 (15)
+   al verlo: sin filtro -> trailing 20 % desde el máximo, máx 72 h: m1 -2388 (951) | m2 +396021 (799, acierta 14 %)   ||   mejor filtro [MC >1M] TP x1.3 / piso -15 % / máx 6 h: m1 -59 | m2 -99 (21)
+   consolidación 12 h (rango < 30 %) y ruptura: sin filtro -> TP x2 / piso -15 % / máx 6 h: m1 -608 (334) | m2 -775 (390, acierta 15 %)   ||   mejor filtro [edad 6-48 h] trailing 20 % desde el máximo, máx 240 h: m1 -89 | m2 -294 (91)
+   escalón 0.05M: sin filtro -> trailing 20 % desde el máximo, máx 72 h: m1 -628 (199) | m2 -615 (154, acierta 22 %)   ||   mejor filtro [edad >48 h] TP x3 / piso -50 % / máx 24 h: m1 -51 | m2 -157 (37)
+   escalón 0.1M: sin filtro -> trailing 20 % desde el máximo, máx 72 h: m1 -475 (137) | m2 +6398 (112, acierta 14 %)   ||   mejor filtro [edad 6-48 h] trailing 20 % desde el máximo, máx 24 h: m1 +5 | m2 -178 (43)
+   escalón 0.2M: sin filtro -> TP x3 / piso -15 % / máx 6 h: m1 -218 (75) | m2 -193 (69, acierta 16 %)   ||   mejor filtro [edad 6-48 h] TP x3 / piso -15 % / máx 24 h: m1 -12 | m2 -130 (28)
+   escalón 0.3M: sin filtro -> TP x1.5 / piso -15 % / máx 6 h: m1 -146 (52) | m2 -113 (45, acierta 24 %)   ||   mejor filtro [edad <6 h] TP x1.5 / piso -15 % / máx 6 h: m1 -84 | m2 -27 (18)
+   escalón 0.5M: sin filtro -> TP x1.2 / piso -15 % / máx 6 h: m1 -177 (40) | m2 -157 (37, acierta 35 %)   ||   mejor filtro [edad <6 h] TP x1.2 / piso -15 % / máx 6 h: m1 -71 | m2 -79 (15)
+   escalón 1M: sin filtro -> TP x1.5 / piso -15 % / máx 6 h: m1 -30 (25) | m2 -108 (21, acierta 19 %)   ||   mejor filtro [cerca del máximo (<25 % abajo)] trailing 20 % desde el máximo, máx 240 h: m1 +19 | m2 -132 (20)
+   pico de volumen x10 y vela verde: sin filtro -> TP x2 / piso -15 % / máx 6 h: m1 -681 (336) | m2 -855 (385, acierta 14 %)   ||   mejor filtro [cerca del máximo (<25 % abajo)] TP x2 / piso -50 % / máx 72 h: m1 -136 | m2 -215 (78)
+   pico de volumen x3 y vela verde: sin filtro -> TP x3 / piso -15 % / máx 6 h: m1 -747 (447) | m2 -1060 (460, acierta 13 %)   ||   mejor filtro [cerca del máximo (<25 % abajo)] TP x3 / piso -15 % / máx 72 h: m1 -13 | m2 -497 (137)
+   pozo 30 % bajo su máximo + chispa (vela +5..+30 %, vol x2): sin filtro -> TP x3 / piso -25 % / máx 6 h: m1 -600 (338) | m2 -622 (349, acierta 19 %)   ||   mejor filtro [MC 0,1-1M] TP x3 / piso -15 % / máx 6 h: m1 -91 | m2 -43 (24)
+   pozo 50 % bajo su máximo + chispa (vela +5..+30 %, vol x2): sin filtro -> TP x3 / piso -25 % / máx 6 h: m1 -538 (301) | m2 -509 (332, acierta 21 %)   ||   mejor filtro [MC 0,1-1M] TP x3 / piso -25 % / máx 6 h: m1 -43 | m2 -29 (19)
+   pozo 70 % bajo su máximo + chispa (vela +5..+30 %, vol x2): sin filtro -> TP x3 / piso -25 % / máx 6 h: m1 -430 (245) | m2 -458 (317, acierta 19 %)   ||   mejor filtro [edad >48 h] TP x3 / piso -35 % / máx 24 h: m1 -125 | m2 -614 (220)
+   pozo 85 % bajo su máximo + chispa (vela +5..+30 %, vol x2): sin filtro -> TP x3 / piso -25 % / máx 6 h: m1 -327 (182) | m2 -329 (278, acierta 19 %)   ||   mejor filtro [edad 6-48 h] TP x2 / piso -15 % / máx 6 h: m1 -118 | m2 -90 (67)
+   rebote tras caer 30 % del máx 24 h: sin filtro -> TP x3 / piso -25 % / máx 6 h: m1 -1144 (449) | m2 -868 (392, acierta 22 %)   ||   mejor filtro [edad >48 h] TP x1.5 / piso -50 % / máx 72 h: m1 -158 | m2 -119 (54)
+   rebote tras caer 50 % del máx 24 h: sin filtro -> trailing 40 % desde el máximo, máx 24 h: m1 -426 (378) | m2 -452 (356, acierta 19 %)   ||   mejor filtro [con web y twitter] trailing 40 % desde el máximo, máx 24 h: m1 +542 | m2 +46 (204)
+   rebote tras caer 70 % del máx 24 h: sin filtro -> trailing 40 % desde el máximo, máx 24 h: m1 -15 (273) | m2 -548 (280, acierta 15 %)   ||   mejor filtro [con web y twitter] trailing 40 % desde el máximo, máx 24 h: m1 +546 | m2 +15 (160)
+   rebote tras caer 85 % del máx 24 h: sin filtro -> TP x3 / piso -25 % / máx 6 h: m1 -403 (158) | m2 -469 (185, acierta 16 %)   ||   mejor filtro [edad >48 h] TP x3 / piso -15 % / máx 6 h: m1 -27 | m2 -35 (33)
+   ruptura máx 12 h con vol x1: sin filtro -> TP x3 / piso -15 % / máx 6 h: m1 -768 (392) | m2 -933 (388, acierta 13 %)   ||   mejor filtro [MC >1M] TP x1.2 / piso -15 % / máx 6 h: m1 -88 | m2 -35 (15)
+   ruptura máx 12 h con vol x3: sin filtro -> TP x3 / piso -15 % / máx 6 h: m1 -509 (350) | m2 -938 (362, acierta 13 %)   ||   mejor filtro [con web y twitter] TP x3 / piso -50 % / máx 6 h: m1 -63 | m2 -508 (204)
+   ruptura máx 24 h con vol x1: sin filtro -> TP x2 / piso -50 % / máx 6 h: m1 -667 (298) | m2 -506 (272, acierta 22 %)   ||   mejor filtro [edad 6-48 h] TP x1.5 / piso -50 % / máx 6 h: m1 -154 | m2 -123 (71)
+   ruptura máx 24 h con vol x3: sin filtro -> TP x2 / piso -50 % / máx 6 h: m1 -597 (266) | m2 -472 (269, acierta 22 %)   ||   mejor filtro [edad 6-48 h] TP x2 / piso -50 % / máx 6 h: m1 -90 | m2 -92 (51)
+   ruptura máx 6 h con vol x1: sin filtro -> TP x3 / piso -35 % / máx 6 h: m1 -1133 (496) | m2 -1169 (499, acierta 15 %)   ||   mejor filtro [MC >1M] TP x3 / piso -15 % / máx 6 h: m1 -75 | m2 -73 (17)
+   ruptura máx 6 h con vol x3: sin filtro -> TP x3 / piso -15 % / máx 6 h: m1 -690 (444) | m2 -980 (446, acierta 13 %)   ||   mejor filtro [MC 0,1-1M] trailing 20 % desde el máximo, máx 240 h: m1 -80 | m2 -257 (50)
+   sigue vivo a las 168 h (vol > 1k): sin filtro -> TP x3 / piso -50 % / máx 72 h: m1 -54 (133) | m2 -626 (167, acierta 17 %)   ||   mejor filtro [MC <0,1M] TP x3 / piso -50 % / máx 72 h: m1 +16 | m2 -632 (139)
+   sigue vivo a las 24 h (vol > 1k): sin filtro -> TP x3 / piso -15 % / máx 6 h: m1 -1008 (374) | m2 -770 (296, acierta 19 %)   ||   mejor filtro [cerca del máximo (<25 % abajo)] TP x2 / piso -15 % / máx 6 h: m1 -187 | m2 -156 (72)
+   sigue vivo a las 72 h (vol > 1k): sin filtro -> TP x2 / piso -15 % / máx 6 h: m1 -509 (266) | m2 -418 (207, acierta 20 %)   ||   mejor filtro [cerca del máximo (<25 % abajo)] TP x2 / piso -15 % / máx 6 h: m1 -59 | m2 -41 (33)
+
+C) TODAS LAS POSITIVAS EN LAS DOS MITADES (aunque sin top3 sea negativo):
+   [rebote tras caer 50 % del máx 24 h] + [con web y twitter] + [trailing 30 % desde el máximo, máx 24 h]: m1 n 195 19 % +178 | m2 n 204 21 % +87 | sin top3 -1084 | mejores 3 trades +1192 %, +1780 %, +3777 % | cartera 100 -595 | reinvirtiendo caja 13
+      top: solana | 9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump | +3777 % | https://dexscreener.com/solana/9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump
+      top: solana | 2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump | +1780 % | https://dexscreener.com/solana/2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump
+      top: solana | 3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU | +1192 % | https://dexscreener.com/solana/3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU
+   [rebote tras caer 70 % del máx 24 h] + [con web y twitter] + [trailing 30 % desde el máximo, máx 24 h]: m1 n 135 16 % +219 | m2 n 160 19 % +64 | sin top3 -1067 | mejores 3 trades +1192 %, +1780 %, +3777 % | cartera 100 -638 | reinvirtiendo caja 11
+      top: solana | 9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump | +3777 % | https://dexscreener.com/solana/9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump
+      top: solana | 2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump | +1780 % | https://dexscreener.com/solana/2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump
+      top: solana | 3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU | +1192 % | https://dexscreener.com/solana/3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU
+   [rebote tras caer 50 % del máx 24 h] + [con web y twitter] + [trailing 40 % desde el máximo, máx 24 h]: m1 n 195 21 % +542 | m2 n 204 19 % +46 | sin top3 -1124 | mejores 3 trades +1192 %, +1780 %, +5589 % | cartera 100 -129 | reinvirtiendo caja 17
+      top: solana | 9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump | +5589 % | https://dexscreener.com/solana/9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump
+      top: solana | 2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump | +1780 % | https://dexscreener.com/solana/2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump
+      top: solana | 3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU | +1192 % | https://dexscreener.com/solana/3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU
+   [rebote tras caer 70 % del máx 24 h] + [con web y twitter] + [trailing 40 % desde el máximo, máx 24 h]: m1 n 135 17 % +546 | m2 n 160 17 % +15 | sin top3 -1151 | mejores 3 trades +1192 %, +1780 %, +5589 % | cartera 100 +626 | reinvirtiendo caja 19
+      top: solana | 9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump | +5589 % | https://dexscreener.com/solana/9TKbd3VFaMSXsEAicD9JVQWpWwAoLi4fSgWmZL2cpump
+      top: solana | 2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump | +1780 % | https://dexscreener.com/solana/2YAfPhCrGSW82Ra33sWgurXt4dQ29SwXusvUXdJGpump
+      top: solana | 3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU | +1192 % | https://dexscreener.com/solana/3SGfcj3ij3JiziTYMw5kdMr6xeHXX9j9PvTxYXvcYxeU

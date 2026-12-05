@@ -21,13 +21,20 @@ if os.environ.get("MODO") == "hora":
             except ValueError: pass
     resto = [t for t in toks if mx.get(t, 0) < 30000]; random.Random(11).shuffle(resto)
     toks = sorted([t for t in toks if mx.get(t, 0) >= 30000], key=lambda t: -mx[t]) + resto
+PRIO = "datos/estudios/solana_hist/prioridad_minuto.txt" if os.environ.get("MODO") == "minuto_prio" else None
+if PRIO and os.path.exists(PRIO):
+    # 5-dic (embudo Fran 12:31-12:33): solo la lista priorizada (picos >= 0,04M nacidos en la ventana, sin falsos), en su orden
+    toks = [t for t in open(PRIO).read().split() if t in first]
 if MUESTRA: random.Random(7).shuffle(toks); toks = toks[:MUESTRA]
 toks = toks[SH::NS]
 hecho = set()
-if os.path.exists(OUT):
+import glob as _g
+for fn in _g.glob(f"{DIR}/velas_*.jsonl.gz"):  # lo ya bajado en cualquier shard
     try:
-        for l in gzip.open(OUT, "rt"): hecho.add(json.loads(l)["tok"])
-    except (EOFError, OSError, ValueError): pass
+        for l in gzip.open(fn, "rt"):
+            try: hecho.add(json.loads(l)["tok"])
+            except ValueError: pass
+    except (EOFError, OSError): pass
 toks = [t for t in toks if t not in hecho]
 def get(u, tries=6):
     for i in range(tries):
