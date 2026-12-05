@@ -34,14 +34,13 @@ def zig(cl, up=1.0, dn=0.5):
             lo = min(lo, c)
             if c >= lo * (1 + up): modo, hi, legs = "sube", c, legs + 1
     return legs
-T = []; VISTOS = set()
+T = []
 for fn in sorted(glob.glob("datos/estudios/solana_hist/hora/velas_*.jsonl.gz")):
     for l in gzip.open(fn, "rt"):
         try: d = json.loads(l)
         except ValueError: continue
         t = d["tok"]; P = [p for p in d["pools"] if p.get("vh")]
-        if not P or t not in first or t in VISTOS: continue  # un token puede estar en dos tandas: contar una vez
-        VISTOS.add(t)
+        if not P or t not in first: continue
         p = max(P, key=lambda p: sum(c[5] for c in p["vh"]))
         v = [c for c in p["vh"] if c[4] and c[4] > 0]
         if len(v) < 2: continue
@@ -86,7 +85,7 @@ for fn in sorted(glob.glob("datos/estudios/solana_hist/hora/velas_*.jsonl.gz")):
             holders_hoy=hd.get("count"), top10_hoy=f(dist.get("top_10")), gt=info.get("gt_score"),
             vivo=f(p.get("vol24"), 0) > 1000, h_pico=(v[ipk][0] - v[0][0]) / 3600, patas=zig(cl), dd_antes=dd_antes,
             mcmax=mcmax, falso=falso, ent=ent, res=res, mult_desp=mult_desp,
-            mcmax_desp=(mult_desp * ent * sup / 1e6 if mult_desp else None), v=v, sup=sup))
+            mcmax_desp=(mult_desp * ent * sup / 1e6 if mult_desp else None)))
 out = []; pr = lambda *a: out.append(" ".join(str(x) for x in a))
 nf = sum(t["falso"] for t in T); V0 = [t for t in T if not t["falso"]]
 VIEJO = 400  # h: nacidos antes del 18-nov (la ventana del escaneo) = tokens establecidos (xStocks, stablecoins, staking...), criterio
