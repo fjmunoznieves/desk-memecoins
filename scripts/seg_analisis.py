@@ -3,7 +3,7 @@ Entrada: apertura de la 1.ª vela de 1 min que empieza >= señal + 60 s (1-2 min
 Salidas por CIERRE, llenado = min(cierre, apertura siguiente). Costos 6 %. Velas con volumen < 50 USD o > 5x / < 1/5 de ambos vecinos fuera.
 Mitades por fecha, sin top3, cartera 100 USD (5 x 20) y reinvirtiendo (cupos = caja/20). Una entrada por token (la 1.ª señal). Paper."""
 import glob, gzip, json, os, statistics as st
-COST = .06
+COST = float(os.environ.get("COST", .06))
 D = {}
 for fn in glob.glob("datos/estudios/seg_solana/velas*.jsonl.gz"):
     try:
