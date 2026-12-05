@@ -6,6 +6,9 @@ on:
       modo:
         description: "minuto (velas 1 min desde nacer) u hora (velas 1 h de toda la vida + holders/info)"
         default: "minuto"
+      paralelo:
+        description: "trabajos a la vez (regla: estudios <= 12 en total entre todas las corridas)"
+        default: "12"
 permissions:
   contents: write
 concurrency:
@@ -16,7 +19,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: ${{ fromJSON(inputs.paralelo || '12') }}
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
