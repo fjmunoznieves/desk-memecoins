@@ -147,9 +147,17 @@ async def pools_cada_10min():
     while time.time() - t0 < MINUTOS * 60 - 30:
         await asyncio.sleep(600); await asyncio.to_thread(pools_subir)
 async def bucle(f_, etiqueta):
+    # 6-dic: con la 2.ª conexión (PumpSwap) mainnet-beta responde 429 (InvalidStatus) y reintentar a 1 s lo empeoraba
+    # (h16: 126 cortes). Ante 429 se espera 5, 10, 20, 40, 60 s; se vuelve a 1 s si la sesión duró > 60 s.
+    k = 0
     while time.time() - t0 < MINUTOS * 60 - 30:
+        ini = time.time()
         try: await f_()
-        except Exception as ex: n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1; await asyncio.sleep(1)
+        except Exception as ex:
+            n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1
+            if time.time() - ini > 60: k = 0
+            if type(ex).__name__ == "InvalidStatus": k += 1; await asyncio.sleep(min(60, 5 * 2 ** (k - 1)))
+            else: await asyncio.sleep(1)
 async def main():
     await asyncio.to_thread(pools_previos)
     await asyncio.gather(bucle(sesion, "pp"), *[bucle(lambda u=u: logs(u), "rpc" + str(i)) for i, u in enumerate(RPCS)],
