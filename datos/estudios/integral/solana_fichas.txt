@@ -1,0 +1,54 @@
+FICHAS: 98 tokens Solana del escaneo que pasaron 1M (velas de toda la vida; tabla completa en solana_fichas.tsv)
+
+1) CÓMO SUBIERON (medianas)
+   nacimiento → 0,1M 0.0 h | 0,1 → 0,5M 0.3 h | 0,5 → 1M 0.4 h | 1M → pico 2.8 h | 0,1M → pico 11.5 h
+   retrocesos >= 20 % durante la subida (0,1M → pico): mediana 4 | peor retroceso mediana 60 %
+   volumen / MC de 0,1M a 1M: 3.1x | de 1M al pico: 1.0x
+
+2) CÓMO CAYERON
+   del pico a −50 %: mediana 1.5 h | a −80 %: 6.6 h | hoy vs pico: mediana x0.00
+   el escaneo lo vio ANTES de 1M: 23 de 98 | MC al verlo mediana 0.82M
+
+3) DOS FORMAS DE SUBIR
+   COHETE (0,1M → pico en <= 6 h): 43 | retrocesos 3 | peor retroceso 39 % | vol/MC 0,1→1M 2.6x | cae −50 % en 0.5 h | hoy x0.00
+   ESCALERA (> 24 h): 25 | retrocesos 7 | peor retroceso 74 % | vol/MC 0,1→1M 5.1x | cae −50 % en 9.3 h | hoy x0.00
+
+4) EN EL MISMO MOMENTO: al cruzar el nivel, los que después llegaron a 1M vs los que no (todos los del escaneo que cruzaron, solo pasado)
+   0.2M | llegan a 1M 35 | no llegan 163 | base 18 %
+      horas desde 0,1M: ganadores 0.217 vs resto 0.717 | % que llega por tercil bajo/medio/alto: 30 % / 17 % / 6 %
+      edad (h): ganadores 0.273 vs resto 1.5 | % que llega por tercil bajo/medio/alto: 38 % / 9 % / 6 %
+      peor retroceso desde 0,1M: ganadores 0.118 vs resto 0.325 | % que llega por tercil bajo/medio/alto: 32 % / 12 % / 9 %
+      volumen 1 h / MC: ganadores 0.833 vs resto 0.583 | % que llega por tercil bajo/medio/alto: 17 % / 15 % / 21 %
+      volumen 6 h / MC: ganadores 0.833 vs resto 0.934 | % que llega por tercil bajo/medio/alto: 21 % / 18 % / 14 %
+      subida última hora: ganadores 1.15 vs resto 1.23 | % que llega por tercil bajo/medio/alto: 11 % / 24 % / 18 %
+   0.3M | llegan a 1M 58 | no llegan 126 | base 32 %
+      horas desde 0,1M: ganadores 0.217 vs resto 0.892 | % que llega por tercil bajo/medio/alto: 50 % / 30 % / 14 %
+      edad (h): ganadores 0.258 vs resto 1.63 | % que llega por tercil bajo/medio/alto: 58 % / 23 % / 13 %
+      peor retroceso desde 0,1M: ganadores 0.166 vs resto 0.401 | % que llega por tercil bajo/medio/alto: 52 % / 23 % / 20 %
+      volumen 1 h / MC: ganadores 0.666 vs resto 0.58 | % que llega por tercil bajo/medio/alto: 34 % / 31 % / 30 %
+      volumen 6 h / MC: ganadores 0.73 vs resto 0.875 | % que llega por tercil bajo/medio/alto: 35 % / 34 % / 25 %
+      subida última hora: ganadores 0.947 vs resto 1.44 | % que llega por tercil bajo/medio/alto: 40 % / 28 % / 26 %
+   0.5M | llegan a 1M 91 | no llegan 55 | base 62 %
+      horas desde 0,1M: ganadores 0.283 vs resto 1.38 | % que llega por tercil bajo/medio/alto: 88 % / 62 % / 37 %
+      edad (h): ganadores 0.328 vs resto 2.08 | % que llega por tercil bajo/medio/alto: 90 % / 65 % / 33 %
+      peor retroceso desde 0,1M: ganadores 0.217 vs resto 0.434 | % que llega por tercil bajo/medio/alto: 86 % / 60 % / 41 %
+      volumen 1 h / MC: ganadores 0.625 vs resto 0.445 | % que llega por tercil bajo/medio/alto: 53 % / 77 % / 57 %
+      volumen 6 h / MC: ganadores 0.71 vs resto 0.876 | % que llega por tercil bajo/medio/alto: 61 % / 75 % / 51 %
+      subida última hora: ganadores 0.906 vs resto 1.39 | % que llega por tercil bajo/medio/alto: 71 % / 60 % / 55 %
+
+5) LOS 15 MÁS GRANDES (pico, horas 0,1M→pico, retrocesos, cae −50 % en)
+   PUMPCHAN | solana | Fo2HAwr7ZAUM2bSZ7MWSi16e3aWGpbw5MsUDYCttpump | pico 31.9M | 95.3 h | 7 retrocesos (peor 61 %) | −50 % en 27.2 h | hoy x0.00
+   MINELIUS | solana | E9rWKjVhHMxQkxfREr7Li8Yy46rVcWiWHoKVQAe9pump | pico 22.9M | 15.1 h | 2 retrocesos (peor 42 %) | −50 % en 3.0 h | hoy x0.00
+   RAMBO | solana | KMifrkYmDdAKtVXAVBEPEQxJ7qP2iLgUcfZjUZipump | pico 19.8M | 233.6 h | 8 retrocesos (peor 64 %) | −50 % en 32.3 h | hoy x0.00
+   ANTS | solana | ejrz94zR4A2ScS8LdvRaQih2xUxaE2ydreqUNKmpump | pico 17.6M | 309.2 h | 23 retrocesos (peor 74 %) | −50 % en 1.6 h | hoy x0.00
+   Max | solana | 5qaP7oKUqKffwwo5DaEqDoTtsBLMpdbQTxEkCDaTpump | pico 11.2M | 0.5 h | 2 retrocesos (peor 62 %) | −50 % en 0.2 h | hoy x0.02
+   KarenBench | solana | 6wypr7QfYzmN3aQ7JnCXLgBWCQZDJ2uGGHuw3Kq7pump | pico 6.8M | 29.4 h | 9 retrocesos (peor 52 %) | −50 % en 5.7 h | hoy x0.00
+   GTASZN | solana | A4jXnWk1rDRDth6HmDASi45c89n1AguTHivAQPTVpump | pico 5.1M | 3.2 h | 4 retrocesos (peor 58 %) | −50 % en 0.1 h | hoy x0.00
+   GROKIA | solana | 3cL47ohWa2HApLYKtqPsqkjaxJ6HLvT5Ri1KvWdXpump | pico 4.9M | 12.1 h | 7 retrocesos (peor 93 %) | −50 % en 0.4 h | hoy x0.00
+   KAI | solana | G2ZDG8q3QMYk3KR58JFFYsvaTk4Gy94UzMo7Re7spump | pico 4.9M | 0.9 h | 2 retrocesos (peor 23 %) | −50 % en 7.3 h | hoy x0.00
+   FIONA | solana | B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump | pico 4.9M | 107.9 h | 13 retrocesos (peor 86 %) | −50 % en 16.2 h | hoy x0.08
+   QEPE | solana | 9D45aLoVt6eVoRq7119kKp28Msg7AQh8E7T7VRZJpump | pico 4.6M | 13.8 h | 4 retrocesos (peor 82 %) | −50 % en 0.6 h | hoy x0.00
+   QI | solana | 9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump | pico 4.2M | 19.5 h | 3 retrocesos (peor 45 %) | −50 % en 20.9 h | hoy x0.57
+   MAYA | solana | FJKt1LxbWBpTRt9BaDEB6Wr2qL5LZzjFF5sx8rXnpump | pico 4.0M | 11.7 h | 4 retrocesos (peor 46 %) | −50 % en 1.5 h | hoy x0.00
+   NOHR | solana | Jd3NCawdFiDNWpLiTtsMqoeoBMjC1ZQMrMScRVzpump | pico 4.0M | 89.2 h | 6 retrocesos (peor 85 %) | −50 % en 21.3 h | hoy x0.00
+   QAURA | solana | DCgFwoVGQjDLHYvbwUSNar1t31RJMLk6RLzuHFW9pump | pico 3.9M | 5.6 h | 7 retrocesos (peor 69 %) | −50 % en 6.7 h | hoy x0.55

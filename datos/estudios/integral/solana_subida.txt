@@ -1,0 +1,81 @@
+SOLANA DURANTE LA SUBIDA (trades del grabador): tokens con trades 11952 | con create visto 11952 | migraron 210
+Momento de subida: precio >= 1,5x mínimo 5 min y >= 8 trades en 60 s (criterio) | entrada 1.er trade >= 2 s después | costos 6 %
+momentos de subida: 4144 en 3586 tokens | tokens fuera por MC imposible (> 450 SOL en la curva): 48
+filtros 213 (terciles con todos los datos + cruces de dos rasgos) | salidas 40 | combinaciones 8520
+combinaciones con n >= 30: 8400 | positivas en total: 21
+
+1) PATRÓN (todo junto): las 25 mejores por total (20 USD por entrada)
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -15 % / máx 60 min | 99 (99 tokens) | acierto 21 % | +153 | sin top3 +37 | cartera 100 +153 | reinvirtiendo +94 | salidas {'piso': 72, 'fin datos': 11, 'migró': 4, 'tp': 12}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -15 % | 99 (99 tokens) | acierto 21 % | +153 | sin top3 +37 | cartera 100 +153 | reinvirtiendo +94 | salidas {'piso': 72, 'fin datos': 11, 'migró': 4, 'tp': 12}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -15 % / máx 10 min | 99 (99 tokens) | acierto 23 % | +139 | sin top3 +23 | cartera 100 +139 | reinvirtiendo +83 | salidas {'piso': 71, 'tiempo': 5, 'migró': 4, 'tp': 10, 'fin datos': 9}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -20 % / máx 60 min | 99 (99 tokens) | acierto 22 % | +96 | sin top3 -20 | cartera 100 +96 | reinvirtiendo +12 | salidas {'piso': 71, 'fin datos': 12, 'migró': 4, 'tp': 12}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -20 % | 99 (99 tokens) | acierto 22 % | +96 | sin top3 -20 | cartera 100 +96 | reinvirtiendo +12 | salidas {'piso': 71, 'fin datos': 12, 'migró': 4, 'tp': 12}
+   trades60>=18 y compra_pct>=0.823 | trailing 30 % desde +20 % / piso -20 % | 99 (99 tokens) | acierto 28 % | +95 | sin top3 -66 | cartera 100 +95 | reinvirtiendo +11 | salidas {'trail': 28, 'piso': 54, 'migró': 7, 'fin datos': 10}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -20 % / máx 10 min | 99 (99 tokens) | acierto 24 % | +89 | sin top3 -27 | cartera 100 +89 | reinvirtiendo +4 | salidas {'piso': 69, 'tiempo': 7, 'migró': 4, 'tp': 10, 'fin datos': 9}
+   trades60>=18 y compra_pct>=0.823 | trailing 30 % desde +50 % / piso -20 % | 99 (99 tokens) | acierto 29 % | +80 | sin top3 -80 | cartera 100 +80 | reinvirtiendo -7 | salidas {'trail': 19, 'piso': 63, 'migró': 7, 'fin datos': 10}
+   compra_pct>=0.823 y edad>=0.257 | trailing 30 % desde +50 % / piso -20 % | 189 (185 tokens) | acierto 26 % | +72 | sin top3 -193 | cartera 100 +72 | reinvirtiendo -81 | salidas {'piso': 118, 'fin datos': 21, 'trail': 35, 'migró': 15}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -30 % / máx 60 min | 99 (99 tokens) | acierto 26 % | +70 | sin top3 -46 | cartera 100 +70 | reinvirtiendo -32 | salidas {'piso': 62, 'fin datos': 21, 'migró': 4, 'tp': 12}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -30 % | 99 (99 tokens) | acierto 26 % | +70 | sin top3 -46 | cartera 100 +70 | reinvirtiendo -32 | salidas {'piso': 62, 'fin datos': 21, 'migró': 4, 'tp': 12}
+   compra_pct>=0.823 y mc_sol<=29.2 | trailing 30 % desde +20 % / piso -20 % | 86 (85 tokens) | acierto 27 % | +65 | sin top3 -158 | cartera 100 +65 | reinvirtiendo -29 | salidas {'piso': 47, 'trail': 33, 'fin datos': 6}
+   compra_pct>=0.823 y mc_sol<=29.2 | trailing 30 % desde +50 % / piso -20 % | 86 (85 tokens) | acierto 29 % | +52 | sin top3 -171 | cartera 100 +52 | reinvirtiendo -40 | salidas {'piso': 55, 'trail': 25, 'fin datos': 6}
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -30 % / máx 10 min | 99 (99 tokens) | acierto 26 % | +51 | sin top3 -66 | cartera 100 +51 | reinvirtiendo -47 | salidas {'piso': 58, 'tiempo': 13, 'fin datos': 14, 'migró': 4, 'tp': 10}
+   compra_pct>=0.823 y edad>=0.257 | trailing 30 % desde +20 % / piso -20 % | 189 (185 tokens) | acierto 25 % | +30 | sin top3 -202 | cartera 100 +30 | reinvirtiendo -80 | salidas {'piso': 99, 'fin datos': 20, 'trail': 55, 'migró': 15}
+   trades60>=18 y compra_pct>=0.823 | trailing 20 % desde +50 % / piso -20 % | 99 (99 tokens) | acierto 30 % | +22 | sin top3 -132 | cartera 100 +22 | reinvirtiendo -37 | salidas {'trail': 22, 'piso': 63, 'migró': 6, 'fin datos': 8}
+   compra_pct>=0.823 y mc_sol<=29.2 | trailing 20 % desde +50 % / piso -20 % | 86 (85 tokens) | acierto 30 % | +17 | sin top3 -151 | cartera 100 +17 | reinvirtiendo -45 | salidas {'piso': 54, 'trail': 26, 'fin datos': 6}
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -30 % / máx 60 min | 49 (41 tokens) | acierto 24 % | +8 | sin top3 -108 | cartera 100 +8 | reinvirtiendo -30 | salidas {'fin datos': 17, 'piso': 26, 'tp': 4, 'migró': 2}
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -30 % | 49 (41 tokens) | acierto 24 % | +8 | sin top3 -108 | cartera 100 +8 | reinvirtiendo -30 | salidas {'fin datos': 17, 'piso': 26, 'tp': 4, 'migró': 2}
+   trades60>=18 y compra_pct>=0.823 | TP +100 % / piso -15 % / máx 10 min | 99 (99 tokens) | acierto 26 % | +2 | sin top3 -54 | cartera 100 +2 | reinvirtiendo -30 | salidas {'tp': 18, 'tiempo': 2, 'piso': 68, 'fin datos': 8, 'migró': 3}
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -30 % / máx 10 min | 49 (41 tokens) | acierto 29 % | +1 | sin top3 -115 | cartera 100 +1 | reinvirtiendo -22 | salidas {'fin datos': 9, 'piso': 22, 'tiempo': 13, 'tp': 4, 'migró': 1}
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -20 % / máx 60 min | 49 (41 tokens) | acierto 20 % | -8 | sin top3 -124 | cartera 100 -8 | reinvirtiendo -30 | salidas {'fin datos': 11, 'piso': 33, 'tp': 3, 'migró': 2}
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -20 % | 49 (41 tokens) | acierto 20 % | -8 | sin top3 -124 | cartera 100 -8 | reinvirtiendo -30 | salidas {'fin datos': 11, 'piso': 33, 'tp': 3, 'migró': 2}
+   trades60>=18 y compra_pct>=0.823 | TP +100 % / piso -30 % / máx 60 min | 99 (99 tokens) | acierto 32 % | -9 | sin top3 -66 | cartera 100 -9 | reinvirtiendo -50 | salidas {'tp': 24, 'fin datos': 16, 'piso': 56, 'migró': 3}
+   trades60>=18 y compra_pct>=0.823 | TP +100 % / piso -30 % | 99 (99 tokens) | acierto 32 % | -9 | sin top3 -66 | cartera 100 -9 | reinvirtiendo -50 | salidas {'tp': 24, 'fin datos': 16, 'piso': 56, 'migró': 3}
+
+2) VALIDACIÓN de las 25 mejores: 1000 mitades al azar por token: % con AMBAS mitades positivas | peor mitad mediana
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -15 % / máx 60 min | ambas + 70 % | peor mitad mediana +26 | sin top3 +37
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -15 % | ambas + 66 % | peor mitad mediana +23 | sin top3 +37
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -15 % / máx 10 min | ambas + 64 % | peor mitad mediana +19 | sin top3 +23
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -20 % / máx 60 min | ambas + 46 % | peor mitad mediana -5 | sin top3 -20
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -20 % | ambas + 45 % | peor mitad mediana -5 | sin top3 -20
+   trades60>=18 y compra_pct>=0.823 | trailing 30 % desde +20 % / piso -20 % | ambas + 54 % | peor mitad mediana +4 | sin top3 -66
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -20 % / máx 10 min | ambas + 48 % | peor mitad mediana -4 | sin top3 -27
+   trades60>=18 y compra_pct>=0.823 | trailing 30 % desde +50 % / piso -20 % | ambas + 43 % | peor mitad mediana -9 | sin top3 -80
+   compra_pct>=0.823 y edad>=0.257 | trailing 30 % desde +50 % / piso -20 % | ambas + 22 % | peor mitad mediana -50 | sin top3 -193
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -30 % / máx 60 min | ambas + 34 % | peor mitad mediana -19 | sin top3 -46
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -30 % | ambas + 35 % | peor mitad mediana -17 | sin top3 -46
+   compra_pct>=0.823 y mc_sol<=29.2 | trailing 30 % desde +20 % / piso -20 % | ambas + 33 % | peor mitad mediana -23 | sin top3 -158
+   compra_pct>=0.823 y mc_sol<=29.2 | trailing 30 % desde +50 % / piso -20 % | ambas + 23 % | peor mitad mediana -30 | sin top3 -171
+   trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -30 % / máx 10 min | ambas + 24 % | peor mitad mediana -30 | sin top3 -66
+   compra_pct>=0.823 y edad>=0.257 | trailing 30 % desde +20 % / piso -20 % | ambas + 13 % | peor mitad mediana -56 | sin top3 -202
+   trades60>=18 y compra_pct>=0.823 | trailing 20 % desde +50 % / piso -20 % | ambas + 13 % | peor mitad mediana -34 | sin top3 -132
+   compra_pct>=0.823 y mc_sol<=29.2 | trailing 20 % desde +50 % / piso -20 % | ambas + 9 % | peor mitad mediana -38 | sin top3 -151
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -30 % / máx 60 min | ambas + 6 % | peor mitad mediana -32 | sin top3 -108
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -30 % | ambas + 6 % | peor mitad mediana -31 | sin top3 -108
+   trades60>=18 y compra_pct>=0.823 | TP +100 % / piso -15 % / máx 10 min | ambas + 2 % | peor mitad mediana -29 | sin top3 -54
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -30 % / máx 10 min | ambas + 0 % | peor mitad mediana -33 | sin top3 -115
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -20 % / máx 60 min | ambas + 0 % | peor mitad mediana -36 | sin top3 -124
+   compradores60>=8 y nuevos60<=4 | TP +200 % / piso -20 % | ambas + 0 % | peor mitad mediana -36 | sin top3 -124
+   trades60>=18 y compra_pct>=0.823 | TP +100 % / piso -30 % / máx 60 min | ambas + 0 % | peor mitad mediana -45 | sin top3 -66
+   trades60>=18 y compra_pct>=0.823 | TP +100 % / piso -30 % | ambas + 0 % | peor mitad mediana -41 | sin top3 -66
+
+3) FUERA DE MUESTRA: 200 particiones; se elige la mejor (n >= 15) en la mitad A y se mide en la B
+   mitad A mediana +150 | mitad B (nueva) mediana -147 | B positiva en 9 %
+   elegida 26 veces: trades60>=18 y compra_pct>=0.823 | TP +200 % / piso -15 % / máx 60 min
+   elegida 25 veces: edad<=0.102 y mc_sol<=29.2 | trailing 20 % desde +50 % / piso -20 %
+   elegida 22 veces: compra_pct>=0.823 y edad>=0.257 | trailing 30 % desde +50 % / piso -20 %
+   elegida 14 veces: compra_pct>=0.823 y mc_sol<=29.2 | trailing 30 % desde +20 % / piso -20 %
+   elegida 9 veces: compra_pct>=0.823 y edad>=0.257 | trailing 30 % desde +20 % / piso -20 %
+
+4) BASE sin filtro (entrar en todo momento de subida), mejores salidas:
+   BASE sin filtro todos | trailing 20 % desde +50 % / piso -20 % | 4144 (3586 tokens) | acierto 26 % | -8040 | sin top3 -8484 | cartera 100 -7672 | reinvirtiendo -131 | salidas {'piso': 2798, 'fin datos': 226, 'trail': 1081, 'migró': 39}
+   BASE sin filtro todos | trailing 20 % desde +20 % / piso -20 % | 4144 (3586 tokens) | acierto 25 % | -8079 | sin top3 -8445 | cartera 100 -7962 | reinvirtiendo -108 | salidas {'trail': 1662, 'fin datos': 180, 'piso': 2267, 'migró': 35}
+   BASE sin filtro todos | TP +50 % / piso -15 % / máx 10 min | 4144 (3586 tokens) | acierto 28 % | -8336 | sin top3 -8407 | cartera 100 -8282 | reinvirtiendo -100 | salidas {'piso': 2872, 'tp': 1089, 'fin datos': 121, 'tiempo': 43, 'migró': 19}
+   BASE sin filtro todos | TP +50 % / piso -15 % / máx 60 min | 4144 (3586 tokens) | acierto 28 % | -8387 | sin top3 -8463 | cartera 100 -8334 | reinvirtiendo -100 | salidas {'piso': 2885, 'tp': 1091, 'fin datos': 147, 'migró': 21}
+   BASE sin filtro todos | TP +50 % / piso -15 % | 4144 (3586 tokens) | acierto 28 % | -8387 | sin top3 -8463 | cartera 100 -8334 | reinvirtiendo -100 | salidas {'piso': 2885, 'tp': 1091, 'fin datos': 147, 'migró': 21}
+
+5) AUDITORÍA: los 5 tokens que más aportan a la mejor combinación (entrada, salida, motivo)
+   Bz7yaHKxWVGMu8dehNK8iNBWkRBtQsUdD5HEVgW9pump | entrada MC 47.2 SOL | resultado +194 % | tp | 8.7 min
+   CjFpkUUtxoufYRYqzAsmumqWwqmTNV8mgatXuy9dpump | entrada MC 94.7 SOL | resultado +194 % | tp | 0.6 min
+   4Y3HqFYc3EP5BMET3Aiy8GU6wCDAZ1gnQw8G9dn7Fvxa | entrada MC 45.4 SOL | resultado +194 % | tp | 2.4 min
+   DZxjGzz9vUPTiCi3wFrtP2SZ3LynKNSNBBY3AuFBpump | entrada MC 128.8 SOL | resultado +194 % | tp | 6.3 min
+   SWhBckDasdKrDUEJtSL54nTpq5DGjAgVaHKvPTWpump | entrada MC 88.1 SOL | resultado +194 % | tp | 5.9 min
