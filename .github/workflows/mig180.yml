@@ -1,0 +1,57 @@
+name: Estudio Solana 180 días - migraciones pump.fun sin sesgo (papel, solo estudio)
+# Fran OK 6-dic 10:04 UTC (tarjeta "Sí, muestra de 9.000 en 180 días"). Solo manual; no toca frente W, escaneo ni escucha.
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: "lista | muestra | velas"
+        default: "lista"
+      paralelo:
+        description: "trabajos a la vez en fase velas (regla: estudios <= 12 en total)"
+        default: "6"
+permissions:
+  contents: write
+concurrency:
+  group: mig180-${{ inputs.fase }}
+jobs:
+  uno:
+    if: inputs.fase != 'velas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: FASE=${{ inputs.fase }} SEGUNDOS=16800 python scripts/mig180.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/mig180/ || true
+          git commit -m "mig180 ${{ inputs.fase }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+  velas:
+    if: inputs.fase == 'velas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.paralelo || '6') }}
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: FASE=velas SHARD=${{ matrix.shard }} NSHARDS=12 SEGUNDOS=16800 python scripts/mig180.py || true
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/mig180/ || true
+          git commit -m "mig180 velas shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
