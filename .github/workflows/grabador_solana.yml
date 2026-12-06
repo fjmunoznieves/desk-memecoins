@@ -19,6 +19,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q websockets
       - run: MINUTOS="${{ inputs.minutos }}" TURNO="${{ inputs.turno }}" python scripts/grabador_solana.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Guardar (rama aparte datos-solana-min, para no engordar main)
         if: always()
         run: |
