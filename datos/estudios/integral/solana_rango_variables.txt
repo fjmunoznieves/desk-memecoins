@@ -1,0 +1,52 @@
+VARIABLES DENTRO DE LAS 3 REGLAS (historial V+M, descriptivo; reglas congeladas sin cambios)
+
+=== R1 0,1M vel<=80 min, TP x2 / piso -50 %: n 105 | acierto 58 % | +538 USD | con fila de escaneo antes del cruce: 14 | con A en 6 h previas: 6
+   edad_h: bajo n35 63 % +246 | medio n35 60 % +199 | alto n35 51 % +93 | cortes 0.3 / 0.843
+   vol1h_mc: bajo n35 43 % -10 | medio n35 63 % +229 | alto n35 69 % +319 | cortes 0.729 / 1.4
+   vol6h_mc: bajo n35 46 % +37 | medio n35 60 % +182 | alto n35 69 % +319 | cortes 0.878 / 1.46
+   sube1h: bajo n35 66 % +252 | medio n35 49 % +76 | alto n35 60 % +210 | cortes 2.03 / 2.94
+   mc_sobre_nivel: bajo n35 51 % +93 | medio n35 60 % +202 | alto n35 63 % +243 | cortes 1.04 / 1.11
+   vel: bajo n36 67 % +286 | medio n34 47 % +48 | alto n35 60 % +204 | cortes 6 / 24
+   retro: bajo n35 46 % +28 | medio n35 71 % +338 | alto n35 57 % +172 | cortes 0.0548 / 0.276
+   A_6h_billeteras: sin A n99 58 % +486 | con A n6 67 % +52
+   liq_mc: solo 14 casos con dato, no se evalúa
+   holders: solo 6 casos con dato, no se evalúa
+   top_holders: solo 6 casos con dato, no se evalúa
+   traders1h: solo 6 casos con dato, no se evalúa
+   netos1h: solo 6 casos con dato, no se evalúa
+   organic: solo 6 casos con dato, no se evalúa
+   >> grupo con más USD por entrada (n>=15): retro medio n35 +338 | sin top3 +282 | mitades ambas + 100 % | M grabador n2 -2  (criterio de búsqueda: elegido mirando el historial, NO es regla)
+
+=== R2 0,15M vel<=40 min, trailing 20 % desde x1,5 / piso -35 %: n 76 | acierto 54 % | +526 USD | con fila de escaneo antes del cruce: 10 | con A en 6 h previas: 8
+   edad_h: bajo n26 58 % +407 | medio n25 68 % +168 | alto n25 36 % -50 | cortes 0.375 / 0.739
+   vol1h_mc: bajo n26 42 % -24 | medio n25 60 % +182 | alto n25 60 % +367 | cortes 1.07 / 1.91
+   vol6h_mc: bajo n26 46 % +24 | medio n25 60 % +180 | alto n25 56 % +322 | cortes 1.11 / 2.01
+   sube1h: bajo n26 50 % +286 | medio n25 60 % +118 | alto n25 52 % +122 | cortes 3 / 4.96
+   mc_sobre_nivel: bajo n26 58 % +332 | medio n25 60 % +210 | alto n25 44 % -17 | cortes 1.04 / 1.14
+   vel: bajo n26 50 % +365 | medio n25 68 % +170 | alto n25 44 % -9 | cortes 8 / 21
+   retro: bajo n26 46 % +65 | medio n25 44 % +307 | alto n25 72 % +154 | cortes 0.0785 / 0.27
+   A_6h_billeteras: sin A n68 54 % +535 | con A n8 50 % -9
+   liq_mc: solo 10 casos con dato, no se evalúa
+   holders: solo 7 casos con dato, no se evalúa
+   top_holders: solo 7 casos con dato, no se evalúa
+   traders1h: solo 7 casos con dato, no se evalúa
+   netos1h: solo 7 casos con dato, no se evalúa
+   organic: solo 7 casos con dato, no se evalúa
+   >> grupo con más USD por entrada (n>=15): edad_h bajo n26 +407 | sin top3 +31 | mitades ambas + 94 % | M grabador n4 +31  (criterio de búsqueda: elegido mirando el historial, NO es regla)
+
+=== R3 0,5M vel<=20 min retroceso<=30 %, TP x3 / piso -50 %: n 27 | acierto 48 % | +305 USD | con fila de escaneo antes del cruce: 5 | con A en 6 h previas: 1
+   edad_h: bajo n9 44 % +94 | medio n9 78 % +213 | alto n9 22 % -2 | cortes 0.268 / 0.609
+   vol1h_mc: bajo n9 33 % +49 | medio n9 78 % +245 | alto n9 33 % +12 | cortes 0.42 / 0.828
+   vol6h_mc: bajo n9 33 % +37 | medio n9 78 % +257 | alto n9 33 % +12 | cortes 0.448 / 0.828
+   sube1h: bajo n9 44 % +107 | medio n9 56 % +145 | alto n9 44 % +54 | cortes 2.62 / 6.02
+   mc_sobre_nivel: bajo n9 22 % +0 | medio n9 56 % +147 | alto n9 67 % +158 | cortes 1.03 / 1.14
+   vel: bajo n10 50 % +138 | medio n8 50 % +74 | alto n9 44 % +94 | cortes 5 / 13.3
+   retro: bajo n9 56 % +137 | medio n9 44 % +75 | alto n9 44 % +94 | cortes 0.0543 / 0.163
+   A_6h_billeteras: sin A n26 50 % +317 | con A n1 0 % -12
+   liq_mc: solo 5 casos con dato, no se evalúa
+   holders: solo 2 casos con dato, no se evalúa
+   top_holders: solo 2 casos con dato, no se evalúa
+   traders1h: solo 2 casos con dato, no se evalúa
+   netos1h: solo 2 casos con dato, no se evalúa
+   organic: solo 2 casos con dato, no se evalúa
+   >> grupo con más USD por entrada (n>=15): A_6h_billeteras sin A n26 +317 | sin top3 +201 | mitades ambas + 99 % | M grabador n2 +5  (criterio de búsqueda: elegido mirando el historial, NO es regla)
