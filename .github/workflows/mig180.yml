@@ -49,12 +49,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: FASE=velas SHARD=${{ matrix.shard }} NSHARDS=12 SEGUNDOS=16800 python scripts/mig180.py || true
-      - name: Guardar
-        if: always()
+      - name: "Velas en tramos de 40 min guardando cada tramo"
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/estudios/mig180/ || true
-          git commit -m "mig180 velas shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          for tramo in 1 2 3 4 5 6 7; do
+            FASE=velas SHARD=${{ matrix.shard }} NSHARDS=12 SEGUNDOS=2400 python scripts/mig180.py | tee /tmp/sal.txt || true
+            git add datos/estudios/mig180/ || true
+            git commit -m "mig180 velas shard ${{ matrix.shard }} tramo $tramo $(date -u +%Y-%m-%dT%H:%MZ)" || echo "sin cambios"
+            ok=0; for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && { ok=1; break; }; sleep $((RANDOM % 30 + 5)); done
+            [ $ok = 1 ] || { echo "::error::mig180 velas: no pudo guardar"; exit 1; }
+            grep -q " nuevos 0 de" /tmp/sal.txt && break
+          done

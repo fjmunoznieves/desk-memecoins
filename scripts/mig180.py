@@ -71,9 +71,10 @@ elif FASE == "muestra":
 elif FASE == "velas":
     SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); OUT = f"{D}/velas_{SH:02d}.jsonl.gz"
     M = json.load(open(f"{D}/muestra.json")); hecho = set()
-    if os.path.exists(OUT):
+    import glob  # 6-dic: la muestra crece y cambia el reparto por shard -> mirar TODOS los velas_*.jsonl.gz
+    for fx in glob.glob(f"{D}/velas_*.jsonl.gz"):
         try:
-            for l in gzip.open(OUT, "rt"): hecho.add(json.loads(l)["tok"])
+            for l in gzip.open(fx, "rt"): hecho.add(json.loads(l)["tok"])
         except (EOFError, OSError, ValueError): pass
     def get(u):
         for i in range(6):
