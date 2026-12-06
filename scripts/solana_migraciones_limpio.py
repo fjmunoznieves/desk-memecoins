@@ -10,28 +10,25 @@ for l in gzip.open("datos/estudios/solana_migraciones/velas.jsonl.gz", "rt"):
     except ValueError: continue
     L.append(d)
 def limpia(v):
-    v = [x for x in v if x[5] >= 50 and x[4] > 0 and x[1] > 0]; o = []
-    for i, x in enumerate(v):
-        vec = [y[4] for y in (v[i - 1] if i else None, v[i + 1] if i + 1 < len(v) else None) if y]
-        if vec and (max(x[4], x[1]) > 5 * max(vec) or x[4] < min(vec) / 5): continue
+    # 6-dic 08:45 UTC (auditoría MIG-V): antes se quitaban TODAS las velas con volumen < 50 USD y toda caída > 5x frente a un solo
+    # vecino; tras un rug las velas siguientes tienen poco volumen → la caída final DESAPARECÍA (29/71 tokens en x0,04 contados como x1).
+    # Ahora: velas de poco volumen se quitan solo si SUBEN (picos de una compra chica); las caídas se conservan salvo que estén aisladas
+    # con vecinos a AMBOS lados que vuelven > 5x arriba.
+    v = sorted({x[0]: x for x in v if x[4] > 0 and x[1] > 0}.values()); w = []
+    for x in v:
+        if x[5] < 50 and w and x[4] > w[-1][4]: continue
+        w.append(x)
+    o = []
+    for i, x in enumerate(w):
+        a = w[i - 1][4] if i else None; b = w[i + 1][4] if i + 1 < len(w) else None
+        vec = [y for y in (a, b) if y]
+        if vec and max(x[4], x[1]) > 5 * max(vec): continue
+        if a and b and x[4] < min(a, b) / 5: continue
         o.append(x)
+    if len(o) > 2:
+        sost = max(min(o[i][4], o[i + 1][4]) for i in range(len(o) - 1))
+        o = [x for x in o if x[4] <= 3 * sost and x[1] <= 3 * sost]
     return o
-D = []
-for d in L:
-    if not (d["tok"].endswith("pump") or d.get("dex") == "pumpswap"): continue  # pump.fun (suministro 1e9)
-    v = [x for x in limpia(d["v"]) if x[0] >= int(d["mig_ts"]) - 60]
-    if len(v) < 3: continue
-    D.append(dict(tok=d["tok"], t0=int(d["mig_ts"]), ts=np.array([x[0] for x in v]), o=np.array([x[1] for x in v]), c=np.array([x[4] for x in v]), vo=np.array([x[5] for x in v])))
-D.sort(key=lambda d: d["t0"])
-out = []; pr = lambda *z: out.append(" ".join(str(y) for y in z))
-for d in D: d["mc"] = d["c"] * 1e9 / 1e6; d["mx"] = d["mc"].max()
-pr(f"PRUEBA LIMPIA: migraciones pump.fun del grabador con velas: {len(D)} de {len(L)} (sin velas o sin volumen: {len(L) - len(D)}). Horizonte 1000 min desde la migración.")
-pr(f"MC en la 1.ª vela: mediana {st.median(d['mc'][0] for d in D):.3f}M")
-pr("\n1) ¿HASTA DÓNDE LLEGAN? (máximo cierre en 16 h, de TODAS las migraciones)")
-NT = len(L)
-pr(f"   (sobre las {NT} migraciones: las sin pool en GT o sin volumen cuentan como que no llegan)")
-for e in (0.05, 0.07, 0.1, 0.2, 0.3, 0.5, 1, 2):
-    pr(f"   >= {e:g}M: {sum(d['mx'] >= e for d in D)} ({100*sum(d['mx'] >= e for d in D)/NT:.0f} %)")
 def sal(d, k, tp=None, fl=None, tr=None, tm=None):
     c, o, ts = d["c"], d["o"], d["ts"]
     if k + 1 >= len(c): return None

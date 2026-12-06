@@ -23,10 +23,20 @@ def leer(pat):
                 except ValueError: pass
         except Exception: pass
 def limpia(v):
-    v = sorted({x[0]: x for x in v if x[5] >= 50 and x[4] > 0 and x[1] > 0}.values()); o = []
-    for i, x in enumerate(v):
-        vec = [y[4] for y in (v[i - 1] if i else None, v[i + 1] if i + 1 < len(v) else None) if y]
-        if vec and (max(x[4], x[1]) > 5 * max(vec) or x[4] < min(vec) / 5): continue
+    # 6-dic 08:45 UTC (auditoría MIG-V): antes se quitaban TODAS las velas con volumen < 50 USD y toda caída > 5x frente a un solo
+    # vecino; tras un rug las velas siguientes tienen poco volumen → la caída final DESAPARECÍA (29/71 tokens en x0,04 contados como x1).
+    # Ahora: velas de poco volumen se quitan solo si SUBEN (picos de una compra chica); las caídas se conservan salvo que estén aisladas
+    # con vecinos a AMBOS lados que vuelven > 5x arriba.
+    v = sorted({x[0]: x for x in v if x[4] > 0 and x[1] > 0}.values()); w = []
+    for x in v:
+        if x[5] < 50 and w and x[4] > w[-1][4]: continue
+        w.append(x)
+    o = []
+    for i, x in enumerate(w):
+        a = w[i - 1][4] if i else None; b = w[i + 1][4] if i + 1 < len(w) else None
+        vec = [y for y in (a, b) if y]
+        if vec and max(x[4], x[1]) > 5 * max(vec): continue
+        if a and b and x[4] < min(a, b) / 5: continue
         o.append(x)
     if len(o) > 2:
         sost = max(min(o[i][4], o[i + 1][4]) for i in range(len(o) - 1))
@@ -65,7 +75,7 @@ for d in leer("datos/estudios/solana_migraciones/velas.jsonl.gz"):
     s = serie(d["tok"], "M", int(d["mig_ts"]), d["v"], desde=int(d["mig_ts"]))
     # auditoría 5-dic 23:55 UTC: algunas "migraciones" traen velas que arrancan en 1-90M (no es un token recién migrado, ~0,03M):
     # se dejan fuera (si la 1.ª vela pasa 0,15M no es una migración fresca).
-    if s and s["mc"][0] > 0.15: m_raras.append(d["tok"]); continue
+    if s and not (0.01 <= s["mc"][0] <= 0.15): m_raras.append(d["tok"]); continue  # 6-dic: también 1.ª vela casi en 0 (pool recién creado, velas rotas)
     if s: s["visto"] = 0; s["sym"] = d.get("sym", "?"); T.append(s); vistos.add(d["tok"])
 enM = {s["tok"] for s in T if s["u"] == "M"}
 T = [s for s in T if not (s["u"] in "VC" and s["tok"] in enM)]
