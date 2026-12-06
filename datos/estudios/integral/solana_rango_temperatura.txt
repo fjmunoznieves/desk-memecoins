@@ -1,0 +1,25 @@
+TEMPERATURA DEL MERCADO × 3 REGLAS (días previos al cruce; cortes fijados en C y aplicados igual a V y M; descriptivo)
+
+=== R1 0,1M vel<=80, TP x2/-50: C n689 +2993 | M n29 -245 | V n76 +783
+   pumpfun_vol_nivel (cortes 79/117): C: bajo n230 59 % +1360, medio n229 48 % +581, alto n230 54 % +1052 || V: bajo n5 60 % +33, medio n68 72 % +693, alto n3 100 % +56 || M: bajo n23 22 % -173, medio n6 17 % -73, alto n0 0 % +0
+   pumpfun_vol_tend (cortes 0.939/1.09): C: bajo n231 50 % +657, medio n230 58 % +1333, alto n228 54 % +1003 || V: bajo n33 58 % +194, medio n32 88 % +478, alto n11 73 % +111 || M: bajo n29 21 % -245, medio n0 0 % +0, alto n0 0 % +0
+   pumpswap_vol_tend (cortes 0.818/1.14): C: bajo n233 52 % +957, medio n231 52 % +898, alto n225 57 % +1138 || V: bajo n39 72 % +393, medio n12 50 % +41, alto n25 84 % +348 || M: bajo n0 0 % +0, medio n7 14 % -65, alto n22 23 % -180
+   dex_solana_vol_tend (cortes 0.888/1.08): C: bajo n230 53 % +1027, medio n229 55 % +1128, alto n230 53 % +838 || V: bajo n26 54 % +118, medio n27 81 % +354, alto n23 83 % +311 || M: bajo n7 14 % -65, medio n0 0 % +0, alto n22 23 % -180
+   bonk_vol_tend (cortes 0.853/0.996): C: bajo n236 53 % +969, medio n226 51 % +753, alto n227 58 % +1271 || V: bajo n30 70 % +290, medio n13 69 % +118, alto n33 76 % +375 || M: bajo n0 0 % +0, medio n0 0 % +0, alto n29 21 % -245
+   sol_precio_tend (cortes 1.06/1.06): C: bajo n689 54 % +2993, medio n0 0 % +0, alto n0 0 % +0 || V: bajo n76 72 % +783, medio n0 0 % +0, alto n0 0 % +0 || M: bajo n29 21 % -245, medio n0 0 % +0, alto n0 0 % +0
+
+=== R2 0,15M vel<=40, trailing 20 % desde x1,5/-35: C n538 +4924 | M n8 -12 | V n68 +538
+   pumpfun_vol_nivel (cortes 82.7/123): C: bajo n182 54 % +1008, medio n178 47 % +1470, alto n178 52 % +2445 || V: bajo n10 40 % +24, medio n55 58 % +474, alto n3 100 % +40 || M: bajo n5 40 % +11, medio n3 0 % -23, alto n0 0 % +0
+   pumpfun_vol_tend (cortes 0.943/1.08): C: bajo n186 39 % +610, medio n175 58 % +2770, alto n177 56 % +1544 || V: bajo n32 56 % +106, medio n24 58 % +399, alto n12 58 % +33 || M: bajo n8 25 % -12, medio n0 0 % +0, alto n0 0 % +0
+   pumpswap_vol_tend (cortes 0.818/1.13): C: bajo n186 52 % +2324, medio n175 45 % +963, alto n177 56 % +1636 || V: bajo n32 53 % +129, medio n12 25 % -60, alto n24 79 % +468 || M: bajo n0 0 % +0, medio n1 0 % -18, alto n7 29 % +6
+   dex_solana_vol_tend (cortes 0.892/1.11): C: bajo n181 41 % +1034, medio n180 57 % +1828, alto n177 55 % +2061 || V: bajo n16 50 % +41, medio n25 48 % +392, alto n27 70 % +105 || M: bajo n1 0 % -18, medio n0 0 % +0, alto n7 29 % +6
+   bonk_vol_tend (cortes 0.85/1.01): C: bajo n182 50 % +1156, medio n181 50 % +2219, alto n175 54 % +1548 || V: bajo n28 64 % +407, medio n8 38 % -18, alto n32 56 % +148 || M: bajo n0 0 % +0, medio n0 0 % +0, alto n8 25 % -12
+   sol_precio_tend (cortes 1.06/1.06): C: bajo n538 51 % +4924, medio n0 0 % +0, alto n0 0 % +0 || V: bajo n68 57 % +538, medio n0 0 % +0, alto n0 0 % +0 || M: bajo n8 25 % -12, medio n0 0 % +0, alto n0 0 % +0
+
+=== R3 0,5M vel<=20 ret<=30 %, TP x3/-50: C n159 +703 | M n2 +5 | V n25 +300
+   pumpfun_vol_nivel (cortes 80.2/128): C: bajo n54 43 % +311, medio n53 34 % +321, alto n52 29 % +71 || V: bajo n1 0 % -12, medio n21 52 % +296, alto n3 33 % +16 || M: bajo n2 50 % +5, medio n0 0 % +0, alto n0 0 % +0
+   pumpfun_vol_tend (cortes 0.931/1.09): C: bajo n54 39 % +377, medio n52 40 % +361, alto n53 26 % -36 || V: bajo n9 56 % +147, medio n12 42 % +98, alto n4 50 % +55 || M: bajo n2 50 % +5, medio n0 0 % +0, alto n0 0 % +0
+   pumpswap_vol_tend (cortes 0.879/1.15): C: bajo n53 28 % +167, medio n53 40 % +302, alto n53 38 % +234 || V: bajo n11 55 % +171, medio n2 0 % -23, alto n12 50 % +153 || M: bajo n0 0 % +0, medio n0 0 % +0, alto n2 50 % +5
+   dex_solana_vol_tend (cortes 0.874/1.08): C: bajo n53 30 % +157, medio n53 36 % +305, alto n53 40 % +241 || V: bajo n4 75 % +105, medio n10 30 % +22, alto n11 55 % +173 || M: bajo n0 0 % +0, medio n0 0 % +0, alto n2 50 % +5
+   bonk_vol_tend (cortes 0.869/1.03): C: bajo n53 30 % +142, medio n56 38 % +242, alto n50 38 % +319 || V: bajo n11 64 % +222, medio n2 100 % +78, alto n12 25 % +1 || M: bajo n0 0 % +0, medio n0 0 % +0, alto n2 50 % +5
+   sol_precio_tend (cortes 1.06/1.06): C: bajo n159 35 % +703, medio n0 0 % +0, alto n0 0 % +0 || V: bajo n25 48 % +300, medio n0 0 % +0, alto n0 0 % +0 || M: bajo n2 50 % +5, medio n0 0 % +0, alto n0 0 % +0
