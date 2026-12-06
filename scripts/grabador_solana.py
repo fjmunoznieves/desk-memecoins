@@ -15,11 +15,58 @@ import base64, struct, hashlib
 _src = open("scripts/escucha_A.py").read()
 _ns = dict(base64=base64, struct=struct, hashlib=hashlib, time=time)
 exec(_src[_src.index("PUMP = "):_src.index("class Conexion")], _ns)
-decodificar, PUMP = _ns["decodificar"], _ns["PUMP"]
+decodificar, PUMP, PSWAP = _ns["decodificar"], _ns["PUMP"], _ns["PSWAP"]
 # 4-dic prueba2: mainnet-beta cortó 14 veces en 15 min -> dos servidores a la vez, sin duplicar (por firma)
 RPCS = [u for u in os.environ.get("GRAB_WS", "wss://api.mainnet-beta.solana.com,wss://solana-rpc.publicnode.com").split(",") if u]
 VISTAS = collections.OrderedDict()
 n = collections.Counter(); vivos = {}; t0 = time.time(); f = None; hora_f = None
+# 6-dic 13:46 UTC (Fran OK "1 y 2 procede"): seguir también los trades de PumpSwap de cada token MIGRADO durante SEGUIR_PS horas
+# (para medir al cruce de 0,1M/0,15M quién compra/vende, creador, concentración). Pool del token: se detecta "Instruction: CreatePool"
+# en los logs de PumpSwap y se lee la transacción (dueño de la cuenta del token base con mayor saldo = pool). Los pools se comparten entre
+# turnos en la rama datos-solana-min (pools/<turno>.json, API de GitHub cada 10 min) para no perder el seguimiento entre turnos.
+SEGUIR_PS = float(os.environ.get("SEGUIR_PS_H", 6)) * 3600
+POOLS = {}   # pool -> (mint, t_creado)
+import urllib.request, base64 as _b64
+REPO = os.environ.get("GITHUB_REPOSITORY", ""); GTOKEN = os.environ.get("GITHUB_TOKEN", "")
+def _api(metodo, ruta, cuerpo=None):
+    q = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{ruta}", data=json.dumps(cuerpo).encode() if cuerpo else None, method=metodo,
+                               headers={"Authorization": f"Bearer {GTOKEN}", "Accept": "application/vnd.github+json", "User-Agent": "desk-grabador"})
+    return json.load(urllib.request.urlopen(q, timeout=30))
+def pools_previos():
+    if not (REPO and GTOKEN): return
+    try:
+        for it in _api("GET", "contents/pools?ref=datos-solana-min"):
+            try:
+                d = json.loads(_b64.b64decode(_api("GET", f"contents/pools/{it['name']}?ref=datos-solana-min")["content"]))
+                for pool, (mint, tc) in d.items():
+                    if time.time() - tc < SEGUIR_PS: POOLS.setdefault(pool, (mint, tc))
+            except Exception as e: n["pools_previos_error"] += 1
+        n["pools_previos"] = len(POOLS)
+    except Exception as e: n["pools_previos_error " + type(e).__name__] += 1
+def pools_subir():
+    if not (REPO and GTOKEN): return
+    ruta = f"contents/pools/{TURNO}.json"; propios = {k: v for k, v in POOLS.items() if v[1] >= t0 - 60}
+    cuerpo = {"message": f"pools PumpSwap turno {TURNO}", "branch": "datos-solana-min", "content": _b64.b64encode(json.dumps(propios).encode()).decode()}
+    try:
+        try: cuerpo["sha"] = _api("GET", f"{ruta}?ref=datos-solana-min")["sha"]
+        except Exception: pass
+        _api("PUT", ruta, cuerpo); n["pools_subidos"] += 1
+    except Exception as e: n["pools_subir_error " + type(e).__name__] += 1
+RPC_HTTP = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"]
+def pool_de_tx(sig):
+    for i in range(6):
+        try:
+            q = urllib.request.Request(RPC_HTTP[i % 2], data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getTransaction", "params": [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0, "commitment": "confirmed"}]}).encode(),
+                                       headers={"Content-Type": "application/json", "User-Agent": "desk-grabador"})
+            r = json.load(urllib.request.urlopen(q, timeout=20)).get("result")
+            if r:
+                bal = [b for b in (r.get("meta", {}).get("postTokenBalances") or []) if b.get("mint", "").endswith("pump") and b.get("owner")]
+                if not bal: return None
+                b = max(bal, key=lambda b: float((b.get("uiTokenAmount") or {}).get("uiAmount") or 0))
+                return b["mint"], b["owner"]
+        except Exception: pass
+        time.sleep(3 + 2 * i)
+    return None
 def archivo():
     global f, hora_f
     h = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d/%H")
@@ -69,14 +116,47 @@ async def logs(RPC):
                     n["trades"] += 1
                     archivo().write(json.dumps(dict(txType="buy" if e["compra"] else "sell", mint=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
                                                     precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=v.get("signature")), separators=(",", ":")) + "\n")
+async def logs_ps(RPC):
+    import websockets
+    async with websockets.connect(RPC, open_timeout=20, max_size=2**24, ping_interval=20) as ws:
+        await ws.send(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "logsSubscribe", "params": [{"mentions": [PSWAP]}, {"commitment": "confirmed"}]}))
+        while time.time() - t0 < MINUTOS * 60:
+            try: m = json.loads(await asyncio.wait_for(ws.recv(), 60))
+            except asyncio.TimeoutError: n["ps_silencio_60s"] += 1; continue
+            v = (((m.get("params") or {}).get("result") or {}).get("value") or {})
+            if not v or v.get("err"): continue
+            sig = v.get("signature"); n["ps_tx_" + RPC.split("//")[1].split(".")[0]] += 1
+            if ("ps", sig) in VISTAS: continue
+            VISTAS[("ps", sig)] = 1
+            if len(VISTAS) > 200000: VISTAS.popitem(last=False)
+            lg = v.get("logs") or []
+            if any("Instruction: CreatePool" in l for l in lg):
+                n["ps_createpool"] += 1
+                r = await asyncio.to_thread(pool_de_tx, sig)
+                if r:
+                    mint, pool = r; POOLS[pool] = (mint, time.time()); n["ps_pools_nuevos"] += 1
+                    archivo().write(json.dumps(dict(txType="ps_pool", mint=mint, pool=pool, t=round(time.time(), 2), sig=sig), separators=(",", ":")) + "\n")
+            for e in decodificar(lg):
+                if e["dex"] != "ps" or e["clave"] not in POOLS: continue
+                mint, tc = POOLS[e["clave"]]
+                if time.time() - tc > SEGUIR_PS: continue
+                n["ps_trades"] += 1
+                archivo().write(json.dumps(dict(txType="ps_buy" if e["compra"] else "ps_sell", mint=mint, pool=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
+                                                precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=sig), separators=(",", ":")) + "\n")
+async def pools_cada_10min():
+    while time.time() - t0 < MINUTOS * 60 - 30:
+        await asyncio.sleep(600); await asyncio.to_thread(pools_subir)
 async def bucle(f_, etiqueta):
     while time.time() - t0 < MINUTOS * 60 - 30:
         try: await f_()
         except Exception as ex: n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1; await asyncio.sleep(1)
 async def main():
-    await asyncio.gather(bucle(sesion, "pp"), *[bucle(lambda u=u: logs(u), "rpc" + str(i)) for i, u in enumerate(RPCS)])
+    await asyncio.to_thread(pools_previos)
+    await asyncio.gather(bucle(sesion, "pp"), *[bucle(lambda u=u: logs(u), "rpc" + str(i)) for i, u in enumerate(RPCS)],
+                         *[bucle(lambda u=u: logs_ps(u), "ps" + str(i)) for i, u in enumerate(RPCS)], pools_cada_10min())
 asyncio.run(main())
 if f: f.close()
+pools_subir()
 res = dict(turno=TURNO, inicio=dt.datetime.fromtimestamp(t0, dt.UTC).strftime("%Y-%m-%d %H:%M"), minutos=round((time.time() - t0) / 60, 1), **n)
 os.makedirs(BASE + "turnos", exist_ok=True)   # un archivo por turno (los turnos se solapan; sin choques al guardar)
 json.dump(res, open(BASE + f"turnos/{dt.datetime.fromtimestamp(t0, dt.UTC):%Y-%m-%d_%H%M}_{TURNO}.json", "w"))
