@@ -23,15 +23,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: FASE=${{ inputs.fase }} SEGUNDOS=16800 python scripts/mig180.py
-      - name: Guardar
-        if: always()
+      - name: Correr en tramos de 40 min guardando cada tramo (6-dic 12:48 UTC: el runner perdió conexión a los 93 min y no se guardó nada)
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/estudios/mig180/ || true
-          git commit -m "mig180 ${{ inputs.fase }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          for tramo in 1 2 3 4 5 6 7; do
+            FASE=${{ inputs.fase }} SEGUNDOS=2400 python scripts/mig180.py || true
+            git add datos/estudios/mig180/ || true
+            git commit -m "mig180 ${{ inputs.fase }} tramo $tramo $(date -u +%Y-%m-%dT%H:%MZ)" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+            if [ "${{ inputs.fase }}" = "lista" ]; then break; fi
+            if [ -f datos/estudios/mig180/muestra_fin ]; then break; fi
+          done
   velas:
     if: inputs.fase == 'velas'
     runs-on: ubuntu-latest

@@ -67,6 +67,7 @@ elif FASE == "muestra":
         if len(hechas) % 200 == 0:
             json.dump(M, open(f"{D}/muestra.json", "w")); json.dump(sorted(hechas), open(f"{D}/muestra_hechas.json", "w")); print("muestra", len(M), "revisadas", len(hechas), flush=True)
     json.dump(M, open(f"{D}/muestra.json", "w")); json.dump(sorted(hechas), open(f"{D}/muestra_hechas.json", "w")); print("muestra", len(M), "días", len(cuenta_dia))
+    if time.time() < FIN: open(f"{D}/muestra_fin", "w").write(str(len(M)))  # terminó la lista sin agotar el tiempo
 elif FASE == "velas":
     SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); OUT = f"{D}/velas_{SH:02d}.jsonl.gz"
     M = json.load(open(f"{D}/muestra.json")); hecho = set()
