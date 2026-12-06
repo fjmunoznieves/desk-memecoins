@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-05 22:05",
+ "hora_utc": "2026-12-06 10:00",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -10,6 +10,19 @@
  ],
  "narrativas": [
   {
+   "tema": "Trump Appoints Mike Waltz",
+   "fuentes": [
+    "x_chainbase",
+    "wikipedia"
+   ],
+   "calor": 100,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 7): Donald Trump has named Mike Waltz as the White House press secretary. Waltz stated he accepted the role because one must salute and move out when the President …",
+    "115,128 visitas ayer en Wikipedia, nuevo en el top"
+   ],
+   "token": null
+  },
+  {
    "tema": "Nervos Network",
    "fuentes": [
     "coingecko",
@@ -17,73 +30,68 @@
    ],
    "calor": 80,
    "porque": [
-    "entre lo más buscado en CoinGecko (CKB, puesto de capitalización 229)",
-    "entre lo más buscado en CoinMarketCap (CKB, puesto 148)"
+    "entre lo más buscado en CoinGecko (CKB, puesto de capitalización 260)",
+    "entre lo más buscado en CoinMarketCap (CKB, puesto 161)"
    ],
    "token": {
     "cadena": "solana",
     "token": "31RMKLtCaheCh73UvUpKrKaDGFwCzC97pUwukeg8eVfn",
     "sym": "CKB",
-    "liq": 57236431,
-    "vol24": 91107,
+    "liq": 57236443,
+    "vol24": 588071,
     "c24": 0,
-    "edad_h": 4.1
+    "edad_h": 16.0
    }
   },
   {
-   "tema": "Rockefeller Center tree lighting",
-   "fuentes": [
-    "bluesky",
-    "trends"
-   ],
-   "calor": 70,
-   "porque": [
-    "tendencia en Bluesky: New York City's famous holiday tree is lit as users share their own Christmas decorating.",
-    "búsqueda en tendencia en Google (200+)"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Maatrubhumi: May War Rest in Peace",
+   "tema": "Nidal Hasan",
    "fuentes": [
     "wikipedia"
    ],
    "calor": 100,
    "porque": [
-    "162,602 visitas ayer en Wikipedia, 6.3× anteayer"
+    "525,694 visitas ayer en Wikipedia, 6.3× anteayer"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "FZCKFJtMvqounLLsYSqZo445rwaiRYvyVU7Snx74FdZw",
+    "sym": "Nidal",
+    "liq": 2673,
+    "vol24": 33524,
+    "c24": -88.71,
+    "edad_h": 1472.9
+   }
+  },
+  {
+   "tema": "UFC Fight Night: Adesanya vs. Kopylov",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 100,
+   "porque": [
+    "107,621 visitas ayer en Wikipedia, 13.4× anteayer"
    ],
    "token": null
   },
   {
-   "tema": "Arkham Remove Satoshi Wallet Label",
+   "tema": "Blaise Metreweli",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 100,
+   "porque": [
+    "101,764 visitas ayer en Wikipedia, nuevo en el top"
+   ],
+   "token": null
+  },
+  {
+   "tema": "JPMorgan Forecasts $7T AI Capex",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 90,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 1): A Bitcoin address dormant since December 2009 transferred 50 BTC, initially labeled by Arkham Intelligence as potentially belonging to Satoshi Nakamoto. This ev…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Jensen Huang Testimony Transcript",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 88,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 2): The transcript of Nvidia CEO Jensen Huang's 11-hour closed-door testimony before US House lawmakers has been publicly released. The document details his respons…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Qatar Hormuz Gas Project Delay",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 86,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 3): Qatar Energy Minister Saad al-Kaabi confirmed that disruptions in the Strait of Hormuz, attributed to Iranian attacks, have prevented critical equipment from re…"
+    "tema caliente en X según Chainbase Tops (puesto 1): JPMorgan estimates global AI data center capital expenditure will reach $7 trillion between 2027 and 2031, with hyperscalers like Amazon, Microsoft, and Google …"
    ],
    "token": null
   },
@@ -92,126 +100,88 @@
    "fuentes": [
     "x_chainbase"
    ],
-   "calor": 84,
+   "calor": 88,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 4): A US Air Force F-16 fighter jet crashed near the Strait of Hormuz, with the pilot safely ejecting and being rescued by an unmanned American drone boat. Presiden…"
+    "tema caliente en X según Chainbase Tops (puesto 2): Iran's Revolutionary Guards seized a U.S. unmanned vessel near the Strait of Hormuz, while the Saudi-led coalition reported foiling Houthi attacks on Farasan Is…"
    ],
    "token": null
   },
   {
-   "tema": "SpaceX NVIDIA AI Supercomputer Orbit",
+   "tema": "2009 Fort Hood shooting",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 87,
+   "porque": [
+    "122,878 visitas ayer en Wikipedia, 4.7× anteayer"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Ripple X Money Integrates RLUSD",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 86,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 3): Ripple CEO Brad Garlinghouse emphasized the project's role in bridging traditional banking with decentralized finance, positioning XRP at the center of this int…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Twitter Engagement Tactics Discussed",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 84,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 4): Social media users are sharing experiences regarding engagement strategies on Twitter, with specific discussions on managing interactions with trolls and optimi…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "MI6 Chief Discusses Russia Stance",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 82,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 5): SpaceX and NVIDIA have announced a partnership to deploy Kyber Galaxy, an AI supercomputer designed for space operations, with initial launches scheduled for 20…"
+    "tema caliente en X según Chainbase Tops (puesto 5): MI6 Chief Blaise Metreweli stated that Britain has no plan to inflict strategic defeat on Russia and emphasized that the West is not on an inexorable path to ma…"
    ],
    "token": null
   },
   {
-   "tema": "Bybit Anniversary MEXC USDT Reward",
+   "tema": "Nvidia Discloses Control Weaknesses",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 80,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 6): Multiple cryptocurrency platforms have initiated promotional events involving user participation and reward distribution. Bybit announced its 8th-anniversary ca…"
+    "tema caliente en X según Chainbase Tops (puesto 6): Nvidia has disclosed material weaknesses in its internal financial controls and is reviewing whether certain chip shipments to Taiwan complied with U.S. law. Th…"
    ],
    "token": null
   },
   {
-   "tema": "Clinton Musk DOGE Claim",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 78,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 7): Former US Secretary of State Hillary Clinton has publicly criticized Elon Musk's involvement with the Department of Government Efficiency (DOGE). She stated tha…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Bitget USDT USDC GalaSwap Listing",
+   "tema": "Grok Bot Automates X Accounts",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 76,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 8): Bitget Onchain has streamlined the token purchasing process, allowing users to buy on-chain assets directly with USDT or USDC from their Bitget accounts. This f…"
+    "tema caliente en X según Chainbase Tops (puesto 8): Users are utilizing Grok Bot to automate various aspects of their X (formerly Twitter) account management, including research, drafting posts, creating visuals,…"
    ],
    "token": null
   },
   {
-   "tema": "Payward Trust Bank Charter Approval",
+   "tema": "DiCaprio Skips Charity Gala",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 74,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 9): Payward, the parent company of cryptocurrency exchange Kraken, has received conditional approval from the US Office of the Comptroller of the Currency (OCC) for…"
+    "tema caliente en X según Chainbase Tops (puesto 9): Leonardo DiCaprio, Brad Pitt, and Dakota Johnson were listed on the host committee for Sean Penn's CORE charity fundraiser in Miami but did not attend the event…"
    ],
    "token": null
-  },
-  {
-   "tema": "Lithuania Kaliningrad Troop Suspension",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 72,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 10): Lithuania has suspended the planned deployment of additional troops along its border with Russia's Kaliningrad region following an intelligence assessment that …"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Google Mozilla Deprecate P-256",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 70,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 11): Google Chrome and Mozilla Firefox are moving to discontinue support for the P-256 cryptographic standard in digital certificates, with Chrome set to display sec…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Quantus",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (QTC, puesto de capitalización 581)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "zMJZ1k131H1Gx3f9wpFtHueQ9tJzxHtoNXxwgxXpump",
-    "sym": "QTC",
-    "liq": 64449,
-    "vol24": 80544,
-    "c24": 4471,
-    "edad_h": 20.3
-   }
-  },
-  {
-   "tema": "Quantum Resistant Ledger",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (QRL, puesto de capitalización 182)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "bBpCHMY8PKzs7akdkFjDxhzKppyUVxWTCMFczsHpump",
-    "sym": "QRL",
-    "liq": 587634,
-    "vol24": 281698,
-    "c24": 372709,
-    "edad_h": 7.0
-   }
   },
   {
    "tema": "Pudgy Penguins",
@@ -224,207 +194,322 @@
    ],
    "token": {
     "cadena": "solana",
-    "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+    "token": "Ejoz1Ny3CLbnTVspPxwP8rNK5QX9TKri8ET3AEkuka9j",
     "sym": "PENGU",
-    "liq": 1841442,
-    "vol24": 1352544,
-    "c24": -10.02,
-    "edad_h": 17241.1
+    "liq": 36433333,
+    "vol24": 2,
+    "c24": -0.02,
+    "edad_h": 2390.0
    }
   },
   {
-   "tema": "UnifAI Network",
+   "tema": "Quantus",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (QTC, puesto de capitalización 671)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "6DAMZWdk54gYpQj5zcfGJx7WFB7WdS4jPeCr4qmVFJjy",
+    "sym": "QTC",
+    "liq": 209553,
+    "vol24": 9741283,
+    "c24": 1385,
+    "edad_h": 6.3
+   }
+  },
+  {
+   "tema": "Quantum Resistant Ledger",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (QRL, puesto de capitalización 190)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "icJtQwx3gDJsGUU3qGciRQ5zhSbBVTomgs7CsNBpump",
+    "sym": "QRL",
+    "liq": 766711,
+    "vol24": 431322,
+    "c24": 588529,
+    "edad_h": 11.5
+   }
+  },
+  {
+   "tema": "Akedo",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (AKE, puesto de capitalización 921)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "GjpboAg1KHUyTju9YuxftZbzUKdYu6SVwPTfN9CRMiYw",
+    "sym": "AKE",
+    "liq": 52505765,
+    "vol24": 1,
+    "c24": 0,
+    "edad_h": 1814.4
+   }
+  },
+  {
+   "tema": "LayerZero",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (ZRO, puesto de capitalización 119)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "FK8rddNbxkfs8vBf5p18QMhEGgwJdVLkX7ByriNBDxhN",
+    "sym": "ZRO",
+    "liq": 1889856579,
+    "vol24": 155356,
+    "c24": 0,
+    "edad_h": 1141.7
+   }
+  },
+  {
+   "tema": "Power Protocol",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (UAI, puesto 722)"
+    "entre lo más buscado en CoinMarketCap (POWER, puesto 603)"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "6tBYHbaGWupbaihAsKhQu8vBA1TYUNcAKfuarjySydBQ",
-    "sym": "UAI",
-    "liq": 638825844,
-    "vol24": 54,
-    "c24": 0,
-    "edad_h": 2069.9
+    "cadena": "bsc",
+    "token": "0x9dC44ae5BE187ECA9e2A67e33f27A4c91cEA1223",
+    "sym": "POWER",
+    "liq": 3032,
+    "vol24": 34747,
+    "c24": 26.73,
+    "edad_h": 12.2
    }
   },
   {
-   "tema": "Memecoin",
+   "tema": "ZKsync",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (MEME, puesto 422)"
+    "entre lo más buscado en CoinMarketCap (ZK, puesto 169)"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "FeAQaPgYiaAHnHbuSfGqVFF8eao5hTgwjXdzmSfbMTw3",
-    "sym": "MEME",
-    "liq": 64109962,
-    "vol24": 866206,
-    "c24": 0,
-    "edad_h": 78.3
+    "cadena": "bsc",
+    "token": "0xd233625e39907c03DEE4A2A9636C1cFb61Eb9944",
+    "sym": "ZK",
+    "liq": 5840050,
+    "vol24": 1,
+    "c24": 13.52,
+    "edad_h": 2520.6
    }
   },
   {
-   "tema": "Nidal Hasan execution filming",
+   "tema": "Arcium",
    "fuentes": [
-    "bluesky"
+    "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "tendencia en Bluesky: CBS News sources say soldiers were told to film Nidal Hasan's execution for Pete Hegseth's Pentagon."
+    "entre lo más buscado en CoinMarketCap (ARX, puesto 341)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "AGbetY9JZWmicB9ZVi5XM7Vb9uty8Sktn92iF4zsUsqG",
+    "sym": "ARX",
+    "liq": 2117604136,
+    "vol24": 1,
+    "c24": 0,
+    "edad_h": 3986.2
+   }
+  },
+  {
+   "tema": "BSquared Network",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (B2, puesto 525)"
    ],
    "token": null
   },
   {
-   "tema": "China Tunnel Fire Casualties",
+   "tema": "Chia",
    "fuentes": [
-    "x_chainbase"
+    "coinmarketcap"
    ],
-   "calor": 68,
+   "calor": 70,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 12): A semi-truck caught fire inside the Jikeng Tunnel in Fujian province, southeastern China, resulting in the deaths of 26 people. The blaze trapped vehicles behin…"
+    "entre lo más buscado en CoinMarketCap (XCH, puesto 633)"
    ],
    "token": null
   },
   {
-   "tema": "Toby Fox's wife and child",
+   "tema": "Prom",
    "fuentes": [
-    "bluesky"
+    "coinmarketcap"
    ],
-   "calor": 68,
+   "calor": 70,
    "porque": [
-    "tendencia en Bluesky: Fans learn the private Undertale creator is married with a kid after his wife posted about their cats."
+    "entre lo más buscado en CoinMarketCap (PROM, puesto 160)"
    ],
-   "token": null
-  },
-  {
-   "tema": "Ian Company Evidence Release",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 66,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 13): Discussions highlight concerns regarding career mobility within the cryptocurrency industry, with participants noting difficulties in transitioning to other sec…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Nidal Hasan Supreme Court appeal",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 66,
-   "porque": [
-    "tendencia en Bluesky: Supreme Court appeal over Nidal Hasan's military death sentence"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Mike Waltz Named Press Secretary",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 64,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 14): President Donald Trump has named current US Ambassador to the United Nations, Mike Waltz, as the next White House Press Secretary. The appointment is scheduled …"
-   ],
-   "token": null
+   "token": {
+    "cadena": "solana",
+    "token": "FkeGpi4rudJBZA6negpPx2zBMztFaYXweLXsnofRrCha",
+    "sym": "PROM",
+    "liq": 67224568,
+    "vol24": 155308,
+    "c24": 0,
+    "edad_h": 2777.7
+   }
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "Quantus",
+   "fuentes": "coingecko,trending 5m",
+   "cadena": "solana",
+   "token": "5jEgv8XqfcgsY7a4iCbiExXbEptsB4MS9bMGVo7ECvJj",
+   "sym": "QTC",
+   "liq": 155791,
+   "mc": 93305,
+   "c1": 19.41,
+   "seguridad": "top10",
+   "aviso": "no",
+   "nuestras": "A0 B0 C0"
+  },
+  {
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "Quantus",
+   "fuentes": "coingecko,trending 24h",
+   "cadena": "solana",
+   "token": "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8",
+   "sym": "QTC",
+   "liq": 1571489,
+   "mc": 20347575,
+   "c1": -1.07,
+   "seguridad": "lp,mint/freeze",
+   "aviso": "no",
+   "nuestras": "A1 B1 C1"
+  },
+  {
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
    "tema": "Quantum Resistant Ledger",
    "fuentes": "coingecko,trending 5m",
    "cadena": "solana",
-   "token": "BrSDdymYU19oY1NbVPyNPcvP5huiJA1hVhQ8wzhdUbb",
+   "token": "2TAmaENmctAromyqkHygynoQGCp4oF8Mo3newSprcPN2",
    "sym": "QRL",
-   "liq": 92967,
-   "mc": 55161,
-   "c1": 76.77,
-   "seguridad": "top10",
+   "liq": 156563,
+   "mc": 92220,
+   "c1": 21.2,
+   "seguridad": "lp",
+   "aviso": "no",
+   "nuestras": "A0 B0 C0"
+  },
+  {
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "Quantum Resistant Ledger",
+   "fuentes": "coingecko,trending 5m",
+   "cadena": "solana",
+   "token": "CNxf88YzpxRTHQWQbibJ3wcy98XpR5acPai36xHfY4Jh",
+   "sym": "QRL",
+   "liq": 12887,
+   "mc": 46442,
+   "c1": 89.32,
+   "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
-   "tema": "Rockefeller Center tree lighting",
-   "fuentes": "bluesky,trends",
-   "calor": 70,
-   "porque": "tendencia en Bluesky: New York City's famous holiday tree is lit as users share their own Christmas decorating. | búsqueda en tendencia en Google (200+)",
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "Trump Appoints Mike Waltz",
+   "fuentes": "x_chainbase,wikipedia",
+   "calor": 100,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 7): Donald Trump has named Mike Waltz as the White House press secretary. Waltz stated he accepted the role because one must salute and move out when the President … | 115,128 visitas ayer en Wikipedia, nuevo en el top",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
-   "tema": "Maatrubhumi: May War Rest in Peace",
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "UFC Fight Night: Adesanya vs. Kopylov",
    "fuentes": "wikipedia",
    "calor": 100,
-   "porque": "162,602 visitas ayer en Wikipedia, 6.3× anteayer",
+   "porque": "107,621 visitas ayer en Wikipedia, 13.4× anteayer",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
-   "tema": "Arkham Remove Satoshi Wallet Label",
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "Blaise Metreweli",
+   "fuentes": "wikipedia",
+   "calor": 100,
+   "porque": "101,764 visitas ayer en Wikipedia, nuevo en el top",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "JPMorgan Forecasts $7T AI Capex",
    "fuentes": "x_chainbase",
    "calor": 90,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 1): A Bitcoin address dormant since December 2009 transferred 50 BTC, initially labeled by Arkham Intelligence as potentially belonging to Satoshi Nakamoto. This ev…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 1): JPMorgan estimates global AI data center capital expenditure will reach $7 trillion between 2027 and 2031, with hyperscalers like Amazon, Microsoft, and Google …",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
-   "tema": "Jensen Huang Testimony Transcript",
-   "fuentes": "x_chainbase",
-   "calor": 88,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 2): The transcript of Nvidia CEO Jensen Huang's 11-hour closed-door testimony before US House lawmakers has been publicly released. The document details his respons…",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
-   "tema": "Qatar Hormuz Gas Project Delay",
-   "fuentes": "x_chainbase",
-   "calor": 86,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Qatar Energy Minister Saad al-Kaabi confirmed that disruptions in the Strait of Hormuz, attributed to Iranian attacks, have prevented critical equipment from re…",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
    "tema": "US F-16 Crashes Near Hormuz",
    "fuentes": "x_chainbase",
+   "calor": 88,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 2): Iran's Revolutionary Guards seized a U.S. unmanned vessel near the Strait of Hormuz, while the Saudi-led coalition reported foiling Houthi attacks on Farasan Is…",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "2009 Fort Hood shooting",
+   "fuentes": "wikipedia",
+   "calor": 87,
+   "porque": "122,878 visitas ayer en Wikipedia, 4.7× anteayer",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "Ripple X Money Integrates RLUSD",
+   "fuentes": "x_chainbase",
+   "calor": 86,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Ripple CEO Brad Garlinghouse emphasized the project's role in bridging traditional banking with decentralized finance, positioning XRP at the center of this int…",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1796551226,
+   "hora_utc": "2026-12-06 10:00",
+   "tema": "Twitter Engagement Tactics Discussed",
+   "fuentes": "x_chainbase",
    "calor": 84,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 4): A US Air Force F-16 fighter jet crashed near the Strait of Hormuz, with the pilot safely ejecting and being rescued by an unmanned American drone boat. Presiden…",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
-   "tema": "SpaceX NVIDIA AI Supercomputer Orbit",
-   "fuentes": "x_chainbase",
-   "calor": 82,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 5): SpaceX and NVIDIA have announced a partnership to deploy Kyber Galaxy, an AI supercomputer designed for space operations, with initial launches scheduled for 20…",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1796508340,
-   "hora_utc": "2026-12-05 22:05",
-   "tema": "Bybit Anniversary MEXC USDT Reward",
-   "fuentes": "x_chainbase",
-   "calor": 80,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 6): Multiple cryptocurrency platforms have initiated promotional events involving user participation and reward distribution. Bybit announced its 8th-anniversary ca…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 4): Social media users are sharing experiences regarding engagement strategies on Twitter, with specific discussions on managing interactions with trolls and optimi…",
    "idea": "idea paper (no se crea nada)"
   }
  ]
