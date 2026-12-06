@@ -1,0 +1,55 @@
+VARIABLES DENTRO DE LAS 3 REGLAS (universo C, descriptivo; reglas congeladas sin cambios; C = tokens de billeteras A 180 días, SESGADO)
+
+=== R1 0,1M vel<=80 min, TP x2 / piso -50 %: n 689 | acierto 54 % | +2993 USD | con fila de escaneo antes del cruce: 0 | con A en 6 h previas: 470
+   edad_h: bajo n230 70 % +2052 | medio n229 51 % +762 | alto n230 41 % +179 | cortes 0.27 / 1.07
+   vol1h_mc: bajo n230 50 % +845 | medio n229 57 % +1154 | alto n230 54 % +993 | cortes 0.727 / 1.79
+   vol6h_mc: bajo n230 52 % +919 | medio n229 55 % +1067 | alto n230 54 % +1006 | cortes 0.862 / 1.98
+   sube1h: bajo n230 52 % +902 | medio n229 52 % +828 | alto n230 58 % +1263 | cortes 2.41 / 10.7
+   mc_sobre_nivel: bajo n230 54 % +967 | medio n229 55 % +1052 | alto n230 52 % +973 | cortes 1.06 / 1.22
+   vel: bajo n254 55 % +1234 | medio n208 57 % +1042 | alto n227 50 % +718 | cortes 3 / 14
+   retro: bajo n238 55 % +1147 | medio n221 55 % +1021 | alto n230 51 % +824 | cortes 0 / 0.294
+   A_6h_billeteras: sin A n219 62 % +1447 | con A n470 50 % +1546
+   A_antes_total: sin A n203 65 % +1539 | con A n486 49 % +1454
+   liq_mc: solo 0 casos con dato, no se evalúa
+   holders: solo 0 casos con dato, no se evalúa
+   top_holders: solo 0 casos con dato, no se evalúa
+   traders1h: solo 0 casos con dato, no se evalúa
+   netos1h: solo 0 casos con dato, no se evalúa
+   organic: solo 0 casos con dato, no se evalúa
+   >> grupo con más USD por entrada (n>=15): edad_h bajo n230 +2052 | sin top3 +1996 | mitades ambas + 100 % | M grabador n0 +0  (criterio de búsqueda: elegido mirando el historial, NO es regla)
+
+=== R2 0,15M vel<=40 min, trailing 20 % desde x1,5 / piso -35 %: n 538 | acierto 51 % | +4924 USD | con fila de escaneo antes del cruce: 0 | con A en 6 h previas: 382
+   edad_h: bajo n180 63 % +4043 | medio n179 48 % +701 | alto n179 42 % +180 | cortes 0.314 / 0.963
+   vol1h_mc: bajo n180 54 % +3263 | medio n179 56 % +1226 | alto n179 43 % +435 | cortes 0.77 / 1.75
+   vol6h_mc: bajo n180 54 % +3453 | medio n179 53 % +779 | alto n179 46 % +692 | cortes 0.887 / 1.84
+   sube1h: bajo n180 54 % +1825 | medio n179 47 % +1112 | alto n179 52 % +1987 | cortes 3.6 / 13.7
+   mc_sobre_nivel: bajo n180 50 % +1729 | medio n179 50 % +695 | alto n179 54 % +2499 | cortes 1.06 / 1.2
+   vel: bajo n192 52 % +3605 | medio n168 51 % +562 | alto n178 50 % +757 | cortes 3 / 12
+   retro: bajo n190 51 % +3290 | medio n169 53 % +697 | alto n179 50 % +936 | cortes 0 / 0.232
+   A_6h_billeteras: sin A n156 59 % +3524 | con A n382 48 % +1399
+   A_antes_total: sin A n147 60 % +3522 | con A n391 48 % +1401
+   liq_mc: solo 0 casos con dato, no se evalúa
+   holders: solo 0 casos con dato, no se evalúa
+   top_holders: solo 0 casos con dato, no se evalúa
+   traders1h: solo 0 casos con dato, no se evalúa
+   netos1h: solo 0 casos con dato, no se evalúa
+   organic: solo 0 casos con dato, no se evalúa
+   >> grupo con más USD por entrada (n>=15): A_antes_total sin A n147 +3522 | sin top3 +2074 | mitades ambas + 100 % | M grabador n0 +0  (criterio de búsqueda: elegido mirando el historial, NO es regla)
+
+=== R3 0,5M vel<=20 min retroceso<=30 %, TP x3 / piso -50 %: n 159 | acierto 35 % | +703 USD | con fila de escaneo antes del cruce: 0 | con A en 6 h previas: 114
+   edad_h: bajo n53 47 % +566 | medio n53 30 % +9 | alto n53 28 % +128 | cortes 0.304 / 1.18
+   vol1h_mc: bajo n53 36 % +179 | medio n53 43 % +491 | alto n53 26 % +33 | cortes 0.498 / 1.34
+   vol6h_mc: bajo n53 36 % +211 | medio n53 45 % +543 | alto n53 25 % -51 | cortes 0.537 / 1.56
+   sube1h: bajo n53 30 % +131 | medio n53 30 % +127 | alto n53 45 % +445 | cortes 5.22 / 22.1
+   mc_sobre_nivel: bajo n53 34 % +187 | medio n53 38 % +286 | alto n53 34 % +230 | cortes 1.07 / 1.18
+   vel: bajo n62 26 % -1 | medio n50 34 % +192 | alto n47 49 % +512 | cortes 3 / 10
+   retro: bajo n58 22 % -99 | medio n48 42 % +386 | alto n53 43 % +417 | cortes 0 / 0.122
+   A_6h_billeteras: sin A n45 56 % +559 | con A n114 27 % +144
+   A_antes_total: sin A n43 58 % +573 | con A n116 27 % +130
+   liq_mc: solo 0 casos con dato, no se evalúa
+   holders: solo 0 casos con dato, no se evalúa
+   top_holders: solo 0 casos con dato, no se evalúa
+   traders1h: solo 0 casos con dato, no se evalúa
+   netos1h: solo 0 casos con dato, no se evalúa
+   organic: solo 0 casos con dato, no se evalúa
+   >> grupo con más USD por entrada (n>=15): A_antes_total sin A n43 +573 | sin top3 +457 | mitades ambas + 100 % | M grabador n0 +0  (criterio de búsqueda: elegido mirando el historial, NO es regla)
