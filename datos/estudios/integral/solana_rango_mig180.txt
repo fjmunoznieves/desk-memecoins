@@ -1,44 +1,44 @@
-SOLANA mig180 (muestra al azar 180 días, sin sesgo) | migraciones con velas válidas 600 | cruces 279 | costos 6 %
-meses: [('2026-06', 403), ('2026-07', 197)]
-llegan a: 0,1M 122 | 0,5M 16 | 1M 5 | 2M 1
+SOLANA mig180 (muestra al azar 180 días, sin sesgo) | migraciones con velas válidas 1041 | cruces 487 | costos 6 %
+meses: [('2026-06', 547), ('2026-07', 292), ('2026-08', 54), ('2026-09', 43), ('2026-10', 50), ('2026-11', 42), ('2026-12', 13)]
+llegan a: 0,1M 236 | 0,5M 25 | 1M 8 | 2M 3
 
 R1 0,1M vel<=80, TP x2/piso -50
-   REGLA: n 77 | acierto 29 % | -334 USD | sin top3 -391 | cartera 100 -334 | reinv -100 | mitades ambas + 0 %
-   BASE sin filtro (todo cruce 0.1M, misma salida): n 93 | acierto 25 % | -494 USD | sin top3 -550 | cartera 100 -494 | reinv -100 | mitades ambas + 0 %
-   por mes: 2026-06 n56 -238 | 2026-07 n21 -96
+   REGLA: n 148 | acierto 28 % | -696 USD | sin top3 -752 | cartera 100 -696 | reinv -100 | mitades ambas + 0 %
+   BASE sin filtro (todo cruce 0.1M, misma salida): n 172 | acierto 25 % | -927 USD | sin top3 -983 | cartera 100 -927 | reinv -100 | mitades ambas + 0 %
+   por mes: 2026-06 n85 -414 | 2026-07 n39 -243 | 2026-08 n8 +25 | 2026-09 n8 -3 | 2026-10 n4 -32 | 2026-11 n2 -2 | 2026-12 n2 -27
    filtros de velas (corte = mediana de la 1.ª mitad por fecha; prueba = 2.ª mitad):
-     edad_h (desde migración) <= 0.372: aprende n19 +40 | prueba n14 -137 | todo n 33 | acierto 33 % | -96 USD | sin top3 -153 | cartera 100 -96 | reinv -75 | mitades ambas + 0 %
-     edad_h (desde migración) > 0.372: aprende n19 -69 | prueba n25 -169 | todo n 44 | acierto 25 % | -238 USD | sin top3 -294 | cartera 100 -238 | reinv -97 | mitades ambas + 0 %
-     vol 60 min / MC <= 1.29: aprende n19 +2 | prueba n17 -165 | todo n 36 | acierto 28 % | -163 USD | sin top3 -219 | cartera 100 -163 | reinv -89 | mitades ambas + 0 %
-     vol 60 min / MC > 1.29: aprende n19 -31 | prueba n22 -141 | todo n 41 | acierto 29 % | -171 USD | sin top3 -228 | cartera 100 -171 | reinv -89 | mitades ambas + 0 %
-     % velas verdes 30 min <= 0.677: aprende n22 -38 | prueba n31 -194 | todo n 53 | acierto 28 % | -231 USD | sin top3 -288 | cartera 100 -231 | reinv -97 | mitades ambas + 0 %
-     % velas verdes 30 min > 0.677: aprende n16 +9 | prueba n8 -112 | todo n 24 | acierto 29 % | -103 USD | sin top3 -159 | cartera 100 -103 | reinv -75 | mitades ambas + 0 %
-     vol vela cruce / media 60 min <= 1.72: aprende n19 +31 | prueba n26 -269 | todo n 45 | acierto 27 % | -238 USD | sin top3 -294 | cartera 100 -238 | reinv -95 | mitades ambas + 0 %
-     vol vela cruce / media 60 min > 1.72: aprende n19 -59 | prueba n13 -37 | todo n 32 | acierto 31 % | -96 USD | sin top3 -153 | cartera 100 -96 | reinv -77 | mitades ambas + 0 %
-     velocidad (min) <= 15: aprende n19 +2 | prueba n18 -150 | todo n 37 | acierto 30 % | -147 USD | sin top3 -204 | cartera 100 -147 | reinv -88 | mitades ambas + 0 %
-     velocidad (min) > 15: aprende n19 -31 | prueba n21 -156 | todo n 40 | acierto 28 % | -187 USD | sin top3 -243 | cartera 100 -187 | reinv -95 | mitades ambas + 0 %
-     retroceso <= 0.287: aprende n19 -0 | prueba n24 -179 | todo n 43 | acierto 30 % | -179 USD | sin top3 -235 | cartera 100 -179 | reinv -92 | mitades ambas + 0 %
-     retroceso > 0.287: aprende n19 -28 | prueba n15 -127 | todo n 34 | acierto 26 % | -155 USD | sin top3 -212 | cartera 100 -155 | reinv -86 | mitades ambas + 0 %
+     edad_h (desde migración) <= 0.422: aprende n37 +10 | prueba n48 -316 | todo n 85 | acierto 32 % | -307 USD | sin top3 -363 | cartera 100 -307 | reinv -98 | mitades ambas + 0 %
+     edad_h (desde migración) > 0.422: aprende n37 -303 | prueba n26 -86 | todo n 63 | acierto 22 % | -389 USD | sin top3 -446 | cartera 100 -389 | reinv -100 | mitades ambas + 0 %
+     vol 60 min / MC <= 1.37: aprende n37 -145 | prueba n34 -248 | todo n 71 | acierto 25 % | -394 USD | sin top3 -450 | cartera 100 -394 | reinv -99 | mitades ambas + 0 %
+     vol 60 min / MC > 1.37: aprende n37 -148 | prueba n40 -154 | todo n 77 | acierto 30 % | -302 USD | sin top3 -359 | cartera 100 -302 | reinv -98 | mitades ambas + 0 %
+     % velas verdes 30 min <= 0.64: aprende n37 -147 | prueba n32 -195 | todo n 69 | acierto 26 % | -342 USD | sin top3 -398 | cartera 100 -342 | reinv -99 | mitades ambas + 0 %
+     % velas verdes 30 min > 0.64: aprende n37 -146 | prueba n42 -208 | todo n 79 | acierto 29 % | -354 USD | sin top3 -410 | cartera 100 -354 | reinv -99 | mitades ambas + 0 %
+     vol vela cruce / media 60 min <= 1.58: aprende n37 -99 | prueba n43 -286 | todo n 80 | acierto 29 % | -385 USD | sin top3 -441 | cartera 100 -385 | reinv -99 | mitades ambas + 0 %
+     vol vela cruce / media 60 min > 1.58: aprende n37 -194 | prueba n31 -117 | todo n 68 | acierto 26 % | -311 USD | sin top3 -368 | cartera 100 -311 | reinv -99 | mitades ambas + 0 %
+     velocidad (min) <= 18: aprende n38 -11 | prueba n51 -282 | todo n 89 | acierto 33 % | -293 USD | sin top3 -350 | cartera 100 -293 | reinv -99 | mitades ambas + 0 %
+     velocidad (min) > 18: aprende n36 -282 | prueba n23 -120 | todo n 59 | acierto 20 % | -403 USD | sin top3 -459 | cartera 100 -403 | reinv -100 | mitades ambas + 0 %
+     retroceso <= 0.249: aprende n37 -123 | prueba n42 -362 | todo n 79 | acierto 24 % | -485 USD | sin top3 -542 | cartera 100 -485 | reinv -100 | mitades ambas + 0 %
+     retroceso > 0.249: aprende n37 -170 | prueba n32 -40 | todo n 69 | acierto 32 % | -211 USD | sin top3 -267 | cartera 100 -211 | reinv -96 | mitades ambas + 0 %
 
 R2 0,15M vel<=40, trail 20 % desde x1,5/piso -35
-   REGLA: n 45 | acierto 33 % | -71 USD | sin top3 -199 | cartera 100 -71 | reinv -70 | mitades ambas + 0 %
-   BASE sin filtro (todo cruce 0.15M, misma salida): n 69 | acierto 35 % | -160 USD | sin top3 -288 | cartera 100 -160 | reinv -90 | mitades ambas + 0 %
-   por mes: 2026-06 n35 +20 | 2026-07 n10 -91
+   REGLA: n 78 | acierto 32 % | -252 USD | sin top3 -386 | cartera 100 -252 | reinv -96 | mitades ambas + 0 %
+   BASE sin filtro (todo cruce 0.15M, misma salida): n 117 | acierto 33 % | -384 USD | sin top3 -518 | cartera 100 -384 | reinv -99 | mitades ambas + 0 %
+   por mes: 2026-06 n46 -51 | 2026-07 n13 -96 | 2026-08 n5 -51 | 2026-09 n7 -4 | 2026-10 n5 -24 | 2026-11 n1 -9 | 2026-12 n1 -17
    filtros de velas (corte = mediana de la 1.ª mitad por fecha; prueba = 2.ª mitad):
-     edad_h (desde migración) <= 0.25: aprende n11 +104 | prueba n5 -7 | todo n 16 | acierto 56 % | +97 USD | sin top3 -32 | cartera 100 +97 | reinv +89
-     edad_h (desde migración) > 0.25: aprende n11 -38 | prueba n18 -130 | todo n 29 | acierto 21 % | -168 USD | sin top3 -200 | cartera 100 -168 | reinv -84 | mitades ambas + 0 %
-     vol 60 min / MC <= 1.12: aprende n11 +62 | prueba n8 -9 | todo n 19 | acierto 47 % | +53 USD | sin top3 -54 | cartera 100 +53 | reinv +28
-     vol 60 min / MC > 1.12: aprende n11 +5 | prueba n15 -128 | todo n 26 | acierto 23 % | -124 USD | sin top3 -178 | cartera 100 -124 | reinv -76 | mitades ambas + 0 %
-     % velas verdes 30 min <= 0.724: aprende n11 -18 | prueba n17 -145 | todo n 28 | acierto 21 % | -164 USD | sin top3 -190 | cartera 100 -164 | reinv -83 | mitades ambas + 0 %
-     % velas verdes 30 min > 0.724: aprende n11 +85 | prueba n6 +8 | todo n 17 | acierto 53 % | +93 USD | sin top3 -36 | cartera 100 +93 | reinv +82
-     vol vela cruce / media 60 min <= 1.42: aprende n11 +11 | prueba n12 -55 | todo n 23 | acierto 35 % | -44 USD | sin top3 -118 | cartera 100 -44 | reinv -48 | mitades ambas + 0 %
-     vol vela cruce / media 60 min > 1.42: aprende n11 +56 | prueba n11 -82 | todo n 22 | acierto 32 % | -27 USD | sin top3 -119 | cartera 100 -27 | reinv -41 | mitades ambas + 0 %
-     velocidad (min) <= 7: aprende n11 +53 | prueba n6 -14 | todo n 17 | acierto 47 % | +40 USD | sin top3 -62 | cartera 100 +40 | reinv +12
-     velocidad (min) > 7: aprende n11 +13 | prueba n17 -123 | todo n 28 | acierto 25 % | -110 USD | sin top3 -175 | cartera 100 -110 | reinv -72 | mitades ambas + 0 %
-     retroceso <= 0.0867: aprende n11 -4 | prueba n8 +11 | todo n 19 | acierto 53 % | +7 USD | sin top3 -43 | cartera 100 +7 | reinv -6
-     retroceso > 0.0867: aprende n11 +70 | prueba n15 -148 | todo n 26 | acierto 19 % | -78 USD | sin top3 -193 | cartera 100 -78 | reinv -67 | mitades ambas + 0 %
+     edad_h (desde migración) <= 0.322: aprende n20 +90 | prueba n15 -57 | todo n 35 | acierto 46 % | +32 USD | sin top3 -102 | cartera 100 +32 | reinv -12 | mitades ambas + 23 %
+     edad_h (desde migración) > 0.322: aprende n19 -107 | prueba n24 -177 | todo n 43 | acierto 21 % | -284 USD | sin top3 -324 | cartera 100 -284 | reinv -95 | mitades ambas + 0 %
+     vol 60 min / MC <= 1.17: aprende n20 +40 | prueba n15 -94 | todo n 35 | acierto 34 % | -53 USD | sin top3 -161 | cartera 100 -53 | reinv -61 | mitades ambas + 0 %
+     vol 60 min / MC > 1.17: aprende n19 -58 | prueba n24 -141 | todo n 43 | acierto 30 % | -198 USD | sin top3 -272 | cartera 100 -198 | reinv -90 | mitades ambas + 0 %
+     % velas verdes 30 min <= 0.645: aprende n21 -89 | prueba n19 -142 | todo n 40 | acierto 25 % | -230 USD | sin top3 -264 | cartera 100 -230 | reinv -92 | mitades ambas + 0 %
+     % velas verdes 30 min > 0.645: aprende n18 +71 | prueba n20 -93 | todo n 38 | acierto 39 % | -21 USD | sin top3 -156 | cartera 100 -21 | reinv -51 | mitades ambas + 0 %
+     vol vela cruce / media 60 min <= 1.44: aprende n20 +4 | prueba n17 -110 | todo n 37 | acierto 38 % | -105 USD | sin top3 -179 | cartera 100 -105 | reinv -74 | mitades ambas + 0 %
+     vol vela cruce / media 60 min > 1.44: aprende n19 -22 | prueba n22 -125 | todo n 41 | acierto 27 % | -146 USD | sin top3 -260 | cartera 100 -146 | reinv -85 | mitades ambas + 0 %
+     velocidad (min) <= 10: aprende n20 +65 | prueba n21 -88 | todo n 41 | acierto 41 % | -23 USD | sin top3 -157 | cartera 100 -23 | reinv -50 | mitades ambas + 0 %
+     velocidad (min) > 10: aprende n19 -82 | prueba n18 -147 | todo n 37 | acierto 22 % | -229 USD | sin top3 -275 | cartera 100 -229 | reinv -92 | mitades ambas + 0 %
+     retroceso <= 0.118: aprende n20 +45 | prueba n15 -123 | todo n 35 | acierto 37 % | -78 USD | sin top3 -185 | cartera 100 -78 | reinv -70 | mitades ambas + 0 %
+     retroceso > 0.118: aprende n19 -62 | prueba n24 -112 | todo n 43 | acierto 28 % | -174 USD | sin top3 -255 | cartera 100 -174 | reinv -86 | mitades ambas + 0 %
 
 R3 0,5M vel<=20 ret<=30 %, TP x3/piso -50
-   REGLA: n 6 | acierto 17 % | -37 USD | sin top3 -53 | cartera 100 -37 | reinv -40
-   BASE sin filtro (todo cruce 0.5M, misma salida): n 16 | acierto 6 % | -161 USD | sin top3 -177 | cartera 100 -161 | reinv -84
-   por mes: 2026-06 n5 -26 | 2026-07 n1 -11
+   REGLA: n 10 | acierto 20 % | -34 USD | sin top3 -100 | cartera 100 -34 | reinv -42
+   BASE sin filtro (todo cruce 0.5M, misma salida): n 25 | acierto 12 % | -184 USD | sin top3 -300 | cartera 100 -184 | reinv -90 | mitades ambas + 0 %
+   por mes: 2026-06 n6 -38 | 2026-07 n1 -11 | 2026-08 n1 -12 | 2026-09 n1 +39 | 2026-10 n1 -12
