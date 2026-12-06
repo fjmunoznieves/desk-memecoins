@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Correr en tramos de 40 min guardando cada tramo (6-dic 12:48 UTC: el runner perdió conexión a los 93 min y no se guardó nada)
+      - name: "Correr en tramos de 40 min guardando cada tramo (6-dic, el runner perdio conexion a los 93 min)"
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
