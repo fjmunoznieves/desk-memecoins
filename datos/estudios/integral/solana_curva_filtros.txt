@@ -1,0 +1,45 @@
+FILTROS DE CURVA (grabador) PARA R1/R2 EN M | M con velas 53 | con curva completa grabada 10
+
+=== R1 0,1M vel<=80 TP x2/-50 | regla: n 9 con curva | acierto 22 % | -85
+   compradores (cortes 254, 511): bajo n3 33 % -23 | medio n3 0 % -56 | alto n3 33 % -5
+   top10 (cortes 0.205, 0.251): bajo n3 0 % -63 | medio n3 33 % -5 | alto n3 33 % -17
+   creador_tiene (cortes 0, 0): bajo n7 29 % -43 | medio n0 0 % +0 | alto n2 0 % -42
+   creador_vendio (cortes 0.5): no vendió n2 0 % -42 | vendió n7 29 % -43
+   bundle (cortes 0.0706, 0.221): bajo n3 33 % -17 | medio n3 33 % -14 | alto n3 0 % -54
+   min_a_migrar (cortes 2.85, 15.3): bajo n3 33 % -23 | medio n3 33 % -5 | alto n3 0 % -56
+   sol_comprado (cortes 291, 528): bajo n3 33 % -23 | medio n3 0 % -48 | alto n3 33 % -14
+   pct_compras (cortes 0.604, 0.633): bajo n3 0 % -54 | medio n3 33 % -8 | alto n3 33 % -23
+   trades (cortes 601, 1.27e+03): bajo n3 33 % -23 | medio n3 0 % -56 | alto n3 33 % -5
+
+=== R1 0,1M vel<=80 TP x2/-50 | BASE todo cruce del nivel: n 10 con curva | acierto 20 % | -96
+   compradores (cortes 226, 489): bajo n4 25 % -35 | medio n3 0 % -56 | alto n3 33 % -5
+   top10 (cortes 0.202, 0.213): bajo n4 0 % -75 | medio n3 33 % -5 | alto n3 33 % -17
+   creador_tiene (cortes 0, 0): bajo n8 25 % -54 | medio n0 0 % +0 | alto n2 0 % -42
+   creador_vendio (cortes 0.5): no vendió n2 0 % -42 | vendió n8 25 % -54
+   bundle (cortes 0.0612, 0.22): bajo n4 25 % -28 | medio n3 33 % -14 | alto n3 0 % -54
+   min_a_migrar (cortes 2.98, 13): bajo n4 25 % -35 | medio n3 33 % -5 | alto n3 0 % -56
+   sol_comprado (cortes 250, 484): bajo n4 25 % -35 | medio n3 0 % -48 | alto n3 33 % -14
+   pct_compras (cortes 0.607, 0.652): bajo n4 0 % -66 | medio n3 33 % -17 | alto n3 33 % -14
+   trades (cortes 534, 1.12e+03): bajo n4 25 % -35 | medio n3 0 % -56 | alto n3 33 % -5
+
+=== R2 0,15M vel<=40 trail20 x1,5/-35 | regla: n 3 con curva | acierto 33 % | -7
+   compradores (cortes 401, 664): bajo n1 0 % -3 | medio n1 0 % -9 | alto n1 100 % +5
+   top10 (cortes 0.211, 0.251): bajo n1 100 % +5 | medio n1 0 % -9 | alto n1 0 % -3
+   creador_tiene (cortes 0, 0): bajo n3 33 % -7 | medio n0 0 % +0 | alto n0 0 % +0
+   creador_vendio (cortes 0.5): no vendió n0 0 % +0 | vendió n3 33 % -7
+   bundle (cortes 0.147, 0.221): bajo n1 100 % +5 | medio n1 0 % -3 | alto n1 0 % -9
+   min_a_migrar (cortes 2.35, 4.53): bajo n1 0 % -3 | medio n1 0 % -9 | alto n1 100 % +5
+   sol_comprado (cortes 406, 528): bajo n1 0 % -3 | medio n1 0 % -9 | alto n1 100 % +5
+   pct_compras (cortes 0.61, 0.68): bajo n1 0 % -9 | medio n1 100 % +5 | alto n1 0 % -3
+   trades (cortes 1.09e+03, 1.91e+03): bajo n1 0 % -3 | medio n1 0 % -9 | alto n1 100 % +5
+
+=== R2 0,15M vel<=40 trail20 x1,5/-35 | BASE todo cruce del nivel: n 4 con curva | acierto 25 % | -28
+   compradores (cortes 268, 555): bajo n2 0 % -24 | medio n1 0 % -9 | alto n1 100 % +5
+   top10 (cortes 0.213, 0.327): bajo n2 50 % -4 | medio n1 0 % -3 | alto n1 0 % -21
+   creador_tiene (cortes 0, 0): bajo n3 33 % -7 | medio n0 0 % +0 | alto n1 0 % -21
+   creador_vendio (cortes 0.5): no vendió n1 0 % -21 | vendió n3 33 % -7
+   bundle (cortes 0.22, 0.221): bajo n2 50 % +2 | medio n1 0 % -9 | alto n1 0 % -21
+   min_a_migrar (cortes 2.98, 7.63): bajo n2 0 % -12 | medio n1 100 % +5 | alto n1 0 % -21
+   sol_comprado (cortes 484, 616): bajo n2 0 % -12 | medio n1 100 % +5 | alto n1 0 % -21
+   pct_compras (cortes 0.598, 0.616): bajo n2 0 % -30 | medio n1 100 % +5 | alto n1 0 % -3
+   trades (cortes 1e+03, 1.57e+03): bajo n2 0 % -24 | medio n1 0 % -9 | alto n1 100 % +5
