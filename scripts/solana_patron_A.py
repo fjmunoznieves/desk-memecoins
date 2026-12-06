@@ -5,7 +5,7 @@ Estudio aparte, paper. Dos pasos, el patrón se APRENDE en C y se PRUEBA sin cam
   Paso 2 (V = escaneo que pasó 0,1M, entradas desde visto; M = migraciones frescas del grabador): mismos filtros, mismos cortes, misma salida.
          ¿Los que cumplen el patrón A aciertan más que los que no? ¿Ganan plata? Mitades al azar (1.000), sin top3, cartera 100, reinvirtiendo.
 Umbrales de selección (n >= 30, lift >= 1,5x, horizonte 16 h, ganador = x3): CRITERIO mío, fijado antes de mirar el paso 2."""
-import gzip, json, glob, os, re, random, statistics as st, collections, numpy as np
+import time, gzip, json, glob, os, re, random, statistics as st, collections, numpy as np
 COST = float(os.environ.get("COST", .06)); NPART = int(os.environ.get("NPART", 1000)); SAL = os.environ.get("SALIDA", "datos/estudios/integral/solana_patron_A.txt")
 out = []
 def pr(*z): out.append(" ".join(str(y) for y in z)); print(*z, flush=True)
@@ -53,13 +53,16 @@ for d in leer("datos/estudios/creadores_min/velas_*.jsonl.gz"):
     s = serie(d["tok"], "C", t0, v) if t0 else None
     if s: s["visto"] = 0; s["sym"] = d["sym"]; T.append(s); vistos.add(d["tok"])
 m_raras = []
+NAC = json.load(open("datos/estudios/solana_migraciones/nacimientos_grabador.json")) if os.path.exists("datos/estudios/solana_migraciones/nacimientos_grabador.json") else {}
 for d in leer("datos/estudios/solana_migraciones/velas.jsonl.gz"):
     # M COMPLETO: no se quita ningún token que también esté en V o C (quitarlos sesga M; auditoría 5-dic 23:35 UTC). En V se quitan los de M.
     if not d["tok"].endswith("pump"): continue
-    s = serie(d["tok"], "M", int(d["mig_ts"]), d["v"], desde=int(d["mig_ts"]))
+    # edad desde el NACIMIENTO (create del grabador) como en C; si el grabador no vio el create, edad desconocida (NaN: no cumple filtros de edad)
+    s = serie(d["tok"], "M", float(NAC.get(d["tok"], "nan")), d["v"], desde=int(d["mig_ts"]))
     # auditoría 5-dic 23:55 UTC: algunas "migraciones" traen velas que arrancan en 1-90M (no es un token recién migrado, ~0,03M):
     # se dejan fuera (si la 1.ª vela pasa 0,15M no es una migración fresca).
     if s and s["mc"][0] > 0.15: m_raras.append(d["tok"]); continue
+    if int(d["mig_ts"]) > time.time() - 17 * 3600: continue  # aún sin 16 h de vida: el resultado no está completo
     if s: s["visto"] = 0; s["sym"] = d.get("sym", "?"); T.append(s); vistos.add(d["tok"])
 enM = {s["tok"] for s in T if s["u"] == "M"}
 T = [s for s in T if not (s["u"] in "VC" and s["tok"] in enM)]
