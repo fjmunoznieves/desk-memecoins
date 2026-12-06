@@ -11,6 +11,10 @@ A = collections.defaultdict(list)
 for r in csv.DictReader(open("datos/consenso_A_compras.tsv"), delimiter="\t"):
     try: A[r["token"]].append((float(r["ts"]), r["billetera"]))
     except: pass
+for fa in ("datos/vector_profundo.tsv", "datos/vector_ops_A_289.tsv"):  # primera compra de cada A en el año (Fran 6-dic 10:00: usar el trabajo integral)
+    for r in csv.DictReader(open(fa), delimiter="\t"):
+        try: A[r["token"]].append((float(r["primera_compra"]), r["billetera"]))
+        except: pass
 U = collections.defaultdict(list)
 for r in csv.DictReader(open("datos/universo_escaneos.tsv"), delimiter="\t"):
     if r.get("cadena") == "solana": U[r["token"]].append(r)
@@ -19,7 +23,7 @@ def fnum(x):
     except: return float("nan")
 O3 = []; rng = random.Random(7)
 def q3(*z): O3.append(" ".join(str(y) for y in z)); print(*z, flush=True)
-q3("VARIABLES DENTRO DE LAS 3 REGLAS (historial V+M, descriptivo; reglas congeladas sin cambios)")
+q3(f"VARIABLES DENTRO DE LAS 3 REGLAS (universo {os.environ.get('UNIV', 'VM')}, descriptivo; reglas congeladas sin cambios; C = tokens de billeteras A 180 días, SESGADO)")
 for nom, L, v, rt, en in REGLAS:
     I = [i for i, x in enumerate(S) if x["L"] == L and x["vel"] <= v and (rt is None or x["retro"] <= rt)]
     F = []
@@ -30,6 +34,7 @@ for nom, L, v, rt, en in REGLAS:
                  sube1h=c[k] / c[max(0, np.searchsorted(ts, t - 3600))] - 1, mc_sobre_nivel=mc[k] / L, vel=x["vel"], retro=x["retro"])
         a = [b for tt, b in A.get(s["tok"], []) if t - 6 * 3600 <= tt <= t]
         f["A_6h_billeteras"] = len(set(a))
+        f["A_antes_total"] = len({b for tt, b in A.get(s["tok"], []) if tt <= t})
         fil = [r for r in U.get(s["tok"], []) if fnum(r["ts"]) <= t]
         if fil:
             r = fil[-1]; m = fnum(r["mc"])
@@ -38,12 +43,12 @@ for nom, L, v, rt, en in REGLAS:
         F.append((i, f, res(i, en)))
     tot = sum(20 * r[0] for _, _, r in F); gan = sum(r[0] > 0 for _, _, r in F)
     q3(f"\n=== {nom}: n {len(F)} | acierto {100*gan/len(F):.0f} % | {tot:+.0f} USD | con fila de escaneo antes del cruce: {sum('liq_mc' in f for _, f, _ in F)} | con A en 6 h previas: {sum(f['A_6h_billeteras']>0 for _, f, _ in F)}")
-    claves = ["edad_h", "vol1h_mc", "vol6h_mc", "sube1h", "mc_sobre_nivel", "vel", "retro", "A_6h_billeteras", "liq_mc", "holders", "top_holders", "traders1h", "netos1h", "organic"]
+    claves = ["edad_h", "vol1h_mc", "vol6h_mc", "sube1h", "mc_sobre_nivel", "vel", "retro", "A_6h_billeteras", "A_antes_total", "liq_mc", "holders", "top_holders", "traders1h", "netos1h", "organic"]
     mejor = None
     for kk in claves:
         P = [(f[kk], i, r) for i, f, r in F if kk in f and f[kk] == f[kk]]
         if len(P) < 15: q3(f"   {kk}: solo {len(P)} casos con dato, no se evalúa"); continue
-        if kk == "A_6h_billeteras":
+        if kk in ("A_6h_billeteras", "A_antes_total"):
             grupos = [("sin A", [p for p in P if p[0] == 0]), ("con A", [p for p in P if p[0] > 0])]
         else:
             qs = np.quantile([p[0] for p in P], [1/3, 2/3])
@@ -60,7 +65,7 @@ for nom, L, v, rt, en in REGLAS:
                     ok += sum(20 * Rr[j][0] for j in idx[:h]) > 0 and sum(20 * Rr[j][0] for j in idx[h:]) > 0
                 cand = (u / len(G), kk, g, len(G), u, s3v, ok / 10, sum(20 * p[2][0] for p in G if S[p[1]]["s"]["u"] == "M"), sum(S[p[1]]["s"]["u"] == "M" for p in G))
                 if mejor is None or cand[0] > mejor[0]: mejor = cand
-        q3(f"   {kk}: " + " | ".join(txt) + (f" | cortes {qs[0]:.3g} / {qs[1]:.3g}" if kk != "A_6h_billeteras" else ""))
+        q3(f"   {kk}: " + " | ".join(txt) + (f" | cortes {qs[0]:.3g} / {qs[1]:.3g}" if kk not in ("A_6h_billeteras", "A_antes_total") else ""))
     if mejor:
         q3(f"   >> grupo con más USD por entrada (n>=15): {mejor[1]} {mejor[2]} n{mejor[3]} {mejor[4]:+.0f} | sin top3 {mejor[5]:+.0f} | mitades ambas + {mejor[6]:.0f} % | M grabador n{mejor[8]} {mejor[7]:+.0f}  (criterio de búsqueda: elegido mirando el historial, NO es regla)")
-open("datos/estudios/integral/solana_rango_variables.txt", "w").write("\n".join(O3) + "\n")
+open("datos/estudios/integral/solana_rango_variables" + ("" if os.environ.get("UNIV", "VM") == "VM" else "_" + os.environ["UNIV"]) + ".txt", "w").write("\n".join(O3) + "\n")

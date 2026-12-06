@@ -9,7 +9,7 @@ import os
 os.environ.setdefault("SALIDA", "/dev/null")
 src = open("scripts/solana_vida_patron.py").read()
 exec(src[src.index("import gzip"):src.index("# 1) Descriptivo")])
-T = [s for s in T if s["u"] in "VM" and re.search(r"(pump|bonk|moon)$", s["tok"])]
+T = [s for s in T if s["u"] in os.environ.get("UNIV", "VM") and re.search(r"(pump|bonk|moon)$", s["tok"])]
 O = []
 def p2(*z): O.append(" ".join(str(y) for y in z)); print(*z, flush=True)
 NIVR = [0.1, 0.15, 0.2, 0.3, 0.5, 0.8, 1, 1.5, 2, 3, 4]
