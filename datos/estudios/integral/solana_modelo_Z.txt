@@ -1,0 +1,24 @@
+MODELO INTEGRAL SOLANA en mig180 (sin sesgo) | cruces 0,1-0,5M: 1075 | entrena 645 (hasta 2026-09-07) | prueba 430
+Objetivo x2 antes de -50 % | equilibrio ~39 % | base entrena 29 % prueba 26 % | con A antes del cruce: 645
+   BASE sin filtro (prueba, todos los cruces): n 430 | acierto 26 % | -2647 USD | sin top3 -2904 | cartera 100 -2633
+
+logística:
+  corte = percentil 50 del entrenamiento (prob >= 0.29); acierto en entrenamiento 39 %
+   PRUEBA: n 303 | acierto 28 % | -1898 USD | sin top3 -2135 | cartera 100 -1898
+  corte = percentil 70 del entrenamiento (prob >= 0.34); acierto en entrenamiento 42 %
+   PRUEBA: n 232 | acierto 30 % | -1329 USD | sin top3 -1548 | cartera 100 -1329
+  corte = percentil 80 del entrenamiento (prob >= 0.37); acierto en entrenamiento 43 %
+   PRUEBA: n 178 | acierto 31 % | -954 USD | sin top3 -1173 | cartera 100 -954
+  corte = percentil 90 del entrenamiento (prob >= 0.42); acierto en entrenamiento 49 %
+   PRUEBA: n 76 | acierto 34 % | -383 USD | sin top3 -496 | cartera 100 -383
+  coeficientes: edad_h -0.50, vel +0.36, A_antes -0.35, vol1h/MC -0.31, sube1h +0.21, volcruce/media60 -0.16, retro -0.16, vol6h/MC +0.13, A_6h +0.07, hora +0.03, nivel -0.03, verdes30 -0.02
+
+árboles (gradient boosting):
+  corte = percentil 50 del entrenamiento (prob >= 0.25); acierto en entrenamiento 56 %
+   PRUEBA: n 297 | acierto 30 % | -1609 USD | sin top3 -1827 | cartera 100 -1609
+  corte = percentil 70 del entrenamiento (prob >= 0.35); acierto en entrenamiento 74 %
+   PRUEBA: n 187 | acierto 31 % | -1051 USD | sin top3 -1255 | cartera 100 -1051
+  corte = percentil 80 del entrenamiento (prob >= 0.42); acierto en entrenamiento 84 %
+   PRUEBA: n 119 | acierto 38 % | -434 USD | sin top3 -625 | cartera 100 -434
+  corte = percentil 90 del entrenamiento (prob >= 0.52); acierto en entrenamiento 92 %
+   PRUEBA: n 63 | acierto 43 % | -163 USD | sin top3 -333 | cartera 100 -163

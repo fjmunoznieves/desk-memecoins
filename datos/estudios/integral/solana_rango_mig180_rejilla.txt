@@ -1,0 +1,111 @@
+SOLANA VIDA COMPLETA: tokens con velas 5938 | V escaneo pasaron 0,1M 605 | C creadores (SESGADO, solo descriptivo) 2482 | M migraciones grabador 352
+V sin suministro conocido (fuera): 4 | M con 1.ª vela > 0,15M (no es migración fresca, fuera): 2706
+Un CRUCE exige ver el nivel cruzado: la vela anterior por debajo (si la serie ya arranca arriba, no cuenta)
+Costos 6 % | entrada apertura de la vela siguiente | salidas en cierres | V entra solo desde que el escaneo lo vio
+SOLANA RANGO DE CRECIMIENTO: tokens V 0 | M 0 | cruces 1168 | costos 6 %
+Velocidad = minutos desde que cruzó la mitad del nivel; retroceso = peor caída en ese tramo (solo pasado)
+combinaciones (nivel x velocidad x retroceso x salida) con n >= 20: 5250 | positivas: 102 | positivas sin top3: 8
+
+1) MEJORES 30 por total (todo junto; incluye el posible sesgo del universo V, ver columnas 'ya visto' y 'M')
+   0.1M | vel <= 5 min | retroceso <= 30 % | TP x5 / piso -20 % | n 87 | acierto 13 % | +115 | sin top3 -121 | cartera 100 +115 | reinv -76 | mitades ambas + 30 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.1M | vel <= 5 min | retroceso <= 50 % | TP x5 / piso -20 % | n 89 | acierto 12 % | +100 | sin top3 -137 | cartera 100 +100 | reinv -80 | mitades ambas + 27 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= 30 % | trailing 40 % desde x2 / piso -20 % | n 43 | acierto 28 % | +89 | sin top3 -158 | cartera 100 +89 | reinv -19 | mitades ambas + 32 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.1M | vel <= 5 min | retroceso <= 30 % | TP x5 / piso -20 % / máx 6 h | n 87 | acierto 13 % | +84 | sin top3 -153 | cartera 100 +84 | reinv -78 | mitades ambas + 25 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | TP x2 / piso -35 % / máx 6 h | n 31 | acierto 48 % | +81 | sin top3 +25 | cartera 100 +81 | reinv +57 | mitades ambas + 65 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 15 % | TP x2 / piso -20 % | n 27 | acierto 44 % | +79 | sin top3 +23 | cartera 100 +79 | reinv +71 | mitades ambas + 72 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.1M | vel <= 5 min | retroceso <= cualquiera % | TP x5 / piso -20 % | n 90 | acierto 12 % | +79 | sin top3 -157 | cartera 100 +79 | reinv -84 | mitades ambas + 26 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 15 % | TP x2 / piso -20 % / máx 6 h | n 27 | acierto 44 % | +73 | sin top3 +17 | cartera 100 +73 | reinv +61 | mitades ambas + 68 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 50 % | TP x2 / piso -35 % / máx 6 h | n 29 | acierto 48 % | +73 | sin top3 +17 | cartera 100 +73 | reinv +47 | mitades ambas + 62 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | trailing 30 % desde x2 / piso -35 % | n 31 | acierto 35 % | +72 | sin top3 -149 | cartera 100 +72 | reinv -22 | mitades ambas + 24 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | trailing 30 % desde x1.5 / piso -35 % | n 31 | acierto 42 % | +72 | sin top3 -149 | cartera 100 +72 | reinv -18 | mitades ambas + 22 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | trailing 30 % desde x1.3 / piso -35 % | n 31 | acierto 39 % | +72 | sin top3 -149 | cartera 100 +72 | reinv -17 | mitades ambas + 21 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= 50 % | trailing 40 % desde x2 / piso -20 % | n 44 | acierto 27 % | +71 | sin top3 -175 | cartera 100 +71 | reinv -33 | mitades ambas + 26 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= cualquiera % | trailing 40 % desde x2 / piso -20 % | n 44 | acierto 27 % | +71 | sin top3 -175 | cartera 100 +71 | reinv -33 | mitades ambas + 28 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.1M | vel <= 5 min | retroceso <= 50 % | TP x5 / piso -20 % / máx 6 h | n 89 | acierto 12 % | +68 | sin top3 -168 | cartera 100 +68 | reinv -82 | mitades ambas + 21 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | trailing 40 % desde x1.3 / piso -35 % | n 31 | acierto 35 % | +66 | sin top3 -154 | cartera 100 +66 | reinv -22 | mitades ambas + 18 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= 30 % | trailing 40 % desde x1.3 / piso -20 % | n 43 | acierto 26 % | +62 | sin top3 -185 | cartera 100 +62 | reinv -34 | mitades ambas + 21 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= 30 % | trailing 40 % desde x1.5 / piso -20 % | n 43 | acierto 26 % | +62 | sin top3 -185 | cartera 100 +62 | reinv -34 | mitades ambas + 20 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | trailing 40 % desde x1.5 / piso -35 % | n 31 | acierto 35 % | +61 | sin top3 -159 | cartera 100 +61 | reinv -25 | mitades ambas + 19 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | TP x2 / piso -35 % | n 31 | acierto 45 % | +60 | sin top3 +3 | cartera 100 +60 | reinv +24 | mitades ambas + 52 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 20 min | retroceso <= 15 % | TP x2 / piso -20 % | n 35 | acierto 43 % | +59 | sin top3 +3 | cartera 100 +59 | reinv +23 | mitades ambas + 47 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 20 min | retroceso <= 15 % | TP x2 / piso -20 % / máx 6 h | n 35 | acierto 43 % | +53 | sin top3 -3 | cartera 100 +53 | reinv +16 | mitades ambas + 45 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 50 % | TP x2 / piso -35 % | n 29 | acierto 45 % | +51 | sin top3 -5 | cartera 100 +51 | reinv +17 | mitades ambas + 46 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 30 % | TP x2 / piso -20 % | n 31 | acierto 39 % | +49 | sin top3 -7 | cartera 100 +49 | reinv +25 | mitades ambas + 49 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 30 % | TP x2 / piso -35 % / máx 6 h | n 27 | acierto 44 % | +48 | sin top3 -8 | cartera 100 +48 | reinv +17 | mitades ambas + 40 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 30 % | TP x2 / piso -35 % | n 27 | acierto 44 % | +48 | sin top3 -8 | cartera 100 +48 | reinv +17 | mitades ambas + 41 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.1M | vel <= 5 min | retroceso <= cualquiera % | TP x5 / piso -20 % / máx 6 h | n 90 | acierto 12 % | +48 | sin top3 -189 | cartera 100 +48 | reinv -85 | mitades ambas + 18 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= 50 % | trailing 40 % desde x1.3 / piso -20 % | n 44 | acierto 25 % | +44 | sin top3 -202 | cartera 100 +44 | reinv -45 | mitades ambas + 15 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= 50 % | trailing 40 % desde x1.5 / piso -20 % | n 44 | acierto 25 % | +44 | sin top3 -202 | cartera 100 +44 | reinv -45 | mitades ambas + 15 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= cualquiera % | trailing 40 % desde x1.3 / piso -20 % | n 44 | acierto 25 % | +44 | sin top3 -202 | cartera 100 +44 | reinv -45 | mitades ambas + 16 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+
+2) MEJORES 15 por SIN TOP3 (que no dependan de 3 tokens)
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | TP x2 / piso -35 % / máx 6 h | n 31 | acierto 48 % | +81 | sin top3 +25 | cartera 100 +81 | reinv +57 | mitades ambas + 63 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 15 % | TP x2 / piso -20 % | n 27 | acierto 44 % | +79 | sin top3 +23 | cartera 100 +79 | reinv +71 | mitades ambas + 70 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 15 % | TP x2 / piso -20 % / máx 6 h | n 27 | acierto 44 % | +73 | sin top3 +17 | cartera 100 +73 | reinv +61 | mitades ambas + 66 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 50 % | TP x2 / piso -35 % / máx 6 h | n 29 | acierto 48 % | +73 | sin top3 +17 | cartera 100 +73 | reinv +47 | mitades ambas + 64 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 15 % | TP x1.5 / piso -20 % | n 27 | acierto 56 % | +33 | sin top3 +6 | cartera 100 +33 | reinv +25 | mitades ambas + 56 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | TP x2 / piso -35 % | n 31 | acierto 45 % | +60 | sin top3 +3 | cartera 100 +60 | reinv +24 | mitades ambas + 50 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 20 min | retroceso <= 15 % | TP x2 / piso -20 % | n 35 | acierto 43 % | +59 | sin top3 +3 | cartera 100 +59 | reinv +23 | mitades ambas + 50 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 15 % | TP x1.5 / piso -20 % / máx 6 h | n 27 | acierto 56 % | +27 | sin top3 +0 | cartera 100 +27 | reinv +18 | mitades ambas + 44 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 20 min | retroceso <= 15 % | TP x2 / piso -20 % / máx 6 h | n 35 | acierto 43 % | +53 | sin top3 -3 | cartera 100 +53 | reinv +16 | mitades ambas + 43 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 50 % | TP x2 / piso -35 % | n 29 | acierto 45 % | +51 | sin top3 -5 | cartera 100 +51 | reinv +17 | mitades ambas + 46 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 30 % | TP x2 / piso -20 % | n 31 | acierto 39 % | +49 | sin top3 -7 | cartera 100 +49 | reinv +25 | mitades ambas + 48 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 30 % | TP x2 / piso -35 % / máx 6 h | n 27 | acierto 44 % | +48 | sin top3 -8 | cartera 100 +48 | reinv +17 | mitades ambas + 41 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= 30 % | TP x2 / piso -35 % | n 27 | acierto 44 % | +48 | sin top3 -8 | cartera 100 +48 | reinv +17 | mitades ambas + 43 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 30 % | TP x2 / piso -20 % / máx 6 h | n 31 | acierto 39 % | +43 | sin top3 -13 | cartera 100 +43 | reinv +18 | mitades ambas + 42 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 50 % | TP x2 / piso -20 % | n 32 | acierto 38 % | +43 | sin top3 -13 | cartera 100 +43 | reinv +18 | mitades ambas + 40 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+
+3) MEJOR COMBINACIÓN POR NIVEL (por total), para ver el rango completo de crecimiento
+   0.1M | vel <= 5 min | retroceso <= 30 % | TP x5 / piso -20 % | n 87 | acierto 13 % | +115 | sin top3 -121 | cartera 100 +115 | reinv -76 | mitades ambas + 30 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.15M | vel <= 5 min | retroceso <= 30 % | trailing 20 % desde x1.5 / piso -20 % | n 67 | acierto 31 % | +34 | sin top3 -191 | cartera 100 +34 | reinv -46 | mitades ambas + 16 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.2M | vel <= 5 min | retroceso <= 30 % | trailing 40 % desde x2 / piso -20 % | n 43 | acierto 28 % | +89 | sin top3 -158 | cartera 100 +89 | reinv -19 | mitades ambas + 35 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.3M | vel <= 10 min | retroceso <= 15 % | TP x2 / piso -20 % | n 27 | acierto 44 % | +79 | sin top3 +23 | cartera 100 +79 | reinv +71 | mitades ambas + 72 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.5M | vel <= 20 min | retroceso <= cualquiera % | TP x2 / piso -35 % / máx 6 h | n 31 | acierto 48 % | +81 | sin top3 +25 | cartera 100 +81 | reinv +57 | mitades ambas + 62 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   0.8M | vel <= cualquiera min | retroceso <= 30 % | trailing 30 % desde x1.3 / piso -35 % | n 26 | acierto 35 % | +3 | sin top3 -127 | cartera 100 +3 | reinv -37 | mitades ambas + 3 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   1M | vel <= 80 min | retroceso <= 50 % | TP x5 / piso -20 % / máx 6 h | n 23 | acierto 26 % | -7 | sin top3 -140 | cartera 100 -7 | reinv -38 | mitades ambas + 0 % || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+
+4) PATRONES DE SALIDA: para las 3 mejores entradas (nivel+velocidad+retroceso), ranking de todas las salidas
+   entrada 0.1M, vel <= 5 min, retroceso <= 30 %: n 87
+      TP x5 / piso -20 %: +115 | sin top3 -121 | acierto 13 %
+      TP x5 / piso -20 % / máx 6 h: +84 | sin top3 -153 | acierto 13 %
+      trailing 20 % desde x2 / piso -20 %: +28 | sin top3 -229 | acierto 23 %
+      TP x3 / piso -20 %: +13 | sin top3 -104 | acierto 20 %
+      TP x3 / piso -20 % / máx 6 h: +10 | sin top3 -106 | acierto 20 %
+      trailing 40 % desde x1.3 / piso -20 %: -0 | sin top3 -385 | acierto 21 %
+      TP x2 / piso -50 %: -499 | sin top3 -555 | acierto 29 %
+      TP x2 / piso -50 % / máx 6 h: -526 | sin top3 -582 | acierto 28 %
+   entrada 0.1M, vel <= 5 min, retroceso <= 50 %: n 89
+      TP x5 / piso -20 %: +100 | sin top3 -137 | acierto 12 %
+      TP x5 / piso -20 % / máx 6 h: +68 | sin top3 -168 | acierto 12 %
+      trailing 20 % desde x2 / piso -20 %: +13 | sin top3 -245 | acierto 22 %
+      TP x3 / piso -20 %: -3 | sin top3 -119 | acierto 19 %
+      TP x3 / piso -20 % / máx 6 h: -5 | sin top3 -122 | acierto 19 %
+      trailing 40 % desde x1.3 / piso -20 %: -16 | sin top3 -401 | acierto 20 %
+      TP x2 / piso -50 %: -531 | sin top3 -588 | acierto 28 %
+      TP x2 / piso -50 % / máx 6 h: -558 | sin top3 -614 | acierto 27 %
+   entrada 0.2M, vel <= 5 min, retroceso <= 30 %: n 43
+      trailing 40 % desde x2 / piso -20 %: +89 | sin top3 -158 | acierto 28 %
+      trailing 40 % desde x1.3 / piso -20 %: +62 | sin top3 -185 | acierto 26 %
+      trailing 40 % desde x1.5 / piso -20 %: +62 | sin top3 -185 | acierto 26 %
+      trailing 40 % desde x2 / piso -35 %: +9 | sin top3 -237 | acierto 28 %
+      TP x5 / piso -20 %: +9 | sin top3 -228 | acierto 14 %
+      trailing 40 % desde x1.3 / piso -35 %: +5 | sin top3 -241 | acierto 26 %
+      TP x3 / piso -35 %: -137 | sin top3 -253 | acierto 19 %
+      TP x3 / piso -35 % / máx 6 h: -157 | sin top3 -273 | acierto 19 %
+
+5) FUERA DE MUESTRA: 200 particiones por token; se elige la mejor combinación (n >= 15) en la mitad A y se mide en la B
+   mitad A mediana +166 | mitad B (nueva) mediana -160 | B positiva en 4 %
+   elegida 42 veces: 0.1M | vel <= 10 | retroceso <= None | trailing 40 % desde x1.3 / piso -20 %
+   elegida 24 veces: 0.1M | vel <= 5 | retroceso <= 0.3 | TP x5 / piso -20 %
+   elegida 14 veces: 0.1M | vel <= 40 | retroceso <= 0.15 | trailing 30 % desde x2 / piso -20 %
+   elegida 11 veces: 0.2M | vel <= 5 | retroceso <= 0.3 | trailing 40 % desde x1.3 / piso -20 %
+   elegida 9 veces: 0.1M | vel <= 5 | retroceso <= 0.3 | trailing 40 % desde x1.3 / piso -20 %
+
+6) BASE sin filtro por nivel (comprar todo cruce), mejor salida — referencia
+   BASE sin filtro 0.1M | vel <= cualquiera min | retroceso <= cualquiera % | trailing 40 % desde x1.3 / piso -20 % | n 355 | acierto 15 % | -810 | sin top3 -1551 | cartera 100 -810 | reinv -100 || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   BASE sin filtro 0.15M | vel <= cualquiera min | retroceso <= cualquiera % | trailing 20 % desde x1.5 / piso -20 % | n 283 | acierto 23 % | -820 | sin top3 -1063 | cartera 100 -820 | reinv -100 || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   BASE sin filtro 0.2M | vel <= cualquiera min | retroceso <= cualquiera % | TP x2 / piso -20 % / máx 6 h | n 218 | acierto 19 % | -648 | sin top3 -704 | cartera 100 -648 | reinv -100 || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   BASE sin filtro 0.3M | vel <= cualquiera min | retroceso <= cualquiera % | TP x1.5 / piso -20 % / máx 6 h | n 150 | acierto 35 % | -333 | sin top3 -359 | cartera 100 -333 | reinv -98 || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   BASE sin filtro 0.5M | vel <= cualquiera min | retroceso <= cualquiera % | TP x2 / piso -35 % | n 69 | acierto 36 % | -63 | sin top3 -119 | cartera 100 -63 | reinv -77 || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   BASE sin filtro 0.8M | vel <= cualquiera min | retroceso <= cualquiera % | TP x1.5 / piso -35 % / máx 6 h | n 36 | acierto 44 % | -37 | sin top3 -63 | cartera 100 -37 | reinv -43 || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
+   BASE sin filtro 1M | vel <= cualquiera min | retroceso <= cualquiera % | TP x5 / piso -20 % / máx 6 h | n 29 | acierto 24 % | -26 | sin top3 -159 | cartera 100 -26 | reinv -50 || ya visto por el escaneo: n 0 +0 | M grabador: n 0 +0
