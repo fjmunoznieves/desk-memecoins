@@ -77,6 +77,16 @@ for d in leer("datos/estudios/solana_migraciones/velas.jsonl.gz"):
     # se dejan fuera (si la 1.ª vela pasa 0,15M no es una migración fresca).
     if s and not (0.01 <= s["mc"][0] <= 0.15): m_raras.append(d["tok"]); continue  # 6-dic: también 1.ª vela casi en 0 (pool recién creado, velas rotas)
     if s: s["visto"] = 0; s["sym"] = d.get("sym", "?"); T.append(s); vistos.add(d["tok"])
+# 6-dic: Z = mig180, muestra al azar de 50 migraciones/día en 180 días (scripts/mig180.py), mismo filtro de migración fresca que M.
+# Solo se carga si UNIV pide Z (no cambia V/M/C de los estudios anteriores).
+if "Z" in os.environ.get("UNIV", ""):
+    zv = set()
+    for d in leer("datos/estudios/mig180/velas_*.jsonl.gz"):
+        if d["tok"] in zv or not d["tok"].endswith("pump"): continue
+        zv.add(d["tok"])
+        s = serie(d["tok"], "Z", int(d["mig_ts"]), (d.get("v") or []) + (d.get("v5") or []), desde=int(d["mig_ts"]))
+        if s and not (0.01 <= s["mc"][0] <= 0.15): m_raras.append(d["tok"]); continue
+        if s: s["visto"] = 0; s["sym"] = "?"; T.append(s)
 enM = {s["tok"] for s in T if s["u"] == "M"}
 T = [s for s in T if not (s["u"] in "VC" and s["tok"] in enM)]
 for s in T: s["mx"] = s["mc"].max()
