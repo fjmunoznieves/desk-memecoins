@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-06 14:57",
+ "hora_utc": "2026-12-06 17:49",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -9,6 +9,27 @@
   "x_chainbase"
  ],
  "narrativas": [
+  {
+   "tema": "Power Protocol",
+   "fuentes": [
+    "coingecko",
+    "coinmarketcap"
+   ],
+   "calor": 80,
+   "porque": [
+    "entre lo más buscado en CoinGecko (POWER, puesto de capitalización 481)",
+    "entre lo más buscado en CoinMarketCap (POWER, puesto 383)"
+   ],
+   "token": {
+    "cadena": "bsc",
+    "token": "0x9dC44ae5BE187ECA9e2A67e33f27A4c91cEA1223",
+    "sym": "POWER",
+    "liq": 4605,
+    "vol24": 162350,
+    "c24": 161,
+    "edad_h": 20.0
+   }
+  },
   {
    "tema": "Nidal Hasan",
    "fuentes": [
@@ -22,10 +43,10 @@
     "cadena": "solana",
     "token": "FZCKFJtMvqounLLsYSqZo445rwaiRYvyVU7Snx74FdZw",
     "sym": "Nidal",
-    "liq": 2721,
-    "vol24": 30757,
-    "c24": -86.43,
-    "edad_h": 1477.9
+    "liq": 2776,
+    "vol24": 26757,
+    "c24": -89.5,
+    "edad_h": 1480.8
    }
   },
   {
@@ -62,24 +83,24 @@
    "token": null
   },
   {
-   "tema": "Binance Quantum Security Fund",
+   "tema": "NVIDIA Probes Jensen Huang",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 90,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 1): Binance announced a $10 million program to support open-source developers and cryptography researchers in advancing post-quantum security, while simultaneously …"
+    "tema caliente en X según Chainbase Tops (puesto 1): The NVIDIA board of directors has launched an internal investigation into CEO Jensen Huang regarding potential conflicts of interest. This development follows H…"
    ],
    "token": null
   },
   {
-   "tema": "Solana Arbitrum Hackathon Hacks",
+   "tema": "Qatar PM Stresses Diplomacy Role",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 88,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 2): Multiple blockchain ecosystems including Solana, Arbitrum, and Base have opened registration for developer hackathons and community sales with prize pools rangi…"
+    "tema caliente en X según Chainbase Tops (puesto 2): Qatar's Prime Minister and Foreign Minister stated that diplomatic efforts have laid the groundwork for a final agreement, emphasizing that regional countries a…"
    ],
    "token": null
   },
@@ -95,103 +116,122 @@
    "token": null
   },
   {
-   "tema": "Crypto Market Sentiment Fluctuation",
+   "tema": "Trump Demands Fed Rate Cut",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 86,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 3): Social media discussions reflect mixed sentiments regarding the current cryptocurrency market, with users expressing frustration over recent price drops in asse…"
+    "tema caliente en X según Chainbase Tops (puesto 3): President Trump has publicly urged the Federal Reserve to implement a significant interest rate cut, arguing that current rates are excessively high and detrime…"
    ],
    "token": null
   },
   {
-   "tema": "BTC ETF Outflow Hyperliquid Volume",
+   "tema": "SpaceX Integrates Starlink Tesla",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 84,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 4): US spot crypto ETFs experienced significant capital withdrawals last week, with Bitcoin and Ethereum funds shedding a combined $2.16 billion. BlackRock-led Bitc…"
+    "tema caliente en X según Chainbase Tops (puesto 4): SpaceX President Gwynne Shotwell clarified the operational distinction between the commercial Starlink network and the government-owned Starshield constellation…"
    ],
    "token": null
   },
   {
-   "tema": "Microsoft AI Agent Independence",
+   "tema": "IMF Reaches Ukraine Fund Deal",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 82,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 5): Microsoft AI CEO Mustafa Suleyman stated that AI agents could earn money, own assets, and purchase computing power next year, warning they may become increasing…"
+    "tema caliente en X según Chainbase Tops (puesto 5): The International Monetary Fund (IMF) staff and Ukrainian authorities have reached a staff-level agreement on the second and third reviews under Ukraine's Exten…"
    ],
    "token": null
   },
   {
-   "tema": "AI Agents Blockchain Growth",
+   "tema": "BOJ Rate Hike to 1.5 Percent",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 80,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 6): Recent developments highlight the integration of AI agents into blockchain ecosystems, focusing on economic utility and operational execution. Projects like Mee…"
+    "tema caliente en X según Chainbase Tops (puesto 6): The Bank of Japan has notified the government of its plan to raise the policy interest rate from 1.25% to 1.5% during the meeting scheduled for December 17-18, …"
    ],
    "token": null
   },
   {
-   "tema": "Claude Code Mac App Integration",
+   "tema": "UK Warns of AI Energy Risks",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 78,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 7): Anthropic has updated Claude Code with a new Projects feature to organize sessions and enabled the installation of Claude artifacts as native Mac applications. …"
+    "tema caliente en X según Chainbase Tops (puesto 7): UK Business Secretary Jonathan Reynolds addressed AI risks on Sunday Morning, describing some concerns as hyperbolic while stressing the necessity of human cont…"
    ],
    "token": null
   },
   {
-   "tema": "Pumpfun Callout Rewards",
+   "tema": "Schumer to Retire in 2028",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 76,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 8): Small traders with fewer than 50 followers reported earning significant rewards through the Callout Rewards mechanism on Pumpfun, with individual payouts reachi…"
+    "tema caliente en X según Chainbase Tops (puesto 8): U.S. Senate Democratic Leader Chuck Schumer announced he will not seek re-election in 2028, ending his tenure in Congress after nearly five decades. The decisio…"
    ],
    "token": null
   },
   {
-   "tema": "Quantum Resistance Altcoin Volatility",
+   "tema": "Global Banks Face Cyberattacks",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 74,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 9): The cryptocurrency market has seen increased activity in quantum-resistant and privacy-focused altcoins, including ALGO, STRK, TAO, and QNT. This trend follows …"
+    "tema caliente en X según Chainbase Tops (puesto 9): Financial institutions in Hong Kong, Japan, Switzerland, South Korea, France, and Ghana, along with Greece's national tax portal, suffered simultaneous cyberatt…"
    ],
    "token": null
   },
   {
-   "tema": "Trader Risk Management Focus",
+   "tema": "Abu Dhabi Grand Prix Concludes",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 72,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 10): Crypto traders discuss the divergence between backtesting expectations and live trading performance, highlighting the psychological challenges of execution. Key…"
+    "tema caliente en X según Chainbase Tops (puesto 10): The Formula 1 season concluded with the Abu Dhabi Grand Prix, featuring live coverage options and fan engagement in the paddock club. Scuderia Ferrari drivers L…"
    ],
    "token": null
   },
   {
-   "tema": "Quantum Resistance NFT Cycle",
+   "tema": "Crypto Users Relocate to Dubai",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 70,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 11): Discussions within the crypto community focus on the impact of quantum-resistant technology and long-term market cycles. Participants outline a timeline where B…"
+    "tema caliente en X según Chainbase Tops (puesto 11): Cryptocurrency investors and entrepreneurs are increasingly relocating to Dubai, driven by the city's zero percent personal income tax, high safety standards, a…"
    ],
    "token": null
+  },
+  {
+   "tema": "Official Trump",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (TRUMP, puesto de capitalización 136)"
+   ],
+   "token": {
+    "cadena": "bsc",
+    "token": "0x172eb459C85f82Cb2a2E007a8DbA26402ed75BF4",
+    "sym": "TRUMP",
+    "liq": 758810264,
+    "vol24": 1,
+    "c24": 6.08,
+    "edad_h": 7990.3
+   }
   },
   {
    "tema": "Pudgy Penguins",
@@ -200,7 +240,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 136)"
+    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 135)"
    ],
    "token": {
     "cadena": "solana",
@@ -209,26 +249,7 @@
     "liq": 36433333,
     "vol24": 2,
     "c24": -0.02,
-    "edad_h": 2394.9
-   }
-  },
-  {
-   "tema": "Quantus",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (QTC, puesto de capitalización 811)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "3BNtoEeLik19hLeRZ3GN5ufM9nJjmNJhdFPcEQRYpump",
-    "sym": "QTC",
-    "liq": 1203,
-    "vol24": 23844,
-    "c24": -95.26,
-    "edad_h": 4.3
+    "edad_h": 2397.8
    }
   },
   {
@@ -238,9 +259,28 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (RAIL, puesto de capitalización 351)"
+    "entre lo más buscado en CoinGecko (RAIL, puesto de capitalización 381)"
    ],
    "token": null
+  },
+  {
+   "tema": "Quantus",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (QTC, puesto de capitalización 813)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "5qPwtG9ott27cCrihw2Z4oFe427q7rMQEVLiXfjKpump",
+    "sym": "QTC",
+    "liq": 1304,
+    "vol24": 8593,
+    "c24": -94.89,
+    "edad_h": 2.5
+   }
   },
   {
    "tema": "Quantum Resistant Ledger",
@@ -249,26 +289,26 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (QRL, puesto de capitalización 193)"
+    "entre lo más buscado en CoinGecko (QRL, puesto de capitalización 197)"
    ],
    "token": {
     "cadena": "solana",
     "token": "icJtQwx3gDJsGUU3qGciRQ5zhSbBVTomgs7CsNBpump",
     "sym": "QRL",
-    "liq": 863145,
-    "vol24": 574536,
-    "c24": 726753,
-    "edad_h": 16.4
+    "liq": 920184,
+    "vol24": 659558,
+    "c24": 814623,
+    "edad_h": 19.3
    }
   },
   {
-   "tema": "Akedo",
+   "tema": "AKEDO",
    "fuentes": [
-    "coingecko"
+    "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (AKE, puesto de capitalización 946)"
+    "entre lo más buscado en CoinMarketCap (AKE, puesto 741)"
    ],
    "token": {
     "cadena": "solana",
@@ -277,167 +317,106 @@
     "liq": 52505765,
     "vol24": 1,
     "c24": 0,
-    "edad_h": 1819.3
+    "edad_h": 1822.2
    }
   },
   {
-   "tema": "Plasma",
+   "tema": "WOO",
    "fuentes": [
-    "coingecko"
+    "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (XPL, puesto de capitalización 189)"
+    "entre lo más buscado en CoinMarketCap (WOO, puesto 609)"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Arcium",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (ARX, puesto 350)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "7y7iJX41Ua3mYackH1dqbrDxsWP6ohf5uBwQ6LzmhLNq",
-    "sym": "XPL",
-    "liq": 114994233,
-    "vol24": 54,
-    "c24": 0,
-    "edad_h": 1737.4
-   }
-  },
-  {
-   "tema": "Power Protocol",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (POWER, puesto 560)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0x9dC44ae5BE187ECA9e2A67e33f27A4c91cEA1223",
-    "sym": "POWER",
-    "liq": 3375,
-    "vol24": 71107,
-    "c24": 51.56,
-    "edad_h": 17.1
-   }
-  },
-  {
-   "tema": "ZKsync",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (ZK, puesto 171)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0xd233625e39907c03DEE4A2A9636C1cFb61Eb9944",
-    "sym": "ZK",
-    "liq": 5840050,
+    "token": "AGbetY9JZWmicB9ZVi5XM7Vb9uty8Sktn92iF4zsUsqG",
+    "sym": "ARX",
+    "liq": 2117604136,
     "vol24": 1,
-    "c24": 9.07,
-    "edad_h": 2525.5
-   }
-  },
-  {
-   "tema": "eCash",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (XEC, puesto 143)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "34cg9QUoeibMUP52qn11W5VxS6cupkjhau42tfuYpXEC",
-    "sym": "XEC",
-    "liq": 52368434,
-    "vol24": 606773,
     "c24": 0,
-    "edad_h": 2.3
+    "edad_h": 3994.0
    }
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
    "tema": "UFC Fight Night: Adesanya vs. Kopylov",
    "fuentes": "wikipedia,trending 5m",
    "cadena": "solana",
-   "token": "9RHu9zouqRnx8f51yiqPQmnZejFMMjTA714BQA5N1UNQ",
+   "token": "HS66XCP3VjP1KCMHH2ZQNyqZBevQtojNAqXncHfGHMMR",
    "sym": "FIGHT",
-   "liq": 0,
-   "mc": 58625,
-   "c1": 36.65,
+   "liq": 176336,
+   "mc": 254814,
+   "c1": 57.28,
    "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
-   "tema": "Quantum Resistance Altcoin Volatility",
-   "fuentes": "x_chainbase,trending 1h",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
+   "tema": "Official Trump",
+   "fuentes": "coingecko,trending 24h",
    "cadena": "solana",
-   "token": "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz",
-   "sym": "STRK",
-   "liq": 97353,
-   "mc": 529744075,
-   "c1": -2.16,
-   "seguridad": "top10,lp,mint/freeze",
+   "token": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "sym": "TRUMP",
+   "liq": 100103,
+   "mc": 220680214,
+   "c1": -1.71,
+   "seguridad": "top10",
    "aviso": "no",
-   "nuestras": "A0 B2 C0"
+   "nuestras": "A2 B4 C1"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
-   "tema": "Quantus",
-   "fuentes": "coingecko,trending 5m",
-   "cadena": "solana",
-   "token": "6DAMZWdk54gYpQj5zcfGJx7WFB7WdS4jPeCr4qmVFJjy",
-   "sym": "QTC",
-   "liq": 0,
-   "mc": 15196958,
-   "c1": 1103,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
    "tema": "Quantus",
    "fuentes": "coingecko,trending 24h",
    "cadena": "solana",
    "token": "Bn9oW3GVKQdgNJG5w5P53dbuZfUtAehwFAniZYry68T8",
    "sym": "QTC",
-   "liq": 1248026,
-   "mc": 14981131,
-   "c1": -4.19,
+   "liq": 1261829,
+   "mc": 15367944,
+   "c1": 2.54,
    "seguridad": "lp,mint/freeze",
    "aviso": "no",
    "nuestras": "A1 B1 C1"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
    "tema": "Quantum Resistant Ledger",
    "fuentes": "coingecko,trending 5m",
    "cadena": "solana",
    "token": "EbCLceQ6XRxsHjnY477Ptoq7dFPcq5HF7b889wjbfenS",
    "sym": "QRL",
-   "liq": 131502,
-   "mc": 79058,
-   "c1": 23.74,
-   "seguridad": "lp",
+   "liq": 0,
+   "mc": 123725,
+   "c1": 7.8,
+   "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
    "tema": "Mike Waltz",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -445,8 +424,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
    "tema": "UFC Fight Night: Adesanya vs. Kopylov",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -454,8 +433,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
    "tema": "Blaise Metreweli",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -463,26 +442,26 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
-   "tema": "Binance Quantum Security Fund",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
+   "tema": "NVIDIA Probes Jensen Huang",
    "fuentes": "x_chainbase",
    "calor": 90,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 1): Binance announced a $10 million program to support open-source developers and cryptography researchers in advancing post-quantum security, while simultaneously …",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 1): The NVIDIA board of directors has launched an internal investigation into CEO Jensen Huang regarding potential conflicts of interest. This development follows H…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
-   "tema": "Solana Arbitrum Hackathon Hacks",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
+   "tema": "Qatar PM Stresses Diplomacy Role",
    "fuentes": "x_chainbase",
    "calor": 88,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 2): Multiple blockchain ecosystems including Solana, Arbitrum, and Base have opened registration for developer hackathons and community sales with prize pools rangi…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 2): Qatar's Prime Minister and Foreign Minister stated that diplomatic efforts have laid the groundwork for a final agreement, emphasizing that regional countries a…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
    "tema": "2009 Fort Hood shooting",
    "fuentes": "wikipedia",
    "calor": 87,
@@ -490,21 +469,21 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
-   "tema": "Crypto Market Sentiment Fluctuation",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
+   "tema": "Trump Demands Fed Rate Cut",
    "fuentes": "x_chainbase",
    "calor": 86,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Social media discussions reflect mixed sentiments regarding the current cryptocurrency market, with users expressing frustration over recent price drops in asse…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 3): President Trump has publicly urged the Federal Reserve to implement a significant interest rate cut, arguing that current rates are excessively high and detrime…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796569063,
-   "hora_utc": "2026-12-06 14:57",
-   "tema": "BTC ETF Outflow Hyperliquid Volume",
+   "ts": 1796579374,
+   "hora_utc": "2026-12-06 17:49",
+   "tema": "SpaceX Integrates Starlink Tesla",
    "fuentes": "x_chainbase",
    "calor": 84,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 4): US spot crypto ETFs experienced significant capital withdrawals last week, with Bitcoin and Ethereum funds shedding a combined $2.16 billion. BlackRock-led Bitc…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 4): SpaceX President Gwynne Shotwell clarified the operational distinction between the commercial Starlink network and the government-owned Starshield constellation…",
    "idea": "idea paper (no se crea nada)"
   }
  ]
