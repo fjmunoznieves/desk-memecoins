@@ -1,0 +1,28 @@
+FILTROS al cruzar 100k en mig180 | cruces 409 | entrena 245 (hasta 2026-08-28) | prueba 164 | costos 6 %
+
+== Salida TP x2 / piso -50 % | BASE sin filtro: entrena n 245 acierto 30 % -891 | PRUEBA n 164 acierto 23 % -1268 sin top3 -1324
+   filtros positivos sin top3 en entrenamiento: 1 | los 10 mejores medidos en PRUEBA (sin cambiar):
+   edad_h <= 0.45 Y verdes30 > 0.706 | entrena n 47 47 % +57 s3 +0 | PRUEBA n 40 15 % -439 s3 -496
+   de TODOS los 1 filtros elegidos en entrenamiento: positivos en prueba 0 (0 %), y sin top3 0; top10 que se sostienen: 0
+
+== Salida TP x2 / piso -35 % | BASE sin filtro: entrena n 245 acierto 25 % -749 | PRUEBA n 164 acierto 20 % -1089 sin top3 -1145
+   filtros positivos sin top3 en entrenamiento: 10 | los 10 mejores medidos en PRUEBA (sin cambiar):
+   edad_h <= 0.45 Y verdes30 > 0.706 | entrena n 47 45 % +111 s3 +54 | PRUEBA n 40 15 % -366 s3 -422
+   vol1h/MC <= 0.564 Y trades_vela_proxy > 12 | entrena n 35 43 % +78 s3 +22 | PRUEBA n 32 25 % -162 s3 -218
+   retro <= 0.136 Y A_antes <= 0 | entrena n 29 48 % +73 s3 +16 | PRUEBA n 52 17 % -466 s3 -522
+   verdes30 > 0.633 Y vel <= 8 | entrena n 48 42 % +68 s3 +12 | PRUEBA n 54 17 % -471 s3 -527
+   verdes30 > 0.706 Y vel <= 8 | entrena n 34 44 % +62 s3 +6 | PRUEBA n 35 17 % -310 s3 -366
+   edad_h <= 1.12 Y verdes30 > 0.706 | entrena n 50 42 % +61 s3 +4 | PRUEBA n 54 13 % -545 s3 -601
+   edad_h <= 1.12 Y vol1h/MC <= 0.564 | entrena n 29 45 % +61 s3 +4 | PRUEBA n 27 22 % -187 s3 -244
+   vol6h/MC <= 0.837 Y volcruce/media60 <= 1.67 | entrena n 30 43 % +61 s3 +4 | PRUEBA n 32 19 % -272 s3 -328
+   vel <= 8 Y A_antes <= 1 | entrena n 35 43 % +59 s3 +3 | PRUEBA n 65 22 % -464 s3 -521
+   vol1h/MC > 0.564 Y verdes30 > 0.706 | entrena n 39 41 % +57 s3 +0 | PRUEBA n 37 16 % -334 s3 -391
+   de TODOS los 10 filtros elegidos en entrenamiento: positivos en prueba 0 (0 %), y sin top3 0; top10 que se sostienen: 0
+
+== Salida TP x1.5 / piso -35 % | BASE sin filtro: entrena n 245 acierto 36 % -807 | PRUEBA n 164 acierto 36 % -836 sin top3 -863
+   filtros positivos sin top3 en entrenamiento: 0 | los 10 mejores medidos en PRUEBA (sin cambiar):
+   de TODOS los 0 filtros elegidos en entrenamiento: positivos en prueba 0 (0 %), y sin top3 0; top10 que se sostienen: 0
+
+== Salida trailing 20 % desde x1.5 / piso -35 % | BASE sin filtro: entrena n 245 acierto 33 % -744 | PRUEBA n 164 acierto 28 % -895 sin top3 -1119
+   filtros positivos sin top3 en entrenamiento: 0 | los 10 mejores medidos en PRUEBA (sin cambiar):
+   de TODOS los 0 filtros elegidos en entrenamiento: positivos en prueba 0 (0 %), y sin top3 0; top10 que se sostienen: 0
