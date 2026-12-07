@@ -70,7 +70,7 @@ async def bucle(f_, etiqueta):
                 n[f"cierre {etiqueta} rcvd={getattr(rc, 'code', None)} sent={getattr(sc, 'code', None)} {str(getattr(sc, 'reason', '') or getattr(rc, 'reason', ''))[:40]}"] += 1
             if time.time() - ini > 60: k = 0
             if type(ex).__name__ == "InvalidStatus": k += 1; await asyncio.sleep(min(60, 5 * 2 ** (k - 1)))
-            else: await asyncio.sleep(1)
+            else: await asyncio.sleep(0.2 if type(ex).__name__ == "ConnectionClosedError" else 1)
 async def main():
     await asyncio.gather(*[bucle(lambda u=u, p=p: logs(u, p), f"{p}{i}") for p in PROG for i, u in enumerate(RPCS)])
 asyncio.run(main())
