@@ -1,0 +1,39 @@
+name: Grabador Meteora DBC y Raydium LaunchLab (estudio aparte, paper)
+# Fran OK 7-dic 18:47 UTC (opción A): escucha en vivo graduaciones y nacimientos de Meteora DBC y Raydium LaunchLab. No toca nada más.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { default: "60" }
+      turno: { default: "a" }
+concurrency:
+  group: grabador-plat-${{ inputs.turno }}
+  cancel-in-progress: false
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q websockets
+      - run: MINUTOS="${{ inputs.minutos }}" TURNO="${{ inputs.turno }}" python scripts/grabador_plataformas.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Guardar (rama aparte datos-solana-min, para no engordar main)
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          du -sh datos/estudios/plat_min || true
+          rm -rf /tmp/pm && cp -r datos/estudios/plat_min /tmp/pm || { echo "::error::Grabador plataformas: sin datos"; exit 1; }
+          for i in 1 2 3 4 5 6; do
+            rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$(cd $GITHUB_WORKSPACE && git remote get-url origin)"
+            git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
+            mkdir -p plat_min && cp -r /tmp/pm/* plat_min/ && git add plat_min
+            git diff --cached --quiet || git commit -q -m "Grabador plataformas turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
+            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" push -q origin datos-solana-min && exit 0
+            cd $GITHUB_WORKSPACE; sleep $((i*5))
+          done
+          echo "::error::Grabador plataformas: no pudo guardar"; exit 1
