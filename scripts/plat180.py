@@ -25,7 +25,7 @@ def rpc(m, params):
         time.sleep(3 * (i + 1))
     return None
 def tx(sig):
-    return rpc("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 1}])
+    return rpc("getTransaction", [sig, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
 if FASE == "lista":
     # firmas de migración conocidas (grabador, rama datos-solana-min) → cuenta que paga/firma
     G0 = "https://api.geckoterminal.com/api/v2/networks/solana"
