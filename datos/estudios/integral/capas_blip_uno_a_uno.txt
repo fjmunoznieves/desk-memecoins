@@ -1,0 +1,142 @@
+CAPAS BLIP UNA A UNA sobre los memes Solana de la tabla (18-nov->4-dic) | con fila 50-150k liq>=15k y velas después: 671 de 4225
+Rangos = MC máximo sostenido DESPUÉS de entrar (velas 1 h). TP x2/-50, 20 USD, 6 % costos. Equilibrio x2/-50 ~39 %.
+
+BASE sin filtro (todos)            n  671 | <0,1M 431 0,1-0,5M 214 0,5-1M  13 1-2M   4 2M+   9 | >=0,5M  3.9 % | x2 antes -50  20 % | -4523.6 USD | sin top3 -4580.0 | mitades -2403/-2120
+LAS 5 CAPAS                        n   16 | <0,1M  10 0,1-0,5M   4 0,5-1M   1 1-2M   1 2M+   0 | >=0,5M 12.5 % | x2 antes -50  25 % |   -69.1 USD | sin top3  -125.5 | mitades -70/+1
+
+-- quitando UNA capa (las otras 4 se mantienen) --
+sin edad<=1h                       n   17 | <0,1M  11 0,1-0,5M   4 0,5-1M   1 1-2M   1 2M+   0 | >=0,5M 11.8 % | x2 antes -50  24 % |   -82.7 USD | sin top3  -139.1 | mitades -77/-6
+sin liq/MC 15-35%                  n   17 | <0,1M  11 0,1-0,5M   4 0,5-1M   1 1-2M   1 2M+   0 | >=0,5M 11.8 % | x2 antes -50  24 % |   -84.9 USD | sin top3  -141.3 | mitades -79/-6
+sin c1>=+100%                      n   21 | <0,1M  15 0,1-0,5M   4 0,5-1M   1 1-2M   1 2M+   0 | >=0,5M  9.5 % | x2 antes -50  19 % |  -130.0 USD | sin top3  -186.4 | mitades -57/-73
+sin hold_chg1h>=+100%              n   56 | <0,1M  41 0,1-0,5M  12 0,5-1M   2 1-2M   1 2M+   0 | >=0,5M  5.4 % | x2 antes -50  16 % |  -408.3 USD | sin top3  -464.7 | mitades -275/-133
+sin bs>=1,5                        n   53 | <0,1M  40 0,1-0,5M   9 0,5-1M   2 1-2M   1 2M+   1 | >=0,5M  7.5 % | x2 antes -50  15 % |  -467.4 USD | sin top3  -523.8 | mitades -229/-238
+
+-- cada capa SOLA --
+solo edad<=1h                      n  236 | <0,1M 184 0,1-0,5M  39 0,5-1M   4 1-2M   2 2M+   7 | >=0,5M  5.5 % | x2 antes -50  19 % | -1657.3 USD | sin top3 -1713.7 | mitades -940/-718
+solo liq/MC 15-35%                 n  577 | <0,1M 381 0,1-0,5M 181 0,5-1M  11 1-2M   3 2M+   1 | >=0,5M  2.6 % | x2 antes -50  16 % | -4363.7 USD | sin top3 -4420.1 | mitades -2177/-2187
+solo c1>=+100%                     n  190 | <0,1M 152 0,1-0,5M  33 0,5-1M   3 1-2M   1 2M+   1 | >=0,5M  2.6 % | x2 antes -50  14 % | -1583.9 USD | sin top3 -1640.3 | mitades -773/-810
+solo hold_chg1h>=+100%             n   91 | <0,1M  68 0,1-0,5M  19 0,5-1M   2 1-2M   1 2M+   1 | >=0,5M  4.4 % | x2 antes -50  14 % |  -824.1 USD | sin top3  -880.5 | mitades -317/-507
+solo bs>=1,5                       n  253 | <0,1M 161 0,1-0,5M  80 0,5-1M   5 1-2M   2 2M+   5 | >=0,5M  4.7 % | x2 antes -50  22 % | -1564.2 USD | sin top3 -1620.6 | mitades -785/-780
+
+-- capas en orden, acumulando --
+edad<=1h                           n  236 | <0,1M 184 0,1-0,5M  39 0,5-1M   4 1-2M   2 2M+   7 | >=0,5M  5.5 % | x2 antes -50  19 % | -1657.3 USD | sin top3 -1713.7 | mitades -940/-718
+edad<=1h + liq/MC 15-35%           n  189 | <0,1M 158 0,1-0,5M  26 0,5-1M   3 1-2M   1 2M+   1 | >=0,5M  2.6 % | x2 antes -50  12 % | -1612.6 USD | sin top3 -1669.0 | mitades -825/-788
+edad<=1h + liq/MC 15-35% + c1>=+10 n  135 | <0,1M 109 0,1-0,5M  21 0,5-1M   3 1-2M   1 2M+   1 | >=0,5M  3.7 % | x2 antes -50  13 % | -1091.8 USD | sin top3 -1148.2 | mitades -584/-508
+edad<=1h + liq/MC 15-35% + c1>=+10 n   53 | <0,1M  40 0,1-0,5M   9 0,5-1M   2 1-2M   1 2M+   1 | >=0,5M  7.5 % | x2 antes -50  15 % |  -467.4 USD | sin top3  -523.8 | mitades -229/-238
+edad<=1h + liq/MC 15-35% + c1>=+10 n   16 | <0,1M  10 0,1-0,5M   4 0,5-1M   1 1-2M   1 2M+   0 | >=0,5M 12.5 % | x2 antes -50  25 % |   -69.1 USD | sin top3  -125.5 | mitades -70/+1
+
+-- los que llegaron a >=0,5M después de entrar: qué capa los frenó --
+n 26 | pasan las 5: 2 | frenados por cada capa: hold_chg1h>=+100% 22, c1>=+100% 21, bs>=1,5 14, edad<=1h 13, liq/MC 15-35% 11
+comparación BASE (todos, n 671): no pasan cada capa: edad<=1h 65 %, liq/MC 15-35% 14 %, c1>=+100% 72 %, hold_chg1h>=+100% 86 %, bs>=1,5 62 % | entre los >=0,5M: edad<=1h 50 %, liq/MC 15-35% 42 %, c1>=+100% 81 %, hold_chg1h>=+100% 85 %, bs>=1,5 54 %
+
+-- valor de cada rasgo: mediana todos vs llegaron >=0,5M (y % de cada grupo por tramo) --
+  liq/MC      mediana todos 0.26 | >=0,5M 0.30 | cuartiles [0.23, 0.26, 0.3] | % que llega >=0,5M por cuartil: 4.2 % / 1.8 % / 1.8 % / 7.8 %
+  edad_h      mediana todos 2.50 | >=0,5M 1.15 | cuartiles [0.7, 2.5, 22.9] | % que llega >=0,5M por cuartil: 5.0 % / 3.8 % / 3.0 % / 3.6 %
+  c1          mediana todos 28.58 | >=0,5M 32.47 | cuartiles [-4.17, 28.58, 114.0] | % que llega >=0,5M por cuartil: 3.0 % / 4.2 % / 5.4 % / 3.0 %
+  hold_chg1h  mediana todos 3.52 | >=0,5M 5.26 | cuartiles [-0.54, 3.52, 72.96] | % que llega >=0,5M por cuartil: 4.1 % / 0.0 % / 3.0 % / 4.1 %
+  bs          mediana todos 1.29 | >=0,5M 1.19 | cuartiles [0.97, 1.29, 1.77] | % que llega >=0,5M por cuartil: 2.4 % / 5.9 % / 4.2 % / 3.0 %
+
+los que pasan las 5 capas:
+  11-18 21:58 CRIME 96WnzbBGRm3RadEMZcn6VfGQKTk7AaNYrUmTXNx9pump | máx después 0.08M | -15.2 USD
+  11-19 22:11 VINTEL H1jcPQwCX9VPiNGBUpQNJdGzZEHiisFSs1WS4fi6pump | máx después 0.03M | +18.8 USD
+  11-19 22:11 FIONA 3hcJWcNvWJu3QBq6PiC8xavYQJJwBnr6adhdpHXppump | máx después 0.02M | -12.5 USD
+  11-21 01:55 ONE Eckg2J7GZdYcK1q4QpztYeGdeSCPobHUuDdnXmgbXezX | máx después 0.05M | -16.8 USD
+  11-22 00:51 RIZZMAS3 BQcV4Ryfu9bZK8egAF89AhkojdJqAaDt4xTFwUQ2pump | máx después 0.12M | -11.3 USD
+  11-26 01:12 SOLACE FVRnDCWuYDABm6uLpDvCP1kxtC2jxUWKCc6vdQAWpump | máx después 0.13M | -12.8 USD
+  12-01 21:23 AI ckwRoLEdVfFPXNNcKDHvQExg4cfJao9hnTDoFFwzwzJ | máx después 0.21M | -13.2 USD
+  12-02 16:36 S1s 44auxKNMVzMeSHVUPyS7W7eBMUp7xHUqjyzwveX1pump | máx después 0.00M | -7.1 USD
+  12-02 21:18 TERMINUS 6aPXErchjfESVWejxNu4JWM4xdzCMSwooXtgZDrR4rtR | máx después 0.52M | +18.8 USD
+  12-03 19:06 PQS B4vMztqxWLa43R9GiuSuMPRAUzGtVE36tXGCB7XmSTNK | máx después 0.02M | -12.4 USD
+  12-04 01:06 Ibex DYxYsFH17cSfyNyxmQjo8hgZiLrYmrkeEzC1mX6Mpump | máx después 0.05M | -11.4 USD
+  12-04 06:06 Jesus 4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump | máx después 1.06M | +18.8 USD
+  12-04 21:07 TFEX 7hFaGT6tHknPktJhe16SCUGMWzkiZ1Dm6wntfxKr3icP | máx después 0.12M | -8.2 USD
+  12-04 22:16 qCAT 7iy7U61EYgaQz8RYTnCHJnPq275tFRXTJJPj5t6R3Cd9 | máx después 0.05M | +18.8 USD
+  12-05 02:51 BRO 7k7Nm2pVHePEpCJCcQgJatHrXYPpQ9KB4E5mN74iETCH | máx después 0.08M | -14.4 USD
+  12-05 20:07 Fluffball 4UvjtgjaukR7gnD6d74sxtnEjzrf3Nf7Y5RVfGTXYMzX | máx después 0.03M | -9.1 USD
+
+-- sorpresa a revisar: liq/MC ALTO (> 0,30, cuartil de arriba), que la capa 2 de Blip descarta --
+liq/MC > 0,30                      n  173 | <0,1M 106 0,1-0,5M  54 0,5-1M   3 1-2M   2 2M+   8 | >=0,5M  7.5 % | x2 antes -50  33 % |  -663.1 USD | sin top3  -719.5 | mitades -498/-165
+liq/MC > 0,30 + edad<=1h           n   59 | <0,1M  35 0,1-0,5M  16 0,5-1M   1 1-2M   1 2M+   6 | >=0,5M 13.6 % | x2 antes -50  41 % |  -185.5 USD | sin top3  -241.9 | mitades -151/-35
+liq/MC > 0,35 (fuera de la capa)   n   94 | <0,1M  50 0,1-0,5M  33 0,5-1M   2 1-2M   1 2M+   8 | >=0,5M 11.7 % | x2 antes -50  44 % |  -159.9 USD | sin top3  -216.3 | mitades -181/+21
+liq/MC <= 0,30                     n  498 | <0,1M 325 0,1-0,5M 160 0,5-1M  10 1-2M   2 2M+   1 | >=0,5M  2.6 % | x2 antes -50  15 % | -3860.5 USD | sin top3 -3916.9 | mitades -1896/-1964
+  QC 6tnqQdQY8wV64NC6enkHt44jEuxRCAeKVeZWPMsrjSAD | liq/MC 1.79 | edad 0.1 h | máx después 1158.07M | +18.8 USD
+  ERGO EYk8cJzDT4WX9vKreZawCbr4NbVA25i2tY4dcaU3aPyo | liq/MC 1.63 | edad 0.9 h | máx después 885.42M | +18.8 USD
+  RocketX FfX9KFKnvStDZDf6RqSbqzrF7XyE2CndiTRPRfJz6jDt | liq/MC 1.80 | edad 1.0 h | máx después 45.35M | +18.8 USD
+  P=NIS 8zMGwXA5Fw1ijkNRyLiVB3fSrmjCSd1G5tQLepfD5wV | liq/MC 1.67 | edad 1.3 h | máx después 36.37M | +18.8 USD
+  KOOP BiJpFrQEzLYzbYhRuxdUhutMtRZUVb6x4FETy314d7VU | liq/MC 1.85 | edad 0.9 h | máx después 20.88M | +18.8 USD
+  NIAN 3WxkJ3JRztQH3TnLtTBjW21ZwGCWZV1M13SgC9QgxCgH | liq/MC 1.88 | edad 0.2 h | máx después 19.73M | +18.8 USD
+  win 9N6zGSBKeJMcDUt2sk9iQzoawqt2thg2KJv9K5gxDNJX | liq/MC 1.40 | edad 1.7 h | máx después 14.56M | +18.8 USD
+  TESLASI C7grZBi7qVayT9vymUJ4C6fG41CByoy83jHEBVJMCzcD | liq/MC 1.84 | edad 0.5 h | máx después 5.10M | +18.8 USD
+  ACR 8zDDefGjHffAD4TPDU2Z8JHKDdhNnnAdSxBgCscdPTD6 | liq/MC 1.69 | edad 1.0 h | máx después 1.68M | +18.8 USD
+  LEAN B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111 | liq/MC 0.32 | edad 25.8 h | máx después 1.27M | +18.8 USD
+  MRV D5fZQPVP9pY7TExz6BK77h2yvniURPQuEDY5JWVm2GHi | liq/MC 1.60 | edad 0.2 h | máx después 0.77M | +18.8 USD
+  STEADY AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT | liq/MC 0.59 | edad 3.0 h | máx después 0.64M | +18.8 USD
+  plumber 9a13W5HdqE95g3YE8Dk9wCHPucrCH33h6BTfdFvRpump | liq/MC 0.32 | edad 139.6 h | máx después 0.63M | +18.8 USD
+
+-- auditoría: liq/MC > 1 (liquidez mayor que el MC: pool casi sin circulante, típico de precio manipulable) --
+liq/MC > 1                         n   50 | <0,1M  25 0,1-0,5M  15 0,5-1M   1 1-2M   1 2M+   8 | >=0,5M 20.0 % | x2 antes -50  60 % |   +50.8 USD | sin top3    -5.6 | mitades +11/+40
+liq/MC 0,35-1                      n   44 | <0,1M  25 0,1-0,5M  18 0,5-1M   1 1-2M   0 2M+   0 | >=0,5M  2.3 % | x2 antes -50  25 % |  -210.7 USD | sin top3  -267.1 | mitades -89/-122
+
+== HUELLA POR TOKEN (Fran 12:27): cada token con sus 5 casillas, sin orden. 1 = cumple la capa. Orden de casillas: edad<=1h, liq/MC 15-35%, c1>=+100%, hold_chg1h>=+100%, bs>=1,5 ==
+huella | n | <0,1M | 0,1-0,5M | 0,5-1M | 1-2M | 2M+ | % >=0,5M | x2 antes -50 | USD
+10000 |   6 |   4 |   0 |   1 |   0 |   1 |  33.3 % |  33 % | -31.1
+10001 |  23 |  11 |   6 |   0 |   1 |   5 |  26.1 % |  61 % | +30.9
+11111 |  16 |  10 |   4 |   1 |   1 |   0 |  12.5 % |  25 % | -69.1
+00000 |  34 |  19 |  12 |   1 |   0 |   2 |   8.8 % |  35 % | -105.4
+11110 |  37 |  30 |   5 |   1 |   0 |   1 |   5.4 % |  11 % | -398.4
+01000 | 219 | 116 |  96 |   5 |   2 |   0 |   3.2 % |  19 % | -1440.0
+11101 |  40 |  31 |   8 |   1 |   0 |   0 |   2.5 % |  12 % | -339.2
+01001 | 126 |  72 |  51 |   3 |   0 |   0 |   2.4 % |  19 % | -832.0
+01100 |  24 |  21 |   3 |   0 |   0 |   0 |   0.0 % |   8 % | -263.5
+11100 |  42 |  38 |   4 |   0 |   0 |   0 |   0.0 % |  12 % | -285.2
+11010 |  19 |  16 |   3 |   0 |   0 |   0 |   0.0 % |  16 % | -190.0
+01101 |  12 |  10 |   2 |   0 |   0 |   0 |   0.0 % |   8 % | -126.5
+11000 |  18 |  16 |   2 |   0 |   0 |   0 |   0.0 % |   6 % | -166.2
+10101 |   5 |   3 |   2 |   0 |   0 |   0 |   0.0 % |  40 % | -5.7
+11001 |  12 |  12 |   0 |   0 |   0 |   0 |   0.0 % |   8 % | -103.7
+00001 |  11 |   5 |   6 |   0 |   0 |   0 |   0.0 % |  45 % | -15.3
+11011 |   5 |   5 |   0 |   0 |   0 |   0 |   0.0 % |   0 % | -60.9
+01110 |   4 |   2 |   2 |   0 |   0 |   0 |   0.0 % |   0 % | -50.2
+10010 |   5 |   2 |   3 |   0 |   0 |   0 |   0.0 % |  20 % | -19.7
+10100 |   7 |   5 |   2 |   0 |   0 |   0 |   0.0 % |  57 % | -3.3
+01010 |   2 |   1 |   1 |   0 |   0 |   0 |   0.0 % |   0 % | -25.2
+10111 |   1 |   1 |   0 |   0 |   0 |   0 |   0.0 % |   0 % | -15.8
+00101 |   1 |   0 |   1 |   0 |   0 |   0 |   0.0 % |   0 % | -13.4
+01111 |   1 |   1 |   0 |   0 |   0 |   0 |   0.0 % |   0 % | -13.6
+00010 |   1 |   0 |   1 |   0 |   0 |   0 |   0.0 % | 100 % | +18.8
+
+número de capas cumplidas (sin importar cuáles):
+cumple 0 de 5                      n   34 | <0,1M  19 0,1-0,5M  12 0,5-1M   1 1-2M   0 2M+   2 | >=0,5M  8.8 % | x2 antes -50  35 % |  -105.4 USD | sin top3  -161.8 | mitades -79/-27
+cumple 1 de 5                      n  237 | <0,1M 125 0,1-0,5M 103 0,5-1M   6 1-2M   2 2M+   1 | >=0,5M  3.8 % | x2 antes -50  21 % | -1467.6 USD | sin top3 -1524.0 | mitades -824/-644
+cumple 2 de 5                      n  206 | <0,1M 128 0,1-0,5M  69 0,5-1M   3 1-2M   1 2M+   5 | >=0,5M  4.4 % | x2 antes -50  22 % | -1292.4 USD | sin top3 -1348.8 | mitades -627/-665
+cumple 3 de 5                      n   94 | <0,1M  81 0,1-0,5M  13 0,5-1M   0 1-2M   0 2M+   0 | >=0,5M  0.0 % | x2 antes -50  13 % |  -761.3 USD | sin top3  -817.7 | mitades -407/-354
+cumple 4 de 5                      n   84 | <0,1M  68 0,1-0,5M  13 0,5-1M   2 1-2M   0 2M+   1 | >=0,5M  3.6 % | x2 antes -50  11 % |  -827.9 USD | sin top3  -884.3 | mitades -392/-436
+cumple 5 de 5                      n   16 | <0,1M  10 0,1-0,5M   4 0,5-1M   1 1-2M   1 2M+   0 | >=0,5M 12.5 % | x2 antes -50  25 % |   -69.1 USD | sin top3  -125.5 | mitades -70/+1
+
+huella de cada token que llegó a >=0,5M después de entrar (casillas: edad, liq/MC, c1, hold_chg, bs):
+  10001 QC 6tnqQdQY8wV64NC6enkHt44jEuxRCAeKVeZWPMsrjSAD | máx después 1158.07M | edad 0.1 h, liq/MC 1.79, c1 25.53, hold_chg , bs 1.78
+  10000 ERGO EYk8cJzDT4WX9vKreZawCbr4NbVA25i2tY4dcaU3aPyo | máx después 885.42M | edad 0.9 h, liq/MC 1.63, c1 82, hold_chg , bs 1.0
+  10001 RocketX FfX9KFKnvStDZDf6RqSbqzrF7XyE2CndiTRPRfJz6jDt | máx después 45.35M | edad 1.0 h, liq/MC 1.80, c1 35.78, hold_chg , bs 1.6
+  00000 P=NIS 8zMGwXA5Fw1ijkNRyLiVB3fSrmjCSd1G5tQLepfD5wV | máx después 36.37M | edad 1.3 h, liq/MC 1.67, c1 40.25, hold_chg , bs 1.15
+  10001 KOOP BiJpFrQEzLYzbYhRuxdUhutMtRZUVb6x4FETy314d7VU | máx después 20.88M | edad 0.9 h, liq/MC 1.85, c1 33.41, hold_chg , bs 1.53
+  10001 NIAN 3WxkJ3JRztQH3TnLtTBjW21ZwGCWZV1M13SgC9QgxCgH | máx después 19.73M | edad 0.2 h, liq/MC 1.88, c1 12.84, hold_chg , bs 1.74
+  00000 win 9N6zGSBKeJMcDUt2sk9iQzoawqt2thg2KJv9K5gxDNJX | máx después 14.56M | edad 1.7 h, liq/MC 1.40, c1 31.53, hold_chg , bs 1.0
+  10001 TESLASI C7grZBi7qVayT9vymUJ4C6fG41CByoy83jHEBVJMCzcD | máx después 5.10M | edad 0.5 h, liq/MC 1.84, c1 24.79, hold_chg , bs 1.79
+  11110 FIONA B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump | máx después 4.12M | edad 0.2 h, liq/MC 0.20, c1 334, hold_chg 3192.3076923076924, bs 1.22
+  10001 ACR 8zDDefGjHffAD4TPDU2Z8JHKDdhNnnAdSxBgCscdPTD6 | máx después 1.68M | edad 1.0 h, liq/MC 1.69, c1 47.58, hold_chg , bs 1.74
+  01000 LEAN B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111 | máx después 1.27M | edad 25.8 h, liq/MC 0.32, c1 23.03, hold_chg 3.910614525139665, bs 0.9
+  01000 Singularity 7R4MP6VX7n3RMNhL9zsk5Zu5ibZvwq8npUYnRq7epump | máx después 1.17M | edad 3.2 h, liq/MC 0.22, c1 35, hold_chg -0.6821282401091405, bs 1.08
+  11111 Jesus 4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump | máx después 1.06M | edad 0.5 h, liq/MC 0.23, c1 174, hold_chg 433.0188679245283, bs 1.51
+  01000 XMAS 4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump | máx después 0.96M | edad 290.4 h, liq/MC 0.24, c1 -1.2, hold_chg , bs 1.0
+  01001 Huss CUg7AzWL5p8imZVqqdjEPgRhUsXAkBMW5JxkSJ9fpump | máx después 0.90M | edad 52.5 h, liq/MC 0.28, c1 28.39, hold_chg -1.13314447592068, bs 1.5
+  11110 chud EV7J2QaPXPytSkM1LD9GPRkgAbmSEr9R3kYiXBzbpump | máx después 0.79M | edad 0.6 h, liq/MC 0.25, c1 189, hold_chg 207.89473684210526, bs 0.75
+  10000 MRV D5fZQPVP9pY7TExz6BK77h2yvniURPQuEDY5JWVm2GHi | máx después 0.77M | edad 0.2 h, liq/MC 1.60, c1 61.46, hold_chg , bs 1.01
+  01000 WW 8rjgC1GsBo4fwuXjq7Hy12SAFxgFxbtSJJSFBYkVpump | máx después 0.77M | edad 5.5 h, liq/MC 0.27, c1 92.12, hold_chg 15.577889447236181, bs 1.0
+  00000 STEADY AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT | máx después 0.64M | edad 3.0 h, liq/MC 0.59, c1 -47.86, hold_chg , bs 1.11
+  01000 SLOP SKa94xktNx5V9gd6mURuutmSf9rK41vr6MXXqLKpump | máx después 0.64M | edad 8.3 h, liq/MC 0.17, c1 -30.39, hold_chg , bs 1.14
+  01001 plumber 9a13W5HdqE95g3YE8Dk9wCHPucrCH33h6BTfdFvRpump | máx después 0.63M | edad 139.6 h, liq/MC 0.32, c1 -4.82, hold_chg -1.723037651563497, bs 2.0
+  01000 greg 4Ye6Y6Vaic8cyPdfW2f9PcLhXkysBtSmV84G8X7spump | máx después 0.59M | edad 183.2 h, liq/MC 0.27, c1 0.49, hold_chg -3.2564450474898234, bs 0.5
+  01000 duh ngwxpGYdkauMcxLFrNTKp8qBgK7JV53zVvd7F2spump | máx después 0.54M | edad 195.6 h, liq/MC 0.21, c1 -12.67, hold_chg 5.263157894736842, bs 0.67
+  01001 QUANTONK 2z2dXiCVk4e6Y7zE7bNZhTBQK66AsUF2SqXqVko9pump | máx después 0.52M | edad 2.8 h, liq/MC 0.21, c1 -28.68, hold_chg , bs 2.34
+  11111 TERMINUS 6aPXErchjfESVWejxNu4JWM4xdzCMSwooXtgZDrR4rtR | máx después 0.52M | edad 0.3 h, liq/MC 0.20, c1 371, hold_chg 3989.2857142857147, bs 1.75
+  11101 BUFFETT AYqrdNmsp2o3EDp37ut9aRdkTx9K8ikvEq4BxDqTpump | máx después 0.50M | edad 0.2 h, liq/MC 0.19, c1 337, hold_chg , bs 2.34
