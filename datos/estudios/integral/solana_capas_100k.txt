@@ -1,0 +1,8 @@
+DESCARTE POR CAPAS al cruzar 100k | mig180 sin sesgo | cruces 409 | entrena 245 (jun→28-Aug) | prueba 164 | ganador = x2 antes de -50 % | equilibrio ~39 %
+capa 0 (todos): ENTRENA quedan 245 | ganadores 73 | acierto 30 % | -891 USD | sin top3 -947 || PRUEBA quedan 164 | ganadores 37 | acierto 23 % | -1268 USD | sin top3 -1324
+capa 1: descarta velas con trades 60 min > 37.6 | ENTRENA quedan 171 | ganadores 58 | acierto 34 % | -428 USD | sin top3 -485 || PRUEBA quedan 131 | ganadores 29 | acierto 22 % | -1064 USD | sin top3 -1120
+capa 2: descarta subida 1 h > 2.69 | ENTRENA quedan 120 | ganadores 45 | acierto 38 % | -155 USD | sin top3 -211 || PRUEBA quedan 114 | ganadores 24 | acierto 21 % | -992 USD | sin top3 -1048
+capa 3: descarta subida 1 h > 2.27 | ENTRENA quedan 84 | ganadores 37 | acierto 44 % | +59 USD | sin top3 +2 || PRUEBA quedan 105 | ganadores 24 | acierto 23 % | -853 USD | sin top3 -909
+capa 4: descarta MC máx previo / nivel <= 1.02 | ENTRENA quedan 67 | ganadores 36 | acierto 54 % | +238 USD | sin top3 +181 || PRUEBA quedan 91 | ganadores 20 | acierto 22 % | -781 USD | sin top3 -838
+capa 5: descarta caída máx desde el pico previo <= 0.646 | ENTRENA quedan 47 | ganadores 29 | acierto 62 % | +294 USD | sin top3 +238 || PRUEBA quedan 53 | ganadores 12 | acierto 23 % | -415 USD | sin top3 -472
+capa 6: descarta billeteras A antes > 2 | ENTRENA quedan 33 | ganadores 24 | acierto 73 % | +320 USD | sin top3 +264 || PRUEBA quedan 46 | ganadores 11 | acierto 24 % | -358 USD | sin top3 -414
