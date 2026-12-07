@@ -1,0 +1,66 @@
+name: Estudio Solana 180 dias - graduados Meteora DBC y Raydium LaunchLab (papel, solo estudio)
+# Fran OK 7-dic 15:49 UTC (plat180, copia de mig180).  Antes: Fran OK 6-dic 10:04 UTC (tarjeta "Sí, muestra de 9.000 en 180 días"). Solo manual; no toca frente W, escaneo ni escucha.
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: "lista | muestra | velas"
+        default: "lista"
+      plat:
+        description: "meteora | raydium"
+        default: "meteora"
+      paralelo:
+        description: "trabajos a la vez en fase velas (regla: estudios <= 12 en total)"
+        default: "6"
+permissions:
+  contents: write
+concurrency:
+  group: plat180-${{ inputs.plat }}-${{ inputs.fase }}
+jobs:
+  uno:
+    if: inputs.fase != 'velas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Correr en tramos de 40 min guardando cada tramo (6-dic, el runner perdio conexion a los 93 min)"
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          for tramo in 1 2 3 4 5 6 7; do
+            PLAT=${{ inputs.plat }} FASE=${{ inputs.fase }} SEGUNDOS=2400 python scripts/plat180.py || true
+            git add datos/estudios/plat180/ || true
+            git commit -m "plat180 ${{ inputs.plat }} ${{ inputs.fase }} tramo $tramo $(date -u +%Y-%m-%dT%H:%MZ)" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+            if [ "${{ inputs.fase }}" = "lista" ]; then break; fi
+            if [ -f datos/estudios/plat180/${{ inputs.plat }}/muestra_fin ]; then break; fi
+          done
+  velas:
+    if: inputs.fase == 'velas'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.paralelo || '6') }}
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Velas en tramos de 40 min guardando cada tramo"
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          for tramo in 1 2 3 4 5 6 7; do
+            PLAT=${{ inputs.plat }} FASE=velas SHARD=${{ matrix.shard }} NSHARDS=12 SEGUNDOS=2400 python scripts/plat180.py | tee /tmp/sal.txt || true
+            git add datos/estudios/plat180/ || true
+            git commit -m "plat180 ${{ inputs.plat }} velas shard ${{ matrix.shard }} tramo $tramo $(date -u +%Y-%m-%dT%H:%MZ)" || echo "sin cambios"
+            ok=0; for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && { ok=1; break; }; sleep $((RANDOM % 30 + 5)); done
+            [ $ok = 1 ] || { echo "::error::mig180 velas: no pudo guardar"; exit 1; }
+            grep -q " nuevos 0 de" /tmp/sal.txt && break
+          done
