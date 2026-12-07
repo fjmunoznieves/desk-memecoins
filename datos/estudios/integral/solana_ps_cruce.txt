@@ -1,0 +1,28 @@
+QUIÉN COMPRA AL CRUZAR 100k (trades grabador, PARCIAL desde 6-dic 13:46 UTC) | SOL 62.0 USD | entrada +5 s | x2 antes de -50 % en 6 h | costos 6 %
+cruces medidos 12 (con nacimiento grabado 7) | equilibrio x2/-50 ≈ 39 %
+BASE sin filtro: n 12 | acierto 33 % | -36.9 USD | sin top3 -93.3
+  1.ª mitad: n 6 | acierto 50 % | +22.4 USD | sin top3 -34.0 | 2.ª mitad: n 6 | acierto 17 % | -59.2 USD | sin top3 -54.6
+
+Rasgo (corte = mediana 1.ª mitad) | aprende (1.ª mitad) | PRUEBA (2.ª mitad) | todo
+  compradores únicos <= 871 | n 3 | acierto 67 % | +26.3 USD | sin top3 +0.0 | PRUEBA n 3 | acierto 0 % | -44.5 USD | sin top3 +0.0 | todo n 6 | acierto 33 % | -18.2 USD | sin top3 -44.6
+  compradores únicos > 871 | n 3 | acierto 33 % | -3.9 USD | sin top3 +0.0 | PRUEBA n 3 | acierto 33 % | -14.7 USD | sin top3 +0.0 | todo n 6 | acierto 33 % | -18.6 USD | sin top3 -45.0
+  vendedores/compradores <= 0.7 | n 3 | acierto 67 % | +26.3 USD | sin top3 +0.0 | PRUEBA n 6 | acierto 17 % | -59.2 USD | sin top3 -54.6 | todo n 9 | acierto 33 % | -32.9 USD | sin top3 -89.3
+  vendedores/compradores > 0.7 | n 3 | acierto 33 % | -3.9 USD | sin top3 +0.0 | PRUEBA n 0 | todo n 3 | acierto 33 % | -3.9 USD | sin top3 +0.0
+  SOL neto (compra-venta) <= 105 | n 3 | acierto 100 % | +56.4 USD | sin top3 +0.0 | PRUEBA n 2 | acierto 50 % | +6.6 USD | sin top3 +0.0 | todo n 5 | acierto 80 % | +63.0 USD | sin top3 +6.6
+  SOL neto (compra-venta) > 105 | n 3 | acierto 0 % | -34.0 USD | sin top3 +0.0 | PRUEBA n 4 | acierto 0 % | -65.8 USD | sin top3 -21.1 | todo n 7 | acierto 0 % | -99.8 USD | sin top3 -66.1
+  % vol top1 comprador <= 0.0964 | n 3 | acierto 0 % | -34.0 USD | sin top3 +0.0 | PRUEBA n 5 | acierto 20 % | -48.0 USD | sin top3 -42.0 | todo n 8 | acierto 12 % | -82.0 USD | sin top3 -78.3
+  % vol top1 comprador > 0.0964 | n 3 | acierto 100 % | +56.4 USD | sin top3 +0.0 | PRUEBA n 1 | acierto 0 % | -11.2 USD | sin top3 +0.0 | todo n 4 | acierto 75 % | +45.2 USD | sin top3 -11.2
+  % vol top5 compradores <= 0.185 | n 3 | acierto 0 % | -34.0 USD | sin top3 +0.0 | PRUEBA n 5 | acierto 20 % | -47.0 USD | sin top3 -42.0 | todo n 8 | acierto 12 % | -81.0 USD | sin top3 -77.3
+  % vol top5 compradores > 0.185 | n 3 | acierto 100 % | +56.4 USD | sin top3 +0.0 | PRUEBA n 1 | acierto 0 % | -12.2 USD | sin top3 +0.0 | todo n 4 | acierto 75 % | +44.2 USD | sin top3 -12.2
+  trades últimos 10 min <= 1.62e+03 | n 3 | acierto 67 % | +26.3 USD | sin top3 +0.0 | PRUEBA n 4 | acierto 25 % | -17.2 USD | sin top3 -12.6 | todo n 7 | acierto 43 % | +9.1 USD | sin top3 -47.3
+  trades últimos 10 min > 1.62e+03 | n 3 | acierto 33 % | -3.9 USD | sin top3 +0.0 | PRUEBA n 2 | acierto 0 % | -42.0 USD | sin top3 +0.0 | todo n 5 | acierto 20 % | -45.9 USD | sin top3 -42.0
+  % compras últimos 10 min <= 0.566 | n 3 | acierto 33 % | -4.0 USD | sin top3 +0.0 | PRUEBA n 0 | todo n 3 | acierto 33 % | -4.0 USD | sin top3 +0.0
+  % compras últimos 10 min > 0.566 | n 3 | acierto 67 % | +26.3 USD | sin top3 +0.0 | PRUEBA n 6 | acierto 17 % | -59.2 USD | sin top3 -54.6 | todo n 9 | acierto 33 % | -32.9 USD | sin top3 -89.3
+  creador vendió (1/0) <= 1 | n 3 | acierto 33 % | -4.0 USD | sin top3 +0.0 | PRUEBA n 4 | acierto 0 % | -65.8 USD | sin top3 -21.1 | todo n 7 | acierto 14 % | -69.8 USD | sin top3 -66.1
+  creador vendió (1/0) > 1 | n 0 | PRUEBA n 0 | todo n 0
+  SOL compradores en 2 s del nacimiento (bundle) <= 0 | n 4 | acierto 50 % | +15.0 USD | sin top3 -11.3 | PRUEBA n 2 | acierto 50 % | +6.6 USD | sin top3 +0.0 | todo n 6 | acierto 50 % | +21.6 USD | sin top3 -34.8
+  SOL compradores en 2 s del nacimiento (bundle) > 0 | n 2 | acierto 50 % | +7.3 USD | sin top3 +0.0 | PRUEBA n 4 | acierto 0 % | -65.8 USD | sin top3 -21.1 | todo n 6 | acierto 17 % | -58.5 USD | sin top3 -54.6
+  min desde migración <= 25.6 | n 3 | acierto 33 % | -3.9 USD | sin top3 +0.0 | PRUEBA n 2 | acierto 0 % | -33.3 USD | sin top3 +0.0 | todo n 5 | acierto 20 % | -37.2 USD | sin top3 -33.3
+  min desde migración > 25.6 | n 3 | acierto 67 % | +26.3 USD | sin top3 +0.0 | PRUEBA n 4 | acierto 25 % | -25.9 USD | sin top3 -20.9 | todo n 7 | acierto 43 % | +0.4 USD | sin top3 -56.0
+  min desde nacimiento <= 32.2 | n 2 | acierto 0 % | -22.8 USD | sin top3 +0.0 | PRUEBA n 1 | acierto 0 % | -21.1 USD | sin top3 +0.0 | todo n 3 | acierto 0 % | -43.8 USD | sin top3 +0.0
+  min desde nacimiento > 32.2 | n 1 | acierto 100 % | +18.8 USD | sin top3 +0.0 | PRUEBA n 3 | acierto 0 % | -44.7 USD | sin top3 +0.0 | todo n 4 | acierto 25 % | -25.9 USD | sin top3 -20.9
