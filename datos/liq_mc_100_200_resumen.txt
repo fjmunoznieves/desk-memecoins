@@ -1,7 +1,7 @@
-LIQ>MC 100-200k congelada (paper, TP x2/-50, 20 USD, 6 % costos) | 2026-12-08 15:18 UTC | medidos 214 | pendientes 23 | sin datos 20 | revisar 6
+LIQ>MC 100-200k congelada (paper, TP x2/-50, 20 USD, 6 % costos) | 2026-12-07 15:44 UTC | medidos 76 | pendientes 151 | sin datos 8 | revisar 5
   DESDE CONGELADO 7-dic 15:19 UTC (lo que cuenta): n 0
-  fuera del estudio, 5-dic -> congelado (no usado para elegir): n 69 | ganan 47 (68 %, equilibrio ~39 %) | ganancias +371.0 | pérdidas -182.4 | NETO +188.6 | sin top3 +132.2 | mitades +84.5 / +104.1
-  periodo del estudio (<5-dic, sesgado): n 145 | ganan 98 (68 %, equilibrio ~39 %) | ganancias +736.1 | pérdidas -201.6 | NETO +534.5 | sin top3 +478.1 | mitades +147.5 / +387.0
+  fuera del estudio, 5-dic -> congelado (no usado para elegir): n 36 | ganan 25 (69 %, equilibrio ~39 %) | ganancias +196.9 | pérdidas -114.7 | NETO +82.1 | sin top3 +25.7 | mitades +86.4 / -4.3
+  periodo del estudio (<5-dic, sesgado): n 40 | ganan 16 (40 %, equilibrio ~39 %) | ganancias +51.5 | pérdidas -122.5 | NETO -71.0 | sin top3 -99.7 | mitades -74.8 / +3.8
     12-05 00:07 QST AjnFZMWdUuQwxcAH5n5tXNowAir54GvyLNNthFxGJQMS | MC 105k liq/MC 1.645 | -21.2 USD (máx x1.04) | https://dexscreener.com/solana/AjnFZMWdUuQwxcAH5n5tXNowAir54GvyLNNthFxGJQMS
     12-05 00:17 CATE F8VV9SWR6nN1e1KD9CK9PVetohDE1XCfsNdSt3nzq7zQ | MC 137k liq/MC 1.111 | -3.6 USD (máx x1.07) | https://dexscreener.com/solana/F8VV9SWR6nN1e1KD9CK9PVetohDE1XCfsNdSt3nzq7zQ
     12-05 01:02 NOF 75A6hx4TCdcDYEMpxaDmHamxrQqe1wCEAYJ2v48tm5wH | MC 126k liq/MC 1.246 | -2.2 USD (máx x1.03) | https://dexscreener.com/solana/75A6hx4TCdcDYEMpxaDmHamxrQqe1wCEAYJ2v48tm5wH
@@ -41,59 +41,36 @@ LIQ>MC 100-200k congelada (paper, TP x2/-50, 20 USD, 6 % costos) | 2026-12-08 15
     12-06 10:11 MOTES 9EMaXsDEnQQEHa9sAnZrgw49M224wWnx71Lu2nhXnJ39 | MC 127k liq/MC 1.175 | -0.8 USD (máx x1.02) | https://dexscreener.com/solana/9EMaXsDEnQQEHa9sAnZrgw49M224wWnx71Lu2nhXnJ39
     12-06 11:07 MINT EFgHBTEvxDyyX2KiPGou1f2Q7ehZXZYwSybgnN8qM8Ts | MC 191k liq/MC 1.001 | +18.8 USD (máx x2.82) | https://dexscreener.com/solana/EFgHBTEvxDyyX2KiPGou1f2Q7ehZXZYwSybgnN8qM8Ts
     12-06 14:08 FEPE 9Ga9Ju99FKQ43Ub6YtzUUjrfrJsVTdn48bdmBswWznXS | MC 113k liq/MC 1.753 | -21.2 USD (máx x1.33) | https://dexscreener.com/solana/9Ga9Ju99FKQ43Ub6YtzUUjrfrJsVTdn48bdmBswWznXS
-    12-06 15:08 PSIT F12S2j28sDPQ1aFXRfywi3Xfkt8QL4jvB92Wtr1Z42v9 | MC 192k liq/MC 1.001 | +18.8 USD (máx x2.96) | https://dexscreener.com/solana/F12S2j28sDPQ1aFXRfywi3Xfkt8QL4jvB92Wtr1Z42v9
-    12-06 16:21 FIGHT HS66XCP3VjP1KCMHH2ZQNyqZBevQtojNAqXncHfGHMMR | MC 151k liq/MC 1.232 | -20.8 USD (máx x1.92) | https://dexscreener.com/solana/HS66XCP3VjP1KCMHH2ZQNyqZBevQtojNAqXncHfGHMMR
-    12-06 16:21 QRL EbCLceQ6XRxsHjnY477Ptoq7dFPcq5HF7b889wjbfenS | MC 111k liq/MC 1.667 | +0.8 USD (máx x1.10) | https://dexscreener.com/solana/EbCLceQ6XRxsHjnY477Ptoq7dFPcq5HF7b889wjbfenS
-    12-06 17:38 Blip tkMnZmE5H69StPRujujR2pBuKT3SjvhVqFpqxcaYF4v | MC 105k liq/MC 1.277 | -21.1 USD (máx x1.17) | https://dexscreener.com/solana/tkMnZmE5H69StPRujujR2pBuKT3SjvhVqFpqxcaYF4v
-    12-06 17:38 ACR BUxGaWfvmx8ptRhAw18HUaPoCqyzSHpVmxCNw9eeevuo | MC 158k liq/MC 1.077 | -0.9 USD (máx x1.02) | https://dexscreener.com/solana/BUxGaWfvmx8ptRhAw18HUaPoCqyzSHpVmxCNw9eeevuo
-    12-06 19:07 CON HjT1rFvSAmAAaQhT3w4YxrvFEDF3dycHcnrCBPet5pcA | MC 126k liq/MC 1.237 | -0.5 USD (máx x1.04) | https://dexscreener.com/solana/HjT1rFvSAmAAaQhT3w4YxrvFEDF3dycHcnrCBPet5pcA
-    12-06 19:07 MOTES 9VFmC2fSTduTWjgBiudAmBdkBWRMQKmNP4a74EFx7BT9 | MC 106k liq/MC 1.762 | +1.6 USD (máx x1.14) | https://dexscreener.com/solana/9VFmC2fSTduTWjgBiudAmBdkBWRMQKmNP4a74EFx7BT9
-    12-06 21:07 MONA AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN | MC 133k liq/MC 1.207 | +9.4 USD (máx x1.53) | https://dexscreener.com/solana/AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN
-    12-07 00:08 FIGHT B8NkXGmKnbRjpfVVYiUcCTqmAEbWt3JdRbCHdGeRP3TX | MC 107k liq/MC 1.400 | +2.8 USD (máx x1.20) | https://dexscreener.com/solana/B8NkXGmKnbRjpfVVYiUcCTqmAEbWt3JdRbCHdGeRP3TX
-    12-07 02:07 LAURA GtqiyfddaRcBEmnfyBjxoJfiMkrQuqU8qoCPsnXLao2Z | MC 102k liq/MC 1.674 | +2.0 USD (máx x1.16) | https://dexscreener.com/solana/GtqiyfddaRcBEmnfyBjxoJfiMkrQuqU8qoCPsnXLao2Z
-    12-07 02:07 QRL F4Ji4ZVMTUAX85W3gxxW4D2rzX1AbYgiT24bb4fiLsdN | MC 115k liq/MC 1.419 | +18.8 USD (máx x7.48) | https://dexscreener.com/solana/F4Ji4ZVMTUAX85W3gxxW4D2rzX1AbYgiT24bb4fiLsdN
-    12-07 02:07 LAURA GXKLbMWwRCSEhFZazSF5CJjA93YUcdYdbkyzs41uviWJ | MC 104k liq/MC 1.583 | -0.3 USD (máx x1.05) | https://dexscreener.com/solana/GXKLbMWwRCSEhFZazSF5CJjA93YUcdYdbkyzs41uviWJ
-    12-07 02:20 Blip BtBahAWLZ6ooCxV1GCB6d9oMRxe66vEVgJbXgg2Sca6P | MC 102k liq/MC 1.480 | +15.7 USD (máx x1.84) | https://dexscreener.com/solana/BtBahAWLZ6ooCxV1GCB6d9oMRxe66vEVgJbXgg2Sca6P
-    12-07 04:08 MONA 2hJ5dHwaM6R8dKsD4X9vkDdTo6P5vWBZZLmwJPuptCrR | MC 119k liq/MC 1.119 | +2.5 USD (máx x1.18) | https://dexscreener.com/solana/2hJ5dHwaM6R8dKsD4X9vkDdTo6P5vWBZZLmwJPuptCrR
-    12-07 04:08 BITCOINER 4QYrpXcZJEET8B6ymQTtFB8AEU4KATGDiQCEYyhRn36y | MC 144k liq/MC 1.390 | +0.7 USD (máx x1.10) | https://dexscreener.com/solana/4QYrpXcZJEET8B6ymQTtFB8AEU4KATGDiQCEYyhRn36y
-    12-07 06:07 QRL C5Mg3nw1kohvnnfaZK5a2JvcgdZ2BZJx6RdZFBvLtPUg | MC 104k liq/MC 1.685 | +4.4 USD (máx x1.28) | https://dexscreener.com/solana/C5Mg3nw1kohvnnfaZK5a2JvcgdZ2BZJx6RdZFBvLtPUg
-    12-07 06:07 LCAI H3XevsR1pwGR1KXCRwoxKk3gC1eYaGBhqqa6sScz33oZ | MC 107k liq/MC 1.218 | -0.2 USD (máx x1.05) | https://dexscreener.com/solana/H3XevsR1pwGR1KXCRwoxKk3gC1eYaGBhqqa6sScz33oZ
-    12-07 06:07 BITCOINER 9g9ZtQ39YwD4PutQngrYT1vwrAAHv5oZ66eD4dqYqFMR | MC 108k liq/MC 1.678 | -21.2 USD (máx x1.10) | https://dexscreener.com/solana/9g9ZtQ39YwD4PutQngrYT1vwrAAHv5oZ66eD4dqYqFMR
-    12-07 06:07 Bitcoiner Avf9o5hYexXEhTvndBveTWhbECJuKBvbJnGk4SY7Ppc7 | MC 104k liq/MC 1.660 | +0.8 USD (máx x1.10) | https://dexscreener.com/solana/Avf9o5hYexXEhTvndBveTWhbECJuKBvbJnGk4SY7Ppc7
-    12-07 07:07 MEME BAXAZZCV5KAdZGWiMMmdzVHLnCwQGe9CBYLKJbY372QB | MC 117k liq/MC 1.324 | +2.0 USD (máx x1.16) | https://dexscreener.com/solana/BAXAZZCV5KAdZGWiMMmdzVHLnCwQGe9CBYLKJbY372QB
-    12-07 07:07 Blip Aq4UrA6TNe3qDVJe7oXzrAa3jQyjNyxfzQRuB9URV1Ut | MC 130k liq/MC 1.346 | +18.8 USD (máx x2.00) | https://dexscreener.com/solana/Aq4UrA6TNe3qDVJe7oXzrAa3jQyjNyxfzQRuB9URV1Ut
-    12-07 08:16 LCAI 6krpxnko2QSe7ynyH57WiJe1kZt1aTY3U8UnLYnEWxsY | MC 103k liq/MC 1.648 | +18.8 USD (máx x3.01) | https://dexscreener.com/solana/6krpxnko2QSe7ynyH57WiJe1kZt1aTY3U8UnLYnEWxsY
-    12-07 08:16 ACR 31F5ifBb1eYi6tbNtnvKjGBSsxW2avsm4dikwvz6odCz | MC 110k liq/MC 1.520 | -0.9 USD (máx x1.01) | https://dexscreener.com/solana/31F5ifBb1eYi6tbNtnvKjGBSsxW2avsm4dikwvz6odCz
-    12-07 09:08 LCAI FC4DhtiFHJvz3uB2j26C6AoYuRpfnJNBMb8vqXD3HprB | MC 104k liq/MC 1.778 | +8.3 USD (máx x1.47) | https://dexscreener.com/solana/FC4DhtiFHJvz3uB2j26C6AoYuRpfnJNBMb8vqXD3HprB
-    12-07 09:20 BCH  EgYLQuvHxspMrpfpMxdoG9ugKE3xbXmdU7Uw9Ctwje6M | MC 199k liq/MC 1.001 | +18.8 USD (máx x2.88) | https://dexscreener.com/solana/EgYLQuvHxspMrpfpMxdoG9ugKE3xbXmdU7Uw9Ctwje6M
-    12-07 10:18 QRL BwNHaRayn2cQ5L3bb8okcjkFUoNnuKdbSdS4noox1CsR | MC 104k liq/MC 1.692 | +12.2 USD (máx x1.67) | https://dexscreener.com/solana/BwNHaRayn2cQ5L3bb8okcjkFUoNnuKdbSdS4noox1CsR
-    12-07 10:18 ACR AXPKvNiRqoHXwbzMaQbCL9WuqgpEBBWRzhA1muUChdc6 | MC 104k liq/MC 1.509 | +1.1 USD (máx x1.11) | https://dexscreener.com/solana/AXPKvNiRqoHXwbzMaQbCL9WuqgpEBBWRzhA1muUChdc6
-    12-07 10:18 QTC 9gnehGwidD44hSQyaKvkyY8GCpDcwFmMSuAm9SiyzH1p | MC 107k liq/MC 1.654 | +1.5 USD (máx x1.14) | https://dexscreener.com/solana/9gnehGwidD44hSQyaKvkyY8GCpDcwFmMSuAm9SiyzH1p
-    12-07 12:20 TESLASI 2goU2WFBJ5WjKv5gPjMDMQzvz3nkkERS5ZPaKZmcr1ug | MC 106k liq/MC 1.639 | -1.0 USD (máx x1.01) | https://dexscreener.com/solana/2goU2WFBJ5WjKv5gPjMDMQzvz3nkkERS5ZPaKZmcr1ug
-    12-07 13:09 AINEX 2dwwKGBMPemsnUaAgxVcf9EFosp5c7uAFDyi1jAaB57o | MC 122k liq/MC 1.261 | +7.3 USD (máx x1.42) | https://dexscreener.com/solana/2dwwKGBMPemsnUaAgxVcf9EFosp5c7uAFDyi1jAaB57o
-    12-07 13:09 BackPay AErs3W8E8UoXaNxAe631GGuAYPTSNrEu1ChgU4rVgxv3 | MC 106k liq/MC 1.317 | +7.2 USD (máx x1.46) | https://dexscreener.com/solana/AErs3W8E8UoXaNxAe631GGuAYPTSNrEu1ChgU4rVgxv3
-    12-07 13:09 UBF DkxYrvZ9SuAt6bJPpzkokFXfyq2fXHJB7YSwz1PbsE2p | MC 112k liq/MC 1.310 | -0.4 USD (máx x1.04) | https://dexscreener.com/solana/DkxYrvZ9SuAt6bJPpzkokFXfyq2fXHJB7YSwz1PbsE2p
-    12-07 14:08 QBTC 5uYRAeoFZLM63aVbL1k9uWjVtnHWN1Xj9YGr2QZkQnUT | MC 103k liq/MC 1.802 | -0.4 USD (máx x1.04) | https://dexscreener.com/solana/5uYRAeoFZLM63aVbL1k9uWjVtnHWN1Xj9YGr2QZkQnUT
-    12-07 15:11 ACR C2emSMfY3S7ejmMfvZiroWzA64b1pBBBkpTzrxKCL4PH | MC 100k liq/MC 1.666 | pendiente | https://dexscreener.com/solana/C2emSMfY3S7ejmMfvZiroWzA64b1pBBBkpTzrxKCL4PH
-    12-07 16:07 AINEX DmLiJj5uhU8LR71CUU5cd7iKdVb6QR1r7S7ycM3d43c8 | MC 116k liq/MC 1.229 | pendiente | https://dexscreener.com/solana/DmLiJj5uhU8LR71CUU5cd7iKdVb6QR1r7S7ycM3d43c8
-    12-07 16:07 GTA 7 VII 8gQKrr26pj8T9mg5M1P8hi9yvNnrkiBwcP3BEpM8HcFt | MC 102k liq/MC 1.403 | pendiente | https://dexscreener.com/solana/8gQKrr26pj8T9mg5M1P8hi9yvNnrkiBwcP3BEpM8HcFt
-    12-07 17:05 POPPY C8nu4fR6EETKJ3Gj4SHDVhLH7Xznfem2GqZNVb8KVNUb | MC 108k liq/MC 1.213 | pendiente | https://dexscreener.com/solana/C8nu4fR6EETKJ3Gj4SHDVhLH7Xznfem2GqZNVb8KVNUb
-    12-07 20:13 PQC oqWspHmzihWeufVG93YogBWZc8taBKCx3zLXftJ4tEa | MC 111k liq/MC 1.270 | pendiente | https://dexscreener.com/solana/oqWspHmzihWeufVG93YogBWZc8taBKCx3zLXftJ4tEa
-    12-07 21:07 NET NETqruv6aqCknkyHpuMCBiBM3kxkhTEMPqhqNNUWFUe | MC 146k liq/MC 1.845 | pendiente | https://dexscreener.com/solana/NETqruv6aqCknkyHpuMCBiBM3kxkhTEMPqhqNNUWFUe
-    12-07 21:07 QBTC G1Ho4brG38EW9cRTT8sk1F4QG4Fd15QB7TwrN7otvtZi | MC 106k liq/MC 1.754 | pendiente | https://dexscreener.com/solana/G1Ho4brG38EW9cRTT8sk1F4QG4Fd15QB7TwrN7otvtZi
-    12-07 22:22 QRL 3x1ydqRnN2Ca2DNTpDNzLqNzf169N47n6BrskmvDqCBs | MC 102k liq/MC 1.629 | pendiente | https://dexscreener.com/solana/3x1ydqRnN2Ca2DNTpDNzLqNzf169N47n6BrskmvDqCBs
-    12-07 23:28 BackPay 6fDU7ZLKhpgEvRtbRtgEz1GUovcjj1KsnKdmXsYtFz9H | MC 105k liq/MC 1.669 | pendiente | https://dexscreener.com/solana/6fDU7ZLKhpgEvRtbRtgEz1GUovcjj1KsnKdmXsYtFz9H
-    12-07 23:28 ACR 7QCMVRETBNtXTjf7CBCuX72bvKUsivbcEkR7nWkpX9S9 | MC 107k liq/MC 1.261 | pendiente | https://dexscreener.com/solana/7QCMVRETBNtXTjf7CBCuX72bvKUsivbcEkR7nWkpX9S9
-    12-08 03:07 BackPay AmccE7WyaKWiKeGdJQTAygrKWerVQ3CJfk3UxBv2C7BT | MC 132k liq/MC 1.163 | pendiente | https://dexscreener.com/solana/AmccE7WyaKWiKeGdJQTAygrKWerVQ3CJfk3UxBv2C7BT
-    12-08 03:39 AINEX CoAAbeK2QWhcsgHJnjj3qmF6jvg3Rbgqzusxw1eJMHk | MC 106k liq/MC 1.136 | pendiente | https://dexscreener.com/solana/CoAAbeK2QWhcsgHJnjj3qmF6jvg3Rbgqzusxw1eJMHk
-    12-08 03:39 QBTC EGrmG6wXPsErP4zEPg9amguHeVwQyjKFVAY88RGuEqaJ | MC 104k liq/MC 1.780 | pendiente | https://dexscreener.com/solana/EGrmG6wXPsErP4zEPg9amguHeVwQyjKFVAY88RGuEqaJ
-    12-08 04:17 Poppy BcHwWcAq7yLpXjbERHwqgTGy7NAtcyoTLGTNW1xces7H | MC 107k liq/MC 1.534 | pendiente | https://dexscreener.com/solana/BcHwWcAq7yLpXjbERHwqgTGy7NAtcyoTLGTNW1xces7H
-    12-08 04:17 QRL XanrPKt7hqoDuW3fMUWwf16oDn35mea1T97NnDe9QAo | MC 105k liq/MC 1.587 | pendiente | https://dexscreener.com/solana/XanrPKt7hqoDuW3fMUWwf16oDn35mea1T97NnDe9QAo
-    12-08 05:55 FYRO 8S6j1tU3eJ9B4hmNch9vCspYpNCM1wyAso6cp8gKcrcJ | MC 102k liq/MC 1.784 | pendiente | https://dexscreener.com/solana/8S6j1tU3eJ9B4hmNch9vCspYpNCM1wyAso6cp8gKcrcJ
-    12-08 07:05 GTA 7 VII 9NndW1y9n49gvsZb6eXRhK3WiS6mbgd9c8WQtn2neaxD | MC 139k liq/MC 1.241 | pendiente | https://dexscreener.com/solana/9NndW1y9n49gvsZb6eXRhK3WiS6mbgd9c8WQtn2neaxD
-    12-08 07:47 ACR BQVmBhKJxTmWwBgJKDKwTgswaj9CDYwN6XBy6TcujdDr | MC 103k liq/MC 1.606 | pendiente | https://dexscreener.com/solana/BQVmBhKJxTmWwBgJKDKwTgswaj9CDYwN6XBy6TcujdDr
-    12-08 11:07 UBF 9ePGpnGGbTpxwb4YysNv6syEhhKAJpSjBWXwmXdgPnau | MC 107k liq/MC 1.397 | pendiente | https://dexscreener.com/solana/9ePGpnGGbTpxwb4YysNv6syEhhKAJpSjBWXwmXdgPnau
-    12-08 11:07 BN254 AcrEJafNG2Tm74pSyuedsELhZNMtPzEJz5oyNdJhHXdS | MC 104k liq/MC 1.598 | pendiente | https://dexscreener.com/solana/AcrEJafNG2Tm74pSyuedsELhZNMtPzEJz5oyNdJhHXdS
-    12-08 12:07 XEF 5sMcPYcb9KhLhesXrSsxn4BEE6hHpPq6R3w1QchF1tjV | MC 122k liq/MC 1.304 | pendiente | https://dexscreener.com/solana/5sMcPYcb9KhLhesXrSsxn4BEE6hHpPq6R3w1QchF1tjV
-    12-08 12:07 STRN P4asCbwfds3stH1Qj2G7PzHti1zX6UxPTiiVqae635z | MC 111k liq/MC 1.760 | pendiente | https://dexscreener.com/solana/P4asCbwfds3stH1Qj2G7PzHti1zX6UxPTiiVqae635z
-    12-08 13:07 QRL 374WpWvUAR7a4FNvQQg1VsjtK8rAacekPubvzixSjwQW | MC 106k liq/MC 1.690 | pendiente | https://dexscreener.com/solana/374WpWvUAR7a4FNvQQg1VsjtK8rAacekPubvzixSjwQW
+    12-06 15:08 PSIT F12S2j28sDPQ1aFXRfywi3Xfkt8QL4jvB92Wtr1Z42v9 | MC 192k liq/MC 1.001 | pendiente | https://dexscreener.com/solana/F12S2j28sDPQ1aFXRfywi3Xfkt8QL4jvB92Wtr1Z42v9
+    12-06 16:21 FIGHT HS66XCP3VjP1KCMHH2ZQNyqZBevQtojNAqXncHfGHMMR | MC 151k liq/MC 1.232 | pendiente | https://dexscreener.com/solana/HS66XCP3VjP1KCMHH2ZQNyqZBevQtojNAqXncHfGHMMR
+    12-06 16:21 QRL EbCLceQ6XRxsHjnY477Ptoq7dFPcq5HF7b889wjbfenS | MC 111k liq/MC 1.667 | pendiente | https://dexscreener.com/solana/EbCLceQ6XRxsHjnY477Ptoq7dFPcq5HF7b889wjbfenS
+    12-06 17:38 Blip tkMnZmE5H69StPRujujR2pBuKT3SjvhVqFpqxcaYF4v | MC 105k liq/MC 1.277 | pendiente | https://dexscreener.com/solana/tkMnZmE5H69StPRujujR2pBuKT3SjvhVqFpqxcaYF4v
+    12-06 17:38 ACR BUxGaWfvmx8ptRhAw18HUaPoCqyzSHpVmxCNw9eeevuo | MC 158k liq/MC 1.077 | pendiente | https://dexscreener.com/solana/BUxGaWfvmx8ptRhAw18HUaPoCqyzSHpVmxCNw9eeevuo
+    12-06 19:07 CON HjT1rFvSAmAAaQhT3w4YxrvFEDF3dycHcnrCBPet5pcA | MC 126k liq/MC 1.237 | pendiente | https://dexscreener.com/solana/HjT1rFvSAmAAaQhT3w4YxrvFEDF3dycHcnrCBPet5pcA
+    12-06 19:07 MOTES 9VFmC2fSTduTWjgBiudAmBdkBWRMQKmNP4a74EFx7BT9 | MC 106k liq/MC 1.762 | pendiente | https://dexscreener.com/solana/9VFmC2fSTduTWjgBiudAmBdkBWRMQKmNP4a74EFx7BT9
+    12-06 21:07 MONA AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN | MC 133k liq/MC 1.207 | pendiente | https://dexscreener.com/solana/AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN
+    12-07 00:08 FIGHT B8NkXGmKnbRjpfVVYiUcCTqmAEbWt3JdRbCHdGeRP3TX | MC 107k liq/MC 1.400 | pendiente | https://dexscreener.com/solana/B8NkXGmKnbRjpfVVYiUcCTqmAEbWt3JdRbCHdGeRP3TX
+    12-07 02:07 LAURA GtqiyfddaRcBEmnfyBjxoJfiMkrQuqU8qoCPsnXLao2Z | MC 102k liq/MC 1.674 | pendiente | https://dexscreener.com/solana/GtqiyfddaRcBEmnfyBjxoJfiMkrQuqU8qoCPsnXLao2Z
+    12-07 02:07 QRL F4Ji4ZVMTUAX85W3gxxW4D2rzX1AbYgiT24bb4fiLsdN | MC 115k liq/MC 1.419 | pendiente | https://dexscreener.com/solana/F4Ji4ZVMTUAX85W3gxxW4D2rzX1AbYgiT24bb4fiLsdN
+    12-07 02:07 LAURA GXKLbMWwRCSEhFZazSF5CJjA93YUcdYdbkyzs41uviWJ | MC 104k liq/MC 1.583 | pendiente | https://dexscreener.com/solana/GXKLbMWwRCSEhFZazSF5CJjA93YUcdYdbkyzs41uviWJ
+    12-07 02:20 Blip BtBahAWLZ6ooCxV1GCB6d9oMRxe66vEVgJbXgg2Sca6P | MC 102k liq/MC 1.480 | pendiente | https://dexscreener.com/solana/BtBahAWLZ6ooCxV1GCB6d9oMRxe66vEVgJbXgg2Sca6P
+    12-07 04:08 MONA 2hJ5dHwaM6R8dKsD4X9vkDdTo6P5vWBZZLmwJPuptCrR | MC 119k liq/MC 1.119 | pendiente | https://dexscreener.com/solana/2hJ5dHwaM6R8dKsD4X9vkDdTo6P5vWBZZLmwJPuptCrR
+    12-07 04:08 BITCOINER 4QYrpXcZJEET8B6ymQTtFB8AEU4KATGDiQCEYyhRn36y | MC 144k liq/MC 1.390 | pendiente | https://dexscreener.com/solana/4QYrpXcZJEET8B6ymQTtFB8AEU4KATGDiQCEYyhRn36y
+    12-07 06:07 QRL C5Mg3nw1kohvnnfaZK5a2JvcgdZ2BZJx6RdZFBvLtPUg | MC 104k liq/MC 1.685 | pendiente | https://dexscreener.com/solana/C5Mg3nw1kohvnnfaZK5a2JvcgdZ2BZJx6RdZFBvLtPUg
+    12-07 06:07 LCAI H3XevsR1pwGR1KXCRwoxKk3gC1eYaGBhqqa6sScz33oZ | MC 107k liq/MC 1.218 | pendiente | https://dexscreener.com/solana/H3XevsR1pwGR1KXCRwoxKk3gC1eYaGBhqqa6sScz33oZ
+    12-07 06:07 BITCOINER 9g9ZtQ39YwD4PutQngrYT1vwrAAHv5oZ66eD4dqYqFMR | MC 108k liq/MC 1.678 | pendiente | https://dexscreener.com/solana/9g9ZtQ39YwD4PutQngrYT1vwrAAHv5oZ66eD4dqYqFMR
+    12-07 06:07 Bitcoiner Avf9o5hYexXEhTvndBveTWhbECJuKBvbJnGk4SY7Ppc7 | MC 104k liq/MC 1.660 | pendiente | https://dexscreener.com/solana/Avf9o5hYexXEhTvndBveTWhbECJuKBvbJnGk4SY7Ppc7
+    12-07 07:07 MEME BAXAZZCV5KAdZGWiMMmdzVHLnCwQGe9CBYLKJbY372QB | MC 117k liq/MC 1.324 | pendiente | https://dexscreener.com/solana/BAXAZZCV5KAdZGWiMMmdzVHLnCwQGe9CBYLKJbY372QB
+    12-07 07:07 Blip Aq4UrA6TNe3qDVJe7oXzrAa3jQyjNyxfzQRuB9URV1Ut | MC 130k liq/MC 1.346 | pendiente | https://dexscreener.com/solana/Aq4UrA6TNe3qDVJe7oXzrAa3jQyjNyxfzQRuB9URV1Ut
+    12-07 08:16 LCAI 6krpxnko2QSe7ynyH57WiJe1kZt1aTY3U8UnLYnEWxsY | MC 103k liq/MC 1.648 | pendiente | https://dexscreener.com/solana/6krpxnko2QSe7ynyH57WiJe1kZt1aTY3U8UnLYnEWxsY
+    12-07 08:16 ACR 31F5ifBb1eYi6tbNtnvKjGBSsxW2avsm4dikwvz6odCz | MC 110k liq/MC 1.520 | pendiente | https://dexscreener.com/solana/31F5ifBb1eYi6tbNtnvKjGBSsxW2avsm4dikwvz6odCz
+    12-07 09:08 LCAI FC4DhtiFHJvz3uB2j26C6AoYuRpfnJNBMb8vqXD3HprB | MC 104k liq/MC 1.778 | pendiente | https://dexscreener.com/solana/FC4DhtiFHJvz3uB2j26C6AoYuRpfnJNBMb8vqXD3HprB
+    12-07 09:20 BCH  EgYLQuvHxspMrpfpMxdoG9ugKE3xbXmdU7Uw9Ctwje6M | MC 199k liq/MC 1.001 | pendiente | https://dexscreener.com/solana/EgYLQuvHxspMrpfpMxdoG9ugKE3xbXmdU7Uw9Ctwje6M
+    12-07 10:18 QRL BwNHaRayn2cQ5L3bb8okcjkFUoNnuKdbSdS4noox1CsR | MC 104k liq/MC 1.692 | pendiente | https://dexscreener.com/solana/BwNHaRayn2cQ5L3bb8okcjkFUoNnuKdbSdS4noox1CsR
+    12-07 10:18 ACR AXPKvNiRqoHXwbzMaQbCL9WuqgpEBBWRzhA1muUChdc6 | MC 104k liq/MC 1.509 | pendiente | https://dexscreener.com/solana/AXPKvNiRqoHXwbzMaQbCL9WuqgpEBBWRzhA1muUChdc6
+    12-07 10:18 QTC 9gnehGwidD44hSQyaKvkyY8GCpDcwFmMSuAm9SiyzH1p | MC 107k liq/MC 1.654 | pendiente | https://dexscreener.com/solana/9gnehGwidD44hSQyaKvkyY8GCpDcwFmMSuAm9SiyzH1p
+    12-07 12:20 TESLASI 2goU2WFBJ5WjKv5gPjMDMQzvz3nkkERS5ZPaKZmcr1ug | MC 106k liq/MC 1.639 | pendiente | https://dexscreener.com/solana/2goU2WFBJ5WjKv5gPjMDMQzvz3nkkERS5ZPaKZmcr1ug
+    12-07 13:09 AINEX 2dwwKGBMPemsnUaAgxVcf9EFosp5c7uAFDyi1jAaB57o | MC 122k liq/MC 1.261 | pendiente | https://dexscreener.com/solana/2dwwKGBMPemsnUaAgxVcf9EFosp5c7uAFDyi1jAaB57o
+    12-07 13:09 BackPay AErs3W8E8UoXaNxAe631GGuAYPTSNrEu1ChgU4rVgxv3 | MC 106k liq/MC 1.317 | pendiente | https://dexscreener.com/solana/AErs3W8E8UoXaNxAe631GGuAYPTSNrEu1ChgU4rVgxv3
+    12-07 13:09 UBF DkxYrvZ9SuAt6bJPpzkokFXfyq2fXHJB7YSwz1PbsE2p | MC 112k liq/MC 1.310 | pendiente | https://dexscreener.com/solana/DkxYrvZ9SuAt6bJPpzkokFXfyq2fXHJB7YSwz1PbsE2p
+    12-07 14:08 QBTC 5uYRAeoFZLM63aVbL1k9uWjVtnHWN1Xj9YGr2QZkQnUT | MC 103k liq/MC 1.802 | pendiente | https://dexscreener.com/solana/5uYRAeoFZLM63aVbL1k9uWjVtnHWN1Xj9YGr2QZkQnUT
