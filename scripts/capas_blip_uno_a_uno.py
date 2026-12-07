@@ -119,16 +119,3 @@ for x in sorted(A, key=lambda x: -x["mmax"]):
     r = fila[x["tok"]][3]
     p(f"  {''.join('1' if b else '0' for b in x['pasa'])} {x['sym']} {x['tok']} | máx después {x['mmax']:.2f}M | edad {r['edad_h']} h, liq/MC {LQ(x):.2f}, c1 {r['c1']}, hold_chg {r['hold_chg1h']}, bs {r['bs']}")
 open("datos/estudios/integral/capas_blip_uno_a_uno.txt", "w").write("\n".join(out) + "\n")
-p("\n== UTILIDADES SEPARADAS POR HUELLA (Fran 12:56): ganancias y pérdidas aparte, neto, y cuánto del neto viene del mejor token ==")
-p("huella | n | ganan | pierden | ganancias USD | pérdidas USD | neto | neto sin el mejor token")
-filas_h = []
-for k, S in H.items():
-    u = [20 * x["res"] for x in S]; gp = sum(v for v in u if v > 0); pp = sum(v for v in u if v <= 0)
-    filas_h.append((gp + pp, k, len(S), sum(v > 0 for v in u), sum(v <= 0 for v in u), gp, pp, gp + pp - max(u)))
-for net, k, n, a, b, gp, pp, sm in sorted(filas_h, reverse=True):
-    p(f"{k} | {n:>3} | {a:>3} | {b:>3} | {gp:+8.1f} | {pp:+8.1f} | {net:+8.1f} | {sm:+8.1f}")
-for k in [k for net, k, *_ in sorted(filas_h, reverse=True) if net > 0]:
-    p(f"\n tokens huella {k}:")
-    for x in sorted(H[k], key=lambda x: -x["res"]):
-        p(f"   {x['sym']} {x['tok']} | liq/MC {LQ(x):.2f} | {20*x['res']:+.1f} USD | máx después {x['mmax']:.2f}M")
-open("datos/estudios/integral/capas_blip_uno_a_uno.txt", "w").write("\n".join(out) + "\n")
