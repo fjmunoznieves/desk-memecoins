@@ -155,6 +155,8 @@ async def bucle(f_, etiqueta):
         try: await f_()
         except Exception as ex:
             n["reconexiones_" + etiqueta] += 1; n["error " + etiqueta + " " + type(ex).__name__] += 1
+            rc = getattr(ex, "rcvd", None)
+            if rc is not None: n[f"cierre {etiqueta} {getattr(rc, 'code', '?')} {str(getattr(rc, 'reason', ''))[:40]}"] += 1
             if time.time() - ini > 60: k = 0
             if type(ex).__name__ == "InvalidStatus": k += 1; await asyncio.sleep(min(60, 5 * 2 ** (k - 1)))
             else: await asyncio.sleep(1)
