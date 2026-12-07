@@ -1,0 +1,51 @@
+TODAS LAS COMBINACIONES DE CAPAS POR TRAMO (velas 1 h, TP x2/-50, 20 USD, 6 % costos; n >= 5; ordenadas por NETO)
+
+TRAMO 50-100k: BASE n 553 neto -3489 | combinaciones probadas con n>=5: 37 | con neto positivo: 6 | positivas y sin top3 > 0 y ambas mitades > 0: 0
+  edad<=1h + c1>=100 + liq>MC                n   5 | ganan   4 ( 80 %) | gan   +44.4 | pierd    -21.0 | NETO    +23.4 | sin top3   -18.7 | mitades +38/-14
+  c1>=100 + liq>MC                           n   5 | ganan   4 ( 80 %) | gan   +44.4 | pierd    -21.0 | NETO    +23.4 | sin top3   -18.7 | mitades +38/-14
+  liq15-35% + c1>=100 + hold>=100 + bs>=1,5  n   6 | ganan   3 ( 50 %) | gan   +56.4 | pierd    -41.3 | NETO    +15.1 | sin top3   -41.3 | mitades -9/+24
+  edad<=1h + liq15-35% + c1>=100 + hold>=100 + bs>=1,5 n   6 | ganan   3 ( 50 %) | gan   +56.4 | pierd    -41.3 | NETO    +15.1 | sin top3   -41.3 | mitades -9/+24
+  bs>=1,5 + liq>MC                           n  25 | ganan  15 ( 60 %) | gan  +203.6 | pierd   -190.5 | NETO    +13.2 | sin top3   -43.2 | mitades -74/+87
+  edad<=1h + bs>=1,5 + liq>MC                n  22 | ganan  13 ( 59 %) | gan  +181.4 | pierd   -169.3 | NETO    +12.1 | sin top3   -44.3 | mitades -78/+90
+  edad<=1h + c1>=100 + hold>=100 + bs>=1,5   n   7 | ganan   3 ( 43 %) | gan   +56.4 | pierd    -57.1 | NETO     -0.7 | sin top3   -57.1 | mitades -9/+9
+  c1>=100 + hold>=100 + bs>=1,5              n   7 | ganan   3 ( 43 %) | gan   +56.4 | pierd    -57.1 | NETO     -0.7 | sin top3   -57.1 | mitades -9/+9
+
+TRAMO 100-200k: BASE n 387 neto -2671 | combinaciones probadas con n>=5: 33 | con neto positivo: 2 | positivas y sin top3 > 0 y ambas mitades > 0: 2
+  liq>MC                                     n  22 | ganan  17 ( 77 %) | gan  +285.2 | pierd    -87.3 | NETO   +197.8 | sin top3  +141.4 | mitades +89/+109
+  bs>=1,5 + liq>MC                           n   6 | ganan   5 ( 83 %) | gan   +94.0 | pierd    -21.2 | NETO    +72.8 | sin top3   +16.4 | mitades +56/+16
+  edad<=1h + liq15-35% + hold>=100 + bs>=1,5 n  13 | ganan   1 (  8 %) | gan   +18.8 | pierd   -146.0 | NETO   -127.2 | sin top3  -130.7 | mitades -46/-81
+  edad<=1h + liq15-35% + c1>=100 + hold>=100 + bs>=1,5 n  13 | ganan   1 (  8 %) | gan   +18.8 | pierd   -146.0 | NETO   -127.2 | sin top3  -130.7 | mitades -46/-81
+  edad<=1h + hold>=100 + bs>=1,5             n  13 | ganan   1 (  8 %) | gan   +18.8 | pierd   -146.0 | NETO   -127.2 | sin top3  -130.7 | mitades -46/-81
+  edad<=1h + c1>=100 + hold>=100 + bs>=1,5   n  13 | ganan   1 (  8 %) | gan   +18.8 | pierd   -146.0 | NETO   -127.2 | sin top3  -130.7 | mitades -46/-81
+  liq15-35% + hold>=100 + bs>=1,5            n  16 | ganan   1 (  6 %) | gan   +18.8 | pierd   -193.8 | NETO   -175.0 | sin top3  -178.5 | mitades -81/-94
+  liq15-35% + c1>=100 + hold>=100 + bs>=1,5  n  16 | ganan   1 (  6 %) | gan   +18.8 | pierd   -193.8 | NETO   -175.0 | sin top3  -178.5 | mitades -81/-94
+
+TRAMO 200-300k: BASE n 170 neto -1197 | combinaciones probadas con n>=5: 20 | con neto positivo: 0 | positivas y sin top3 > 0 y ambas mitades > 0: 0
+  edad<=1h + liq15-35%                       n   9 | ganan   3 ( 33 %) | gan   +40.5 | pierd    -87.9 | NETO    -47.4 | sin top3   -87.9 | mitades -16/-31
+  edad<=1h + liq15-35% + hold>=100           n   6 | ganan   1 ( 17 %) | gan   +18.8 | pierd    -66.8 | NETO    -48.0 | sin top3   -43.4 | mitades -43/-5
+  edad<=1h + liq15-35% + c1>=100 + hold>=100 n   6 | ganan   1 ( 17 %) | gan   +18.8 | pierd    -66.8 | NETO    -48.0 | sin top3   -43.4 | mitades -43/-5
+  edad<=1h + liq15-35% + c1>=100             n   7 | ganan   1 ( 14 %) | gan   +18.8 | pierd    -87.9 | NETO    -69.1 | sin top3   -64.4 | mitades -50/-19
+  edad<=1h + c1>=100 + hold>=100             n   8 | ganan   1 ( 12 %) | gan   +18.8 | pierd    -95.1 | NETO    -76.3 | sin top3   -71.6 | mitades -58/-19
+  edad<=1h + hold>=100                       n   9 | ganan   1 ( 11 %) | gan   +18.8 | pierd    -96.2 | NETO    -77.4 | sin top3   -83.6 | mitades -58/-20
+  liq15-35% + hold>=100                      n  10 | ganan   1 ( 10 %) | gan   +18.8 | pierd   -109.6 | NETO    -90.8 | sin top3   -93.4 | mitades -38/-53
+  liq15-35% + c1>=100 + hold>=100            n  10 | ganan   1 ( 10 %) | gan   +18.8 | pierd   -109.6 | NETO    -90.8 | sin top3   -93.4 | mitades -38/-53
+
+TRAMO 300-500k: BASE n 137 neto -949 | combinaciones probadas con n>=5: 15 | con neto positivo: 0 | positivas y sin top3 > 0 y ambas mitades > 0: 0
+  liq15-35% + bs>=1,5                        n   8 | ganan   2 ( 25 %) | gan   +37.6 | pierd    -62.7 | NETO    -25.1 | sin top3   -62.0 | mitades -44/+19
+  edad<=1h + liq15-35%                       n   5 | ganan   2 ( 40 %) | gan    +4.3 | pierd    -36.1 | NETO    -31.8 | sin top3   -34.4 | mitades -16/-16
+  edad<=1h + hold>=100                       n   7 | ganan   1 ( 14 %) | gan    +7.8 | pierd    -80.6 | NETO    -72.8 | sin top3   -58.9 | mitades -44/-29
+  edad<=1h + c1>=100 + hold>=100             n   7 | ganan   1 ( 14 %) | gan    +7.8 | pierd    -80.6 | NETO    -72.8 | sin top3   -58.9 | mitades -44/-29
+  liq15-35% + c1>=100                        n   8 | ganan   1 ( 12 %) | gan    +2.9 | pierd    -97.1 | NETO    -94.2 | sin top3   -82.7 | mitades -68/-26
+  c1>=100 + hold>=100                        n   9 | ganan   1 ( 11 %) | gan    +7.8 | pierd   -110.7 | NETO   -102.9 | sin top3   -89.0 | mitades -62/-41
+  hold>=100                                  n  11 | ganan   1 (  9 %) | gan    +7.8 | pierd   -134.5 | NETO   -126.7 | sin top3  -112.9 | mitades -72/-55
+  edad<=1h + c1>=100 + bs>=1,5               n  20 | ganan   4 ( 20 %) | gan   +64.2 | pierd   -207.5 | NETO   -143.4 | sin top3  -199.8 | mitades -94/-49
+
+TRAMO 500k-1M: BASE n 113 neto -810 | combinaciones probadas con n>=5: 8 | con neto positivo: 0 | positivas y sin top3 > 0 y ambas mitades > 0: 0
+  edad<=1h + c1>=100 + bs>=1,5               n  10 | ganan   2 ( 20 %) | gan   +37.6 | pierd   -100.9 | NETO    -63.3 | sin top3   -99.3 | mitades -66/+3
+  liq15-35%                                  n  17 | ganan   5 ( 29 %) | gan   +94.0 | pierd   -161.6 | NETO    -67.6 | sin top3  -124.0 | mitades -36/-32
+  edad<=1h + bs>=1,5                         n  11 | ganan   2 ( 18 %) | gan   +37.6 | pierd   -122.1 | NETO    -84.5 | sin top3  -120.4 | mitades -66/-18
+  c1>=100 + bs>=1,5                          n  12 | ganan   2 ( 17 %) | gan   +37.6 | pierd   -140.2 | NETO   -102.6 | sin top3  -138.5 | mitades -84/-18
+  edad<=1h + c1>=100                         n  18 | ganan   3 ( 17 %) | gan   +50.6 | pierd   -229.2 | NETO   -178.6 | sin top3  -229.2 | mitades -138/-40
+  edad<=1h                                   n  21 | ganan   3 ( 14 %) | gan   +50.6 | pierd   -272.3 | NETO   -221.7 | sin top3  -272.3 | mitades -169/-53
+  c1>=100                                    n  23 | ganan   3 ( 13 %) | gan   +50.6 | pierd   -296.9 | NETO   -246.3 | sin top3  -296.9 | mitades -168/-78
+  bs>=1,5                                    n  47 | ganan  10 ( 21 %) | gan  +188.0 | pierd   -528.3 | NETO   -340.3 | sin top3  -396.7 | mitades -183/-157
