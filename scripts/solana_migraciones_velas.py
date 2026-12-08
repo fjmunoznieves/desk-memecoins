@@ -1,7 +1,7 @@
 """Velas GT de 1 min del pool post-migración para TODAS las migraciones que vio el grabador (sin filtro del escaneo: sin sesgo de supervivencia).
 Entrada datos/estudios/solana_migraciones/migraciones_grabador.json {mint: ts migración}. Salida velas.jsonl.gz (reanudable). Solo lectura."""
 import json, gzip, os, time, urllib.request, urllib.error
-D = os.environ.get("MIG_DIR", "datos/estudios/solana_migraciones")  # 8-dic: también plataformas (MIG_DIR=datos/estudios/plat); OUT = f"{D}/velas.jsonl.gz"
+D = os.environ.get("MIG_DIR", "datos/estudios/solana_migraciones"); OUT = f"{D}/velas.jsonl.gz"  # 8-dic: también plataformas (MIG_DIR=datos/estudios/plat)
 mig = json.load(open(f"{D}/migraciones_grabador.json")); hecho = set()
 if os.path.exists(OUT):
     try:
