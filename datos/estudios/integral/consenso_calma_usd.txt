@@ -1,0 +1,58 @@
+CONSENSOS A (2.º operador) 30-11 03:49 -> 07-12 12:40 UTC con vela GT de entrada: n 232. 20 USD por entrada. Mitad 2 desde 03-12 01:35.
+Precio solo de velas GT (escucha/velas_*.tsv); salida al cierre de la vela que cruza el nivel.
+
+Salida TP x2 / piso -50 % / 24 h, costos 6%
+  TODOS (BASE sin filtro de calma/frenesí)      n 232 | ganan  46   +793.0 | pierden 186  -1700.2 | neto   -907.2 | sin top3  -1007.3 | m1  -481.1 m2  -426.1
+  calma: 0 compradores en 60 s, token seguido   n  50 | ganan  15   +252.6 | pierden  35   -272.1 | neto    -19.5 | sin top3   -111.4 | m1   +12.3 m2   -31.9
+  0 compradores sin filas (no seguido)          n  20 | ganan   4    +62.2 | pierden  16   -121.1 | neto    -58.9 | sin top3   -120.5 | m1   -20.0 m2   -38.9 (pista débil)
+  1-60 compradores                              n  94 | ganan  18   +282.8 | pierden  76   -665.9 | neto   -383.1 | sin top3   -450.4 | m1  -192.9 m2  -190.2
+  frenesí: >=61 compradores                     n  68 | ganan   9   +195.4 | pierden  59   -641.1 | neto   -445.7 | sin top3   -523.8 | m1  -280.6 m2  -165.1
+
+Salida TP x2 / piso -50 % / 24 h, costos 2%
+  TODOS (BASE sin filtro de calma/frenesí)      n 232 | ganan  48   +866.1 | pierden 184  -1614.5 | neto   -748.4 | sin top3   -855.3 | m1  -402.9 m2  -345.5
+  calma: 0 compradores en 60 s, token seguido   n  50 | ganan  16   +276.2 | pierden  34   -254.0 | neto    +22.2 | sin top3    -76.2 | m1   +39.2 m2   -17.0
+  0 compradores sin filas (no seguido)          n  20 | ganan   4    +68.2 | pierden  16   -112.6 | neto    -44.4 | sin top3   -111.2 | m1    -8.1 m2   -36.3 (pista débil)
+  1-60 compradores                              n  94 | ganan  19   +310.3 | pierden  75   -629.7 | neto   -319.4 | sin top3   -392.1 | m1  -167.9 m2  -151.5
+  frenesí: >=61 compradores                     n  68 | ganan   9   +211.4 | pierden  59   -618.2 | neto   -406.8 | sin top3   -490.8 | m1  -266.1 m2  -140.7
+
+Salida TP x1,5 / piso -25 % / 6 h, costos 6%
+  TODOS (BASE sin filtro de calma/frenesí)      n 232 | ganan  64   +630.1 | pierden 168  -1171.8 | neto   -541.8 | sin top3   -592.3 | m1  -233.2 m2  -308.6
+  calma: 0 compradores en 60 s, token seguido   n  50 | ganan  18   +176.3 | pierden  32   -206.5 | neto    -30.2 | sin top3    -74.2 | m1   -21.6 m2    -8.6
+  0 compradores sin filas (no seguido)          n  20 | ganan   4    +28.8 | pierden  16    -91.6 | neto    -62.8 | sin top3    -91.1 | m1   -32.1 m2   -30.7 (pista débil)
+  1-60 compradores                              n  94 | ganan  26   +248.9 | pierden  68   -460.2 | neto   -211.4 | sin top3   -256.6 | m1   -87.5 m2  -123.8
+  frenesí: >=61 compradores                     n  68 | ganan  16   +176.1 | pierden  52   -413.5 | neto   -237.4 | sin top3   -279.7 | m1   -92.0 m2  -145.5
+
+Salida TP x1,5 / piso -25 % / 6 h, costos 2%
+  TODOS (BASE sin filtro de calma/frenesí)      n 232 | ganan  66   +711.6 | pierden 166  -1079.0 | neto   -367.4 | sin top3   -422.6 | m1  -144.4 m2  -223.0
+  calma: 0 compradores en 60 s, token seguido   n  50 | ganan  19   +199.2 | pierden  31   -188.2 | neto    +11.1 | sin top3    -37.4 | m1    +3.9 m2    +7.2
+  0 compradores sin filas (no seguido)          n  20 | ganan   4    +33.4 | pierden  16    -81.9 | neto    -48.5 | sin top3    -80.5 | m1   -20.7 m2   -27.8 (pista débil)
+  1-60 compradores                              n  94 | ganan  27   +281.7 | pierden  67   -422.1 | neto   -140.3 | sin top3   -190.1 | m1   -58.1 m2   -82.3
+  frenesí: >=61 compradores                     n  68 | ganan  16   +197.2 | pierden  52   -386.8 | neto   -189.6 | sin top3   -236.3 | m1   -69.5 m2  -120.2
+
+Auditoría top3 calma (token, entrada GT, múltiplo salida a):
+  13USJvw6cun1HW9PqdbyvWuu8NvMwwZY9Ha9tT3vgzAR t2 02-12 04:14 entrada 3.357e-06 m_a 3.42 m_b 1.59
+  9bASBPz8LQWcu1MCC6QtREgf2tVTLe8YS1JEL3APwoP5 t2 01-12 20:31 entrada 9.118e-06 m_a 2.38 m_b 1.62
+  6PDyE2og7y6A3Uh1vyWcgXffrjgG2SHPVKXHpRwpFZvd t2 03-12 00:33 entrada 1.189e-05 m_a 2.27 m_b 1.58
+
+CONSENSO MADURO: mismos consensos por edad del token al consenso (edad: universo_escaneos/ligero y pools de escucha/meta_tokens)
+ Salida TP x2 / piso -50 % / 24 h, costos 6%
+  edad desconocida     n 146 | ganan  36  +599.6 | pierden 110  -988.0 | neto  -388.5 | sin top3  -488.5 | m1 -240.8 m2 -147.6
+  joven < 1 d          n  80 | ganan   8  +158.1 | pierden  72  -674.9 | neto  -516.8 | sin top3  -583.1 | m1 -263.0 m2 -253.8
+  1-7 d                n   1 | ganan   0    +0.0 | pierden   1    -7.3 | neto    -7.3 | sin top3    +0.0 | m1   +0.0 m2   -7.3 (pista débil)
+  MADURO >= 7 d        n   5 | ganan   2   +35.3 | pierden   3   -30.0 | neto    +5.3 | sin top3   -21.0 | m1  +22.7 m2  -17.4 (pista débil)
+ Salida TP x2 / piso -50 % / 24 h, costos 2%
+  edad desconocida     n 146 | ganan  38  +656.0 | pierden 108  -936.7 | neto  -280.7 | sin top3  -387.6 | m1 -189.8 m2  -90.9
+  joven < 1 d          n  80 | ganan   8  +171.6 | pierden  72  -642.3 | neto  -470.7 | sin top3  -542.4 | m1 -237.6 m2 -233.1
+  1-7 d                n   1 | ganan   0    +0.0 | pierden   1    -6.8 | neto    -6.8 | sin top3    +0.0 | m1   +0.0 m2   -6.8 (pista débil)
+  MADURO >= 7 d        n   5 | ganan   2   +38.5 | pierden   3   -28.7 | neto    +9.8 | sin top3   -20.2 | m1  +24.5 m2  -14.7 (pista débil)
+ Salida TP x1,5 / piso -25 % / 6 h, costos 6%
+  edad desconocida     n 146 | ganan  46  +443.5 | pierden 100  -676.2 | neto  -232.7 | sin top3  -283.2 | m1 -140.0 m2  -92.7
+  joven < 1 d          n  80 | ganan  16  +166.3 | pierden  64  -467.8 | neto  -301.5 | sin top3  -341.5 | m1 -104.1 m2 -197.5
+  1-7 d                n   1 | ganan   0    +0.0 | pierden   1    -6.3 | neto    -6.3 | sin top3    +0.0 | m1   +0.0 m2   -6.3 (pista débil)
+  MADURO >= 7 d        n   5 | ganan   2   +20.2 | pierden   3   -21.5 | neto    -1.2 | sin top3   -15.3 | m1  +10.8 m2  -12.1 (pista débil)
+ Salida TP x1,5 / piso -25 % / 6 h, costos 2%
+  edad desconocida     n 146 | ganan  48  +501.8 | pierden  98  -620.1 | neto  -118.3 | sin top3  -173.5 | m1  -84.6 m2  -33.7
+  joven < 1 d          n  80 | ganan  16  +187.0 | pierden  64  -433.3 | neto  -246.3 | sin top3  -290.5 | m1  -71.9 m2 -174.4
+  1-7 d                n   1 | ganan   0    +0.0 | pierden   1    -5.7 | neto    -5.7 | sin top3    +0.0 | m1   +0.0 m2   -5.7 (pista débil)
+  MADURO >= 7 d        n   5 | ganan   2   +22.8 | pierden   3   -19.8 | neto    +3.0 | sin top3   -14.2 | m1  +12.2 m2   -9.2 (pista débil)
+ Maduros uno a uno (token, edad d, m_a, m_b): Ej2fH5 736d 2.27/1.64; H5DxFi 410d 0.46/0.64; 2NBVGH 118d 0.59/0.73; DKDj8S 781d 0.55/0.68; 5TrMFw 58d 1.73/1.56
