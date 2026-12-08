@@ -1,0 +1,305 @@
+CICLO DE VIDA SOLANA (sin sesgo: Z mig180 + M grabador) | tokens 4339 (Z 3879, M 492) | costos 6 %
+SOBREVIVE = llega a 0,5M después de m | MUERE = no vuelve a pasar 0,1M | OPERABLE = x2 antes de -50 % entrando en m (20 USD)
+Mitades por fecha de migración: 1.ª < 2026-09-06 <= 2.ª
+
+=== MINUTO 1 | vivos y bajo 0,5M: 4371 | sobreviven 110 (2.5 %) | mueren 3278 (75 %)
+    BASE sin filtro, entrar a todos en m: n 4371 | x2 antes -50 % 28 % (equilibrio ~39 %) | ganancias +22619 | pérdidas -48453 | neto -25833
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       1.18 |  0.998 |  1.17
+      caída desde máximo (%)             |          0 | -0.195 |     0
+      máximo hasta m (x)                 |       1.23 |   1.06 |  1.19
+      MC en m (M USD)                    |     0.0484 | 0.0317 | 0.0507
+      volumen acumulado (k USD)          |       11.8 |   12.4 |  12.8
+      vol acumulado / MC                 |      0.247 |  0.391 | 0.275
+      velas con trades / minutos         |          2 |      2 |     2
+      velas verdes (%)                   |         75 |     50 |    50
+      vol últimos 5 min / total          |          1 |      1 |     1
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.761] sob 1/2 % USD -2514/-2326 | Q2 (0.761..0.935] sob 1/2 % USD -2329/-2547 | Q3 (0.935..1.09] sob 2/2 % USD -2622/-3292 | Q4 (1.09..1.3] sob 3/3 % USD -2244/-2920 | Q5★(1.3..inf] sob 4/5 % USD -2364/-2675
+      caída desde máximo (%): Q1 (-inf..-18] sob 1/2 % USD -2457/-1849 | Q2 (-18..-4.2] sob 2/2 % USD -2308/-2777 | Q3 (-4.2..0] sob 3/3 % USD -7307/-9136
+      máximo hasta m (x): Q1 (-inf..0.891] sob 1/2 % USD -3071/-2612 | Q2 (0.891..1.02] sob 1/2 % USD -2009/-2546 | Q3 (1.02..1.14] sob 2/2 % USD -2289/-3174 | Q4 (1.14..1.35] sob 4/3 % USD -2423/-2823 | Q5★(1.35..inf] sob 4/5 % USD -2280/-2606
+      MC en m (M USD): Q1 (-inf..0.0228] sob 1/1 % USD -2382/-2989 | Q2 (0.0228..0.0293] sob 1/1 % USD -2483/-1563 | Q3 (0.0293..0.0351] sob 1/1 % USD -2321/-1390 | Q4 (0.0351..0.0439] sob 4/2 % USD -2534/-2231 | Q5★(0.0439..inf] sob 5/5 % USD -2352/-5587
+      volumen acumulado (k USD): Q1 (-inf..4.81] sob 3/1 % USD -3152/-3342 | Q2 (4.81..10] sob 2/5 % USD -2043/-2764 | Q3 (10..17.7] sob 2/2 % USD -1648/-2081 | Q4 (17.7..32.3] sob 2/3 % USD -2111/-3112 | Q5 (32.3..inf] sob 3/3 % USD -3118/-2462
+      vol acumulado / MC: Q1 (-inf..0.153] sob 4/3 % USD -2853/-4326 | Q2 (0.153..0.317] sob 3/2 % USD -2147/-2233 | Q3 (0.317..0.55] sob 2/2 % USD -2141/-2764 | Q4 (0.55..1.04] sob 2/3 % USD -2304/-2647 | Q5 (1.04..inf] sob 1/2 % USD -2627/-1791
+      velas con trades / minutos: Q1 (-inf..2] sob 2/3 % USD -12072/-13761
+      velas verdes (%): Q1 (-inf..0] sob 1/1 % USD -3190/-3277 | Q2 (0..50] sob 2/2 % USD -5360/-6306 | Q4★(50..100] sob 4/4 % USD -3523/-4178
+      vol últimos 5 min / total: Q1 (-inf..1] sob 2/3 % USD -12072/-13761
+      (base sobrevive 1.ª/2.ª mitad: 2.4 / 2.7 %)
+
+=== MINUTO 5 | vivos y bajo 0,5M: 4352 | sobreviven 108 (2.5 %) | mueren 3336 (77 %)
+    BASE sin filtro, entrar a todos en m: n 4352 | x2 antes -50 % 23 % (equilibrio ~39 %) | ganancias +18396 | pérdidas -47966 | neto -29569
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       1.58 |  0.861 |  1.46
+      caída desde máximo (%)             |     -0.156 |  -22.6 | -2.13
+      máximo hasta m (x)                 |       1.72 |   1.17 |  1.59
+      MC en m (M USD)                    |     0.0746 | 0.0276 | 0.0651
+      volumen acumulado (k USD)          |         43 |   32.6 |  38.1
+      vol acumulado / MC                 |      0.844 |   1.34 | 0.728
+      velas con trades / minutos         |        1.2 |    1.2 |   1.2
+      velas verdes (%)                   |       66.7 |     50 |  66.7
+      vol últimos 5 min / total          |          1 |      1 |     1
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.43] sob 0/0 % USD -2560/-3507 | Q2 (0.43..0.799] sob 0/2 % USD -3147/-2962 | Q3 (0.799..1.09] sob 2/2 % USD -2573/-2640 | Q4 (1.09..1.46] sob 2/2 % USD -3143/-3445 | Q5★(1.46..inf] sob 7/6 % USD -2502/-3092
+      caída desde máximo (%): Q1 (-inf..-57.4] sob 0/1 % USD -2651/-3743 | Q2 (-57.4..-26.9] sob 1/2 % USD -2690/-2987 | Q3 (-26.9..-11.7] sob 3/3 % USD -2447/-2255 | Q4 (-11.7..0] sob 4/3 % USD -6137/-6659
+      máximo hasta m (x): Q1 (-inf..0.965] sob 0/1 % USD -3293/-3000 | Q2 (0.965..1.14] sob 1/1 % USD -2745/-2475 | Q3 (1.14..1.35] sob 1/2 % USD -2692/-3690 | Q4 (1.35..1.74] sob 3/2 % USD -2713/-3077 | Q5★(1.74..inf] sob 6/6 % USD -2481/-3404
+      MC en m (M USD): Q1 (-inf..0.0134] sob 0/0 % USD -2382/-2914 | Q2 (0.0134..0.0252] sob 0/2 % USD -3132/-2809 | Q3 (0.0252..0.0349] sob 1/1 % USD -2666/-1647 | Q4 (0.0349..0.0487] sob 3/2 % USD -3231/-2695 | Q5★(0.0487..inf] sob 7/6 % USD -2514/-5579
+      volumen acumulado (k USD): Q1 (-inf..12.5] sob 3/2 % USD -2824/-2807 | Q2 (12.5..26.8] sob 2/1 % USD -2193/-2237 | Q3 (26.8..45.8] sob 2/2 % USD -3060/-2692 | Q4 (45.8..78.7] sob 2/3 % USD -2038/-2961 | Q5 (78.7..inf] sob 3/4 % USD -3809/-4947
+      vol acumulado / MC: Q1 (-inf..0.427] sob 5/3 % USD -2472/-3062 | Q2 (0.427..0.93] sob 2/3 % USD -2942/-2412 | Q3 (0.93..1.67] sob 4/4 % USD -2232/-2999 | Q4 (1.67..3.62] sob 1/3 % USD -3602/-3896 | Q5 (3.62..inf] sob 0/1 % USD -2678/-3276
+      velas con trades / minutos: Q1 (-inf..1.2] sob 2/3 % USD -13925/-15645
+      velas verdes (%): Q1 (-inf..33.3] sob 1/1 % USD -4285/-4854 | Q2 (33.3..50] sob 2/2 % USD -4687/-4820 | Q4 (50..66.7] sob 2/3 % USD -3445/-3641 | Q5★(66.7..inf] sob 10/5 % USD -1508/-2330
+      vol últimos 5 min / total: Q1 (-inf..1] sob 2/3 % USD -13925/-15645
+      (base sobrevive 1.ª/2.ª mitad: 2.4 / 2.6 %)
+
+=== MINUTO 10 | vivos y bajo 0,5M: 4294 | sobreviven 104 (2.4 %) | mueren 3378 (79 %)
+    BASE sin filtro, entrar a todos en m: n 4294 | x2 antes -50 % 21 % (equilibrio ~39 %) | ganancias +16489 | pérdidas -37935 | neto -21446
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       2.17 |  0.473 |  1.68
+      caída desde máximo (%)             |      -6.22 |  -59.1 | -6.04
+      máximo hasta m (x)                 |       2.51 |   1.25 |  1.97
+      MC en m (M USD)                    |     0.0966 | 0.0153 | 0.0699
+      volumen acumulado (k USD)          |       75.5 |   46.8 |  62.1
+      vol acumulado / MC                 |      0.957 |   3.62 |  1.02
+      velas con trades / minutos         |        1.1 |    1.1 |   1.1
+      velas verdes (%)                   |       63.6 |   45.5 |  63.6
+      vol últimos 5 min / total          |       0.51 |  0.404 | 0.489
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.144] sob 0/0 % USD -1386/-1980 | Q2 (0.144..0.506] sob 0/1 % USD -2794/-1918 | Q3 (0.506..0.9] sob 0/2 % USD -2424/-1620 | Q4 (0.9..1.48] sob 4/2 % USD -1852/-2679 | Q5★(1.48..inf] sob 7/8 % USD -1873/-2919
+      caída desde máximo (%): Q1 (-inf..-85.6] sob 0/0 % USD -1471/-2007 | Q2 (-85.6..-56.3] sob 0/1 % USD -2701/-1933 | Q3 (-56.3..-29.8] sob 2/2 % USD -2548/-2097 | Q4 (-29.8..-10.6] sob 4/3 % USD -1781/-1503 | Q5★(-10.6..inf] sob 6/5 % USD -1829/-3578
+      máximo hasta m (x): Q1 (-inf..0.977] sob 0/1 % USD -2646/-2071 | Q2 (0.977..1.2] sob 1/1 % USD -1782/-2144 | Q3 (1.2..1.45] sob 1/1 % USD -1958/-1720 | Q4 (1.45..1.98] sob 2/2 % USD -2542/-2077 | Q5★(1.98..inf] sob 7/8 % USD -1401/-3104
+      MC en m (M USD): Q1 (-inf..0.00442] sob 0/0 % USD -1391/-1843 | Q2 (0.00442..0.0158] sob 0/2 % USD -2781/-1866 | Q3 (0.0158..0.0283] sob 0/1 % USD -2415/-1501 | Q4 (0.0283..0.0473] sob 3/0 % USD -2109/-1850 | Q5★(0.0473..inf] sob 8/8 % USD -1634/-4056
+      volumen acumulado (k USD): Q1 (-inf..19.8] sob 2/2 % USD -1349/-2017 | Q2 (19.8..40.1] sob 1/1 % USD -2147/-1679 | Q3 (40.1..65.3] sob 2/1 % USD -1979/-1680 | Q4 (65.3..115] sob 1/3 % USD -2444/-2044 | Q5★(115..inf] sob 4/4 % USD -2411/-3696
+      vol acumulado / MC: Q1★(-inf..0.875] sob 5/4 % USD -1545/-2208 | Q2 (0.875..1.84] sob 4/3 % USD -1925/-2267 | Q3 (1.84..3.66] sob 1/4 % USD -2459/-2360 | Q4 (3.66..10.3] sob 1/1 % USD -2365/-2300 | Q5 (10.3..inf] sob 0/0 % USD -2035/-1982
+      velas con trades / minutos: Q1 (-inf..1.1] sob 2/3 % USD -10329/-11117
+      velas verdes (%): Q1 (-inf..33.3] sob 1/1 % USD -1948/-2023 | Q2 (33.3..45.5] sob 1/1 % USD -3917/-3509 | Q3 (45.5..54.5] sob 2/0 % USD -2598/-2049 | Q4★(54.5..63.6] sob 4/5 % USD -1043/-1549 | Q5★(63.6..inf] sob 8/6 % USD -824/-1987
+      vol últimos 5 min / total: Q1 (-inf..0.231] sob 2/1 % USD -2433/-1858 | Q2 (0.231..0.349] sob 0/4 % USD -1822/-1762 | Q3 (0.349..0.447] sob 3/1 % USD -1995/-2098 | Q4 (0.447..0.558] sob 3/3 % USD -2357/-2176 | Q5 (0.558..inf] sob 4/3 % USD -1722/-3223
+      (base sobrevive 1.ª/2.ª mitad: 2.2 / 2.6 %)
+
+=== MINUTO 15 | vivos y bajo 0,5M: 4258 | sobreviven 103 (2.4 %) | mueren 3424 (80 %)
+    BASE sin filtro, entrar a todos en m: n 4258 | x2 antes -50 % 19 % (equilibrio ~39 %) | ganancias +14865 | pérdidas -35299 | neto -20434
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       2.55 |  0.287 |  1.84
+      caída desde máximo (%)             |      -8.16 |    -75 | -9.78
+      máximo hasta m (x)                 |       2.85 |   1.29 |   2.2
+      MC en m (M USD)                    |      0.122 | 0.00947 | 0.0742
+      volumen acumulado (k USD)          |        105 |     55 |  73.9
+      vol acumulado / MC                 |       1.12 |   5.76 |  1.23
+      velas con trades / minutos         |       1.07 |   1.07 |  1.07
+      velas verdes (%)                   |       62.5 |   43.8 |  62.5
+      vol últimos 5 min / total          |      0.324 |  0.182 | 0.309
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0971] sob 0/0 % USD -1176/-1961 | Q2 (0.0971..0.346] sob 0/1 % USD -2566/-1902 | Q3 (0.346..0.8] sob 0/0 % USD -2647/-1799 | Q4 (0.8..1.42] sob 4/3 % USD -2172/-1630 | Q5★(1.42..inf] sob 7/8 % USD -1339/-3241
+      caída desde máximo (%): Q1 (-inf..-90.6] sob 0/0 % USD -1194/-2005 | Q2 (-90.6..-70.6] sob 0/0 % USD -2542/-1802 | Q3 (-70.6..-38.7] sob 2/1 % USD -2459/-2111 | Q4★(-38.7..-16.1] sob 4/5 % USD -2111/-1662 | Q5★(-16.1..inf] sob 5/6 % USD -1593/-2952
+      máximo hasta m (x): Q1 (-inf..0.985] sob 0/0 % USD -2287/-1728 | Q2 (0.985..1.22] sob 1/0 % USD -1952/-2023 | Q3 (1.22..1.52] sob 1/1 % USD -2226/-1555 | Q4 (1.52..2.14] sob 2/1 % USD -2029/-2286 | Q5★(2.14..inf] sob 7/8 % USD -1406/-2942
+      MC en m (M USD): Q1 (-inf..0.0031] sob 0/0 % USD -1227/-1740 | Q2 (0.0031..0.0109] sob 0/1 % USD -2565/-1902 | Q3 (0.0109..0.0247] sob 0/1 % USD -2660/-1305 | Q4 (0.0247..0.0452] sob 3/1 % USD -2175/-1632 | Q5★(0.0452..inf] sob 8/8 % USD -1274/-3955
+      volumen acumulado (k USD): Q1 (-inf..25] sob 2/2 % USD -1550/-2307 | Q2 (25..46.9] sob 1/1 % USD -2092/-1750 | Q3 (46.9..77.6] sob 2/1 % USD -2009/-1315 | Q4 (77.6..140] sob 2/3 % USD -2262/-1787 | Q5★(140..inf] sob 5/4 % USD -1987/-3374
+      vol acumulado / MC: Q1★(-inf..1.19] sob 5/5 % USD -1631/-2567 | Q2★(1.19..2.54] sob 4/5 % USD -1973/-2125 | Q3 (2.54..5.39] sob 2/3 % USD -2320/-1989 | Q4 (5.39..16.8] sob 0/0 % USD -2199/-1878 | Q5 (16.8..inf] sob 0/0 % USD -1778/-1974
+      velas con trades / minutos: Q1 (-inf..1] sob 1/1 % USD -1352/-3223 | Q2 (1..1.07] sob 2/4 % USD -8548/-7310
+      velas verdes (%): Q1 (-inf..31.2] sob 1/1 % USD -1839/-2083 | Q2 (31.2..43.8] sob 1/2 % USD -3244/-2424 | Q3 (43.8..50] sob 2/0 % USD -2167/-1651 | Q4 (50..56.2] sob 4/1 % USD -789/-1525 | Q5★(56.2..inf] sob 5/6 % USD -1860/-2850
+      vol últimos 5 min / total: Q1 (-inf..0.0613] sob 1/0 % USD -1560/-1589 | Q2 (0.0613..0.15] sob 1/1 % USD -2656/-2011 | Q3 (0.15..0.234] sob 2/3 % USD -1860/-1795 | Q4 (0.234..0.345] sob 3/3 % USD -2226/-2029 | Q5★(0.345..inf] sob 4/4 % USD -1599/-3110
+      (base sobrevive 1.ª/2.ª mitad: 2.2 / 2.6 %)
+
+=== MINUTO 30 | vivos y bajo 0,5M: 4189 | sobreviven 91 (2.2 %) | mueren 3499 (84 %)
+    BASE sin filtro, entrar a todos en m: n 4189 | x2 antes -50 % 16 % (equilibrio ~39 %) | ganancias +11986 | pérdidas -30808 | neto -18822
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |        3.3 |   0.13 |  2.21
+      caída desde máximo (%)             |      -6.56 |  -88.5 | -14.6
+      máximo hasta m (x)                 |       4.13 |   1.35 |  2.82
+      MC en m (M USD)                    |      0.155 | 0.00415 | 0.081
+      volumen acumulado (k USD)          |        179 |   67.3 |   116
+      vol acumulado / MC                 |       1.25 |   12.5 |  1.63
+      velas con trades / minutos         |       1.03 |  0.933 |  1.03
+      velas verdes (%)                   |       58.6 |   41.4 |  58.1
+      vol últimos 5 min / total          |      0.163 | 0.0305 |  0.14
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0712] sob 0/0 % USD -860/-1908 | Q2 (0.0712..0.186] sob 0/0 % USD -2037/-1401 | Q3 (0.186..0.535] sob 0/0 % USD -2958/-1781 | Q4 (0.535..1.27] sob 1/1 % USD -1876/-1852 | Q5★(1.27..inf] sob 10/8 % USD -1473/-2676
+      caída desde máximo (%): Q1 (-inf..-93.9] sob 0/0 % USD -1093/-2069 | Q2 (-93.9..-84.4] sob 0/0 % USD -1830/-1411 | Q3 (-84.4..-61.5] sob 0/2 % USD -2648/-1664 | Q4 (-61.5..-27.1] sob 1/2 % USD -2097/-1689 | Q5★(-27.1..inf] sob 9/7 % USD -1536/-2785
+      máximo hasta m (x): Q1 (-inf..0.995] sob 0/0 % USD -1968/-1259 | Q2 (0.995..1.25] sob 1/0 % USD -1616/-2041 | Q3 (1.25..1.6] sob 0/0 % USD -2245/-1533 | Q4 (1.6..2.36] sob 1/2 % USD -1823/-1711 | Q5★(2.36..inf] sob 8/6 % USD -1552/-3074
+      MC en m (M USD): Q1 (-inf..0.00228] sob 0/0 % USD -835/-1364 | Q2 (0.00228..0.00581] sob 0/1 % USD -2041/-1842 | Q3 (0.00581..0.0169] sob 0/0 % USD -2857/-1824 | Q4 (0.0169..0.0414] sob 0/1 % USD -2088/-1372 | Q5★(0.0414..inf] sob 10/8 % USD -1383/-3217
+      volumen acumulado (k USD): Q1 (-inf..32.1] sob 2/2 % USD -1259/-2147 | Q2 (32.1..58.2] sob 1/1 % USD -1704/-1812 | Q3 (58.2..99.1] sob 0/1 % USD -1961/-1189 | Q4 (99.1..178] sob 3/2 % USD -2239/-1789 | Q5★(178..inf] sob 5/5 % USD -2040/-2681
+      vol acumulado / MC: Q1★(-inf..1.95] sob 7/5 % USD -1356/-3119 | Q2 (1.95..4.6] sob 3/6 % USD -2235/-1215 | Q3 (4.6..11.1] sob 1/1 % USD -2246/-1616 | Q4 (11.1..28.9] sob 0/0 % USD -1715/-1764 | Q5 (28.9..inf] sob 0/0 % USD -1652/-1904
+      velas con trades / minutos: Q1 (-inf..0.7] sob 1/0 % USD -796/-2272 | Q2 (0.7..0.967] sob 1/2 % USD -1765/-1672 | Q3 (0.967..1.03] sob 3/4 % USD -6642/-5675
+      velas verdes (%): Q1 (-inf..30] sob 0/1 % USD -1075/-1758 | Q2 (30..39.3] sob 0/2 % USD -2016/-1390 | Q3 (39.3..45.5] sob 1/1 % USD -1969/-1516 | Q4 (45.5..53.3] sob 2/1 % USD -2725/-1635 | Q5★(53.3..inf] sob 7/5 % USD -1418/-3319
+      vol últimos 5 min / total: Q1 (-inf..0.00276] sob 0/0 % USD -920/-1655 | Q2 (0.00276..0.0251] sob 0/2 % USD -2178/-1628 | Q3 (0.0251..0.0645] sob 1/1 % USD -2488/-1844 | Q4 (0.0645..0.136] sob 2/3 % USD -1884/-1442 | Q5★(0.136..inf] sob 7/4 % USD -1734/-3050
+      (base sobrevive 1.ª/2.ª mitad: 2.2 / 2.2 %)
+
+=== MINUTO 60 | vivos y bajo 0,5M: 4074 | sobreviven 68 (1.7 %) | mueren 3573 (88 %)
+    BASE sin filtro, entrar a todos en m: n 4074 | x2 antes -50 % 14 % (equilibrio ~39 %) | ganancias +9979 | pérdidas -26430 | neto -16450
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       3.62 | 0.0861 |  2.51
+      caída desde máximo (%)             |      -17.1 |  -92.4 | -21.9
+      máximo hasta m (x)                 |       4.88 |   1.39 |  3.32
+      MC en m (M USD)                    |      0.163 | 0.00294 | 0.0886
+      volumen acumulado (k USD)          |        273 |     77 |   175
+      vol acumulado / MC                 |       1.91 |   19.4 |  2.25
+      velas con trades / minutos         |       1.02 |  0.667 |  1.02
+      velas verdes (%)                   |       55.7 |   37.9 |  54.1
+      vol últimos 5 min / total          |     0.0633 | 0.00314 | 0.0559
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0616] sob 0/0 % USD -804/-1974 | Q2 (0.0616..0.106] sob 0/0 % USD -1495/-974 | Q3 (0.106..0.317] sob 0/0 % USD -2016/-1582 | Q4 (0.317..1.01] sob 1/1 % USD -2167/-1425 | Q5★(1.01..inf] sob 8/8 % USD -1828/-2186
+      caída desde máximo (%): Q1 (-inf..-95.1] sob 0/0 % USD -1082/-2153 | Q2 (-95.1..-90.7] sob 0/0 % USD -1508/-1024 | Q3 (-90.7..-76.7] sob 0/0 % USD -1857/-1364 | Q4 (-76.7..-43.1] sob 1/2 % USD -2181/-1540 | Q5★(-43.1..inf] sob 8/7 % USD -1681/-2060
+      máximo hasta m (x): Q1 (-inf..1] sob 0/0 % USD -1395/-1371 | Q2 (1..1.27] sob 1/0 % USD -1435/-1424 | Q3 (1.27..1.67] sob 0/0 % USD -1998/-1345 | Q4 (1.67..2.57] sob 0/1 % USD -1740/-1375 | Q5★(2.57..inf] sob 7/5 % USD -1742/-2625
+      MC en m (M USD): Q1 (-inf..0.00204] sob 0/0 % USD -759/-1238 | Q2 (0.00204..0.00341] sob 0/0 % USD -1484/-1495 | Q3 (0.00341..0.01] sob 0/0 % USD -2081/-1694 | Q4 (0.01..0.0315] sob 0/1 % USD -2236/-1332 | Q5★(0.0315..inf] sob 8/7 % USD -1749/-2382
+      volumen acumulado (k USD): Q1 (-inf..37] sob 2/1 % USD -1335/-1848 | Q2 (37..68.2] sob 0/1 % USD -1214/-1575 | Q3 (68.2..115] sob 0/1 % USD -1921/-1137 | Q4 (115..213] sob 1/2 % USD -2020/-1484 | Q5★(213..inf] sob 5/4 % USD -1819/-2096
+      vol acumulado / MC: Q1★(-inf..3.2] sob 6/5 % USD -1697/-2539 | Q2 (3.2..8.03] sob 3/2 % USD -2021/-1136 | Q3 (8.03..18.5] sob 0/2 % USD -1720/-1066 | Q4 (18.5..41] sob 0/0 % USD -1434/-1521 | Q5 (41..inf] sob 0/0 % USD -1438/-1878
+      velas con trades / minutos: Q1 (-inf..0.433] sob 0/0 % USD -800/-2211 | Q2 (0.433..0.75] sob 1/0 % USD -1428/-1487 | Q3 (0.75..0.95] sob 1/1 % USD -2247/-1302 | Q4★(0.95..1.02] sob 3/5 % USD -3834/-3140
+      velas verdes (%): Q1 (-inf..26.1] sob 0/0 % USD -970/-1471 | Q2 (26.1..36.1] sob 0/1 % USD -1598/-1394 | Q3 (36.1..43.1] sob 1/0 % USD -1927/-1394 | Q4 (43.1..49.2] sob 1/2 % USD -2085/-1142 | Q5★(49.2..inf] sob 6/4 % USD -1730/-2739
+      vol últimos 5 min / total: Q1 (-inf..0.000298] sob 0/0 % USD -915/-1784 | Q2 (0.000298..0.00292] sob 0/0 % USD -1524/-1336 | Q3 (0.00292..0.0145] sob 0/1 % USD -2349/-1276 | Q4 (0.0145..0.0412] sob 2/6 % USD -1921/-1096 | Q5★(0.0412..inf] sob 6/3 % USD -1600/-2648
+      (base sobrevive 1.ª/2.ª mitad: 1.7 / 1.6 %)
+
+=== MINUTO 120 | vivos y bajo 0,5M: 3954 | sobreviven 47 (1.2 %) | mueren 3608 (91 %)
+    BASE sin filtro, entrar a todos en m: n 3954 | x2 antes -50 % 13 % (equilibrio ~39 %) | ganancias +8618 | pérdidas -22705 | neto -14087
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       3.43 | 0.0736 |  2.46
+      caída desde máximo (%)             |      -23.7 |  -93.8 | -33.1
+      máximo hasta m (x)                 |       5.59 |   1.44 |  3.99
+      MC en m (M USD)                    |      0.168 | 0.00259 | 0.0922
+      volumen acumulado (k USD)          |        453 |   86.4 |   227
+      vol acumulado / MC                 |       2.73 |     26 |  3.13
+      velas con trades / minutos         |       1.01 |  0.433 |  1.01
+      velas verdes (%)                   |       51.2 |   34.4 |    50
+      vol últimos 5 min / total          |     0.0236 | 0.000581 | 0.0192
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0572] sob 0/0 % USD -778/-1918 | Q2 (0.0572..0.0846] sob 0/0 % USD -944/-923 | Q3 (0.0846..0.2] sob 0/0 % USD -1870/-1093 | Q4 (0.2..0.727] sob 0/0 % USD -2182/-1324 | Q5★(0.727..inf] sob 7/6 % USD -1766/-1289
+      caída desde máximo (%): Q1 (-inf..-96] sob 0/0 % USD -1047/-1964 | Q2 (-96..-92.8] sob 0/0 % USD -1124/-1042 | Q3 (-92.8..-85.6] sob 0/0 % USD -1448/-995 | Q4 (-85.6..-61] sob 0/1 % USD -2167/-1103 | Q5★(-61..inf] sob 7/5 % USD -1753/-1444
+      máximo hasta m (x): Q1 (-inf..1.01] sob 0/0 % USD -1247/-1007 | Q2 (1.01..1.28] sob 0/0 % USD -1433/-1191 | Q3 (1.28..1.69] sob 0/0 % USD -1475/-1190 | Q4 (1.69..2.72] sob 0/1 % USD -1558/-1345 | Q5★(2.72..inf] sob 6/3 % USD -1827/-1814
+      MC en m (M USD): Q1 (-inf..0.0019] sob 0/0 % USD -588/-1177 | Q2 (0.0019..0.00271] sob 0/0 % USD -1129/-1131 | Q3 (0.00271..0.00608] sob 0/0 % USD -1966/-1362 | Q4 (0.00608..0.0226] sob 0/1 % USD -2152/-1468 | Q5★(0.0226..inf] sob 7/5 % USD -1706/-1410
+      volumen acumulado (k USD): Q1 (-inf..40.5] sob 2/0 % USD -1308/-1484 | Q2 (40.5..73.4] sob 0/0 % USD -957/-1199 | Q3 (73.4..128] sob 0/0 % USD -1569/-1116 | Q4 (128..244] sob 0/1 % USD -1710/-1076 | Q5★(244..inf] sob 5/3 % USD -1996/-1672
+      vol acumulado / MC: Q1★(-inf..4.92] sob 6/3 % USD -1743/-1609 | Q2 (4.92..13] sob 1/2 % USD -1699/-1169 | Q3 (13..26.6] sob 0/1 % USD -1424/-1060 | Q4 (26.6..52.7] sob 0/0 % USD -1271/-1107 | Q5 (52.7..inf] sob 0/0 % USD -1402/-1602
+      velas con trades / minutos: Q1 (-inf..0.25] sob 0/0 % USD -714/-2117 | Q2 (0.25..0.477] sob 1/0 % USD -1059/-1090 | Q3 (0.477..0.725] sob 0/0 % USD -1837/-1194 | Q4 (0.725..0.95] sob 1/0 % USD -1810/-960 | Q5★(0.95..inf] sob 5/7 % USD -2119/-1187
+      velas verdes (%): Q1 (-inf..23.5] sob 0/1 % USD -689/-1306 | Q2 (23.5..31.9] sob 0/0 % USD -1572/-1061 | Q3 (31.9..38.8] sob 0/0 % USD -1501/-1267 | Q4 (38.8..46.3] sob 0/1 % USD -1997/-928 | Q5★(46.3..inf] sob 6/2 % USD -1781/-1986
+      vol últimos 5 min / total: Q1 (-inf..6.03e-05] sob 0/0 % USD -1085/-1549 | Q2 (6.03e-05..0.000586] sob 0/0 % USD -1045/-1082 | Q3 (0.000586..0.00294] sob 0/0 % USD -1693/-1031 | Q4 (0.00294..0.0113] sob 1/2 % USD -1889/-1016 | Q5★(0.0113..inf] sob 5/3 % USD -1828/-1870
+      (base sobrevive 1.ª/2.ª mitad: 1.5 / 0.9 %)
+
+=== MINUTO 240 | vivos y bajo 0,5M: 3780 | sobreviven 37 (1.0 %) | mueren 3512 (93 %)
+    BASE sin filtro, entrar a todos en m: n 3780 | x2 antes -50 % 13 % (equilibrio ~39 %) | ganancias +8288 | pérdidas -20004 | neto -11716
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |        4.4 | 0.0696 |  2.43
+      caída desde máximo (%)             |      -22.2 |  -94.3 | -42.5
+      máximo hasta m (x)                 |       6.05 |   1.47 |   4.3
+      MC en m (M USD)                    |      0.198 | 0.0025 | 0.0967
+      volumen acumulado (k USD)          |        563 |   93.9 |   319
+      vol acumulado / MC                 |       2.62 |   30.6 |  4.54
+      velas con trades / minutos         |          1 |  0.258 | 0.971
+      velas verdes (%)                   |       49.8 |   31.8 |  47.7
+      vol últimos 5 min / total          |    0.00943 | 0.00021 | 0.00748
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0551] sob 0/0 % USD -668/-1782 | Q2 (0.0551..0.0774] sob 0/0 % USD -862/-848 | Q3 (0.0774..0.144] sob 0/1 % USD -1512/-804 | Q4 (0.144..0.513] sob 0/0 % USD -1629/-1072 | Q5★(0.513..inf] sob 6/5 % USD -1296/-1242
+      caída desde máximo (%): Q1 (-inf..-96.3] sob 0/0 % USD -973/-1830 | Q2 (-96.3..-93.7] sob 0/0 % USD -1057/-983 | Q3 (-93.7..-89.6] sob 0/0 % USD -1060/-840 | Q4 (-89.6..-70.9] sob 0/0 % USD -1731/-840 | Q5★(-70.9..inf] sob 5/5 % USD -1148/-1255
+      máximo hasta m (x): Q1 (-inf..1.01] sob 0/0 % USD -910/-908 | Q2 (1.01..1.3] sob 0/0 % USD -1058/-1162 | Q3 (1.3..1.73] sob 0/0 % USD -1368/-950 | Q4 (1.73..2.86] sob 1/1 % USD -1240/-1212 | Q5★(2.86..inf] sob 4/2 % USD -1391/-1516
+      MC en m (M USD): Q1 (-inf..0.00183] sob 0/0 % USD -497/-1029 | Q2 (0.00183..0.00249] sob 0/0 % USD -1033/-1018 | Q3 (0.00249..0.00444] sob 0/0 % USD -1502/-1096 | Q4 (0.00444..0.016] sob 0/0 % USD -1603/-1366 | Q5★(0.016..inf] sob 6/5 % USD -1332/-1239
+      volumen acumulado (k USD): Q1 (-inf..43.3] sob 1/0 % USD -1089/-1506 | Q2 (43.3..79] sob 0/0 % USD -552/-849 | Q3 (79..136] sob 0/0 % USD -1156/-979 | Q4 (136..269] sob 0/0 % USD -1684/-880 | Q5★(269..inf] sob 3/3 % USD -1487/-1534
+      vol acumulado / MC: Q1★(-inf..6.42] sob 5/2 % USD -1025/-1346 | Q2 (6.42..17] sob 1/1 % USD -1380/-941 | Q3 (17..32.7] sob 0/1 % USD -1153/-968 | Q4 (32.7..63.2] sob 0/0 % USD -1212/-997 | Q5 (63.2..inf] sob 0/0 % USD -1198/-1496
+      velas con trades / minutos: Q1 (-inf..0.142] sob 0/0 % USD -737/-2038 | Q2 (0.142..0.283] sob 1/0 % USD -716/-965 | Q3 (0.283..0.487] sob 1/0 % USD -1455/-964 | Q4 (0.487..0.764] sob 0/0 % USD -1254/-907 | Q5★(0.764..inf] sob 4/7 % USD -1806/-874
+      velas verdes (%): Q1 (-inf..22.2] sob 0/1 % USD -720/-1132 | Q2 (22.2..29.4] sob 1/0 % USD -1026/-1177 | Q3 (29.4..35.4] sob 0/0 % USD -1153/-843 | Q4 (35.4..42.5] sob 0/0 % USD -1853/-757 | Q5★(42.5..inf] sob 5/2 % USD -1216/-1839
+      vol últimos 5 min / total: Q1 (-inf..2.04e-05] sob 0/0 % USD -891/-1478 | Q2 (2.04e-05..0.000191] sob 0/0 % USD -1085/-966 | Q3 (0.000191..0.00101] sob 0/0 % USD -1538/-1138 | Q4 (0.00101..0.00411] sob 0/1 % USD -1405/-729 | Q5★(0.00411..inf] sob 5/2 % USD -1049/-1438
+      (base sobrevive 1.ª/2.ª mitad: 1.2 / 0.7 %)
+
+=== MINUTO 480 | vivos y bajo 0,5M: 3552 | sobreviven 32 (0.9 %) | mueren 3337 (94 %)
+    BASE sin filtro, entrar a todos en m: n 3552 | x2 antes -50 % 13 % (equilibrio ~39 %) | ganancias +7312 | pérdidas -17752 | neto -10440
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |        4.5 | 0.0668 |   2.5
+      caída desde máximo (%)             |      -41.1 |  -94.8 | -50.7
+      máximo hasta m (x)                 |       7.14 |    1.5 |  4.78
+      MC en m (M USD)                    |      0.199 | 0.00245 | 0.0925
+      volumen acumulado (k USD)          |        668 |    102 |   355
+      vol acumulado / MC                 |       3.84 |   35.3 |  5.03
+      velas con trades / minutos         |       0.95 |   0.15 | 0.881
+      velas verdes (%)                   |       47.5 |   29.9 |  45.5
+      vol últimos 5 min / total          |    0.00379 | 8.44e-05 | 0.00195
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0541] sob 0/0 % USD -607/-1590 | Q2 (0.0541..0.0719] sob 0/0 % USD -906/-688 | Q3 (0.0719..0.116] sob 0/1 % USD -1563/-787 | Q4 (0.116..0.379] sob 0/0 % USD -1201/-1099 | Q5★(0.379..inf] sob 5/6 % USD -1231/-766
+      caída desde máximo (%): Q1 (-inf..-96.5] sob 0/0 % USD -964/-1605 | Q2 (-96.5..-94.3] sob 0/0 % USD -990/-991 | Q3 (-94.3..-91.3] sob 0/0 % USD -1224/-650 | Q4 (-91.3..-79] sob 0/0 % USD -1113/-812 | Q5★(-79..inf] sob 5/6 % USD -1218/-874
+      máximo hasta m (x): Q1 (-inf..1.02] sob 0/0 % USD -1052/-864 | Q2 (1.02..1.31] sob 0/0 % USD -949/-858 | Q3 (1.31..1.76] sob 0/0 % USD -1163/-827 | Q4 (1.76..2.97] sob 1/0 % USD -1055/-1095 | Q5★(2.97..inf] sob 4/2 % USD -1289/-1288
+      MC en m (M USD): Q1 (-inf..0.00175] sob 0/0 % USD -527/-880 | Q2 (0.00175..0.00231] sob 0/0 % USD -940/-731 | Q3 (0.00231..0.00364] sob 0/0 % USD -1460/-1052 | Q4 (0.00364..0.0119] sob 0/0 % USD -1392/-1382 | Q5★(0.0119..inf] sob 5/5 % USD -1190/-887
+      volumen acumulado (k USD): Q1 (-inf..46.9] sob 1/0 % USD -986/-1176 | Q2 (46.9..84.3] sob 0/0 % USD -695/-657 | Q3 (84.3..144] sob 1/0 % USD -1103/-1012 | Q4 (144..299] sob 1/0 % USD -1266/-743 | Q5★(299..inf] sob 3/3 % USD -1459/-1344
+      vol acumulado / MC: Q1★(-inf..9.52] sob 4/3 % USD -1085/-1116 | Q2 (9.52..21.5] sob 0/1 % USD -1257/-718 | Q3 (21.5..39.4] sob 0/0 % USD -870/-803 | Q4 (39.4..71.6] sob 0/0 % USD -1205/-920 | Q5 (71.6..inf] sob 0/0 % USD -1091/-1374
+      velas con trades / minutos: Q1 (-inf..0.0854] sob 0/0 % USD -683/-1856 | Q2 (0.0854..0.169] sob 0/0 % USD -818/-818 | Q3 (0.169..0.308] sob 1/0 % USD -1194/-732 | Q4 (0.308..0.542] sob 1/0 % USD -1133/-807 | Q5★(0.542..inf] sob 3/7 % USD -1681/-719
+      velas verdes (%): Q1 (-inf..21.1] sob 0/1 % USD -757/-1026 | Q2 (21.1..27.8] sob 0/0 % USD -1314/-1063 | Q3 (27.8..32.9] sob 1/0 % USD -854/-721 | Q4 (32.9..38.8] sob 1/0 % USD -1301/-747 | Q5★(38.8..inf] sob 4/2 % USD -1282/-1375
+      vol últimos 5 min / total: Q1 (-inf..9.75e-06] sob 0/0 % USD -933/-1416 | Q2 (9.75e-06..8.74e-05] sob 0/0 % USD -1116/-1023 | Q3 (8.74e-05..0.000417] sob 1/0 % USD -1315/-723 | Q4 (0.000417..0.00165] sob 1/1 % USD -893/-388 | Q5★(0.00165..inf] sob 4/3 % USD -1251/-1381
+      (base sobrevive 1.ª/2.ª mitad: 1.0 / 0.8 %)
+
+=== MINUTO 960 | vivos y bajo 0,5M: 3287 | sobreviven 23 (0.7 %) | mueren 3115 (95 %)
+    BASE sin filtro, entrar a todos en m: n 3287 | x2 antes -50 % 11 % (equilibrio ~39 %) | ganancias +5718 | pérdidas -15336 | neto -9618
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       4.88 | 0.0639 |  2.62
+      caída desde máximo (%)             |      -50.1 |  -95.2 | -49.6
+      máximo hasta m (x)                 |       7.53 |   1.52 |   5.1
+      MC en m (M USD)                    |      0.173 | 0.00236 | 0.0953
+      volumen acumulado (k USD)          |        765 |    111 |   423
+      vol acumulado / MC                 |       5.43 |   39.6 |  5.45
+      velas con trades / minutos         |       0.78 | 0.0896 |  0.69
+      velas verdes (%)                   |       46.7 |   28.4 |  41.6
+      vol últimos 5 min / total          |    0.00163 | 5.11e-05 | 0.00147
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0532] sob 0/0 % USD -617/-1452 | Q2 (0.0532..0.0668] sob 0/0 % USD -838/-591 | Q3 (0.0668..0.102] sob 0/0 % USD -1391/-659 | Q4 (0.102..0.327] sob 0/0 % USD -1247/-855 | Q5★(0.327..inf] sob 4/4 % USD -1165/-803
+      caída desde máximo (%): Q1 (-inf..-96.7] sob 0/0 % USD -714/-1550 | Q2 (-96.7..-95] sob 0/0 % USD -1059/-857 | Q3 (-95..-92.5] sob 0/0 % USD -1199/-475 | Q4 (-92.5..-82.9] sob 1/0 % USD -1148/-609 | Q5★(-82.9..inf] sob 4/3 % USD -1137/-870
+      máximo hasta m (x): Q1 (-inf..1.02] sob 0/0 % USD -1000/-742 | Q2 (1.02..1.32] sob 0/0 % USD -935/-711 | Q3 (1.32..1.8] sob 0/0 % USD -1106/-687 | Q4 (1.8..3.08] sob 1/0 % USD -1049/-1032 | Q5★(3.08..inf] sob 4/2 % USD -1167/-1189
+      MC en m (M USD): Q1 (-inf..0.00168] sob 0/0 % USD -581/-698 | Q2 (0.00168..0.00217] sob 0/0 % USD -910/-620 | Q3 (0.00217..0.00327] sob 0/0 % USD -1285/-1023 | Q4 (0.00327..0.0103] sob 0/0 % USD -1308/-1161 | Q5★(0.0103..inf] sob 4/3 % USD -1173/-859
+      volumen acumulado (k USD): Q1 (-inf..50.4] sob 1/0 % USD -841/-1026 | Q2 (50.4..90.5] sob 0/0 % USD -898/-561 | Q3 (90.5..154] sob 0/0 % USD -950/-866 | Q4 (154..323] sob 1/0 % USD -1015/-682 | Q5★(323..inf] sob 2/2 % USD -1553/-1225
+      vol acumulado / MC: Q1★(-inf..12.3] sob 4/1 % USD -1017/-996 | Q2 (12.3..26.6] sob 1/1 % USD -1040/-796 | Q3 (26.6..46.8] sob 0/0 % USD -1103/-618 | Q4 (46.8..85.7] sob 0/0 % USD -969/-768 | Q5 (85.7..inf] sob 0/0 % USD -1127/-1184
+      velas con trades / minutos: Q1 (-inf..0.0521] sob 0/0 % USD -565/-1635 | Q2 (0.0521..0.099] sob 1/0 % USD -691/-682 | Q3 (0.099..0.195] sob 1/0 % USD -1206/-602 | Q4 (0.195..0.378] sob 0/0 % USD -1186/-777 | Q5★(0.378..inf] sob 3/4 % USD -1609/-666
+      velas verdes (%): Q1 (-inf..20.4] sob 0/0 % USD -743/-980 | Q2 (20.4..26.2] sob 0/0 % USD -1153/-829 | Q3 (26.2..30.8] sob 0/0 % USD -1059/-756 | Q4 (30.8..36.3] sob 1/0 % USD -1155/-612 | Q5★(36.3..inf] sob 3/1 % USD -1147/-1183
+      vol últimos 5 min / total: Q1 (-inf..6.7e-06] sob 0/0 % USD -913/-1324 | Q2 (6.7e-06..4.87e-05] sob 0/0 % USD -949/-816 | Q3 (4.87e-05..0.00024] sob 0/0 % USD -1302/-650 | Q4 (0.00024..0.00104] sob 1/1 % USD -1004/-609 | Q5★(0.00104..inf] sob 3/2 % USD -1088/-962
+      (base sobrevive 1.ª/2.ª mitad: 0.9 / 0.4 %)
+
+=== MINUTO 1440 | vivos y bajo 0,5M: 3097 | sobreviven 12 (0.4 %) | mueren 2961 (96 %)
+    BASE sin filtro, entrar a todos en m: n 3097 | x2 antes -50 % 9 % (equilibrio ~39 %) | ganancias +4199 | pérdidas -13817 | neto -9618
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       2.88 | 0.0623 |  2.77
+      caída desde máximo (%)             |        -13 |  -95.4 | -53.2
+      máximo hasta m (x)                 |       4.79 |   1.54 |  5.25
+      MC en m (M USD)                    |      0.152 | 0.00232 | 0.102
+      volumen acumulado (k USD)          |        253 |    117 |   442
+      vol acumulado / MC                 |        2.2 |   44.1 |  6.83
+      velas con trades / minutos         |      0.453 | 0.0688 | 0.487
+      velas verdes (%)                   |       42.1 |   28.1 |  41.6
+      vol últimos 5 min / total          |    0.00248 | 4.9e-05 | 0.00203
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0524] sob 0/0 % USD -605/-1363 | Q2 (0.0524..0.0644] sob 0/0 % USD -775/-416 | Q3 (0.0644..0.0939] sob 0/0 % USD -1249/-675 | Q4 (0.0939..0.248] sob 0/0 % USD -1456/-631 | Q5★(0.248..inf] sob 2/2 % USD -1482/-966
+      caída desde máximo (%): Q1 (-inf..-96.8] sob 0/0 % USD -876/-1438 | Q2 (-96.8..-95.2] sob 0/0 % USD -1034/-706 | Q3 (-95.2..-93.2] sob 0/1 % USD -1063/-475 | Q4 (-93.2..-86.1] sob 0/0 % USD -1191/-520 | Q5★(-86.1..inf] sob 2/1 % USD -1402/-913
+      máximo hasta m (x): Q1 (-inf..1.02] sob 0/1 % USD -1018/-528 | Q2 (1.02..1.33] sob 0/0 % USD -984/-687 | Q3 (1.33..1.82] sob 0/0 % USD -1008/-815 | Q4 (1.82..3.15] sob 0/0 % USD -950/-908 | Q5★(3.15..inf] sob 2/1 % USD -1606/-1114
+      MC en m (M USD): Q1 (-inf..0.00165] sob 0/0 % USD -578/-621 | Q2 (0.00165..0.0021] sob 0/0 % USD -932/-533 | Q3 (0.0021..0.0031] sob 0/0 % USD -1093/-892 | Q4 (0.0031..0.00772] sob 0/0 % USD -1516/-1000 | Q5★(0.00772..inf] sob 2/2 % USD -1447/-1007
+      volumen acumulado (k USD): Q1 (-inf..53.4] sob 1/0 % USD -784/-914 | Q2 (53.4..94.6] sob 0/0 % USD -1069/-509 | Q3 (94.6..164] sob 0/0 % USD -852/-749 | Q4 (164..347] sob 1/0 % USD -937/-615 | Q5★(347..inf] sob 1/1 % USD -1924/-1264
+      vol acumulado / MC: Q1★(-inf..14.9] sob 2/1 % USD -1059/-910 | Q2 (14.9..31] sob 0/0 % USD -1213/-818 | Q3 (31..53.4] sob 0/0 % USD -942/-645 | Q4 (53.4..95.8] sob 0/0 % USD -1202/-665 | Q5 (95.8..inf] sob 0/0 % USD -1150/-1015
+      velas con trades / minutos: Q1 (-inf..0.0389] sob 0/0 % USD -559/-1476 | Q2 (0.0389..0.0744] sob 0/0 % USD -766/-610 | Q3 (0.0744..0.148] sob 1/0 % USD -1161/-512 | Q4 (0.148..0.293] sob 0/0 % USD -1034/-596 | Q5★(0.293..inf] sob 2/2 % USD -2046/-858
+      velas verdes (%): Q1 (-inf..20.3] sob 0/0 % USD -736/-802 | Q2 (20.3..25.8] sob 0/0 % USD -1028/-621 | Q3 (25.8..30.4] sob 0/0 % USD -1101/-560 | Q4 (30.4..35.7] sob 0/0 % USD -933/-729 | Q5★(35.7..inf] sob 2/0 % USD -1769/-1339
+      vol últimos 5 min / total: Q1 (-inf..5.84e-06] sob 0/0 % USD -1067/-1216 | Q2 (5.84e-06..4.61e-05] sob 0/0 % USD -1060/-752 | Q3 (4.61e-05..0.000252] sob 0/0 % USD -1004/-896 | Q4 (0.000252..0.00112] sob 1/1 % USD -1069/-426 | Q5★(0.00112..inf] sob 2/1 % USD -1367/-762
+      (base sobrevive 1.ª/2.ª mitad: 0.5 / 0.2 %)
+
+=== MINUTO 2880 | vivos y bajo 0,5M: 2689 | sobreviven 5 (0.2 %) | mueren 2587 (96 %)
+    BASE sin filtro, entrar a todos en m: n 2689 | x2 antes -50 % 10 % (equilibrio ~39 %) | ganancias +3200 | pérdidas -9501 | neto -6301
+    PERFIL (mediana) rasgo                              | sobreviven | mueren | resto
+      subida desde migración (x)         |       2.03 | 0.0602 |  2.92
+      caída desde máximo (%)             |      -41.1 |  -95.8 | -53.3
+      máximo hasta m (x)                 |       5.17 |   1.59 |  6.38
+      MC en m (M USD)                    |     0.0773 | 0.00226 | 0.099
+      volumen acumulado (k USD)          |        287 |    130 |   620
+      vol acumulado / MC                 |       6.28 |   51.9 |  6.84
+      velas con trades / minutos         |      0.285 | 0.0448 | 0.314
+      velas verdes (%)                   |       40.4 |   27.9 |    41
+      vol últimos 5 min / total          |     0.0017 | 3.75e-05 | 0.000927
+    QUINTILES (corte en 1.ª mitad; prueba en 2.ª) — se marca ★ si sobrevive >=1,5x la base en AMBAS mitades y n>=20 en cada una
+      subida desde migración (x): Q1 (-inf..0.0515] sob 0/0 % USD -429/-1067 | Q2 (0.0515..0.0622] sob 0/0 % USD -569/-389 | Q3 (0.0622..0.0878] sob 0/0 % USD -758/-483 | Q4 (0.0878..0.199] sob 0/0 % USD -721/-533 | Q5★(0.199..inf] sob 1/1 % USD -828/-525
+      caída desde máximo (%): Q1 (-inf..-97.2] sob 0/0 % USD -640/-1126 | Q2 (-97.2..-95.7] sob 0/0 % USD -705/-598 | Q3 (-95.7..-94.1] sob 0/0 % USD -689/-329 | Q4 (-94.1..-89.3] sob 0/0 % USD -662/-409 | Q5★(-89.3..inf] sob 1/1 % USD -607/-535
+      máximo hasta m (x): Q1 (-inf..1.05] sob 0/0 % USD -629/-372 | Q2 (1.05..1.38] sob 0/0 % USD -651/-513 | Q3 (1.38..1.9] sob 0/0 % USD -560/-561 | Q4 (1.9..3.42] sob 0/0 % USD -547/-727 | Q5★(3.42..inf] sob 1/0 % USD -916/-824
+      MC en m (M USD): Q1 (-inf..0.00161] sob 0/0 % USD -460/-491 | Q2 (0.00161..0.00201] sob 0/0 % USD -621/-401 | Q3 (0.00201..0.00274] sob 0/0 % USD -737/-654 | Q4 (0.00274..0.00623] sob 0/0 % USD -683/-801 | Q5★(0.00623..inf] sob 1/1 % USD -803/-650
+      volumen acumulado (k USD): Q1 (-inf..59.1] sob 0/0 % USD -542/-677 | Q2 (59.1..107] sob 1/0 % USD -566/-392 | Q3 (107..183] sob 0/0 % USD -540/-562 | Q4 (183..409] sob 0/0 % USD -707/-556 | Q5 (409..inf] sob 0/0 % USD -949/-811
+      vol acumulado / MC: Q1 (-inf..20.5] sob 1/0 % USD -478/-823 | Q2 (20.5..38.4] sob 0/1 % USD -667/-365 | Q3 (38.4..64.6] sob 0/0 % USD -564/-577 | Q4 (64.6..126] sob 0/0 % USD -858/-532 | Q5 (126..inf] sob 0/0 % USD -737/-701
+      velas con trades / minutos: Q1 (-inf..0.0257] sob 0/0 % USD -475/-1189 | Q2 (0.0257..0.0497] sob 0/0 % USD -680/-447 | Q3 (0.0497..0.0941] sob 0/0 % USD -558/-316 | Q4 (0.0941..0.192] sob 0/0 % USD -599/-500 | Q5★(0.192..inf] sob 1/1 % USD -993/-546
+      velas verdes (%): Q1 (-inf..20.5] sob 0/0 % USD -637/-587 | Q2 (20.5..25.8] sob 0/0 % USD -696/-497 | Q3 (25.8..30.1] sob 0/0 % USD -707/-459 | Q4 (30.1..34.9] sob 0/0 % USD -303/-385 | Q5★(34.9..inf] sob 1/0 % USD -960/-1069
+      vol últimos 5 min / total: Q1 (-inf..3.94e-06] sob 0/0 % USD -836/-908 | Q2 (3.94e-06..3.19e-05] sob 0/0 % USD -672/-519 | Q3 (3.19e-05..0.000164] sob 0/1 % USD -522/-547 | Q4 (0.000164..0.000679] sob 0/0 % USD -677/-520 | Q5 (0.000679..inf] sob 1/0 % USD -596/-502
+      (base sobrevive 1.ª/2.ª mitad: 0.3 / 0.1 %)
+
+COMBINACIÓN (subida desde migración >= p80 Y velas verdes >= p80 Y vol acumulado/MC <= p40; cortes de la 1.ª mitad)
+   min 1: 1.ª n 117 sob 5 % x2 34 % gan +752 pérd -1251 neto -499 || 2.ª n 161 sob 8 % x2 32 % gan +965 pérd -1840 neto -875
+   min 5: 1.ª n 154 sob 10 % x2 32 % gan +927 pérd -1527 neto -599 || 2.ª n 183 sob 7 % x2 36 % gan +1222 pérd -2057 neto -835
+   min 10: 1.ª n 180 sob 9 % x2 37 % gan +1224 pérd -1667 neto -443 || 2.ª n 267 sob 9 % x2 37 % gan +1880 pérd -2973 neto -1093
+   min 15: 1.ª n 232 sob 8 % x2 35 % gan +1524 pérd -2140 neto -615 || 2.ª n 382 sob 8 % x2 34 % gan +2463 pérd -4417 neto -1954
+   min 30: 1.ª n 225 sob 11 % x2 33 % gan +1394 pérd -2062 neto -667 || 2.ª n 345 sob 9 % x2 34 % gan +2165 pérd -3981 neto -1816
+   min 60: 1.ª n 239 sob 10 % x2 28 % gan +1214 pérd -2223 neto -1010 || 2.ª n 266 sob 8 % x2 26 % gan +1239 pérd -3070 neto -1832
+   min 120: 1.ª n 228 sob 11 % x2 27 % gan +1124 pérd -2043 neto -919 || 2.ª n 162 sob 7 % x2 28 % gan +777 pérd -1674 neto -897
+   min 240: 1.ª n 214 sob 9 % x2 29 % gan +1164 pérd -1862 neto -698 || 2.ª n 101 sob 10 % x2 23 % gan +382 pérd -994 neto -613
+   min 480: 1.ª n 185 sob 7 % x2 26 % gan +864 pérd -1642 neto -778 || 2.ª n 80 sob 12 % x2 25 % gan +361 pérd -696 neto -335
+   min 960: 1.ª n 150 sob 8 % x2 28 % gan +760 pérd -1321 neto -560 || 2.ª n 61 sob 8 % x2 31 % gan +339 pérd -477 neto -138
+   min 1440: 1.ª n 148 sob 5 % x2 20 % gan +483 pérd -1350 neto -867 || 2.ª n 48 sob 2 % x2 23 % gan +139 pérd -442 neto -303
+   min 2880: 1.ª n 103 sob 3 % x2 26 % gan +444 pérd -763 neto -319 || 2.ª n 37 sob 3 % x2 32 % gan +104 pérd -233 neto -129
