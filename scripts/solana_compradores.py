@@ -40,18 +40,11 @@ q(f"QUIÉN COMPRA (trades del grabador) | archivos {len(archs)} | tokens con tra
 ntok = collections.Counter()
 for m, L in TR.items():
     for w in {x[2] for x in L if x[1]}: ntok[w] += 1
-NIV = [0.05, 0.1, 0.2, 0.3, 0.5]; E = []; RECH = collections.Counter()
+NIV = [0.05, 0.1, 0.2, 0.3, 0.5]; E = []
 for m, L in TR.items():
     if m not in MIG: continue
     L.sort(key=lambda x: x[0]); ps = [x for x in L if x[5] == 1 and x[4]]
     if len(ps) < 20: continue
-    # 8-dic auditoría: hay pools de PumpSwap con quote que no es SOL (precio x1000 o x1e5: MC absurdos). Se exige que el 1.er precio de PumpSwap
-    # empalme con el último de la curva (x0,5-x2) o, sin curva, MC al migrar 100-2.000 SOL.
-    cur = [x for x in L if x[5] == 0 and x[4]]
-    p0 = ps[0][4]
-    if cur and not (0.5 <= p0 / cur[-1][4] <= 2): RECH["empalme"] += 1; continue
-    if not cur and not (1e-7 <= p0 <= 2e-6): RECH["rango"] += 1; continue
-    if not cur: RECH["sin curva"] += 1
     t0 = CRE[m][0] if m in CRE else L[0][0]; cre = CRE[m][1] if m in CRE else None
     su = solusd(ps[0][0]); mc = np.array([x[4] * 1e9 * su / 1e6 for x in ps]); tt = np.array([x[0] for x in ps])
     for N in NIV:
@@ -89,7 +82,6 @@ for m, L in TR.items():
              "compra mediana SOL": float(np.median([y[3] for y in B])) if B else np.nan, "creador vendió (%)": (100 - max(0, cre_neto) / max(1e-9, CRE[m][2] or 1e-9) * 100) if cre and m in CRE and CRE[m][2] else np.nan,
              "trades por min (últimos 5)": len(ult5) / 5}
         E.append(dict(tok=m, t=MIG[m], niv=N, r=r, sigue=bool(mc[je:].max() >= 2 * mc[k]), u15=res(1.5, .25), u2=res(2.0, .5), cob=(tt[-1] - tt[je]) / 3600))
-q(f"migrados descartados por precio de PumpSwap que no empalma (quote no SOL): {dict(RECH)}")
 q(f"cruces evaluados {len(E)} | por nivel: " + ", ".join(f"{N}M {sum(e['niv']==N for e in E)}" for N in NIV) + f" | cobertura tras entrar mediana {np.median([e['cob'] for e in E]):.1f} h")
 if E:
     corte = sorted({e["t"] for e in E})[len({e["t"] for e in E}) // 2]
