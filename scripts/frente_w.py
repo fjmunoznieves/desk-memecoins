@@ -83,7 +83,7 @@ for tok, r in primera.items():
     if s is not None and s >= M["corte"] and tok not in ya:
         sen.append(dict(ts=ts, hora_utc=r["hora_utc"], cadena=r["cadena"], token=tok, sym=r["sym"], mc=r["mc"], liq=r["liq"], edad_h=r["edad_h"],
                         puntaje=f"{s:.4f}", estado="pendiente")); ya.add(tok); nuevas += 1
-        AVISOS.append(f"ENTRADA (papel) {r['hora_utc']} UTC | {r['sym']} | {r['cadena']} | `{tok}` | MC {float(r['mc'])/1e3:.0f}k | puntaje {s:.2f} | "
+        AVISOS.append(f"ENTRADA (papel){' [W-2]' if 'w2' in (r.get('fuente') or '') else ''} {r['hora_utc']} UTC | {r['sym']} | {r['cadena']} | `{tok}` | MC {float(r['mc'])/1e3:.0f}k | puntaje {s:.2f} | "
                       f"TP x2 / piso -35 % | se mide a las 24 h | https://dexscreener.com/{r['cadena']}/{tok}")
 escribir(EVA, eva, ["ts", "token", "cadena", "sym", "mc", "poblacion", "puntaje", "senal"])
 # ---------- 2) medir ----------
@@ -173,6 +173,10 @@ if med:
         if L: p_(f"  {cad}: n {len(L)} | acierto {sum(r['motivo'] == 'TP x2' for r in L)/len(L)*100:.0f} % | {sum(float(r['usd20']) for r in L):+.1f} USD")
     B = [r for r in med if r["cadena"] == "bsc" and r.get("usd20_b")]
     if B: p_(f"  Salida sombra BSC (mitad x2 + trail 30 %): n {len(B)} | {sum(float(r['usd20_b']) for r in B):+.1f} USD vs regla {sum(float(r['usd20']) for r in B):+.1f} USD")
+    # 8-dic W-2 (Fran): tokens que solo llegaron por las fuentes nuevas BSC/Robinhood, medidos aparte (la regla no cambia)
+    W2T = {t for t, r0 in primera.items() if "w2" in (r0.get("fuente") or "")}
+    sen_w2 = [r for r in sen if r["token"] in W2T]; med_w2 = [r for r in med if r["token"] in W2T]
+    p_(f"  W-2 (ampliación BSC/Robinhood desde 8-dic): señales {len(sen_w2)} | medidas {len(med_w2)}" + (f" | acierto {sum(r['motivo'] == 'TP x2' for r in med_w2)/len(med_w2)*100:.0f} % | {sum(float(r['usd20']) for r in med_w2):+.1f} USD" if med_w2 else ""))
     cumple = len(med) >= 30 and ac / len(med) >= 0.33 and sum(u[3:]) > 0
     p_(f"Criterio 20-dic (>= 30 medidas, acierto >= 33 %, + sin top3): {'CUMPLE' if cumple else 'no cumple aún'}")
 p_("\nSeñales (más recientes primero):")

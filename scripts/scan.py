@@ -28,6 +28,13 @@ for net in ("solana", "bsc"):
         lists.append((net, f"networks/{net}/new_pools?page={p}"))
     for p in range(1, 4 if net == "solana" else 3):
         lists.append((net, f"networks/{net}/pools?sort=h24_volume_usd_desc&page={p}"))
+# 8-dic W-2 (Fran OK 18:59 UTC "coloca a esta ampliación W-2"): más cobertura BSC y Robinhood. Solo agrega fuentes; no cambia
+# filtros ni la regla W. Los tokens que SOLO llegan por estas fuentes quedan con fuente 'w2' para medirlos aparte.
+W2_LISTS = [("bsc", f"networks/bsc/new_pools?page={p}") for p in range(5, 9)]
+for dur in ("5m", "1h", "24h"):
+    W2_LISTS.append(("robinhood", f"networks/robinhood/trending_pools?duration={dur}&page=1"))
+W2_LISTS += [("robinhood", f"networks/robinhood/new_pools?page={p}") for p in range(1, 9)]
+W2_LISTS += [("robinhood", f"networks/robinhood/pools?sort=h24_volume_usd_desc&page={p}") for p in (1, 2)]
 
 # Plan B (nov-15): si GeckoTerminal falla en una lista, se usa DexPaprika (gratis, sin clave).
 # Sin clave solo ve pools creadas hace ≥1 h y una página de 100; se consulta máximo una vez por red y tipo.
@@ -68,6 +75,16 @@ for net, path in lists:
         cov[net] += 1
         toks.setdefault((net, b), path)
 print("gecko entries", dict(cov), "unique", len(toks), file=sys.stderr)
+VIEJO = {(n, a.lower()) for (n, a) in toks}  # lo que ya veían las fuentes anteriores (EVM sin distinguir mayúsculas)
+W2 = collections.OrderedDict()
+for net, path in W2_LISTS:
+    d = get(G + path)
+    time.sleep(PAUSA[0])
+    for pl in (d or {}).get("data", []):
+        b = pl["relationships"]["base_token"]["data"]["id"].split("_", 1)[1]
+        if b.upper() in ("0X4200000000000000000000000000000000000006", "0X0000000000000000000000000000000000000000"): continue  # WETH y ETH nativo
+        W2.setdefault((net, b), path)
+print("W-2 gecko", len(W2), "nuevos vs fuentes anteriores", sum(1 for (n, a) in W2 if (n, a.lower()) not in VIEJO), file=sys.stderr)
 
 # 18-nov (Fran: ver 500-1000 tokens por escaneo y medir el impulso). Jupiter Tokens API (gratis, sin clave): listas de tendencia,
 # más operados, puntaje orgánico y recientes de Solana, con holders, cambio de holders, compradores netos/orgánicos por ventana.
@@ -108,6 +125,8 @@ for u in ("https://api.dexscreener.com/token-profiles/latest/v1", "https://api.d
     for x in d:
         if x.get("chainId") == "robinhood":
             rh.add(x["tokenAddress"])
+        elif x.get("chainId") == "bsc" and x.get("tokenAddress"):  # 8-dic W-2
+            W2.setdefault(("bsc", x["tokenAddress"]), "dexscreener_perfil")
         elif x.get("chainId") == "solana" and ("solana", x.get("tokenAddress")) not in toks:  # 18-nov: también perfiles/boosts de Solana
             toks[("solana", x["tokenAddress"])] = "dexscreener_perfil"
             bych["solana"].append(x["tokenAddress"])
@@ -116,6 +135,24 @@ for q in ("robinhood", "HOOD", "WETH robinhood"):
     for p in d.get("pairs", []) or []:
         if p.get("chainId") == "robinhood":
             rh.add(p["baseToken"]["address"])
+# 8-dic W-2: contratos del canal de migraciones de Robinhood que ya lee la escucha (datos/telegram/menciones_*.tsv, últimas 2 h)
+try:
+    import glob as _g, csv as _c
+    lim = time.time() - 7200
+    for fn in sorted(_g.glob("datos/telegram/menciones_*.tsv"))[-3:]:
+        with open(fn, "rb") as fb:  # archivos de ~100 MB: solo la cola (últimos 3 MB)
+            fb.seek(0, 2); fb.seek(max(0, fb.tell() - 3_000_000)); cola = fb.read().decode(errors="ignore").splitlines()[1:]
+        cab = ["visto_ts", "canal", "msg_id", "msg_utc", "contrato", "tipo", "texto"]
+        for r_ in _c.DictReader(cola, fieldnames=cab, delimiter="\t"):
+            if "RobinHood" in (r_.get("canal") or "") and float(r_.get("visto_ts") or 0) >= lim and (r_.get("contrato") or "").startswith("0x"):
+                W2.setdefault(("robinhood", r_["contrato"]), "telegram_rh")
+except Exception as e_:
+    print("W-2 telegram falló:", e_, file=sys.stderr)
+rh_viejo = {a.lower() for a in rh}
+for (net, a), path in W2.items():
+    if net == "robinhood" and a.lower() not in rh_viejo: rh.add(a)
+    elif net == "bsc" and (net, a.lower()) not in VIEJO and a.lower() not in {x.lower() for x in bych["bsc"]}: bych["bsc"].append(a)
+W2_SOLO = {(n, a.lower()) for (n, a) in W2 if (n, a.lower()) not in VIEJO and not (n == "robinhood" and a.lower() in rh_viejo)}
 bych["robinhood"] = list(rh)
 print("robinhood", len(rh), file=sys.stderr)
 
@@ -162,6 +199,9 @@ for (ch, a), e in best.items():
                      b=b, s=s, c5=pc.get("m5") or 0, c1=pc.get("h1") or 0, c24=pc.get("h24") or 0,
                      socials=socials, boosts=(p.get("boosts") or {}).get("active", 0), price=p.get("priceUsd"), pair=p.get("pairAddress"),
                      src=src, **jup_campos(a)))
+for r_ in rows:  # 8-dic W-2: marca de fuente (después de calcular 'trending', que no cambia)
+    if (r_["chain"], r_["addr"].lower()) in W2_SOLO:
+        r_["src"] = (r_["src"] + "|w2") if r_["src"] else "w2"
 # 20-nov (Fran aprobó, arreglo de medición, caso RIEMANN FMWYmS…): DexScreener a veces devuelve el pool sin precio ni
 # liquidez (616 filas del universo, 6 %, quedaban con MC 0 y se rechazaban sin evaluar). Se completan con GeckoTerminal
 # (pool de mayor reserva del token) antes de los filtros. No cambia ninguna regla. Tope 80 tokens / 180 s.
