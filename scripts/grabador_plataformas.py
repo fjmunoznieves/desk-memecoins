@@ -28,10 +28,11 @@ def mints_de_tx(sig):
             r = json.load(urllib.request.urlopen(q, timeout=20)).get("result")
             if r:
                 ms = sorted({b.get("mint") for b in (r.get("meta", {}).get("postTokenBalances") or []) if b.get("mint") and b.get("mint") not in NO_MINT})
-                return ms, r.get("blockTime")
+                pre = sorted({b.get("mint") for b in (r.get("meta", {}).get("preTokenBalances") or []) if b.get("mint") and b.get("mint") not in NO_MINT})
+                return ms, r.get("blockTime"), pre
         except Exception: pass
         time.sleep(3 + 2 * i)
-    return None, None
+    return None, None, None
 async def logs(RPC, plat):
     import websockets
     async with websockets.connect(RPC, open_timeout=20, max_size=2**24, ping_interval=20) as ws:
@@ -56,8 +57,8 @@ async def logs(RPC, plat):
             tipo = "migra" if any("igrat" in x for x in nombres) else ("nace" if any(x.lower().startswith("initialize") and "config" not in x.lower() for x in nombres) else None)
             if tipo:
                 n[f"{plat}_{tipo}"] += 1
-                ms, bt = await asyncio.to_thread(mints_de_tx, sig)
-                archivo().write(json.dumps(dict(plat=plat, tipo=tipo, ins=nombres, mints=ms, bt=bt, t=round(time.time(), 2), sig=sig), separators=(",", ":")) + "\n")
+                ms, bt, pre = await asyncio.to_thread(mints_de_tx, sig)
+                archivo().write(json.dumps(dict(plat=plat, tipo=tipo, ins=nombres, mints=ms, pre=pre, bt=bt, t=round(time.time(), 2), sig=sig), separators=(",", ":")) + "\n")
 async def bucle(f_, etiqueta):
     k = 0
     while time.time() - t0 < MINUTOS * 60 - 30:
