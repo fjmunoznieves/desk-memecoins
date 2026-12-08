@@ -6,6 +6,9 @@ on:
       fase:
         description: "lista | muestra | velas"
         default: "lista"
+      por_dia:
+        description: "migraciones sorteadas por dia en fase muestra (8-dic: 200 para ampliar cruces de 1M)"
+        default: "50"
       paralelo:
         description: "trabajos a la vez en fase velas (regla: estudios <= 12 en total)"
         default: "6"
@@ -28,7 +31,7 @@ jobs:
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
           for tramo in 1 2 3 4 5 6 7; do
-            FASE=${{ inputs.fase }} SEGUNDOS=2400 python scripts/mig180.py || true
+            FASE=${{ inputs.fase }} POR_DIA=${{ inputs.por_dia || '50' }} SEGUNDOS=2400 python scripts/mig180.py || true
             git add datos/estudios/mig180/ || true
             git commit -m "mig180 ${{ inputs.fase }} tramo $tramo $(date -u +%Y-%m-%dT%H:%MZ)" || echo "sin cambios"
             for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
