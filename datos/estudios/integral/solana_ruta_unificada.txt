@@ -1,0 +1,60 @@
+RUTA UNIFICADA (Z+M sin sesgo, 4371 tokens; 3259 nunca llegan a 0,1M) | cruces evaluados 4010 | costos 2 %, 20 USD, venta pesimista
+Mitades por fecha de migración: 1.ª < 2026-09-07 <= 2.ª | SIGUE = MC llega a 2x el del cruce | USD x1,5/-25 y x2/-50
+
+EMBUDO por nivel: cruces | sigue (x2 MC) | termina < mitad | neto x1,5/-25 | neto x2/-50
+  0.05M:  1924 |  32 % |  92 % |   -6024 |   -9848
+  0.10M:   784 |  32 % |  89 % |   -2051 |   -3633
+  0.15M:   447 |  33 % |  86 % |   -1377 |   -1797
+  0.20M:   294 |  32 % |  83 % |    -698 |   -1063
+  0.30M:   171 |  32 % |  84 % |    -334 |    -526
+  0.40M:   116 |  36 % |  80 % |    -140 |    -171
+  0.50M:    78 |  40 % |  79 % |     -56 |     -18
+  0.60M:    61 |  38 % |  80 % |      +1 |     -20
+  0.70M:    51 |  27 % |  76 % |      +6 |    -189
+  0.80M:    45 |  29 % |  76 % |     -93 |    -128
+  0.90M:    39 |  31 % |  74 % |    -112 |    -115
+
+=== TODOS LOS CRUCES 0,05-0,9M juntos | n 4010 (1.ª 2120 2.ª 1890) | base sigue 35 / 29 % | ★ = USD x1,5/-25 >0 en ambas mitades y n>=20 c/u
+  min desde migración: Q1 (-inf..4] sigue 32/26 % USD -1477/-2183 | Q2 (4..11] sigue 38/30 % USD -1083/-1421 | Q3 (11..32] sigue 37/34 % USD -893/-927 | Q4 (32..142] sigue 37/28 % USD -785/-854 | Q5 (142..inf] sigue 32/28 % USD -901/-353
+  min desde nivel anterior: Q1 (-inf..2] sigue 34/30 % USD -1362/-1567 | Q2 (2..5] sigue 34/31 % USD -914/-1182 | Q3 (5..12] sigue 35/25 % USD -1176/-1748 | Q4 (12..41] sigue 36/31 % USD -931/-944 | Q5 (41..inf] sigue 36/28 % USD -756/-296
+  caída máx en el camino (%): Q1 (-inf..-63.5] sigue 31/37 % USD -896/-348 | Q2 (-63.5..-42.4] sigue 39/28 % USD -718/-729 | Q3 (-42.4..-24] sigue 31/27 % USD -1211/-532 | Q4 (-24..-4.58] sigue 39/30 % USD -954/-2041 | Q5 (-4.58..inf] sigue 34/25 % USD -1360/-2087
+  velas verdes (%): Q1 (-inf..48.6] sigue 37/34 % USD -879/-194 | Q2 (48.6..55.5] sigue 33/28 % USD -805/-1000 | Q3 (55.5..64.8] sigue 33/26 % USD -951/-1021 | Q4 (64.8..75] sigue 35/32 % USD -1358/-1221 | Q5 (75..inf] sigue 36/26 % USD -1145/-2301
+  vol acumulado / MC: Q1 (-inf..0.451] sigue 40/28 % USD -621/-1671 | Q2 (0.451..0.962] sigue 38/32 % USD -1215/-1161 | Q3 (0.962..1.53] sigue 31/33 % USD -1339/-1180 | Q4 (1.53..2.46] sigue 35/26 % USD -1127/-1016 | Q5 (2.46..inf] sigue 31/23 % USD -837/-709
+  vol últimos 5 min / total: Q1 (-inf..0.0702] sigue 36/24 % USD -822/-605 | Q2 (0.0702..0.216] sigue 37/27 % USD -924/-753 | Q3 (0.216..0.546] sigue 36/35 % USD -688/-918 | Q4 (0.546..1] sigue 33/28 % USD -2706/-3461
+  velas con trades / min: Q1 (-inf..0.971] sigue 37/36 % USD -866/-9 | Q2 (0.971..1] sigue 34/28 % USD -4274/-5728
+
+=== TRAMO 0.05-0.1M | n 2708 (1.ª 1364 2.ª 1344) | base sigue 35 / 28 % | ★ = USD x1,5/-25 >0 en ambas mitades y n>=20 c/u
+  min desde migración: Q1 (-inf..2] sigue 30/25 % USD -1051/-1266 | Q2 (2..5] sigue 36/26 % USD -622/-1058 | Q3 (5..12] sigue 36/27 % USD -736/-1225 | Q4 (12..39] sigue 38/35 % USD -632/-564 | Q5 (39..inf] sigue 37/27 % USD -489/-432
+  min desde nivel anterior: Q1 (-inf..2] sigue 33/26 % USD -1044/-1345 | Q2 (2..4] sigue 33/29 % USD -484/-915 | Q3 (4..10] sigue 39/27 % USD -847/-1066 | Q4 (10..30.4] sigue 34/28 % USD -732/-1033 | Q5 (30.4..inf] sigue 37/34 % USD -423/-186
+  caída máx en el camino (%): Q1 (-inf..-52.7] sigue 36/31 % USD -518/-523 | Q2 (-52.7..-29.7] sigue 36/27 % USD -581/-470 | Q3 (-29.7..-13.6] sigue 33/27 % USD -845/-737 | Q4 (-13.6..0] sigue 36/28 % USD -1586/-2814
+  velas verdes (%): Q1 (-inf..50] sigue 39/28 % USD -713/-1155 | Q2 (50..58.1] sigue 32/27 % USD -383/-251 | Q3 (58.1..66.7] sigue 31/28 % USD -901/-983 | Q4 (66.7..80] sigue 40/31 % USD -614/-856 | Q5 (80..inf] sigue 34/26 % USD -919/-1300
+  vol acumulado / MC: Q1 (-inf..0.393] sigue 39/31 % USD -463/-1012 | Q2 (0.393..0.814] sigue 38/26 % USD -813/-1260 | Q3 (0.814..1.29] sigue 32/31 % USD -903/-560 | Q4 (1.29..2.08] sigue 33/27 % USD -629/-1055 | Q5 (2.08..inf] sigue 34/24 % USD -722/-658
+  vol últimos 5 min / total: Q1 (-inf..0.149] sigue 38/27 % USD -473/-326 | Q2 (0.149..0.422] sigue 37/33 % USD -608/-647 | Q3 (0.422..1] sigue 34/27 % USD -2448/-3572
+  velas con trades / min: Q1 (-inf..1] sigue 35/28 % USD -3530/-4545
+
+=== TRAMO 0.15-0.3M | n 912 (1.ª 527 2.ª 385) | base sigue 33 / 31 % | ★ = USD x1,5/-25 >0 en ambas mitades y n>=20 c/u
+  min desde migración: Q1 (-inf..18] sigue 31/41 % USD -297/-326 | Q2 (18..41] sigue 45/23 % USD -97/-210 | Q3 (41..92] sigue 34/25 % USD -381/-348 | Q4 (92..518] sigue 26/31 % USD -251/-173 | Q5 (518..inf] sigue 30/29 % USD -274/-51
+  min desde nivel anterior: Q1 (-inf..2] sigue 31/45 % USD -263/-207 | Q2 (2..7] sigue 28/33 % USD -374/-266 | Q3 (7..21] sigue 41/13 % USD -236/-349 | Q4 (21..79.6] sigue 30/37 % USD -264/-215 | Q5 (79.6..inf] sigue 36/25 % USD -164/-70
+  caída máx en el camino (%): Q1 (-inf..-75.9] sigue 21/53 % USD -430/+81 | Q2 (-75.9..-55.7] sigue 31/21 % USD -318/-286 | Q3 (-55.7..-39.9] sigue 40/38 % USD -64/-127 | Q4 (-39.9..-23.4] sigue 31/26 % USD -352/-284 | Q5 (-23.4..inf] sigue 43/31 % USD -137/-491
+  velas verdes (%): Q1 (-inf..45.6] sigue 27/55 % USD -334/+75 | Q2 (45.6..53.1] sigue 30/31 % USD -219/-48 | Q3 (53.1..60] sigue 33/22 % USD -306/-191 | Q4 (60..70.4] sigue 38/26 % USD -300/-334 | Q5 (70.4..inf] sigue 38/34 % USD -143/-609
+  vol acumulado / MC: Q1 (-inf..0.854] sigue 42/31 % USD -89/-563 | Q2 (0.854..1.4] sigue 40/39 % USD -249/-245 | Q3 (1.4..2.07] sigue 27/32 % USD -321/-100 | Q4 (2.07..3.03] sigue 29/20 % USD -352/-193 | Q5 (3.03..inf] sigue 29/28 % USD -291/-7
+  vol últimos 5 min / total: Q1 (-inf..0.0376] sigue 28/30 % USD -214/-79 | Q2 (0.0376..0.0975] sigue 31/27 % USD -319/-273 | Q3 (0.0975..0.214] sigue 44/23 % USD -240/-289 | Q4 (0.214..0.401] sigue 33/29 % USD -224/-202 | Q5 (0.401..inf] sigue 29/42 % USD -304/-264
+  velas con trades / min: Q1 (-inf..0.803] sigue 34/29 % USD -291/-48 | Q2 (0.803..1] sigue 33/32 % USD -1010/-1059
+
+=== TRAMO 0.4-0.9M | n 390 (1.ª 229 2.ª 161) | base sigue 37 / 32 % | ★ = USD x1,5/-25 >0 en ambas mitades y n>=20 c/u
+  min desde migración: Q1 (-inf..41.6] sigue 43/39 % USD -38/+59 | Q2 (41.6..127] sigue 37/37 % USD -97/-26 | Q3 (127..274] sigue 47/29 % USD +19/-15 | Q4 (274..1.2e+03] sigue 29/6 % USD -90/-50 | Q5 (1.2e+03..inf] sigue 28/21 % USD -102/-53
+  min desde nivel anterior: Q1 (-inf..1] sigue 47/38 % USD -48/-8 | Q2 (1..5] sigue 35/34 % USD -9/+35 | Q3 (5..14] sigue 28/33 % USD -124/-77 | Q4 (14..64.4] sigue 36/17 % USD -46/-14 | Q5 (64.4..inf] sigue 37/13 % USD -81/-21
+  caída máx en el camino (%): Q1 (-inf..-70.8] sigue 9/49 % USD -135/+20 | Q2 (-70.8..-62.3] sigue 60/21 % USD +118/-24 | Q3 (-62.3..-50] sigue 46/29 % USD -74/-16 | Q4 (-50..-39.8] sigue 43/17 % USD -3/-9 | Q5 (-39.8..inf] sigue 27/24 % USD -214/-57
+  velas verdes (%): Q1 (-inf..47] sigue 28/32 % USD -59/+79 | Q2 (47..52.6] sigue 48/39 % USD -58/-39 | Q3 (52.6..55.7] sigue 42/15 % USD -18/-45 | Q4 (55.7..64.5] sigue 41/35 % USD +123/-31 | Q5 (64.5..inf] sigue 24/30 % USD -297/-49
+  vol acumulado / MC: Q1 (-inf..0.349] sigue 50/38 % USD -63/+101 | Q2 (0.349..1.29] sigue 30/35 % USD -118/-17 | Q3 (1.29..2.17] sigue 40/34 % USD -123/-79 | Q4 (2.17..2.71] sigue 39/8 % USD +8/-31 | Q5 (2.71..inf] sigue 24/23 % USD -13/-59
+  vol últimos 5 min / total: Q1 (-inf..0.0276] sigue 35/0 % USD -116/-46 | Q2 (0.0276..0.0514] sigue 33/0 % USD -113/-35 | Q3 (0.0514..0.1] sigue 44/27 % USD -20/-40 | Q4 (0.1..0.243] sigue 33/38 % USD -15/+88 | Q5 (0.243..inf] sigue 39/40 % USD -44/-52
+  velas con trades / min: Q1 (-inf..0.702] sigue 26/31 % USD -113/+85 | Q2 (0.702..0.999] sigue 50/33 % USD -62/-51 | Q3 (0.999..1] sigue 36/31 % USD -133/-120
+
+CONTRASTE al cruzar 0,05M (medianas): llegan a 0,1M vs mueren antes
+  min desde migración            llegan 6 (n 784) | mueren 5 (n 1140)
+  min desde nivel anterior       llegan 6 (n 784) | mueren 5 (n 1140)
+  caída máx en el camino (%)     llegan -13.3 (n 784) | mueren -11.8 (n 1140)
+  velas verdes (%)               llegan 66.7 (n 784) | mueren 66.7 (n 1140)
+  vol acumulado / MC             llegan 0.793 (n 784) | mueren 0.821 (n 1140)
+  vol últimos 5 min / total      llegan 0.944 (n 784) | mueren 1 (n 1140)
+  velas con trades / min         llegan 1 (n 784) | mueren 1 (n 1140)
