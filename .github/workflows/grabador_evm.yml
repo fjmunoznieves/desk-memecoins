@@ -1,0 +1,38 @@
+name: Grabador BSC y Robinhood por minuto (estudio aparte, paper)
+# Fran OK 8-dic 16:14 UTC: trades con billetera de tokens BSC/Robinhood vistos por el escaneo (GT trades, gratis). No toca nada más.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { default: "60" }
+      turno: { default: "a" }
+concurrency:
+  group: grabador-evm-${{ inputs.turno }}
+  cancel-in-progress: false
+jobs:
+  grabar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: MINUTOS="${{ inputs.minutos }}" TURNO="${{ inputs.turno }}" python scripts/grabador_evm.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Guardar (rama aparte datos-solana-min, para no engordar main)
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          du -sh datos/estudios/evm_min || true
+          rm -rf /tmp/em && cp -r datos/estudios/evm_min /tmp/em || { echo "::error::Grabador EVM: sin datos"; exit 1; }
+          for i in 1 2 3 4 5 6; do
+            rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$(cd $GITHUB_WORKSPACE && git remote get-url origin)"
+            git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
+            mkdir -p evm_min && cp -r /tmp/em/* evm_min/ && git add evm_min
+            git diff --cached --quiet || git commit -q -m "Grabador EVM turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
+            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" push -q origin datos-solana-min && exit 0
+            cd $GITHUB_WORKSPACE; sleep $((i*5))
+          done
+          echo "::error::Grabador EVM: no pudo guardar"; exit 1
