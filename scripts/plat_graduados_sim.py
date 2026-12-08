@@ -16,7 +16,8 @@ for l in gzip.open(f"{D}/velas.jsonl.gz", "rt"):
         for c in ent[1:]:
             if c[0] > t0 + h * 3600: break
             last = c[4]
-            if last >= tp * e0 or last <= sl * e0: return last / e0
+            if last >= tp * e0: return tp  # vende al nivel del TP (una vela rota no infla)
+            if last <= sl * e0: return last / e0
         return last / e0
     T.append(dict(tok=d["tok"], p=plat.get(d["tok"], "?"), t=d["mig_ts"], a=sim(2, .5, 24), b=sim(1.5, .75, 6), e0=e0, nv=len(ent)))
 out = [f"GRADUADOS plataformas, muestra al azar: con velas de entrada {len(T)} | sin pool/vela a tiempo {sinp}. BASE sin filtro, 20 USD."]
