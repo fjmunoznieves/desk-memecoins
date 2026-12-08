@@ -21,8 +21,7 @@ def sal(o, c, k, tipo, a, F, Tr):
     pre = rm < a; h = np.flatnonzero((pre & (r <= 1 - F)) | (~pre & (r <= rm * (1 - Tr))))
     return venta(h[0]) if len(h) else r[-1] - 1
 q(f"CRUCE DE NIVEL Y CONTINUACIÓN (Z+M sin sesgo, {len(T)} tokens con velas) | entrada vela siguiente al 1.er cierre sobre el nivel | venta pesimista")
-NIVS = [float(x) for x in os.environ.get("NIVELES", "0.5,1,2").split(",")]
-for NIV in NIVS:
+for NIV in (0.5, 1.0, 2.0):
     E = []
     for s in T:
         o, c, mc, ts = s["o"], s["c"], s["mc"], s["ts"]
@@ -45,4 +44,4 @@ for NIV in NIVS:
             q(f"  {n:32s} costos {cost*100:.0f} % | 1.ª {lin[0]} || 2.ª {lin[1]}")
     for e in sorted(E, key=lambda e: -e["pico"])[:3]: q(f"    top pico: {e['tok']} x{e['pico']:.1f} https://dexscreener.com/solana/{e['tok']}")
 os.makedirs("datos/estudios/integral", exist_ok=True)
-open(os.environ.get("OUT", "datos/estudios/integral/solana_cruce_1m.txt"), "w").write("\n".join(O) + "\n")
+open("datos/estudios/integral/solana_cruce_1m.txt", "w").write("\n".join(O) + "\n")
