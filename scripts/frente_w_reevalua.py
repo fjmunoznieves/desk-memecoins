@@ -29,16 +29,22 @@ def x_de(r, ts, mc, lm, edad):
                 temp=temp(dt.datetime.fromtimestamp(ts, dt.UTC).date()), hip=len(hs), hip_reciente=1 if hs and ts + 120 - max(hs) < 6 * 3600 else 0,
                 ret_k=0, max_k=0, dd_k=0, volmc_k=0, verdes_k=0)
 C = []; ahora = time.time()
+# 9-dic (Fran "aplica revaluación a bsc y robin a ver si se dejaron pasar tokens"): además de los que no cumplían la población la 1.ª vez
+# (grupo 'fuera'), se reevalúan los que SÍ cumplían pero puntuaron < corte (grupo 'bajo corte'). Para cada token: primera fila posterior que
+# cumple población (BASE) y primera fila posterior que cumple población Y puntaje >= corte (SEÑAL TARDÍA). La regla W no cambia.
 for tok, e in eva.items():
-    if e["poblacion"] != "0": continue
-    t0 = int(e["ts"])
+    if e.get("senal") == "1": continue
+    grupo = "fuera" if e["poblacion"] == "0" else "bajo corte"
+    t0 = int(e["ts"]); base = None
     for r in por[tok]:
         ts = int(r["ts"])
         if ts <= t0: continue
         ok, mc, lm, edad = pobl_de(r)
         if not ok: continue
         s = puntaje(x_de(r, ts, mc, lm, edad))
-        C.append(dict(tok=tok, cadena=r["cadena"], sym=r["sym"], ts=ts, t0=t0, mc0=num(e["mc"]), mc=mc, s=s, sen=s >= M["corte"], pool=r.get("pool") or "")); break
+        d = dict(tok=tok, cadena=r["cadena"], sym=r["sym"], ts=ts, t0=t0, mc0=num(e["mc"]), mc=mc, s=s, sen=s >= M["corte"], pool=r.get("pool") or "", grupo=grupo)
+        if base is None and grupo == "fuera": base = d; C.append(dict(d, tipo="base"))
+        if d["sen"]: C.append(dict(d, tipo="tardia")); break
 print("reevaluables", len(C), "con señal", sum(c["sen"] for c in C), flush=True)
 CACHE_F = "datos/estudios/integral/frente_w_reevalua_velas.json"
 cache = json.load(open(CACHE_F)) if os.path.exists(CACHE_F) else {}
@@ -89,14 +95,17 @@ def p(*z): O.append(" ".join(str(y) for y in z)); print(*z)
 def bloque(nom, L):
     M_ = [c for c in L if c.get("estado") == "medido"]; v = sorted(c["usd"] for c in M_)
     p(f"{nom}: n {len(L)} | medidos {len(M_)} | TP x2 {sum(c['mot']=='TP x2' for c in M_)} ({(sum(c['mot']=='TP x2' for c in M_)/len(M_)*100 if M_ else 0):.0f} %) | "
-      f"{sum(v):+.1f} USD | sin top3 {sum(v[:-3]):+.1f} | cartera 100 {cart(M_):+.1f} | reinv {cart(M_, True):+.1f} | esperando {sum(c.get('estado')=='esperando 24 h' for c in L)} | sin datos {sum(c.get('estado') in ('sin datos','dato raro') for c in L)}")
+      f"pico x2+ en 24 h {sum(c['pico'] >= 2 for c in M_)} | {sum(v):+.1f} USD | sin top3 {sum(v[:-3]):+.1f} | cartera 100 {cart(M_):+.1f} | reinv {cart(M_, True):+.1f} | esperando {sum(c.get('estado')=='esperando 24 h' for c in L)} | sin datos {sum(c.get('estado') in ('sin datos','dato raro') for c in L)}")
 p(f"FRENTE W - tokens que la 1.ª vez NO cumplían la población y después SÍ (estudio, regla congelada sin cambios) | {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC")
-p(f"Evaluados fuera de población la 1.ª vez: {sum(e['poblacion']=='0' for e in eva.values())} | luego cumplieron: {len(C)}")
-for etq, f in (("SEÑAL TARDÍA (puntaje >= corte)", lambda c: c["sen"]), ("BASE sin filtro (todos los que pasaron a cumplir)", lambda c: True)):
+p(f"Evaluados fuera de población la 1.ª vez: {sum(e['poblacion']=='0' for e in eva.values())} | en población bajo el corte: {sum(e['poblacion']=='1' and e.get('senal') != '1' for e in eva.values())} | "
+  f"señales tardías: fuera {sum(c['tipo']=='tardia' and c['grupo']=='fuera' for c in C)}, bajo corte {sum(c['tipo']=='tardia' and c['grupo']=='bajo corte' for c in C)}")
+for etq, f in (("SEÑAL TARDÍA de tokens fuera de población la 1.ª vez", lambda c: c["tipo"] == "tardia" and c["grupo"] == "fuera"),
+               ("SEÑAL TARDÍA de tokens que puntuaron bajo el corte la 1.ª vez", lambda c: c["tipo"] == "tardia" and c["grupo"] == "bajo corte"),
+               ("BASE sin filtro (fuera de población la 1.ª vez y luego cumplieron)", lambda c: c["tipo"] == "base")):
     L = [c for c in C if f(c)]; p(""); bloque(etq, L)
     for ch in ("bsc", "robinhood", "solana"): bloque("   " + ch, [c for c in L if c["cadena"] == ch])
 p(""); p("Señales tardías (más recientes primero):")
-for c in sorted([c for c in C if c["sen"]], key=lambda c: -c["ts"]):
+for c in sorted([c for c in C if c["tipo"] == "tardia"], key=lambda c: -c["ts"]):
     res = f"{c['mot']} x{c['mult']:.2f} {c['usd']:+.1f} USD (pico x{c['pico']:.2f})" if c.get("estado") == "medido" else c.get("estado")
-    p(f"  {dt.datetime.fromtimestamp(c['ts'], dt.UTC):%Y-%m-%d %H:%M} | {c['sym']} | {c['cadena']} | {c['tok']} | 1.ª vista MC {c['mc0']/1e3 if c['mc0'] else 0:.0f}k → cumple a {c['mc']/1e3:.0f}k ({(c['ts']-c['t0'])/3600:.1f} h después) | puntaje {c['s']:.2f} | {res} | https://dexscreener.com/{c['cadena']}/{c['tok']}")
+    p(f"  {dt.datetime.fromtimestamp(c['ts'], dt.UTC):%Y-%m-%d %H:%M} | {c['grupo']} | {c['sym']} | {c['cadena']} | {c['tok']} | 1.ª vista MC {c['mc0']/1e3 if c['mc0'] else 0:.0f}k → cumple a {c['mc']/1e3:.0f}k ({(c['ts']-c['t0'])/3600:.1f} h después) | puntaje {c['s']:.2f} | {res} | https://dexscreener.com/{c['cadena']}/{c['tok']}")
 open("datos/estudios/integral/frente_w_reevalua.txt", "w").write("\n".join(O) + "\n")
