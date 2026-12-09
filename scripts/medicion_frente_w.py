@@ -40,7 +40,7 @@ def medir(r):
     ts = int(r["ts"]); tok = r["token"]
     c = cache.get(tok)
     # caché válida solo si la primera vela está a <= 5 min de verlo (4-dic: velas sembradas que empezaban 49 min tarde, 抄底)
-    if c and c.get("cerrado") and (ahora > ts + 3 * 86400 or max(x[0] for x in c["v"]) >= ts + 86400 - 3600) and (c.get("verificado") or any(0 <= x[0] - ts <= 300 for x in c["v"])): v = limpiar(sorted(tuple(x) for x in c["v"]))
+    if c and c.get("cerrado") and (c.get("completo") or max(x[0] for x in c["v"]) >= ts + 86400 - 3600) and (c.get("verificado") or any(0 <= x[0] - ts <= 300 for x in c["v"])): v = limpiar(sorted(tuple(x) for x in c["v"]))
     else:
         pool = (SEN.get(tok) or {}).get("pool") or (ds.get(tok) or {}).get("pool")
         if not pool: return None
@@ -62,7 +62,7 @@ def medir(r):
     if res is None and ahora >= ts + 86400: res = ("fin 24 h", post[-1][4] / p)
     # 9-dic: la caché solo se cierra pasadas 24 h + 10 min; antes se cerraba al tocar TP y la salida W-3 (que sigue después de x2)
     # se medía con velas cortadas (KALT: 22 velas, W-3 +56,8 en vez de +194,7)
-    cache[tok] = dict(v=v, cerrado=ahora > ts + 86400 + 600, verificado=True)
+    cache[tok] = dict(v=v, cerrado=ahora > ts + 86400 + 600, completo=ahora > ts + 86400 + 600, verificado=True)
     mb = salida_b(post, p)[0] if r["cadena"] == "bsc" and (res is not None) else None
     return dict(pico=pico, motivo=res[0] if res else "abierta", mult=res[1] if res else post[-1][4] / p, cerrado=res is not None, mb=mb)
 P = [r for r in E if r["poblacion"] == "1" and r["cadena"] in CAD]
