@@ -1,0 +1,16 @@
+"""Tabla del frente W en el formato que pide Fran (9-dic): cadena | medidas | acierto | ganancias / pérdidas | neto | sin top3 | mitades.
+USD por entrada de 20, costos 6 %, anotadas a 24 h (datos/frente_w.tsv). Incluye W-3 (BSC, mitad x2 + trail 30 %, campo usd20_b)."""
+import csv
+R = [r for r in csv.DictReader(open("datos/frente_w.tsv"), delimiter="\t") if r["estado"] == "medido"]
+f = lambda x: f"{x:+.1f}".replace(".", ",").replace("-", "−")
+def fila(nom, L, k="usd20"):
+    if not L: return
+    u = [float(r[k]) for r in L]; s = sorted(u, reverse=True); Lo = sorted(L, key=lambda r: int(r["ts"])); h = len(L) // 2
+    ac = sum(r["motivo"] == "TP x2" for r in L)
+    print(f"| {nom} | {len(L)} | {ac/len(L)*100:.0f} % ({ac} TP) | {f(sum(x for x in u if x > 0))} / {f(sum(x for x in u if x < 0))} | {f(sum(u))} | {f(sum(s[3:]))} | "
+          f"{f(sum(float(r[k]) for r in Lo[:h]))} / {f(sum(float(r[k]) for r in Lo[h:]))} |")
+c = lambda x: [r for r in R if r["cadena"] in x]
+mix = lambda L: [dict(r, x=r["usd20_b"] if r["cadena"] == "bsc" and r.get("usd20_b") else r["usd20"]) for r in L]
+print("| cadena | medidas | acierto | ganancias / pérdidas | neto | sin top3 | mitades |\n|---|---|---|---|---|---|---|")
+fila("BSC", c(["bsc"])); fila("Robinhood", c(["robinhood"])); fila("BSC + RH", c(["bsc", "robinhood"])); fila("Solana", c(["solana"])); fila("Total W", R)
+fila("BSC W-3", [r for r in c(["bsc"]) if r.get("usd20_b")], "usd20_b"); fila("BSC W-3 + RH W", mix(c(["bsc", "robinhood"])), "x"); fila("Total (W-3 en BSC)", mix(R), "x")
