@@ -15,9 +15,10 @@ def get(u):
             time.sleep(8 * (i + 1))
         except Exception: time.sleep(4)
 G = "https://api.geckoterminal.com/api/v2/networks/solana"
-f = gzip.open(OUT, "at"); n = 0
+f = gzip.open(OUT, "at"); n = 0; T0 = time.time(); MAXS = float(os.environ.get("MAX_MIN", "1e9")) * 60  # corte limpio (no matar el proceso: daña el .gz)
 for t, ts in sorted(mig.items(), key=lambda x: x[1]):
     if t in hecho: continue
+    if time.time() - T0 > MAXS: break
     d = get(f"{G}/tokens/{t}/pools?page=1"); time.sleep(2.2)
     P = [(p["attributes"]["address"], ((p.get("relationships") or {}).get("dex") or {}).get("data", {}).get("id"), p["attributes"].get("pool_created_at")) for p in (d or {}).get("data") or []]
     amm = [p for p in P if p[1] and p[1] not in ("pump-fun", "meteora-dbc", "raydium-launchlab")]  # pool post-graduación, no la curva

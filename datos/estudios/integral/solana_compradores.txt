@@ -1,41 +1,41 @@
-QUIÉN COMPRA (trades del grabador) | archivos 244 | tokens con trades 29096 | create 35188 | migraron 2476
-migrados descartados por precio de PumpSwap que no empalma (quote no SOL): {'empalme': 30, 'rango': 360, 'sin curva': 81}
-cruces evaluados 96 | por nivel: 0.05M 57, 0.1M 22, 0.2M 9, 0.3M 4, 0.5M 4 | cobertura tras entrar mediana 4.3 h
-Mitades: 1.ª < 2026-12-07 12:44 UTC <= 2.ª | costos 2 %, 20 USD, latencia 60 s, precios de trade
-  0.05M: n 57 sigue 33 % | BASE sin filtro x1,5/-25 neto +83 | x2/-50 neto -46
-  0.1M: n 22 sigue 23 % | BASE sin filtro x1,5/-25 neto -44 | x2/-50 neto -31
-  0.2M: n 9 sigue 11 % | BASE sin filtro x1,5/-25 neto -38 | x2/-50 neto -38
-  0.3M: n 4 sigue 25 % | BASE sin filtro x1,5/-25 neto -17 | x2/-50 neto -4
-  0.5M: n 4 sigue 0 % | BASE sin filtro x1,5/-25 neto -8 | x2/-50 neto -29
+QUIÉN COMPRA (trades del grabador) | archivos 274 | tokens con trades 36099 | create 44189 | migraron 2873
+migrados descartados por precio de PumpSwap que no empalma (quote no SOL): {'empalme': 36, 'rango': 511, 'sin curva': 102}
+cruces evaluados 144 | por nivel: 0.05M 78, 0.1M 33, 0.2M 15, 0.3M 10, 0.5M 8 | cobertura tras entrar mediana 3.7 h
+Mitades: 1.ª < 2026-12-07 22:11 UTC <= 2.ª | costos 2 %, 20 USD, latencia 60 s, precios de trade
+  0.05M: n 78 sigue 35 % | BASE sin filtro x1,5/-25 neto +72 | x2/-50 neto -119
+  0.1M: n 33 sigue 27 % | BASE sin filtro x1,5/-25 neto -45 | x2/-50 neto -14
+  0.2M: n 15 sigue 20 % | BASE sin filtro x1,5/-25 neto -10 | x2/-50 neto +44
+  0.3M: n 10 sigue 10 % | BASE sin filtro x1,5/-25 neto -22 | x2/-50 neto -13
+  0.5M: n 8 sigue 0 % | BASE sin filtro x1,5/-25 neto -0 | x2/-50 neto -17
 
-RASGOS (todos los cruces juntos; quintiles cortados en 1.ª; sigue % y USD x1,5/-25 1.ª/2.ª; ★ = USD >0 en ambas y n>=15 c/u) | base sigue 27/27 %
-  min desde creación: Q1 (-inf..4.35] n 9/23 sigue 22/30 % USD -10/-66 | Q2 (4.35..11.7] n 9/9 sigue 11/22 % USD -23/+12 | Q3 (11.7..25.3] n 8/13 sigue 50/38 % USD +61/+10 | Q4 (25.3..48.6] n 9/5 sigue 22/0 % USD -22/+17 | Q5 (48.6..inf] n 9/2 sigue 33/0 % USD +9/-12
-  min desde migración: Q1 (-inf..4.36] n 9/26 sigue 22/31 % USD -10/-67 | Q2 (4.36..10.7] n 9/5 sigue 22/20 % USD -7/+4 | Q3 (10.7..22] n 8/15 sigue 50/33 % USD +35/+43 | Q4 (22..44.2] n 9/5 sigue 22/0 % USD +5/-13 | Q5 (44.2..inf] n 9/1 sigue 22/0 % USD -8/-7
-  compradores únicos: Q1 (-inf..182] n 9/19 sigue 11/21 % USD -25/-104 | Q2 (182..491] n 9/7 sigue 44/29 % USD +12/-15 | Q3 (491..825] n 8/9 sigue 50/56 % USD +45/+54 | Q4 (825..1.31e+03] n 9/14 sigue 11/14 % USD -11/+43 | Q5 (1.31e+03..inf] n 9/3 sigue 22/33 % USD -6/-18
-  vendedores únicos: Q1 (-inf..66.2] n 9/18 sigue 11/28 % USD -9/-98 | Q2 (66.2..221] n 9/8 sigue 44/25 % USD +11/-5 | Q3 (221..532] n 8/11 sigue 50/36 % USD +31/+42 | Q4 (532..898] n 9/11 sigue 11/18 % USD -11/+27 | Q5 (898..inf] n 9/4 sigue 22/25 % USD -7/-5
-  SOL compra / venta: Q1 (-inf..1.07] n 9/6 sigue 11/33 % USD -37/-26 | Q2 (1.07..1.09] n 9/3 sigue 56/33 % USD +25/-3 | Q3 (1.09..1.14] n 8/14 sigue 25/14 % USD +50/+7 | Q4 (1.14..1.44] n 9/15 sigue 33/40 % USD +2/+56 | Q5 (1.44..inf] n 9/14 sigue 11/21 % USD -25/-73
-  top1 % de compras: Q1 (-inf..2.46] n 9/13 sigue 22/23 % USD -5/+14 | Q2 (2.46..3] n 9/6 sigue 44/50 % USD -6/+12 | Q3 (3..4.51] n 8/10 sigue 38/30 % USD +17/+32 | Q4 (4.51..10.8] n 9/3 sigue 33/33 % USD +23/-18 | Q5 (10.8..inf] n 9/20 sigue 0/20 % USD -14/-79
-  top10 % de compras: Q1 (-inf..11.2] n 9/14 sigue 33/36 % USD +11/+28 | Q2 (11.2..13.5] n 9/6 sigue 44/33 % USD +28/+6 | Q3 (13.5..19.4] n 8/8 sigue 25/25 % USD -1/+14 | Q4 (19.4..36.4] n 9/5 sigue 22/20 % USD +3/+17 | Q5 (36.4..inf] n 9/19 sigue 11/21 % USD -25/-104
-  francotiradores 10 s: Q1 (-inf..6] n 10/16 sigue 10/25 % USD +17/-107 | Q2 (6..14.4] n 8/10 sigue 38/20 % USD +36/-17 | Q3 (14.4..34.6] n 8/9 sigue 38/33 % USD -20/+28 | Q4 (34.6..69] n 10/9 sigue 40/22 % USD -1/+42 | Q5 (69..inf] n 8/8 sigue 12/38 % USD -18/+15
-  % francotiradores que ya vendieron: Q1 (-inf..51.5] n 9/24 sigue 11/21 % USD -10/-93 | Q2 (51.5..70] n 10/6 sigue 50/33 % USD +0/+25 | Q3 (70..80] n 8/2 sigue 12/0 % USD -36/+19 | Q4 (80..95.2] n 8/14 sigue 25/50 % USD +31/+11 | Q5 (95.2..inf] n 9/6 sigue 33/0 % USD +30/-2
-  compradores nuevos últimos 5 min: Q1 (-inf..5.6] n 9/14 sigue 11/29 % USD +23/-96 | Q2 (5.6..73.2] n 9/10 sigue 22/10 % USD -28/+24 | Q3 (73.2..133] n 8/7 sigue 25/14 % USD +15/-11 | Q4 (133..315] n 9/8 sigue 56/38 % USD +13/+0 | Q5 (315..inf] n 9/13 sigue 22/38 % USD -7/+45
-  % compras de seriales (>=20 tokens): Q1 (-inf..1.73] n 9/10 sigue 11/30 % USD -7/-19 | Q2 (1.73..2.53] n 9/2 sigue 33/50 % USD +44/+4 | Q3 (2.53..8.94] n 8/3 sigue 50/67 % USD +25/+13 | Q4 (8.94..43.3] n 9/18 sigue 22/28 % USD -39/+52 | Q5 (43.3..inf] n 9/19 sigue 22/16 % USD -7/-90
-  compra mediana SOL: Q1 (-inf..0.0739] n 9/1 sigue 22/0 % USD +17/-4 | Q2 (0.0739..0.136] n 9/5 sigue 22/0 % USD -34/+20 | Q3 (0.136..0.172] n 8/3 sigue 12/0 % USD +31/-17 | Q4 (0.172..0.258] n 9/15 sigue 44/13 % USD +40/+33 | Q5 (0.258..inf] n 9/28 sigue 33/43 % USD -40/-71
-  creador vendió (%): pocos datos
-  trades por min (últimos 5): Q1 (-inf..30.2] n 9/17 sigue 11/24 % USD +6/-96 | Q2 (30.2..115] n 9/8 sigue 22/12 % USD -8/-13 | Q3 (115..215] n 8/9 sigue 25/33 % USD -16/+38 | Q4 (215..346] n 9/7 sigue 56/29 % USD +20/+22 | Q5 (346..inf] n 9/11 sigue 22/36 % USD +13/+11
+RASGOS (todos los cruces juntos; quintiles cortados en 1.ª; sigue % y USD x1,5/-25 1.ª/2.ª; ★ = USD >0 en ambas y n>=15 c/u) | base sigue 27/28 %
+  min desde creación: Q1 (-inf..0.537] n 15/19 sigue 27/11 % USD -102/+50 | Q2 (0.537..5.58] n 13/12 sigue 23/42 % USD -3/+33 | Q3 (5.58..17] n 14/21 sigue 36/48 % USD +10/+50 | Q4 (17..37.4] n 14/17 sigue 21/24 % USD +76/-81 | Q5 (37.4..inf] n 14/5 sigue 29/0 % USD -26/-15
+  min desde migración: Q1 (-inf..0.527] n 14/19 sigue 29/11 % USD -95/+61 | Q2 (0.527..5.59] n 14/13 sigue 21/46 % USD -10/+31 | Q3 (5.59..15] n 14/26 sigue 29/50 % USD +10/+6 | Q4 (15..29.7] n 14/11 sigue 29/0 % USD +76/-47 | Q5 (29.7..inf] n 14/5 sigue 29/0 % USD -26/-14
+  compradores únicos: Q1 (-inf..4] n 17/17 sigue 18/12 % USD -94/+56 | Q2 (4..291] n 11/5 sigue 27/20 % USD -42/-52 | Q3 (291..586] n 14/16 sigue 50/31 % USD +61/-15 | Q4 (586..978] n 15/13 sigue 27/54 % USD +44/+90 | Q5 (978..inf] n 13/23 sigue 15/26 % USD -14/-41
+  vendedores únicos: Q1 (-inf..2.8] n 14/18 sigue 21/11 % USD +5/+52 | Q2 (2.8..89.8] n 14/2 sigue 29/0 % USD -110/-22 | Q3 (89.8..269] n 14/14 sigue 43/21 % USD +46/-34 | Q4 (269..723] n 14/20 sigue 29/50 % USD +5/+64 | Q5 (723..inf] n 14/20 sigue 14/30 % USD +11/-22
+  SOL compra / venta: Q1 (-inf..1.08] n 14/19 sigue 36/21 % USD -41/+0 | Q2 (1.08..1.13] n 14/20 sigue 29/35 % USD +44/+11 | Q3 (1.13..1.25] n 14/14 sigue 29/29 % USD +71/+6 | Q4 (1.25..6.25] n 15/9 sigue 20/44 % USD -121/-18 | Q5 (6.25..inf] n 13/12 sigue 23/17 % USD +3/+38
+  top1 % de compras: Q1 (-inf..2.62] n 14/20 sigue 21/40 % USD +10/+32 | Q2 (2.62..3.77] n 14/13 sigue 43/46 % USD +14/+2 | Q3 (3.77..10.4] n 14/19 sigue 43/21 % USD +9/-17 | Q4 (10.4..62.3] n 14/3 sigue 7/33 % USD -82/-31 | Q5 (62.3..inf] n 14/19 sigue 21/11 % USD +5/+50
+  top10 % de compras: Q1 (-inf..11.3] n 14/18 sigue 36/39 % USD +42/-12 | Q2 (11.3..17.2] n 14/15 sigue 29/20 % USD -2/+4 | Q3 (17.2..30.1] n 14/18 sigue 36/44 % USD +41/+33 | Q4 (30.1..100] n 24/22 sigue 21/14 % USD -43/+17 | Q5 (100..inf] n 4/1 sigue 0/0 % USD -82/-4
+  francotiradores 10 s: Q1 (-inf..2] n 15/15 sigue 20/13 % USD -102/+37 | Q2 (2..9.6] n 13/10 sigue 15/10 % USD +21/-24 | Q3 (9.6..25] n 17/18 sigue 47/33 % USD +37/-23 | Q4 (25..41.8] n 11/3 sigue 36/33 % USD +6/-18 | Q5 (41.8..inf] n 14/28 sigue 14/39 % USD -6/+65
+  % francotiradores que ya vendieron: Q1 (-inf..0] n 21/18 sigue 19/11 % USD -108/+52 | Q2 (0..48.8] n 7/3 sigue 29/0 % USD +4/+1 | Q3 (48.8..68.8] n 14/3 sigue 36/33 % USD +38/-4 | Q4 (68.8..86.6] n 14/18 sigue 29/17 % USD -12/-29 | Q5 (86.6..inf] n 14/31 sigue 29/48 % USD +33/+8
+  compradores nuevos últimos 5 min: Q1★(-inf..3] n 16/17 sigue 25/12 % USD +1/+56 | Q2 (3..27.4] n 12/4 sigue 17/25 % USD -78/-35 | Q3 (27.4..102] n 14/7 sigue 29/14 % USD +23/-7 | Q4 (102..233] n 14/14 sigue 29/29 % USD -1/-18 | Q5 (233..inf] n 14/32 sigue 36/41 % USD +10/+42
+  % compras de seriales (>=20 tokens): Q1 (-inf..3.03] n 14/10 sigue 29/10 % USD +8/+4 | Q2 (3.03..17.4] n 14/5 sigue 36/20 % USD -10/-18 | Q3 (17.4..44] n 15/26 sigue 27/46 % USD +49/-10 | Q4 (44..59.5] n 13/16 sigue 23/31 % USD +6/+31 | Q5 (59.5..inf] n 14/17 sigue 21/12 % USD -96/+31
+  compra mediana SOL: Q1 (-inf..0.1] n 15/3 sigue 27/0 % USD -3/+3 | Q2 (0.1..0.16] n 13/7 sigue 8/29 % USD +22/-41 | Q3 (0.16..0.249] n 14/17 sigue 21/29 % USD +29/+70 | Q4 (0.249..0.522] n 14/22 sigue 43/45 % USD +24/-65 | Q5 (0.522..inf] n 14/25 sigue 36/16 % USD -116/+70
+  creador vendió (%): Q1 (-inf..100] n 39/43 sigue 28/37 % USD +84/-33
+  trades por min (últimos 5): Q1★(-inf..1.2] n 15/17 sigue 20/12 % USD +7/+56 | Q2 (1.2..53.3] n 13/6 sigue 23/33 % USD -96/-27 | Q3 (53.3..168] n 14/9 sigue 29/22 % USD -6/-51 | Q4 (168..257] n 14/10 sigue 36/20 % USD +36/-14 | Q5 (257..inf] n 14/32 sigue 29/41 % USD +16/+74
 
 PERFIL (medianas) siguen vs caen (todos los cruces)
-  min desde creación                       siguen 13.6 | caen 11.2
-  min desde migración                      siguen 10.5 | caen 10.3
-  compradores únicos                       siguen 564 | caen 584
-  vendedores únicos                        siguen 250 | caen 275
-  SOL compra / venta                       siguen 1.14 | caen 1.14
-  top1 % de compras                        siguen 3.26 | caen 4.1
-  top10 % de compras                       siguen 13.4 | caen 17.7
-  francotiradores 10 s                     siguen 25 | caen 20.5
-  % francotiradores que ya vendieron       siguen 75 | caen 66
-  compradores nuevos últimos 5 min         siguen 140 | caen 81
-  % compras de seriales (>=20 tokens)      siguen 7.09 | caen 20.1
-  compra mediana SOL                       siguen 0.284 | caen 0.198
+  min desde creación                       siguen 11.2 | caen 10.4
+  min desde migración                      siguen 10.2 | caen 9.84
+  compradores únicos                       siguen 574 | caen 440
+  vendedores únicos                        siguen 287 | caen 210
+  SOL compra / venta                       siguen 1.13 | caen 1.14
+  top1 % de compras                        siguen 3.36 | caen 4.7
+  top10 % de compras                       siguen 17.9 | caen 20.8
+  francotiradores 10 s                     siguen 25 | caen 11.5
+  % francotiradores que ya vendieron       siguen 80.9 | caen 68
+  compradores nuevos últimos 5 min         siguen 193 | caen 73.5
+  % compras de seriales (>=20 tokens)      siguen 33.4 | caen 42.3
+  compra mediana SOL                       siguen 0.29 | caen 0.235
   creador vendió (%)                       siguen 100 | caen 100
-  trades por min (últimos 5)               siguen 204 | caen 126
+  trades por min (últimos 5)               siguen 204 | caen 91.7
