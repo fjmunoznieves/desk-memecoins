@@ -40,7 +40,7 @@ def medir(r):
     ts = int(r["ts"]); tok = r["token"]
     c = cache.get(tok)
     # caché válida solo si la primera vela está a <= 5 min de verlo (4-dic: velas sembradas que empezaban 49 min tarde, 抄底)
-    if c and c.get("cerrado") and (c.get("verificado") or any(0 <= x[0] - ts <= 300 for x in c["v"])): v = limpiar(sorted(tuple(x) for x in c["v"]))
+    if c and c.get("cerrado") and (ahora > ts + 3 * 86400 or max(x[0] for x in c["v"]) >= ts + 86400 - 3600) and (c.get("verificado") or any(0 <= x[0] - ts <= 300 for x in c["v"])): v = limpiar(sorted(tuple(x) for x in c["v"]))
     else:
         pool = (SEN.get(tok) or {}).get("pool") or (ds.get(tok) or {}).get("pool")
         if not pool: return None
