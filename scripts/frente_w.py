@@ -14,12 +14,19 @@ M = json.load(open("datos/frente_w_modelo.json"))
 PRE = os.environ.get("FRENTE_PREFIJO", "datos/frente_w")   # para pruebas: otro prefijo, no toca los archivos reales
 SEN = PRE + ".tsv"; EVA = PRE + "_evaluados.tsv"; RES = PRE + "_resumen.txt"
 CAMPOS = ["ts", "hora_utc", "cadena", "token", "sym", "mc", "liq", "edad_h", "puntaje", "estado", "pool", "t_entrada", "p_entrada",
-          "salida", "mult", "usd20", "motivo", "pico24", "medido_utc", "mult_b", "usd20_b", "motivo_b", "t_salida_b"]
+          "salida", "mult", "usd20", "motivo", "pico24", "medido_utc", "mult_b", "usd20_b", "motivo_b", "t_salida_b", "mult_c", "usd20_c", "motivo_c", "t_salida_c"]
 # Fran 3-dic 20:06 UTC (OK): salida SOMBRA solo para BSC, medida en paralelo sin cambiar la regla congelada:
 # mitad en x2 y el resto con trail 30 % desde el máximo de cierre (estudio scripts/salidas_W.py). Se compara el 20-dic.
 # Fran 9-dic 09:11 UTC ("realiza a como prueba w 3"): esta salida pasa a PRUEBA W-3 en paper (solo BSC), con su propio renglón,
 # avisos y cartera 20 fijo; la regla W congelada no cambia. Cuenta desde W3_DESDE; lo anterior se muestra como referencia rellenada.
 W3_DESDE = 1796807700   # 2026-12-09 09:15 UTC
+# Fran 9-dic 10:10 UTC (tarjeta "Sí, prueba aparte (W-4 RH)"): Robinhood con TP x2 / piso -50 % (todo de una vez), medido aparte.
+W4_DESDE = int(os.environ.get("W4_DESDE", 1796811300))   # 2026-12-09 10:15 UTC
+def salida_c(post, p):
+    for j in range(1, len(post)):
+        c = post[j][4]; nx = post[j + 1][1] if j + 1 < len(post) else c
+        if c >= 2 * p or c < 0.5 * p: return min(c, nx) / p, ("TP x2" if c >= 2 * p else "piso -50 %"), post[j][0]
+    return post[-1][4] / p, "fin 24 h", post[-1][0]
 def salida_b(post, p, trail=0.30):
     rest, acum, mx, armado = 1.0, 0.0, p, False
     for j in range(1, len(post)):
@@ -143,9 +150,12 @@ for r in sen:
              motivo=motivo, pico24=f"{pico:.2f}"); medidas += 1
     if r["cadena"] == "bsc":
         mb, mot_b, tb = salida_b(post, p); r.update(mult_b=f"{mb:.4f}", usd20_b=f"{20 * mb * 0.94 - 20:.2f}", motivo_b=mot_b, t_salida_b=tb)
+    if r["cadena"] == "robinhood":
+        mc_, mot_c, tc = salida_c(post, p); r.update(mult_c=f"{mc_:.4f}", usd20_c=f"{20 * mc_ * 0.94 - 20:.2f}", motivo_c=mot_c, t_salida_c=tc)
     AVISOS.append(f"SALIDA (papel) {r['sym']} | {r['cadena']} | `{r['token']}` | entrada {dt.datetime.fromtimestamp(post[0][0] + 60, dt.UTC):%d-%b %H:%M} UTC | "
                   f"salida {dt.datetime.fromtimestamp(t_out, dt.UTC):%d-%b %H:%M} UTC | {motivo} x{mult:.2f} | {20 * mult * 0.94 - 20:+.1f} USD por 20 | pico 24 h x{pico:.2f}"
-                  + (f" | W-3 (mitad x2 + trail 30 %): {r['motivo_b']} x{float(r['mult_b']):.2f} {float(r['usd20_b']):+.1f} USD" if r.get("usd20_b") else ""))
+                  + (f" | W-3 (mitad x2 + trail 30 %): {r['motivo_b']} x{float(r['mult_b']):.2f} {float(r['usd20_b']):+.1f} USD" if r.get("usd20_b") else "")
+                  + (f" | W-4 RH (TP x2 / piso -50 %): {r['motivo_c']} x{float(r['mult_c']):.2f} {float(r['usd20_c']):+.1f} USD" if r.get("usd20_c") else ""))
 escribir(SEN, sen, CAMPOS)
 # ---------- 3) reporte ----------
 def cartera(L, maxab, div, inicio=100.0):
@@ -187,6 +197,14 @@ if med:
             t, sl, mx, c = cartera([dict(r, salida=r["t_salida_b"], mult=r["mult_b"]) for r in B3], 10, None)
             p_(f"     cartera W-3 20 fijo máx 10: tomadas {t}, saltadas {sl} | capital {c:.1f} USD ({c - 100:+.1f})")
         p_(f"  W-3 referencia rellenada (BSC 03-dic → 09-dic, misma salida sobre señales ya medidas): " + linea([r for r in B if int(r["ts"]) < W3_DESDE]))
+    C4 = [r for r in med if r["cadena"] == "robinhood" and r.get("usd20_c") and int(r["ts"]) >= W4_DESDE]
+    if C4:
+        u4 = sorted((float(r["usd20_c"]) for r in C4), reverse=True); h4 = len(C4) // 2; Lo4 = sorted(C4, key=lambda r: int(r["ts"]))
+        p_(f"  W-4 RH PRUEBA (Robinhood, TP x2 / piso -50 %, desde 09-dic 10:15 UTC): n {len(C4)} | {sum(u4):+.1f} USD (regla W en esos mismos {sum(float(r['usd20']) for r in C4):+.1f}) | "
+           f"sin top3 {sum(u4[3:]):+.1f} | mitades {sum(float(r['usd20_c']) for r in Lo4[:h4]):+.1f} / {sum(float(r['usd20_c']) for r in Lo4[h4:]):+.1f}")
+        t, sl, mx, c = cartera([dict(r, salida=r["t_salida_c"], mult=r["mult_c"]) for r in C4], 10, None)
+        p_(f"     cartera W-4 RH 20 fijo máx 10: tomadas {t}, saltadas {sl} | capital {c:.1f} USD ({c - 100:+.1f})")
+    else: p_("  W-4 RH PRUEBA (Robinhood, TP x2 / piso -50 %, desde 09-dic 10:15 UTC): aún sin medidas")
     # 8-dic W-2 (Fran): tokens que solo llegaron por las fuentes nuevas BSC/Robinhood, medidos aparte (la regla no cambia)
     W2T = {t for t, r0 in primera.items() if "w2" in (r0.get("fuente") or "")}
     sen_w2 = [r for r in sen if r["token"] in W2T]; med_w2 = [r for r in med if r["token"] in W2T]
