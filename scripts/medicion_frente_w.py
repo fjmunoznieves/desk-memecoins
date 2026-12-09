@@ -60,7 +60,9 @@ def medir(r):
         cc = post[j][4]; nx = post[j + 1][1] if j + 1 < len(post) else cc
         if cc >= 2 * p or cc < 0.65 * p: res = ("TP x2" if cc >= 2 * p else "piso -35 %", min(cc, nx) / p); break
     if res is None and ahora >= ts + 86400: res = ("fin 24 h", post[-1][4] / p)
-    cache[tok] = dict(v=v, cerrado=res is not None, verificado=True)
+    # 9-dic: la caché solo se cierra pasadas 24 h + 10 min; antes se cerraba al tocar TP y la salida W-3 (que sigue después de x2)
+    # se medía con velas cortadas (KALT: 22 velas, W-3 +56,8 en vez de +194,7)
+    cache[tok] = dict(v=v, cerrado=ahora > ts + 86400 + 600, verificado=True)
     mb = salida_b(post, p)[0] if r["cadena"] == "bsc" and (res is not None) else None
     return dict(pico=pico, motivo=res[0] if res else "abierta", mult=res[1] if res else post[-1][4] / p, cerrado=res is not None, mb=mb)
 P = [r for r in E if r["poblacion"] == "1" and r["cadena"] in CAD]
