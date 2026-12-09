@@ -48,9 +48,14 @@ for tok, e in eva.items():
 print("reevaluables", len(C), "con señal", sum(c["sen"] for c in C), flush=True)
 CACHE_F = "datos/estudios/integral/frente_w_reevalua_velas.json"
 cache = json.load(open(CACHE_F)) if os.path.exists(CACHE_F) else {}
+# 9-dic 15:17 UTC (Fran: "¿por qué hasta mañana?"): PARCIAL=1 mide también las que no cumplen 24 h con las velas que hay hasta ahora
+# (cerrada si ya tocó TP/piso; si no, "abierta" a precio actual). No guarda esas velas en la caché (la caché es solo de series completas).
+PARCIAL = os.environ.get("PARCIAL") == "1"
 for c in C:
-    if ahora < c["ts"] + 86400 + 600: c["estado"] = "esperando 24 h"; continue
     k = c["tok"] + str(c["ts"])
+    if ahora < c["ts"] + 86400 + 600:
+        if not PARCIAL: c["estado"] = "esperando 24 h"; continue
+        k = "parcial:" + k
     if k not in cache:
         pool = c["pool"]
         if not pool:
@@ -61,7 +66,8 @@ for c in C:
             for bt in (c["ts"] + 1000 * 60, c["ts"] + 1450 * 60):
                 d = get(f"https://api.geckoterminal.com/api/v2/networks/{c['cadena']}/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token={c['tok']}&before_timestamp={bt}"); time.sleep(2.1)
                 if d: v += d["data"]["attributes"]["ohlcv_list"]
-        cache[k] = v; json.dump(cache, open(CACHE_F, "w"))
+        cache[k] = v
+        if not k.startswith("parcial:"): json.dump({a: b for a, b in cache.items() if not a.startswith("parcial:")}, open(CACHE_F, "w"))
     v = limpiar(sorted({tuple(x) for x in cache[k] if c["ts"] - 600 <= x[0] <= c["ts"] + 86400}))
     c0 = [x for x in v if x[0] >= c["ts"]]
     # auditoría 6-dic 21:40: velas que SUBEN con volumen < 50 USD son rotas (QRL 5FKU7… x8.293 con 26 USD; ACR 8zDDef… pool muerto)
@@ -77,7 +83,7 @@ for c in C:
     if len(c0) < 3 or not c0[0][4]: c["estado"] = "sin datos"; continue
     p = c0[0][4]; pico = max(x[4] for x in c0[1:]) / p
     if pico > 200: c["estado"] = "dato raro"; continue
-    mult, mot, tout = c0[-1][4] / p, "fin 24 h", c0[-1][0]
+    mult, mot, tout = c0[-1][4] / p, ("fin 24 h" if not k.startswith("parcial:") else f"ABIERTA a precio actual ({(c0[-1][0] - c['ts'])/3600:.0f} h)"), c0[-1][0]
     for j in range(1, len(c0)):
         cc = c0[j][4]; nx = c0[j + 1][1] if j + 1 < len(c0) else cc
         if cc >= 2 * p or cc < 0.65 * p: mult, mot, tout = min(cc, nx) / p, ("TP x2" if cc >= 2 * p else "piso -35 %"), c0[j][0]; break
@@ -108,4 +114,4 @@ p(""); p("Señales tardías (más recientes primero):")
 for c in sorted([c for c in C if c["tipo"] == "tardia"], key=lambda c: -c["ts"]):
     res = f"{c['mot']} x{c['mult']:.2f} {c['usd']:+.1f} USD (pico x{c['pico']:.2f})" if c.get("estado") == "medido" else c.get("estado")
     p(f"  {dt.datetime.fromtimestamp(c['ts'], dt.UTC):%Y-%m-%d %H:%M} | {c['grupo']} | {c['sym']} | {c['cadena']} | {c['tok']} | 1.ª vista MC {c['mc0']/1e3 if c['mc0'] else 0:.0f}k → cumple a {c['mc']/1e3:.0f}k ({(c['ts']-c['t0'])/3600:.1f} h después) | puntaje {c['s']:.2f} | {res} | https://dexscreener.com/{c['cadena']}/{c['tok']}")
-open("datos/estudios/integral/frente_w_reevalua.txt", "w").write("\n".join(O) + "\n")
+open("datos/estudios/integral/frente_w_reevalua" + ("_parcial" if PARCIAL else "") + ".txt", "w").write("\n".join(O) + "\n")
