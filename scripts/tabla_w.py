@@ -14,3 +14,8 @@ mix = lambda L: [dict(r, x=r["usd20_b"] if r["cadena"] == "bsc" and r.get("usd20
 print("| cadena | medidas | acierto | ganancias / pérdidas | neto | sin top3 | mitades |\n|---|---|---|---|---|---|---|")
 fila("BSC", c(["bsc"])); fila("Robinhood", c(["robinhood"])); fila("BSC + RH", c(["bsc", "robinhood"])); fila("Solana", c(["solana"])); fila("Total W", R)
 fila("BSC W-3", [r for r in c(["bsc"]) if r.get("usd20_b")], "usd20_b"); fila("BSC W-3 + RH W", mix(c(["bsc", "robinhood"])), "x"); fila("Total (W-3 en BSC)", mix(R), "x")
+# 9-dic 13:57 UTC (Fran): W-R reevaluador cada 5 min (BSC salida W-3, RH salida W-4), datos/frente_wr.tsv
+import os
+if os.path.exists("datos/frente_wr.tsv"):
+    WR = [dict(r, motivo=("TP x2" if r["motivo"].startswith(("TP", "mitad")) else r["motivo"])) for r in csv.DictReader(open("datos/frente_wr.tsv"), delimiter="\t") if r["estado"] == "medido"]
+    fila("W-R BSC (reevaluación)", [r for r in WR if r["cadena"] == "bsc"]); fila("W-R Robinhood (reevaluación)", [r for r in WR if r["cadena"] == "robinhood"])
