@@ -14,17 +14,20 @@ M = json.load(open("datos/frente_w_modelo.json"))
 PRE = os.environ.get("FRENTE_PREFIJO", "datos/frente_w")   # para pruebas: otro prefijo, no toca los archivos reales
 SEN = PRE + ".tsv"; EVA = PRE + "_evaluados.tsv"; RES = PRE + "_resumen.txt"
 CAMPOS = ["ts", "hora_utc", "cadena", "token", "sym", "mc", "liq", "edad_h", "puntaje", "estado", "pool", "t_entrada", "p_entrada",
-          "salida", "mult", "usd20", "motivo", "pico24", "medido_utc", "mult_b", "usd20_b", "motivo_b"]
+          "salida", "mult", "usd20", "motivo", "pico24", "medido_utc", "mult_b", "usd20_b", "motivo_b", "t_salida_b"]
 # Fran 3-dic 20:06 UTC (OK): salida SOMBRA solo para BSC, medida en paralelo sin cambiar la regla congelada:
 # mitad en x2 y el resto con trail 30 % desde el máximo de cierre (estudio scripts/salidas_W.py). Se compara el 20-dic.
+# Fran 9-dic 09:11 UTC ("realiza a como prueba w 3"): esta salida pasa a PRUEBA W-3 en paper (solo BSC), con su propio renglón,
+# avisos y cartera 20 fijo; la regla W congelada no cambia. Cuenta desde W3_DESDE; lo anterior se muestra como referencia rellenada.
+W3_DESDE = 1796807700   # 2026-12-09 09:15 UTC
 def salida_b(post, p, trail=0.30):
     rest, acum, mx, armado = 1.0, 0.0, p, False
     for j in range(1, len(post)):
         c = post[j][4]; nx = post[j + 1][1] if j + 1 < len(post) else c; fill = min(c, nx) / p; mx = max(mx, c)
-        if not armado and c < 0.65 * p: return acum + rest * fill, "piso -35 %"
+        if not armado and c < 0.65 * p: return acum + rest * fill, "piso -35 %", post[j][0]
         if not armado and c >= 2 * p: acum += 0.5 * fill; rest = 0.5; armado = True; continue
-        if armado and c < mx * (1 - trail): return acum + rest * fill, f"mitad x2 + trail 30 % (máx x{mx / p:.2f})"
-    return acum + rest * post[-1][4] / p, ("mitad x2 + fin 24 h" if armado else "fin 24 h")
+        if armado and c < mx * (1 - trail): return acum + rest * fill, f"mitad x2 + trail 30 % (máx x{mx / p:.2f})", post[j][0]
+    return acum + rest * post[-1][4] / p, ("mitad x2 + fin 24 h" if armado else "fin 24 h"), post[-1][0]
 num = lambda x: (float(x) if x not in ("", None, "None", "nan") else None)
 def leer(f): return list(csv.DictReader(open(f), delimiter="\t")) if os.path.exists(f) else []
 def escribir(f, filas, campos):
@@ -139,10 +142,10 @@ for r in sen:
     r.update(estado="medido", t_entrada=post[0][0] + 60, p_entrada=f"{p:.10g}", salida=t_out, mult=f"{mult:.4f}", usd20=f"{20 * mult * 0.94 - 20:.2f}",
              motivo=motivo, pico24=f"{pico:.2f}"); medidas += 1
     if r["cadena"] == "bsc":
-        mb, mot_b = salida_b(post, p); r.update(mult_b=f"{mb:.4f}", usd20_b=f"{20 * mb * 0.94 - 20:.2f}", motivo_b=mot_b)
+        mb, mot_b, tb = salida_b(post, p); r.update(mult_b=f"{mb:.4f}", usd20_b=f"{20 * mb * 0.94 - 20:.2f}", motivo_b=mot_b, t_salida_b=tb)
     AVISOS.append(f"SALIDA (papel) {r['sym']} | {r['cadena']} | `{r['token']}` | entrada {dt.datetime.fromtimestamp(post[0][0] + 60, dt.UTC):%d-%b %H:%M} UTC | "
                   f"salida {dt.datetime.fromtimestamp(t_out, dt.UTC):%d-%b %H:%M} UTC | {motivo} x{mult:.2f} | {20 * mult * 0.94 - 20:+.1f} USD por 20 | pico 24 h x{pico:.2f}"
-                  + (f" | sombra BSC: {r['motivo_b']} {float(r['usd20_b']):+.1f} USD" if r.get("usd20_b") else ""))
+                  + (f" | W-3 (mitad x2 + trail 30 %): {r['motivo_b']} x{float(r['mult_b']):.2f} {float(r['usd20_b']):+.1f} USD" if r.get("usd20_b") else ""))
 escribir(SEN, sen, CAMPOS)
 # ---------- 3) reporte ----------
 def cartera(L, maxab, div, inicio=100.0):
@@ -172,7 +175,18 @@ if med:
         L = [r for r in med if r["cadena"] == cad]
         if L: p_(f"  {cad}: n {len(L)} | acierto {sum(r['motivo'] == 'TP x2' for r in L)/len(L)*100:.0f} % | {sum(float(r['usd20']) for r in L):+.1f} USD")
     B = [r for r in med if r["cadena"] == "bsc" and r.get("usd20_b")]
-    if B: p_(f"  Salida sombra BSC (mitad x2 + trail 30 %): n {len(B)} | {sum(float(r['usd20_b']) for r in B):+.1f} USD vs regla {sum(float(r['usd20']) for r in B):+.1f} USD")
+    if B:
+        # W-3 (Fran 9-dic): prueba en paper, BSC, mitad x2 + trail 30 %. Anotada a 24 h igual que W.
+        def linea(L):
+            u3 = sorted((float(r["usd20_b"]) for r in L), reverse=True); h = len(L) // 2; Lo = sorted(L, key=lambda r: int(r["ts"]))
+            return (f"n {len(L)} | {sum(u3):+.1f} USD (regla W en esos mismos {sum(float(r['usd20']) for r in L):+.1f}) | sin top3 {sum(u3[3:]):+.1f} | "
+                    f"mitades {sum(float(r['usd20_b']) for r in Lo[:h]):+.1f} / {sum(float(r['usd20_b']) for r in Lo[h:]):+.1f}")
+        B3 = [r for r in B if int(r["ts"]) >= W3_DESDE]
+        p_(f"  W-3 PRUEBA (BSC, mitad x2 + trail 30 %, desde 09-dic 09:15 UTC): " + (linea(B3) if B3 else "aún sin medidas"))
+        if B3 and all(r.get("t_salida_b") for r in B3):
+            t, sl, mx, c = cartera([dict(r, salida=r["t_salida_b"], mult=r["mult_b"]) for r in B3], 10, None)
+            p_(f"     cartera W-3 20 fijo máx 10: tomadas {t}, saltadas {sl} | capital {c:.1f} USD ({c - 100:+.1f})")
+        p_(f"  W-3 referencia rellenada (BSC 03-dic → 09-dic, misma salida sobre señales ya medidas): " + linea([r for r in B if int(r["ts"]) < W3_DESDE]))
     # 8-dic W-2 (Fran): tokens que solo llegaron por las fuentes nuevas BSC/Robinhood, medidos aparte (la regla no cambia)
     W2T = {t for t, r0 in primera.items() if "w2" in (r0.get("fuente") or "")}
     sen_w2 = [r for r in sen if r["token"] in W2T]; med_w2 = [r for r in med if r["token"] in W2T]
