@@ -124,17 +124,32 @@ for r in sen:
         else:
             g = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/tokens/{r['token']}/pools?page=1"); time.sleep(2.1)
             if g and g.get("data"): pool = (g["data"][0].get("attributes") or {}).get("address")
-    v = []; fallo = False
-    if pool:
+    # 9-dic (Fran OK 15:17 UTC, caso 1000POE): si la 1.ª vela del pool llega > 10 min después de la señal (pool nacido después),
+    # se prueba con los otros pools del token que ya existían al momento de la señal (GT, mayor reserva primero);
+    # si ninguno tiene precio dentro de 10 min, la señal queda "sin datos" (no se mide con un precio que no existía).
+    def velas(pool):
+        v = []; fallo = False
         for bt in (ts + 1000 * 60, ts + 1450 * 60):
             d = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&currency=usd&token={r['token']}&before_timestamp={bt}")
             if d: v += d["data"]["attributes"]["ohlcv_list"]
             else: fallo = True
             time.sleep(2.1)
+        return v, fallo
+    v, fallo = velas(pool) if pool else ([], False)
     # 4-dic: si una llamada a GT falla, la otra puede traer velas que empiezan tarde (抄底: 1.ª vela 49 min después) -> no medir, reintentar la hora siguiente
     if fallo and v: continue
     v = limpiar(sorted({tuple(c) for c in v if ts - 600 <= c[0] <= ts + 86400}))
     c0 = [c for c in v if c[0] >= ts]
+    if not c0 or c0[0][0] > ts + 600:
+        g = get(f"https://api.geckoterminal.com/api/v2/networks/{r['cadena']}/tokens/{r['token']}/pools?page=1"); time.sleep(2.1)
+        otros = sorted([(float((p.get("attributes") or {}).get("reserve_in_usd") or 0), (p.get("attributes") or {}).get("address")) for p in ((g or {}).get("data") or [])
+                        if (p.get("attributes") or {}).get("address") != pool and dt.datetime.fromisoformat((p["attributes"].get("pool_created_at") or "2100-01-01T00:00:00Z").replace("Z", "+00:00")).timestamp() <= ts + 600], reverse=True)
+        c0 = []
+        for _, alt in otros[:3]:
+            v2, f2 = velas(alt)
+            v2 = limpiar(sorted({tuple(c) for c in v2 if ts - 600 <= c[0] <= ts + 86400})); c2 = [c for c in v2 if c[0] >= ts]
+            if c2 and c2[0][0] <= ts + 600 and not (f2 and v2): pool, c0 = alt, c2; break
+        if not c0: c0 = [[ts + 10 ** 9, 0, 0, 0, 0, 0]]   # fuerza "sin datos" abajo (ningún pool con precio a tiempo)
     r["pool"] = pool or ""; r["medido_utc"] = dt.datetime.now(dt.UTC).strftime("%Y-%m-%d %H:%M")
     if len(c0) < 3 or not c0[0][4]:
         r["estado"] = "sin datos" if ahora < ts + 3 * 86400 else "sin datos final"; continue
