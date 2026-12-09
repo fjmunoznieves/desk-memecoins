@@ -101,7 +101,8 @@ if ahora >= WR_DESDE:
     for cad in CAD:
         toks = [t for t, c in CANDS.items() if c["cadena"] == cad]
         for i in range(0, len(toks), 30):
-            d = get(f"https://api.dexscreener.com/tokens/v1/{cad}/" + ",".join(toks[i:i + 30])) or []
+            # 9-dic 20:56: con 4 reintentos un DexScreener lento (429 mientras corre el escaneo) alargó un ciclo a 27 min; 2 intentos y se sigue
+            d = get(f"https://api.dexscreener.com/tokens/v1/{cad}/" + ",".join(toks[i:i + 30]), tries=2) or []
             time.sleep(0.35)
             best = {}
             for p in d:
