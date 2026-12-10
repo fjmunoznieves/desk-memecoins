@@ -1,0 +1,9 @@
+7 PRUEBAS (vara extra, paper, solo medición) | 2026-12-10 00:34 UTC | intentos contados 100 | prueba 1 (vela siguiente) ya incluida
+  W bsc: n 30 ✗ | costo doble -51.0 ✗ | último 30 % -101.6 ✗ | ventanas + 4/6 ✗ | t -0.12 ✗ | DSR 0.00 ✗ | pasa 1/7 (costo normal -13.5)
+  W robinhood: n 32 ✗ | costo doble -35.3 ✗ | último 30 % +35.5 ✓ | ventanas + 4/6 ✗ | t 0.08 ✗ | DSR 0.01 ✗ | pasa 2/7 (costo normal +5.9)
+  W solana: n 28 ✗ | costo doble -146.7 ✗ | último 30 % -47.8 ✗ | ventanas + 2/6 ✗ | t -1.59 ✗ | DSR 0.00 ✗ | pasa 1/7 (costo normal -118.6)
+  W total: n 90 ✗ | costo doble -233.0 ✗ | último 30 % -145.5 ✗ | ventanas + 3/6 ✗ | t -0.81 ✗ | DSR 0.00 ✗ | pasa 1/7 (costo normal -126.2)
+  W-3 BSC (mitad x2 + trail 30): n 30 ✗ | costo doble +149.6 ✓ | último 30 % -26.0 ✗ | ventanas + 3/6 ✗ | t 0.80 ✗ | DSR 0.02 ✗ | pasa 2/7 (costo normal +200.7)
+  W-4 RH (TP x2 / piso -50): n 18 ✗ | costo doble -24.6 ✗ | último 30 % +1.2 ✓ | ventanas + 3/6 ✗ | t -0.03 ✗ | DSR 0.01 ✗ | pasa 2/7 (costo normal -1.8)
+  W-R (reevaluación): n 0 (muy pocos para las pruebas)
+Una fila 'pasa' solo con 7/7. Sharpe deflactado (Bailey y López de Prado): probabilidad de que el resultado no sea el mejor de N intentos al azar.
