@@ -31,7 +31,7 @@ jobs:
           FIN=$(( $(date +%s) + ${{ github.event.inputs.minutos || 60 }} * 60 ))
           FALLAS=0
           guardar () {
-            git add datos/frente_wr.tsv datos/frente_wr_estado.tsv datos/frente_wr_resumen.txt 2>/dev/null || true
+            git add datos/frente_wr.tsv datos/frente_wr_estado.tsv datos/frente_wr_resumen.txt datos/frente_w_holders.tsv 2>/dev/null || true
             git commit -qm "Frente W-R $(date -u +%Y-%m-%dT%H:%MZ)" || return 0
             for i in 1 2 3 4 5 6; do
               git push -q && return 0
@@ -44,6 +44,8 @@ jobs:
             T0=$(date +%s)
             git pull -q --rebase origin main || { git rebase --abort || true; echo "::warning::pull falló"; }
             if python scripts/frente_wr.py; then :; else FALLAS=$((FALLAS+1)); echo "::warning::frente_wr.py falló"; fi
+            # Fran 10-dic 00:13 UTC: holders BSC/RH solo registro (no cambia ninguna regla); si falla no cuenta como falla del W-R
+            timeout 120 python scripts/holders_evm.py || echo "::warning::holders_evm.py falló"
             if [ -s datos/frente_wr_avisos.md ]; then
               N=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=frente-w&per_page=1" --jq '.[0].number' 2>/dev/null)
               [ -n "$N" ] && gh api -X POST "repos/${{ github.repository }}/issues/$N/comments" -F body=@datos/frente_wr_avisos.md > /dev/null && echo "avisos W-R en issue $N" && rm -f datos/frente_wr_avisos.md
