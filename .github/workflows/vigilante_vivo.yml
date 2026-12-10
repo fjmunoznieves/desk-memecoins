@@ -1,0 +1,37 @@
+name: Vigilante en vivo Solana (paper, solo registra)
+# Fran OK 10-dic 14:42 UTC (tarjeta "Sí, armarlo hoy"): foto cada minuto de los PumpSwap jóvenes y trades con billetera
+# 60 min desde que pasan 30k. Turnos de 62 min lanzados por la tarea horaria. No toca ninguna regla.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { default: "60" }
+      turno: { default: "a" }
+concurrency:
+  group: vig-vivo-${{ inputs.turno }}
+  cancel-in-progress: false
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: MINUTOS="${{ inputs.minutos }}" TURNO="${{ inputs.turno }}" python scripts/vigilante_vivo.py
+      - name: Guardar (rama aparte datos-solana-min, para no engordar main)
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          du -sh datos/estudios/vig_vivo || true
+          rm -rf /tmp/vv && cp -r datos/estudios/vig_vivo /tmp/vv || { echo "::error::Vigilante vivo: sin datos"; exit 1; }
+          for i in 1 2 3 4 5 6; do
+            rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$(cd $GITHUB_WORKSPACE && git remote get-url origin)"
+            git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
+            mkdir -p vig_vivo && cp /tmp/vv/*.gz vig_vivo/ && cat /tmp/vv/turnos.jsonl >> vig_vivo/turnos.jsonl && git add vig_vivo
+            git diff --cached --quiet || git commit -q -m "Vigilante vivo turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
+            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" push -q origin datos-solana-min && exit 0
+            cd $GITHUB_WORKSPACE; sleep $((i*5))
+          done
+          echo "::error::Vigilante vivo: no pudo guardar"; exit 1
