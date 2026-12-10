@@ -96,6 +96,11 @@ for tok, r in primera.items():
         AVISOS.append(f"ENTRADA (papel){' [W-2]' if 'w2' in (r.get('fuente') or '') else ''} {r['hora_utc']} UTC | {r['sym']} | {r['cadena']} | `{tok}` | MC {float(r['mc'])/1e3:.0f}k | puntaje {s:.2f} | "
                       f"TP x2 / piso -35 % | se mide a las 24 h | https://dexscreener.com/{r['cadena']}/{tok}")
 escribir(EVA, eva, ["ts", "token", "cadena", "sym", "mc", "poblacion", "puntaje", "senal"])
+# 10-dic 22:00 UTC: la medición se pasaba del tope del job (30 min) desde 18:56 UTC y la señal nueva quedaba sin escribir;
+# ahora las señales nuevas se guardan ANTES de medir y la medición tiene presupuesto (lo que no alcance se mide la hora siguiente).
+escribir(SEN, sen, CAMPOS)
+if AVISOS: open(PRE + "_avisos.md", "w").write("\n".join(f"- {a}" for a in AVISOS) + "\n")
+PRESUPUESTO = float(os.environ.get("FRENTE_PRESUPUESTO_MEDIR", 540)); t_ini = time.time()
 # ---------- 2) medir ----------
 def get(u, tries=5):
     for i in range(tries):
@@ -114,8 +119,9 @@ def limpiar(v):
         lim.append(c)
     return lim
 ahora = time.time(); medidas = 0
-for r in sen:
+for r in sorted(sen, key=lambda r: (r["estado"] != "pendiente", int(r["ts"]))):   # pendientes primero, luego reintentos "sin datos"
     if r["estado"] not in ("pendiente", "sin datos") or ahora < int(r["ts"]) + 86400 + 600: continue
+    if time.time() - t_ini > PRESUPUESTO: print("presupuesto de medición agotado; sigue la hora siguiente"); break
     ts = int(r["ts"]); pool = r.get("pool")
     if not pool:
         d = get(f"https://api.dexscreener.com/tokens/v1/{r['cadena']}/{r['token']}") or []
