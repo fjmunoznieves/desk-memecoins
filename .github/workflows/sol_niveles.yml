@@ -11,13 +11,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: SHARD=${{ matrix.shard }} NSHARDS=6 MAXMIN=330 python scripts/sol_niveles_velas.py || true
+      - run: SHARD=${{ matrix.shard }} NSHARDS=3 MAXMIN=330 python scripts/sol_niveles_velas.py || true
       - name: Guardar
         if: always()
         run: |
