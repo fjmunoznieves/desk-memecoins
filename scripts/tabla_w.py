@@ -19,3 +19,10 @@ import os
 if os.path.exists("datos/frente_wr.tsv"):
     WR = [dict(r, motivo=("TP x2" if r["motivo"].startswith(("TP", "mitad")) else r["motivo"])) for r in csv.DictReader(open("datos/frente_wr.tsv"), delimiter="\t") if r["estado"] == "medido"]
     fila("W-R BSC (reevaluación)", [r for r in WR if r["cadena"] == "bsc"]); fila("W-R Robinhood (reevaluación)", [r for r in WR if r["cadena"] == "robinhood"])
+# 10-dic 00:35 UTC (guía "strategy researcher": no excluir pools vaciados = sesgo de supervivencia). Las señales "sin datos" (sin velas GT,
+# casi todas desaparecidas de DexScreener = probables rugs) NO entran a la tabla; se muestra el peor caso (pérdida total de 20 USD c/u).
+SD = [r for r in csv.DictReader(open("datos/frente_w.tsv"), delimiter="\t") if r["estado"].startswith("sin datos")]
+if SD:
+    cc = {k: sum(1 for r in SD if r["cadena"] == k) for k in ("bsc", "robinhood", "solana")}
+    print(f"\nSin datos (fuera de la tabla, probables rugs): {len(SD)} señales (BSC {cc['bsc']}, RH {cc['robinhood']}, Solana {cc['solana']}); "
+          f"peor caso −{20 * len(SD)} USD (Total W {sum(float(r['usd20']) for r in R) - 20 * len(SD):+.1f})".replace(".", ","))
