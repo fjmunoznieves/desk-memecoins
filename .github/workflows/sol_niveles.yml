@@ -1,0 +1,29 @@
+name: Solana niveles 100k - velas GT 1 min desde el nacimiento (papel, solo estudio)
+# Fran 10-dic 14:53 UTC: los 2.083 que pasaron 100k vs 1.707 que se quedaron en 30-100k.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  velas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: SHARD=${{ matrix.shard }} NSHARDS=6 MAXMIN=330 python scripts/sol_niveles_velas.py || true
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"
+          git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/sol_niveles/ || true
+          git commit -m "Solana niveles velas shard ${{ matrix.shard }} $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
+          ok=0; for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q || { git rebase --abort || true; }; if git push -q; then ok=1; break; fi; sleep $((RANDOM % 30 + 5)); done
+          [ $ok = 1 ] || { echo "::error::no subió"; exit 1; }
