@@ -1,0 +1,18 @@
+RAREZA Y PROTECCIONES (ideas FreqAI; paper, solo medición, regla W congelada) | 2026-12-10 00:31 UTC
+Señales W medidas 90 | con variables en el registro 88
+
+(2) RAREZA (máx |z| vs entrenamiento):
+  cortes por terciles de los datos: 2.0 y 13.3 (variable que más se aleja: c5 33, c1 21, hchg5m 14, liq_mc 10)
+  tercio normal: n 29 | acierto 28 % | ganancias +174.4 / pérdidas -124.5 | neto +49.9 | sin top3 -17.2
+  tercio medio: n 29 | acierto 17 % | ganancias +150.9 / pérdidas -314.1 | neto -163.2 | sin top3 -271.4
+  tercio más raro: n 30 | acierto 30 % | ganancias +209.1 / pérdidas -244.2 | neto -35.1 | sin top3 -122.0
+  Robinhood (≈7 % del entrenamiento): n 32 | acierto 25 % | ganancias +174.4 / pérdidas -168.4 | neto +5.9 | sin top3 -61.1
+  BSC + Solana: n 58 | acierto 26 % | ganancias +391.8 / pérdidas -523.9 | neto -132.1 | sin top3 -254.5
+
+(3) PROTECCIONES (pausa por cadena tras N pisos seguidos, H horas; criterio):
+  sin protección: n 90 | acierto 26 % | ganancias +566.1 / pérdidas -692.3 | neto -126.2 | sin top3 -248.5
+  2 pisos -> pausa 6 h (saltadas 43): n 47 | acierto 26 % | ganancias +274.1 / pérdidas -420.0 | neto -145.9 | sin top3 -246.8
+  3 pisos -> pausa 6 h (saltadas 34): n 56 | acierto 27 % | ganancias +344.4 / pérdidas -482.9 | neto -138.6 | sin top3 -243.2
+  3 pisos -> pausa 12 h (saltadas 33): n 57 | acierto 28 % | ganancias +357.6 / pérdidas -475.2 | neto -117.6 | sin top3 -222.2
+
+Lectura: solo medición; con pocos casos nada de esto es regla. Se usa en el reentrenamiento del 20-dic (plan fijado el 10-dic).
