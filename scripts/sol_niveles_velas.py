@@ -3,7 +3,7 @@
 pool principal), primeras ~24 h, aunque el escaneo los haya visto tarde. Solo lectura, papel."""
 import json, os, time, gzip, urllib.request, urllib.error, datetime as D
 SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1))
-R = "datos/estudios/sol_niveles"; OUT = f"{R}/velas_{SH:02d}.jsonl.gz"
+R = os.environ.get("R", "datos/estudios/sol_niveles"); OUT = f"{R}/velas_{SH:02d}.jsonl.gz"
 L = json.load(open(f"{R}/lista.json"))[SH::NS]
 hechos = set()
 if os.path.exists(OUT):
