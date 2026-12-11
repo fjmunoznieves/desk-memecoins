@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-11 14:50",
+ "hora_utc": "2026-12-11 22:12",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -10,38 +10,51 @@
  ],
  "narrativas": [
   {
-   "tema": "Apro",
+   "tema": "Don McLean dies",
    "fuentes": [
-    "coingecko",
-    "coinmarketcap"
-   ],
-   "calor": 100,
-   "porque": [
-    "entre lo más buscado en CoinGecko (AT, puesto de capitalización 387)",
-    "entre lo más buscado en CoinMarketCap (AT, puesto 311)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0x9be61A38725b265BC3eb7Bfdf17AfDFc9d26C130",
-    "sym": "AT",
-    "liq": 1636,
-    "vol24": 39085,
-    "c24": 15.78,
-    "edad_h": 6.5
-   }
-  },
-  {
-   "tema": "ADI",
-   "fuentes": [
-    "coinmarketcap",
+    "bluesky",
     "wikipedia"
    ],
    "calor": 100,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (ADI, puesto 280)",
-    "263,558 visitas ayer en Wikipedia, 10.5× anteayer"
+    "tendencia en Bluesky: Users remember the folk singer-songwriter and his song \"Vincent,\" a tribute to Vincent van Gogh.",
+    "192,046 visitas ayer en Wikipedia, nuevo en el top"
    ],
    "token": null
+  },
+  {
+   "tema": "Jake Dickert takes Michigan job",
+   "fuentes": [
+    "bluesky",
+    "wikipedia"
+   ],
+   "calor": 82,
+   "porque": [
+    "tendencia en Bluesky: Wake Forest's coach leaves for Michigan before the Demon Deacons' College Football Playoff game.",
+    "140,057 visitas ayer en Wikipedia, 3.2× anteayer"
+   ],
+   "token": null
+  },
+  {
+   "tema": "EVAA Protocol",
+   "fuentes": [
+    "coingecko",
+    "coinmarketcap"
+   ],
+   "calor": 80,
+   "porque": [
+    "entre lo más buscado en CoinGecko (EVAA, puesto de capitalización 969)",
+    "entre lo más buscado en CoinMarketCap (EVAA, puesto 754)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "8abK1TcPrppYxY4JjKiqNPQiLpzJMAA9XjaWcWyngLPu",
+    "sym": "EVAA",
+    "liq": 1099873564,
+    "vol24": 165522,
+    "c24": 0,
+    "edad_h": 172.3
+   }
   },
   {
    "tema": "Predict.fun",
@@ -51,8 +64,8 @@
    ],
    "calor": 80,
    "porque": [
-    "entre lo más buscado en CoinGecko (PREDICT, puesto de capitalización 203)",
-    "entre lo más buscado en CoinMarketCap (PREDICT, puesto 244)"
+    "entre lo más buscado en CoinGecko (PREDICT, puesto de capitalización 175)",
+    "entre lo más buscado en CoinMarketCap (PREDICT, puesto 123)"
    ],
    "token": {
     "cadena": "bsc",
@@ -61,7 +74,7 @@
     "liq": 20264,
     "vol24": 0,
     "c24": 0,
-    "edad_h": 3.5
+    "edad_h": 10.9
    }
   },
   {
@@ -76,22 +89,22 @@
    "token": null
   },
   {
-   "tema": "Don McLean",
+   "tema": "Gadi Eisenkot",
    "fuentes": [
     "wikipedia"
    ],
    "calor": 100,
    "porque": [
-    "192,046 visitas ayer en Wikipedia, nuevo en el top"
+    "263,558 visitas ayer en Wikipedia, 10.5× anteayer"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "4S99x14oBwc3u1zs1jheb5ov1osCzRzXMmzJLYBgpump",
-    "sym": "MCLEAN",
-    "liq": 1140,
-    "vol24": 81935,
-    "c24": -95.41,
-    "edad_h": 15.6
+    "cadena": "bsc",
+    "token": "0x715354787AEd4158343B97514bcAA2327E8f7777",
+    "sym": "CFICGE",
+    "liq": 9434,
+    "vol24": 0,
+    "c24": 0,
+    "edad_h": 2282.7
    }
   },
   {
@@ -107,10 +120,10 @@
     "cadena": "solana",
     "token": "FtTZJYMMoQHFpUaDSFph1xLryWq12wSPT5cy8sBGpump",
     "sym": "NETANYAHU",
-    "liq": 8550,
-    "vol24": 578,
-    "c24": -12.43,
-    "edad_h": 7121.5
+    "liq": 8348,
+    "vol24": 551,
+    "c24": -14.07,
+    "edad_h": 7128.9
    }
   },
   {
@@ -125,46 +138,112 @@
    "token": null
   },
   {
-   "tema": "Bitcoin Price Declines Support",
+   "tema": "Crypto Market Volatility Shifts",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 90,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 1): Bitcoin prices have declined to the $40,000-$41,000 range, with analysts identifying this zone as a potential local bottom amid seller exhaustion. Market partic…"
+    "tema caliente en X según Chainbase Tops (puesto 1): Discussions within the crypto community focus on the intersection of artificial intelligence and trading, with users noting the simplicity of executing trades v…"
    ],
    "token": null
   },
   {
-   "tema": "Eisenkot Replaces Netanyahu",
+   "tema": "US Drafts 2027 Crypto Rules",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 88,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 2): The Israeli Knesset has voted to approve Gadi Eisenkot as the new Prime Minister, ending Benjamin Netanyahu's 19-year tenure across three terms. Eisenkot, a for…"
+    "tema caliente en X según Chainbase Tops (puesto 2): US regulators including the SEC and CFTC are preparing new cryptocurrency and prediction market rules for 2027, moving forward despite the failure of Congress t…"
    ],
    "token": null
   },
   {
-   "tema": "Trump Crypto Fraud Taskforce",
+   "tema": "Jensen Huang Chip Smuggling",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 86,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 3): Former President Trump announced the formation of a Fraud Task Force aimed at holding foreign fraudsters accountable for billions in losses, signaling increased…"
+    "tema caliente en X según Chainbase Tops (puesto 3): Anthropic CEO Dario Amodei stated that Nvidia CEO Jensen Huang lacks understanding of AI systems, while Anthropic's internal reports revealed significant safety…"
    ],
    "token": null
   },
   {
-   "tema": "Coinbase Ethereum Quantum Upgrade",
+   "tema": "Senate Advances Shutdown Bill",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 84,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 4): Major cryptocurrency platforms and networks are implementing measures to address quantum computing threats. Coinbase aims to make all Bitcoin in custody quantum…"
+    "tema caliente en X según Chainbase Tops (puesto 4): The US Senate has advanced a temporary spending measure to keep the government open, significantly reducing the probability of a shutdown to single digits. The …"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Tesla Expands Cybercab Fleet",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 82,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 5): Tesla has deployed driverless Cybercabs in Miami, offering flat-rate rides and high-speed internet connectivity via integrated Starlink terminals. The expansion…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "US Fiscal Deficit Rises",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 80,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 6): Global macroeconomic indicators show rising government spending and record-breaking economic metrics across multiple sectors. The US federal deficit has increas…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "OpenAI Launches GPT-6.3 Astra",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 78,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 7): OpenAI has released GPT-6.3 Astra, a new model designed for end-to-end collaboration in coding, visual design, and professional tasks. The update triples usage …"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Jumper Launches Airdrop Checker",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 76,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 8): The Jumper platform has activated its airdrop eligibility checker, allowing users to view their $JUMP token allocations. The project announced that 5% of the to…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Trump Says Putin Agrees to Ceasefire",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 74,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 9): President Trump announced that Russian President Vladimir Putin agreed to two temporary holiday ceasefires in Ukraine, scheduled for December 31 to January 2 an…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Texas Rejects Data Centers",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 72,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 10): Texas grid operator ERCOT has postponed 18 data center projects following a mandate by Governor Abbott to audit new grid connections, citing issues with proof o…"
    ],
    "token": null
   },
@@ -173,86 +252,9 @@
    "fuentes": [
     "x_chainbase"
    ],
-   "calor": 82,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 5): Ledger has confirmed a security vulnerability affecting Bitcoin Taproot addresses (bc1p) on devices running Bitcoin app versions older than 2.6.0. The flaw pote…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Trump Safety Task Force",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 80,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 6): President Trump announced the creation of a federal public safety task force targeting major cities and signed an executive order to tighten visa vetting, respo…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "US Cyber Command Networks Hacked",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 78,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 7): NBC News reports that a foreign adversary hacked two internal US Cyber Command networks and attempted to target Pentagon software platforms. Concurrently, a sec…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "GTA 6 Game of Year",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 76,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 8): Grand Theft Auto VI won Game of the Year and seven other awards at The Game Awards, setting a new record for the most trophies won in the event's history. The c…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Asian Stocks Crash Selloff",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 74,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 9): Asian stock markets experienced a significant decline today, with over $600 billion erased from regional indices as Wall Street's selloff spread globally. Major…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Oil Prices Drop to Four Month Low",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 72,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 10): Global oil prices have dropped to their lowest levels in four months, with US WTI crude falling below $77 and Brent crude dipping under $85. The decline is driv…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Jake Dickert",
-   "fuentes": [
-    "wikipedia"
-   ],
-   "calor": 72,
-   "porque": [
-    "140,057 visitas ayer en Wikipedia, 3.2× anteayer"
-   ],
-   "token": null
-  },
-  {
-   "tema": "FDIC Approves GENIUS Act",
-   "fuentes": [
-    "x_chainbase"
-   ],
    "calor": 70,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 11): The FDIC board has approved a final rule implementing the GENIUS Act, allowing state non-member banks to issue stablecoins through subsidiaries. The regulation …"
+    "tema caliente en X según Chainbase Tops (puesto 11): Ledger has confirmed a security vulnerability affecting Bitcoin stored in Taproot addresses on devices running Bitcoin app versions older than 2.6.0. The issue …"
    ],
    "token": null
   },
@@ -263,35 +265,73 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 143)"
+    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 142)"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+    "cadena": "robinhood",
+    "token": "0xB90C6cA2AafEcBace713e8861C3BB1BbAFaB1377",
     "sym": "PENGU",
-    "liq": 1735611,
-    "vol24": 31144,
-    "c24": -5.6,
-    "edad_h": 17377.8
+    "liq": 178193814,
+    "vol24": 1,
+    "c24": -0.08,
+    "edad_h": 3650.5
    }
   },
   {
-   "tema": "OpenEden",
+   "tema": "Starknet",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (EDEN, puesto de capitalización 431)"
+    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 111)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "5cfrS6xczDNi1jbm45tAN5j7c2GH8NHq48Rkrbv6yU5X",
-    "sym": "EDEN",
-    "liq": 85248007,
-    "vol24": 556478,
+    "token": "8SnedPft1eMMMaDYjYiFZk36nP8xkS7S687Aeqp6Bp71",
+    "sym": "STRK",
+    "liq": 52145813,
+    "vol24": 183454,
+    "c24": -0.01,
+    "edad_h": 1650.5
+   }
+  },
+  {
+   "tema": "ZetaChain",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (ZETA, puesto de capitalización 386)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "4gKKy8iL3RB5qcYcUyh9QRPxVMj41Tc4VG2687gdEChg",
+    "sym": "ZETA",
+    "liq": 74653186,
+    "vol24": 365513,
     "c24": 0,
-    "edad_h": 69.9
+    "edad_h": 77.2
+   }
+  },
+  {
+   "tema": "APRO",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (AT, puesto 308)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "EKAJh7bXvNF2tBussGLF6GFUe72dUkPyHoyS82UR2Yr1",
+    "sym": "AT",
+    "liq": 143444028,
+    "vol24": 144634,
+    "c24": 0,
+    "edad_h": 6.7
    }
   },
   {
@@ -307,10 +347,10 @@
     "cadena": "solana",
     "token": "CR51KvtyUWnvarjgBjmMSshqEUuEdCixUBw7m7r6VQca",
     "sym": "BTW",
-    "liq": 2249866884,
-    "vol24": 355766,
+    "liq": 2249866915,
+    "vol24": 526167,
     "c24": 0,
-    "edad_h": 238.7
+    "edad_h": 246.0
    }
   },
   {
@@ -320,87 +360,88 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (BARD, puesto 373)"
+    "entre lo más buscado en CoinMarketCap (BARD, puesto 396)"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "LBTCgU4b3wsFKsPwBn1rRZDx5DoFutM6RPiEt1TPDsY",
-    "sym": "LBTC",
-    "liq": 458682,
-    "vol24": 3495,
-    "c24": -3.82,
-    "edad_h": 11309.0
-   }
-  },
-  {
-   "tema": "Pharos",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (PROS, puesto 245)"
-   ],
-   "token": {
-    "cadena": "bsc",
-    "token": "0x526c49F91F3bE0671D30B68bB5FBA2D440EA7777",
-    "sym": "PHAROS",
-    "liq": 5472,
-    "vol24": 3510,
-    "c24": -62.72,
-    "edad_h": 1428.9
-   }
-  },
-  {
-   "tema": "Tagger",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (TAG, puesto 166)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "Hdvs95gAAi848rgmmbyvaGNkqYBi8DzB9YsGWFyZMhTp",
-    "sym": "TAG",
-    "liq": 72241410,
-    "vol24": 150656,
-    "c24": 0,
-    "edad_h": 1079.0
+    "cadena": "robinhood",
+    "token": "0xC887a081c6514c2B6E1b32A66bd1eE05C150b63f",
+    "sym": "BARD",
+    "liq": 2149298,
+    "vol24": 1,
+    "c24": 0.08,
+    "edad_h": 3634.6
    }
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
    "tema": "Predict.fun",
    "fuentes": "coingecko,coinmarketcap,trending 5m",
    "cadena": "solana",
    "token": "7x7gRqz2khJiixmJHwo5VhrKZ3CRHRfLhY9DXrWg17RS",
    "sym": "PREDICT",
-   "liq": 148760,
-   "mc": 108462,
-   "c1": 68.48,
-   "seguridad": "lp",
+   "liq": 183905,
+   "mc": 528088,
+   "c1": 4.51,
+   "seguridad": "top10,lp",
+   "aviso": "no",
+   "nuestras": "A0 B0 C0"
+  },
+  {
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "OpenAI Launches GPT-6.3 Astra",
+   "fuentes": "x_chainbase,trending 24h",
+   "cadena": "solana",
+   "token": "PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF",
+   "sym": "OPENAI",
+   "liq": 347104,
+   "mc": 1639998,
+   "c1": 0.17,
+   "seguridad": "top10,lp,mint/freeze",
+   "aviso": "no",
+   "nuestras": "A13 B5 C0"
+  },
+  {
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "Starknet",
+   "fuentes": "coingecko,trending 5m",
+   "cadena": "solana",
+   "token": "7kXjSTjQH9JygCN3jFeiLRVs6PuFqjtJ9iCTtTP5pump",
+   "sym": "Starknet",
+   "liq": 1086,
+   "mc": 1068,
+   "c1": -95.46,
+   "seguridad": "",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
-   "tema": "ADI",
-   "fuentes": "coinmarketcap,wikipedia",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "Don McLean dies",
+   "fuentes": "bluesky,wikipedia",
    "calor": 100,
-   "porque": "entre lo más buscado en CoinMarketCap (ADI, puesto 280) | 263,558 visitas ayer en Wikipedia, 10.5× anteayer",
+   "porque": "tendencia en Bluesky: Users remember the folk singer-songwriter and his song \"Vincent,\" a tribute to Vincent van Gogh. | 192,046 visitas ayer en Wikipedia, nuevo en el top",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "Jake Dickert takes Michigan job",
+   "fuentes": "bluesky,wikipedia",
+   "calor": 82,
+   "porque": "tendencia en Bluesky: Wake Forest's coach leaves for Michigan before the Demon Deacons' College Football Playoff game. | 140,057 visitas ayer en Wikipedia, 3.2× anteayer",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
    "tema": "Eamonn Holmes",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -408,8 +449,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
    "tema": "Killing of JonBenét Ramsey",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -417,48 +458,39 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
-   "tema": "Bitcoin Price Declines Support",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "Crypto Market Volatility Shifts",
    "fuentes": "x_chainbase",
    "calor": 90,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 1): Bitcoin prices have declined to the $40,000-$41,000 range, with analysts identifying this zone as a potential local bottom amid seller exhaustion. Market partic…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 1): Discussions within the crypto community focus on the intersection of artificial intelligence and trading, with users noting the simplicity of executing trades v…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
-   "tema": "Eisenkot Replaces Netanyahu",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "US Drafts 2027 Crypto Rules",
    "fuentes": "x_chainbase",
    "calor": 88,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 2): The Israeli Knesset has voted to approve Gadi Eisenkot as the new Prime Minister, ending Benjamin Netanyahu's 19-year tenure across three terms. Eisenkot, a for…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 2): US regulators including the SEC and CFTC are preparing new cryptocurrency and prediction market rules for 2027, moving forward despite the failure of Congress t…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
-   "tema": "Trump Crypto Fraud Taskforce",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "Jensen Huang Chip Smuggling",
    "fuentes": "x_chainbase",
    "calor": 86,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Former President Trump announced the formation of a Fraud Task Force aimed at holding foreign fraudsters accountable for billions in losses, signaling increased…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Anthropic CEO Dario Amodei stated that Nvidia CEO Jensen Huang lacks understanding of AI systems, while Anthropic's internal reports revealed significant safety…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
-   "tema": "Coinbase Ethereum Quantum Upgrade",
+   "ts": 1797027148,
+   "hora_utc": "2026-12-11 22:12",
+   "tema": "Senate Advances Shutdown Bill",
    "fuentes": "x_chainbase",
    "calor": 84,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 4): Major cryptocurrency platforms and networks are implementing measures to address quantum computing threats. Coinbase aims to make all Bitcoin in custody quantum…",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1797000609,
-   "hora_utc": "2026-12-11 14:50",
-   "tema": "Ledger Taproot Firmware Vulnerability",
-   "fuentes": "x_chainbase",
-   "calor": 82,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 5): Ledger has confirmed a security vulnerability affecting Bitcoin Taproot addresses (bc1p) on devices running Bitcoin app versions older than 2.6.0. The flaw pote…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 4): The US Senate has advanced a temporary spending measure to keep the government open, significantly reducing the probability of a shutdown to single digits. The …",
    "idea": "idea paper (no se crea nada)"
   }
  ]
