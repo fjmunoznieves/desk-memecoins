@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-11 07:53",
+ "hora_utc": "2026-12-11 10:37",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -10,17 +10,25 @@
  ],
  "narrativas": [
   {
-   "tema": "UFC Fighters Match Rigging",
+   "tema": "Apro",
    "fuentes": [
-    "x_chainbase",
-    "coingecko"
+    "coingecko",
+    "coinmarketcap"
    ],
    "calor": 100,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 1): US Cyber Command and the US Air Force have confirmed cybersecurity breaches involving foreign adversaries, with hackers accessing internal networks and discover…",
-    "entre lo más buscado en CoinGecko (FIGHT, puesto de capitalización 266)"
+    "entre lo más buscado en CoinGecko (AT, puesto de capitalización 392)",
+    "entre lo más buscado en CoinMarketCap (AT, puesto 320)"
    ],
-   "token": null
+   "token": {
+    "cadena": "bsc",
+    "token": "0x9be61A38725b265BC3eb7Bfdf17AfDFc9d26C130",
+    "sym": "AT",
+    "liq": 1680,
+    "vol24": 20163,
+    "c24": 19.34,
+    "edad_h": 2.3
+   }
   },
   {
    "tema": "Don McLean dies",
@@ -34,27 +42,6 @@
     "192,046 visitas ayer en Wikipedia, nuevo en el top"
    ],
    "token": null
-  },
-  {
-   "tema": "EVAA Protocol",
-   "fuentes": [
-    "coingecko",
-    "coinmarketcap"
-   ],
-   "calor": 80,
-   "porque": [
-    "entre lo más buscado en CoinGecko (EVAA, puesto de capitalización 993)",
-    "entre lo más buscado en CoinMarketCap (EVAA, puesto 773)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "8abK1TcPrppYxY4JjKiqNPQiLpzJMAA9XjaWcWyngLPu",
-    "sym": "EVAA",
-    "liq": 1099873551,
-    "vol24": 121238,
-    "c24": 0,
-    "edad_h": 158.0
-   }
   },
   {
    "tema": "Eamonn Holmes",
@@ -80,10 +67,10 @@
     "cadena": "solana",
     "token": "7Yn6XiurWwemRbTaQaWbECTgxBS4mtAb7gsEwZg9pump",
     "sym": "Eisenkot",
-    "liq": 5828,
-    "vol24": 116854,
-    "c24": 171,
-    "edad_h": 1117.4
+    "liq": 5552,
+    "vol24": 112113,
+    "c24": -11.04,
+    "edad_h": 1120.1
    }
   },
   {
@@ -99,10 +86,10 @@
     "cadena": "solana",
     "token": "FtTZJYMMoQHFpUaDSFph1xLryWq12wSPT5cy8sBGpump",
     "sym": "NETANYAHU",
-    "liq": 8573,
-    "vol24": 320,
-    "c24": -15.38,
-    "edad_h": 7114.6
+    "liq": 8551,
+    "vol24": 568,
+    "c24": -15.3,
+    "edad_h": 7117.3
    }
   },
   {
@@ -117,13 +104,24 @@
    "token": null
   },
   {
-   "tema": "Coinbase Plans Quantum Bitcoin",
+   "tema": "BTC Price Mixed Signals",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 90,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 1): The US Senate passed the Supersonic Aviation Modernization Act to lift the 53-year ban on overland supersonic flight. In political developments, President Trump…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Eisenkot Replaces Netanyahu",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 88,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 2): Coinbase has announced a roadmap to make 100% of Bitcoin stored on its platform resistant to quantum computing attacks by January 19, 2027. This initiative alig…"
+    "tema caliente en X según Chainbase Tops (puesto 2): The Knesset has voted to approve Gadi Eisenkot’s new government, officially replacing Benjamin Netanyahu after nearly 19 years in power. Eisenkot, a former IDF …"
    ],
    "token": null
   },
@@ -134,84 +132,84 @@
    ],
    "calor": 86,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 3): Grand Theft Auto VI won Game of the Year at The Game Awards, with actress Manni L. Perez receiving Best Performance for her role as Lucia. The event featured a …"
+    "tema caliente en X según Chainbase Tops (puesto 3): Grand Theft Auto VI secured the Game of the Year title at The Game Awards, marking a significant milestone for Rockstar Games. The title also received multiple …"
    ],
    "token": null
   },
   {
-   "tema": "Eisenkot Replaces Netanyahu",
+   "tema": "US House Directs Trump Iran",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 84,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 4): The Israeli Knesset has voted to approve Gadi Eisenkot as the new Prime Minister, officially ending Benjamin Netanyahu's 19-year tenure. The transition occurred…"
+    "tema caliente en X según Chainbase Tops (puesto 4): The US House of Representatives voted 213-208 to pass a concurrent resolution directing President Trump to end military hostilities with Iran. This marks the fo…"
    ],
    "token": null
   },
   {
-   "tema": "Nasdaq Plans Tokenized Stocks",
+   "tema": "NYT Sues SpaceX Grok AI",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 82,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 5): Hong Kong has passed a bill offering 0% tax on crypto profits for private funds and family offices, while US regulators finalized Basel III Endgame rules with p…"
+    "tema caliente en X según Chainbase Tops (puesto 5): Recent social media discussions highlight various statements by Elon Musk regarding his vision for the future, including comments on having children as a vote f…"
    ],
    "token": null
   },
   {
-   "tema": "Crypto Market Consolidation",
+   "tema": "Mamdani Advocates Secure Systems",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 80,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 6): Discussions in the cryptocurrency community highlight a chart relating to Bitcoin's monetary policy, while traders note continued market pressure and advise cau…"
+    "tema caliente en X según Chainbase Tops (puesto 6): Discussions across social media highlight diverse topics including the political influence of Mamdani, the role of history in current events, and ethical dilemm…"
    ],
    "token": null
   },
   {
-   "tema": "Traders Report Market Losses",
+   "tema": "Ukraine Central Bank Governor Resigns",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 78,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 7): Market participants are navigating a challenging environment characterized by high volatility and shifting sentiment ahead of key economic data releases. Invest…"
+    "tema caliente en X según Chainbase Tops (puesto 7): The Governor of Ukraine's Central Bank has announced his resignation, effective December 22, following a series of anti-corruption raids and reported dissatisfa…"
    ],
    "token": null
   },
   {
-   "tema": "Goldman Forecasts Rate Hikes",
+   "tema": "Canada Establishes Spy Agency",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 76,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 8): Major financial institutions including Goldman Sachs and Bank of America project further Federal Reserve interest rate hikes, with odds of a January increase ri…"
+    "tema caliente en X según Chainbase Tops (puesto 8): Canadian Prime Minister Mark Carney has announced the creation of Canada's first dedicated foreign intelligence agency, modeled after the CIA and MI6. The new i…"
    ],
    "token": null
   },
   {
-   "tema": "Trump Comments on Warsh Shutdown",
+   "tema": "ChatGPT Stroke Detection",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 74,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 9): Former President Trump commented on Kevin Warsh, stating he is a good man but does not want to take on the board, while also addressing ongoing efforts to avoid…"
+    "tema caliente en X según Chainbase Tops (puesto 9): ChatGPT identified signs of a stroke in a 60-year-old Canadian man during an unrelated conversation about computer technical issues. The AI model urged the user…"
    ],
    "token": null
   },
   {
-   "tema": "US CPI Rises 3.7 Percent",
+   "tema": "France Seizes Seven Tons Cocaine",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 72,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 10): The US Consumer Price Index (CPI) for November rose 3.7% year-over-year, meeting market expectations, while the monthly headline index decreased by 0.1% due to …"
+    "tema caliente en X según Chainbase Tops (puesto 10): French naval forces intercepted a vessel in the Atlantic Ocean, seizing 7,021 kilograms of cocaine in what marks the country's largest drug seizure of the year …"
    ],
    "token": null
   },
@@ -227,101 +225,33 @@
    "token": null
   },
   {
-   "tema": "Senate Votes on Funding Bill",
+   "tema": "Modi Meets Czech PM Babis",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 70,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 11): The U.S. Senate is scheduled to vote on a temporary spending package before federal funding expires at midnight Friday, aiming to prevent a government shutdown.…"
+    "tema caliente en X según Chainbase Tops (puesto 11): Indian Prime Minister Narendra Modi arrived in Prague and met with Czech Prime Minister Andrej Babiš to discuss expanding business relations. The leaders focuse…"
    ],
    "token": null
   },
   {
-   "tema": "Starknet",
+   "tema": "Predict.fun",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 108)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "8SnedPft1eMMMaDYjYiFZk36nP8xkS7S687Aeqp6Bp71",
-    "sym": "STRK",
-    "liq": 52145803,
-    "vol24": 126270,
-    "c24": 0,
-    "edad_h": 1636.2
-   }
-  },
-  {
-   "tema": "Apro",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (AT, puesto de capitalización 453)"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Monad",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (MON, puesto de capitalización 162)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "3k4YKrgKr72xiBZc11Q8vC8LUVW1qRr2aDP8P8XaHmzV",
-    "sym": "MON",
-    "liq": 31943867,
-    "vol24": 126270,
-    "c24": 0,
-    "edad_h": 1707.1
-   }
-  },
-  {
-   "tema": "Saturn",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (STRN, puesto de capitalización 881)"
+    "entre lo más buscado en CoinGecko (PREDICT, puesto de capitalización 202)"
    ],
    "token": {
     "cadena": "bsc",
-    "token": "0x9b0189B80C7041c98cE354531e039b8f0fa7258D",
-    "sym": "STRN",
-    "liq": 42455,
-    "vol24": 1015308,
-    "c24": -26.08,
-    "edad_h": 45.3
-   }
-  },
-  {
-   "tema": "Derive",
-   "fuentes": [
-    "coingecko"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinGecko (DRV, puesto de capitalización 113)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "HBuRKZW5ztyGiYYBPnk7bfDPuUHPAvv7xq6dxYSf4zs9",
-    "sym": "DRV",
-    "liq": 382405458,
-    "vol24": 160468,
-    "c24": 0,
-    "edad_h": 1984.3
+    "token": "0x8888cef3923385c7F90ADE66d09f41fB16668888",
+    "sym": "PREDICT",
+    "liq": 20000,
+    "vol24": 5956,
+    "c24": 0.02,
+    "edad_h": 0.5
    }
   },
   {
@@ -331,68 +261,111 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 144)"
+    "entre lo más buscado en CoinGecko (PENGU, puesto de capitalización 143)"
    ],
    "token": {
     "cadena": "solana",
     "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
     "sym": "PENGU",
-    "liq": 1750065,
-    "vol24": 45702,
-    "c24": -7.82,
-    "edad_h": 17370.9
+    "liq": 1774955,
+    "vol24": 37808,
+    "c24": -2.79,
+    "edad_h": 17373.6
    }
   },
   {
-   "tema": "MyShell",
+   "tema": "Monad",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (MON, puesto de capitalización 155)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "3k4YKrgKr72xiBZc11Q8vC8LUVW1qRr2aDP8P8XaHmzV",
+    "sym": "MON",
+    "liq": 31943871,
+    "vol24": 160468,
+    "c24": 0,
+    "edad_h": 1709.8
+   }
+  },
+  {
+   "tema": "Starknet",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 109)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "8SnedPft1eMMMaDYjYiFZk36nP8xkS7S687Aeqp6Bp71",
+    "sym": "STRK",
+    "liq": 52145807,
+    "vol24": 160468,
+    "c24": 0,
+    "edad_h": 1639.0
+   }
+  },
+  {
+   "tema": "Bitway",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (SHELL, puesto 628)"
+    "entre lo más buscado en CoinMarketCap (BTW, puesto 201)"
    ],
    "token": {
-    "cadena": "bsc",
-    "token": "0xf2c88757f8d03634671208935974B60a2a28Bdb3",
-    "sym": "SHELL",
-    "liq": 143025,
-    "vol24": 122733,
-    "c24": 33.5,
-    "edad_h": 15985.0
+    "cadena": "solana",
+    "token": "CR51KvtyUWnvarjgBjmMSshqEUuEdCixUBw7m7r6VQca",
+    "sym": "BTW",
+    "liq": 2249866880,
+    "vol24": 390414,
+    "c24": 0,
+    "edad_h": 234.5
    }
-  }
- ],
- "cruces_h18": [
-  {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
-   "tema": "UFC Fighters Match Rigging",
-   "fuentes": "x_chainbase,coingecko,trending 1h",
-   "cadena": "solana",
-   "token": "3VgQjxRhsUdSh7dtutMkoBkbbSAUDWLeYrA5YBD7pump",
-   "sym": "FIGHT",
-   "liq": 12009,
-   "mc": 41263,
-   "c1": -9.64,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  }
- ],
- "huecos_h19": [
-  {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
-   "tema": "UFC Fighters Match Rigging",
-   "fuentes": "x_chainbase,coingecko",
-   "calor": 100,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 1): US Cyber Command and the US Air Force have confirmed cybersecurity breaches involving foreign adversaries, with hackers accessing internal networks and discover… | entre lo más buscado en CoinGecko (FIGHT, puesto de capitalización 266)",
-   "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
+   "tema": "Tagger",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (TAG, puesto 167)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "Hdvs95gAAi848rgmmbyvaGNkqYBi8DzB9YsGWFyZMhTp",
+    "sym": "TAG",
+    "liq": 72241406,
+    "vol24": 160456,
+    "c24": 0,
+    "edad_h": 1074.8
+   }
+  },
+  {
+   "tema": "WOO",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (WOO, puesto 493)"
+   ],
+   "token": null
+  }
+ ],
+ "cruces_h18": [],
+ "huecos_h19": [
+  {
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
    "tema": "Don McLean dies",
    "fuentes": "bluesky,wikipedia",
    "calor": 100,
@@ -400,8 +373,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
    "tema": "Eamonn Holmes",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -409,8 +382,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
    "tema": "Killing of JonBenét Ramsey",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -418,39 +391,48 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
-   "tema": "Coinbase Plans Quantum Bitcoin",
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
+   "tema": "BTC Price Mixed Signals",
    "fuentes": "x_chainbase",
-   "calor": 88,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 2): Coinbase has announced a roadmap to make 100% of Bitcoin stored on its platform resistant to quantum computing attacks by January 19, 2027. This initiative alig…",
+   "calor": 90,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 1): The US Senate passed the Supersonic Aviation Modernization Act to lift the 53-year ban on overland supersonic flight. In political developments, President Trump…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
+   "tema": "Eisenkot Replaces Netanyahu",
+   "fuentes": "x_chainbase",
+   "calor": 88,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 2): The Knesset has voted to approve Gadi Eisenkot’s new government, officially replacing Benjamin Netanyahu after nearly 19 years in power. Eisenkot, a former IDF …",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
    "tema": "Witcher 4 Lady Gaga Switch 2",
    "fuentes": "x_chainbase",
    "calor": 86,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Grand Theft Auto VI won Game of the Year at The Game Awards, with actress Manni L. Perez receiving Best Performance for her role as Lucia. The event featured a …",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Grand Theft Auto VI secured the Game of the Year title at The Game Awards, marking a significant milestone for Rockstar Games. The title also received multiple …",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
-   "tema": "Eisenkot Replaces Netanyahu",
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
+   "tema": "US House Directs Trump Iran",
    "fuentes": "x_chainbase",
    "calor": 84,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 4): The Israeli Knesset has voted to approve Gadi Eisenkot as the new Prime Minister, officially ending Benjamin Netanyahu's 19-year tenure. The transition occurred…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 4): The US House of Representatives voted 213-208 to pass a concurrent resolution directing President Trump to end military hostilities with Iran. This marks the fo…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1796975630,
-   "hora_utc": "2026-12-11 07:53",
-   "tema": "Nasdaq Plans Tokenized Stocks",
+   "ts": 1796985476,
+   "hora_utc": "2026-12-11 10:37",
+   "tema": "NYT Sues SpaceX Grok AI",
    "fuentes": "x_chainbase",
    "calor": 82,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 5): Hong Kong has passed a bill offering 0% tax on crypto profits for private funds and family offices, while US regulators finalized Basel III Endgame rules with p…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 5): Recent social media discussions highlight various statements by Elon Musk regarding his vision for the future, including comments on having children as a vote f…",
    "idea": "idea paper (no se crea nada)"
   }
  ]
