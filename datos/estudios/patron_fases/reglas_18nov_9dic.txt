@@ -1,0 +1,55 @@
+REGLAS CONGELADAS 11-dic 11:34 UTC — aprendidas 18-nov..9-dic (velas solana_hist limpias de picos), aplicar SIN cambios desde 10-dic
+== recall 65 %
+== 100k | estudio 11-18..12-09: 526 tokens, 227 subieron | prueba 12-10+: 41 tokens, 15 subieron
+   PATRÓN: edad h < 1.63 y máx previo/nivel >= 0.432 y aceleración vol >= 0.82
+   DESCARTES (aprendidos de los que no suben): % del nivel < 0.654 y min desde tocar 50 % < 16 y caída desde máx 20 min >= 0.398
+   SALIDA elegida por la búsqueda: TP x2.0 / piso -19 %
+== 200k | estudio 11-18..12-09: 640 tokens, 154 subieron | prueba 12-10+: 43 tokens, 9 subieron
+   PATRÓN: vol 5 min/nivel >= 0.173 y máx previo/nivel >= 0.434 y edad h < 17.2
+   DESCARTES (aprendidos de los que no suben): subida 20 min < 2.12 y aceleración vol >= 0.885 y velas verdes de 5 >= 2
+   SALIDA elegida por la búsqueda: TP x5.0 / piso -19 %
+== 300k | estudio 11-18..12-09: 405 tokens, 120 subieron | prueba 12-10+: 26 tokens, 7 subieron
+   PATRÓN: vol 5 min/nivel >= 0.0662 y subida 60 min < 11.5 y min desde tocar 50 % < 12
+   DESCARTES (aprendidos de los que no suben): % del nivel < 0.558 y vol 5 min/nivel >= 0.0903 y edad h < 30
+   SALIDA elegida por la búsqueda: TP x5.0 / piso -19 %
+== 500k | estudio 11-18..12-09: 244 tokens, 76 subieron | prueba 12-10+: 18 tokens, 3 subieron
+   PATRÓN: vol 5 min/nivel >= 0.0202 y edad h < 5.25 y edad h >= 0.717
+   DESCARTES (aprendidos de los que no suben): subida 5 min >= 0.825 y min desde tocar 50 % < 34 y subida 20 min >= 0.898
+   SALIDA elegida por la búsqueda: TP x3.0 / piso -19 %
+== 1000k | estudio 11-18..12-09: 157 tokens, 53 subieron | prueba 12-10+: 7 tokens, 2 subieron
+   PATRÓN: vol 20 min/nivel >= 0.227 y rango 5 min < 0.661 y aceleración vol < 1.44
+   DESCARTES (aprendidos de los que no suben): edad h < 5.02 y subida 5 min >= 1.03 y vol 5 min/nivel >= 0.0133
+   SALIDA elegida por la búsqueda: TP x3.0 / piso -19 %
+== 2000k | estudio 11-18..12-09: 92 tokens, 37 subieron | prueba 12-10+: 5 tokens, 1 subieron
+   PATRÓN: caída desde máx 20 min < 0.943 y aceleración vol < 1.08 y % del nivel < 0.745
+   DESCARTES (aprendidos de los que no suben): edad h < 7.65 y aceleración vol >= 0.7 y rango 5 min >= 0.0943
+   SALIDA elegida por la búsqueda: TP x1.5 / piso -35 %
+
+== recall 80 % (patrón ≥80 %, con descartes ≥70 %)
+== 100k | estudio 11-18..12-09: 526 tokens, 227 subieron | prueba 12-10+: 41 tokens, 15 subieron
+   PATRÓN: edad h < 2.02 y aceleración vol >= 0.684 y rango 5 min >= 0.0403
+   DESCARTES (aprendidos de los que no suben): máx previo/nivel >= 0.432 y % del nivel < 0.824 y velas verdes de 5 >= 2
+   SALIDA elegida por la búsqueda: TP x2.0 / piso -19 %
+== 200k | estudio 11-18..12-09: 640 tokens, 154 subieron | prueba 12-10+: 43 tokens, 9 subieron
+   PATRÓN: vol 5 min/nivel >= 0.11 y % del nivel < 0.848 y rango 5 min >= 0.0131
+   DESCARTES (aprendidos de los que no suben): máx previo/nivel >= 0.434 y edad h < 17.2 y máx previo/nivel < 0.5
+   SALIDA elegida por la búsqueda: TP x5.0 / piso -19 %
+== 300k | estudio 11-18..12-09: 405 tokens, 120 subieron | prueba 12-10+: 26 tokens, 7 subieron
+   PATRÓN: vol 5 min/nivel >= 0.0662 y edad h < 30 y min desde tocar 50 % < 16
+   DESCARTES (aprendidos de los que no suben): subida 20 min < 2.3 y subida 1 min < 1.01 y velas verdes de 5 >= 2
+   SALIDA elegida por la búsqueda: TP x5.0 / piso -19 %
+== 500k | estudio 11-18..12-09: 244 tokens, 76 subieron | prueba 12-10+: 18 tokens, 3 subieron
+   PATRÓN: vol 5 min/nivel >= 0.0202 y min desde tocar 50 % < 234 y vol 20 min/nivel >= 0.0322
+   DESCARTES (aprendidos de los que no suben): edad h < 5.25 y edad h >= 0.717 y subida 5 min >= 0.825
+   SALIDA elegida por la búsqueda: TP x3.0 / piso -19 %
+== 1000k | estudio 11-18..12-09: 157 tokens, 53 subieron | prueba 12-10+: 7 tokens, 2 subieron
+   PATRÓN: rango 5 min < 0.239 y vol 5 min/nivel >= 0.000793 y aceleración vol < 1.44
+   DESCARTES (aprendidos de los que no suben): subida 1 min < 1.04 y vol 5 min/nivel >= 0.00814 y vol 20 min/nivel >= 0.0316
+   SALIDA elegida por la búsqueda: TP x2.0 / piso -35 %
+== 2000k | estudio 11-18..12-09: 92 tokens, 37 subieron | prueba 12-10+: 5 tokens, 1 subieron
+   PATRÓN: caída desde máx 20 min < 0.943 y aceleración vol < 1.82 y subida 1 min < 0.959
+   DESCARTES (aprendidos de los que no suben): máx previo/nivel >= 0.438 y % del nivel < 0.953 y edad h < 8.86
+   SALIDA elegida por la búsqueda: TP x1.5 / piso -35 %
+
+JSON65 {"100k":{"patron":[["edad","<",1.6333333333333333],["maxprev",">=",0.43193817517952926],["acc",">=",0.819627514886588]],"descartes":[["dist","<",0.6542546489775385],["min0","<",16.0],["dd20",">=",0.39771345310093364]],"tp":2.0,"piso":0.8},"200k":{"patron":[["v5",">=",0.17280288209531228],["maxprev",">=",0.4343425225263333],["edad","<",17.166666666666668]],"descartes":[["r20","<",2.1177734724544015],["acc",">=",0.885172083387885],["verdes5",">=",2.0]],"tp":5.0,"piso":0.8},"300k":{"patron":[["v5",">=",0.06615939250927957],["r60","<",11.503775412726212],["min0","<",12.0]],"descartes":[["dist","<",0.5578768324582563],["v5",">=",0.0903370398446003],["edad","<",30.002499999999962]],"tp":5.0,"piso":0.8},"500k":{"patron":[["v5",">=",0.020195055069423987],["edad","<",5.25],["edad",">=",0.7166666666666667]],"descartes":[["r5",">=",0.8245273583384394],["min0","<",34.0],["r20",">=",0.898462662336946]],"tp":3.0,"piso":0.8},"1000k":{"patron":[["v20",">=",0.22739721666083834],["rango5","<",0.6608165097994189],["acc","<",1.436194246928601]],"descartes":[["edad","<",5.016666666666667],["r5",">=",1.026610342669778],["v5",">=",0.013311463006773909]],"tp":3.0,"piso":0.8},"2000k":{"patron":[["dd20","<",0.94342401993678],["acc","<",1.0793768963268258],["dist","<",0.7445260357449947]],"descartes":[["edad","<",7.65],["acc",">=",0.6996319109182818],["rango5",">=",0.09430952485075068]],"tp":1.5,"piso":0.65}}
+JSON80 {"100k":{"patron":[["edad","<",2.0166666666666666],["acc",">=",0.6836197776036752],["rango5",">=",0.04028330039194104]],"descartes":[["maxprev",">=",0.43193817517952926],["dist","<",0.8243051954460952],["verdes5",">=",2.0]],"tp":2.0,"piso":0.8},"200k":{"patron":[["v5",">=",0.10964229922899148],["dist","<",0.8478486081075635],["rango5",">=",0.013072683498875835]],"descartes":[["maxprev",">=",0.4343425225263333],["edad","<",17.166666666666668],["maxprev","<",0.4997168324466233]],"tp":5.0,"piso":0.8},"300k":{"patron":[["v5",">=",0.06615939250927957],["edad","<",30.002499999999962],["min0","<",16.0]],"descartes":[["r20","<",2.30124079637077],["r1","<",1.0122670524423947],["verdes5",">=",2.0]],"tp":5.0,"piso":0.8},"500k":{"patron":[["v5",">=",0.020195055069423987],["min0","<",234.0],["v20",">=",0.03224171072252066]],"descartes":[["edad","<",5.25],["edad",">=",0.7166666666666667],["r5",">=",0.8245273583384394]],"tp":3.0,"piso":0.8},"1000k":{"patron":[["rango5","<",0.2387070768281887],["v5",">=",0.0007925123876240172],["acc","<",1.436194246928601]],"descartes":[["r1","<",1.0357302555220051],["v5",">=",0.008135269275389665],["v20",">=",0.03156317105221142]],"tp":2.0,"piso":0.65},"2000k":{"patron":[["dd20","<",0.94342401993678],["acc","<",1.8231094857967658],["r1","<",0.9587654331369699]],"descartes":[["maxprev",">=",0.4375533452250118],["dist","<",0.9530786044849349],["edad","<",8.8625]],"tp":1.5,"piso":0.65}}
