@@ -182733,3 +182733,962 @@ ts	hora_utc	cadena	token	sym	banda	edad_h	mc	liq	v5	c5	c1	bs	fallos	fuente	holde
 1797127884	2026-12-13 02:11	robinhood	0xCF5B1b8CdA55Ad254aEBB9D71b013EC4A73cDD82	CTO	B	2.0	4892	0	0	0	0	0	liq,vol5m,b/s	w2								
 1797127884	2026-12-13 02:11	robinhood	0x440e339a46eaa3bE8d723c2cBED2A30af74536D5	SPRING	>7d	2145.7	615067	100791	0	0	0	0	vol5m,b/s									
 1797127884	2026-12-13 02:11	robinhood	0xF3bB54a9047AE7a889de92e58dC484D982beFacd	CALYPSO	D	29.1	63758	9	0	-0.05	-0.05	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	solana	58QyXQ1UDgHh64EiTsCeevVM9cLPqBDNf3qZE6EdfUhZ	FRONTIER	>7d	1400.5	639	79054	12121	-0.05	0.4	0.9	vol5m,b/s	networks/solana/trending_pools?duration=5m&page=1	13085	6.633526199983701	0.29125469456580055	202	8	3109	74.70509463719728	19.846754688130666
+1797130869	2026-12-13 03:01	solana	AejoXuZM4ATs1bv2wk8iKiBUKNoBnxnnS4bzUDPxpump	CONCENTRIC	B	5.2	149942	27256	9621	12.22	28.25	1.09	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=1	1729	-4.369469026548672	0.7575757575757576	343	21	962	74.92245186269291	18.67316230727093
+1797130869	2026-12-13 03:01	solana	DWURJP5ATLFRGumefBCBiGDEvMQuzU6xEdaESnqopump	BEPE	B	2.8	426165	42947	5231	-8.64	-0.02	1.43	vol5m	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	C2muMLpuXAP7tTsuXnUypG41bPHvrNrmZDKFn79Xpump	TRUMPMAS	B	1.6	227449	31005	4263	6.03	-42.91	7.21	vol5m	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	7rrUHfQ2ZfDpHom65wDecGn2FZGUsZ4EZRPt5Jynpump	xQc	B	1.4	264643	46578	1916	-0.39	6.53	1.69	vol5m	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	Mpgmsq4u1c7iAC8LU7cyaprMkGdUjdQKixkA6jyUNLJ	Anticipate	A	0.6	49062	84267	417541	1.05	59.44	1.27		networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	AbbVBKhwMiZcptjLKsEpBhrQ8aZrdkacjQ6KkPXmaNV2	Floor	A	0.3	123585	23236	90194	-21.46	234.95	1.59	liq	networks/solana/trending_pools?duration=5m&page=1|gt_relleno								
+1797130869	2026-12-13 03:01	solana	AWqT3DnFHD8J34wQMrH1hL8eXWoQMrR9Wco9NRrgSiQd	DBS	A	0.3	15859	23	88328	15.58	180	1.73	liq	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	25XZPZscJuRrU8Pzrfo6h2Sma3Ptc44MCyNJYLb2Ly6p	UOF	A	0.6	243797	84682	171207	-2.28	50.45	1.53		networks/solana/trending_pools?duration=5m&page=1|gt_relleno								
+1797130869	2026-12-13 03:01	solana	9b3rg5Zdg1wXmSs7Fny3tMSLTWers51qAEVjxPufkWAp	BEAT	A	0.7	117739628	13	0	0	2352173	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	A57UPmjeBLSSsx1a2bFjm2SnMQkcU64vj998YtTN5ZGv	Floor	A	0.4	24987	28400	55668	64.14	210	1.68	liq,5m>=50	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	FcF48FJkakxUi8oiUgvwn49n5E8zKDtNzNyX4GMiTyYh	FATCOIN	A	0.5	3577	0	0	-70.24	-86.87	3.0	liq,vol5m	networks/solana/trending_pools?duration=5m&page=1|gt_relleno								
+1797130869	2026-12-13 03:01	solana	5b2YSCXZ7BqygGysF2JgwTqSQybbfWFtaujotVu61698	Anticipate	A	0.6	21626	21501	36410	15.13	331	1.13	liq,b/s	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	5UfUvTL12SFMLkEvbhfba5MZFRLpB64DQDdaQT5tpump	Adapt	A	0.7	44139	12525	3985	13.13	48.71	1.03	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	DCMsANr898cDF7mBoqWCkR48ozhc5hDppUVaiFDZ7rDW	Fatcoin	A	0.3	18	5	0	0.0	-99.67	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=1|gt_relleno								
+1797130869	2026-12-13 03:01	solana	F9iiPP1n2eUsKeC6aHfNt1MbhScG6wW9g1riQdSKaMch	CURSE	A	0.6	62432	103221	489503	2.14	72.41	1.94		networks/solana/trending_pools?duration=5m&page=1								
+1797130869	2026-12-13 03:01	solana	8DTHTeyLoJ9Q6k41toibuj9VR1taYgy1rHKs6M6H28tM	Floor	A	0.4	120603	21658	35211	-10.04	417	1.49	liq	networks/solana/trending_pools?duration=5m&page=1	892	1551.851851851852	16.297262059973924	842	None	1655	0	31.48959443673523
+1797130869	2026-12-13 03:01	solana	FzErervV33ugHBanFTdMs6LNCztgmQFS7Y4qGoKmzwDL	DC	A	0.3	23909	0	0	0.0	-18.57	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2|gt_relleno								
+1797130869	2026-12-13 03:01	solana	3k5WaAqRUMCieYMw4MCbGHS3WMu3FSJjmXJD2ty9pump	BEATCAT	B	3.7	691602	67726	4419	-0.59	5.42	1.98	vol5m	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	2TiQurZggeGBwEELmLPnudSKD9SYjP9enBPxhseH1WLk	G20Miami 	A	0.5	25461	30694	17956	2.89	121	1.04	vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	AkCACaiHxhgNS8B14KkduU59EC732T6mLBhJ8zagE8QP	TEDDIES	B	1.5	96255	170647	280394	1.66	23.24	1.19	b/s	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	3WXvpADDW4fP15mdZHiviPYUDD8iMZmB8i7ims7ypump	RAGEPROMPT	B	1.5	48914	13969	7750	-3.55	-13.41	0.93	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	F4kUjcKBtPqfWJ5sSUhxZfnu5GsZPh9MoBjJCHGFJsK1	EROSION	A	0.5	63420	17911	29337	0.92	1273	0.88	liq,b/s	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	CQM38KwBJiBsPDmCeH2xEQrCUvDR9trSWNNakvLEH9S4	UOF	A	0.6	85921	112416	0	0.0	157.28	0	vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2|gt_relleno								
+1797130869	2026-12-13 03:01	solana	9TgEPgYkzwYHfm4fE7wuuYCqg5pAtKnb1dpq9pLgPCZZ	TENEO	C	17.9	291992	54723	29337	-0.28	1.53	1.03	b/s	networks/solana/trending_pools?duration=5m&page=2|gt_relleno								
+1797130869	2026-12-13 03:01	solana	2LrLmNB1tQkT2qRmPLgi2D5U4HjtTKZ6cS6PNnwopump	GPT6.3	A	0.2	29320	9971	4074	4.86	21.69	1.47	liq,vol5m	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	7P3PcMLSPk22945rLK3KhaKQP3xTSdNYU23QRV7mFHu2	TESLA	A	0.5	2	0	0	0.0	-99.98	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2|gt_relleno								
+1797130869	2026-12-13 03:01	solana	CKonCoALJ76qjGDy8j4p9sJHV82HV26ZzxsFA7HHXrVY	crack	B	1.5	8035550	0	0	0.0	5336.3	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2|gt_relleno								
+1797130869	2026-12-13 03:01	solana	BWFbPBRAkaEkHS1qRDEHAubMjoNCt3LvUSFvojma1icj	FATCOIN	A	0.4	25417	0	0	0.0	1435.09	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2|gt_relleno								
+1797130869	2026-12-13 03:01	solana	6TyXeeGNGS9wht29sDxEmWGbX4qLEkfpyBXsdH8Uw6sM	Anticipate	A	0.9	204804	0	0	0.0	193.11	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2|gt_relleno								
+1797130869	2026-12-13 03:01	solana	HvTPf3bwoqsJL8sUfMG3Q6pnp3SdyC9uWiSmxeXtvJsN	SatoshiCAT	A	0.7	276670	37320	47109	14.98	3898	1.26		networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	8ZjA9NDQYwp4ekPLuiPk7K8jKvuNW7YKUiaYYDKY3QB9	TOWN	D	24.8	339010	52283	31359	-0.38	3.41	1.04	b/s	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	H4Sewz1gkyFZPMVgfsq7k7akpSExNjwYBUbAvwPHpump	Anticipate	B	1.6	30501	10850	6180	-4.83	-64.6	1.06	liq,vol5m,b/s	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	7EEKfx1gQh1B48uJ35EyhqsetpuU8eTe6NY3fkExpump	EROSION	<10m	0.0	24284	8924	1574	3.08	3.08	2.61	liq,vol5m	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	7GyAGEtXDvNGeTph4NfL9X9Kasy259nUZXWdK7FGfgdC	Greencat	A	0.3	18032	16876	12231	40.87	198	6.14	liq,vol5m	networks/solana/trending_pools?duration=5m&page=2								
+1797130869	2026-12-13 03:01	solana	3yEaiiDXzAsvSkEpoksMH6UPMhoMym1bwDTfqyd4pump	BEAT	C	21.7	1421161	106488	18442	-1.6	1.52	1.96	vol5m	networks/solana/trending_pools?duration=1h&page=1	7120	3.3231751560005804	0.28169014084507044	421	25	995	88.02044387549981	20.036441109970763
+1797130869	2026-12-13 03:01	solana	NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump	Punch	>7d	7457.9	2310105	332050	91	-0.25	-1.05	0.0	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=1	31335	-0.09246269608468308	-0.009573042312847023	99	11	329	89.75116521132274	11.562704147238016
+1797130869	2026-12-13 03:01	solana	9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump	JOB	>7d	1111.7	1982915	162255	2840	5.76	10.13	1.76	vol5m	networks/solana/trending_pools?duration=1h&page=1	2837	0.31824611032531824	None	65	1	144	52.30402163965731	7.536959138348653
+1797130869	2026-12-13 03:01	solana	FK7bc3fR8UL8uogN2u8J9yEpEbQJKR7yKsp3G8rvpump	hacked	>7d	420.9	292421	38905	4675	-7.01	-31.97	2.12	vol5m	networks/solana/trending_pools?duration=1h&page=1	1194	17.17369970559372	3.3766233766233764	244	2	320	70.01733031584462	29.158441066633877
+1797130869	2026-12-13 03:01	solana	7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump	TWO	E	86.8	1238642	93325	169	1.16	6.77	0.5	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=1	7017	-0.41158103888731196	-0.14230823964707556	75	8	287	77.30766279748268	14.39563639209345
+1797130869	2026-12-13 03:01	solana	2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM	CLAUDIA	>7d	1609.2	12010580	518024	581	0.13	2.24	0.14	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=1	19323	0.2230290456431535	-0.025869205298013245	95	6	239	76.31920051875062	19.38945464113412
+1797130869	2026-12-13 03:01	solana	GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump	FUNNY	>7d	276.3	434333	42272	55	-0.22	-4.06	1.01	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=1								
+1797130869	2026-12-13 03:01	solana	8Jx8AAHj86wbQgUTjGuj6GTTL5Ps3cqxKRTvpaJApump	PENGUIN	>7d	7927.5	1095361	180395	4101	0.49	7.63	4.0	vol5m	networks/solana/trending_pools?duration=1h&page=1	38259	-0.007840677434530343	0.010456149522938179	68	8	202	76.87967132797907	32.87071303310299
+1797130869	2026-12-13 03:01	solana	nLLfkyayn5n1Qn6xjoknnSenHwPUN2cPB5ZJcr1pump	USFF	C	13.7	182542548	863499	281	0.1	86.46	2.04	vol5m	networks/solana/trending_pools?duration=1h&page=1								
+1797130869	2026-12-13 03:01	solana	AUNQGCVWy4kXuaYmrpx9qgNibc3Ze2fS5oPnUTQiDBEo	FAUCAT	C	10.9	62849	18331	2893	-5.4	-28.86	0.92	liq,vol5m,b/s	networks/solana/trending_pools?duration=1h&page=1	1094	-0.36429872495446264	1.1090573012939002	73	4	195	71.56823396031768	22.72196185287445
+1797130869	2026-12-13 03:01	solana	4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump	mihao	>7d	1162.2	3245602	222754	86	-0.24	1.55	0.0	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=1	48396	0.0351392132950247	-0.006198475175106924	83	4	150	78.71949570864388	23.00442337664531
+1797130869	2026-12-13 03:01	solana	7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs	WETH	>7d	35424.5	127906295	3040308	5947	0.03	0.22	99	vol5m	networks/solana/trending_pools?duration=1h&page=1	141365	0.0014147973656473052	0.0014147973656473052	144	6	475	92.86020490108058	8.61622281142418
+1797130869	2026-12-13 03:01	solana	647AbjEoCWNpC7cQemhfAFC2hUaXcZBZ9WX61WSJpump	BTC	B	2.6	254598	32304	4424	2.51	-18.39	12.76	vol5m	networks/solana/trending_pools?duration=1h&page=2								
+1797130869	2026-12-13 03:01	solana	HSvdX4Z7UfMDcPtVZQtMNSDqchJqs6FAygCXuHCkpump	CALYPSO	D	30.8	1415382	127748	4424	-4.58	-0.24	5.0	vol5m,pool	networks/solana/trending_pools?duration=1h&page=2|gt_relleno	4707	-0.42310133276919826	-0.21199915200339198	90	8	301	83.05333265451324	14.825366307731494
+1797130869	2026-12-13 03:01	solana	CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH	CASH	>7d	10966.0	104473	2668477	821	0	0	0.83	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=2	835586	0.009096240619501861	0.0005983860331912765	587	46	1413	94.15629206367204	78.90235776236337
+1797130869	2026-12-13 03:01	solana	6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx	STONK	>7d	3119.0	62771843	1024273	254	-0.01	4.41	1.0	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=2	118291	-0.0008453657052040712	0.0025361828756932233	121	15	501	91.75086248776341	21.421821716191435
+1797130869	2026-12-13 03:01	solana	oMVUn2YpeW6ARbaKPo38m8Pec13D9ZgXWefWk7Upump	GOTF	D	35.8	251098497	1010278	89927	16.83	120	1.28		networks/solana/trending_pools?duration=1h&page=2								
+1797130869	2026-12-13 03:01	solana	HHUW3cWCeKFRZu754hpiL5K954pFLp3HXrmqhrypiTEB	MERKLE	D	44.8	52359	14726	137	-2.55	-20.25	0.91	liq,vol5m,b/s	networks/solana/trending_pools?duration=1h&page=2	462	-0.6451612903225806	-0.21598272138228944	12	1	39	62.89285240898037	27.69539530808653
+1797130869	2026-12-13 03:01	solana	KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS	KMNO	>7d	19048.7	116318948	1181982	102	0.03	1.09	99	vol5m	networks/solana/trending_pools?duration=1h&page=2	56296	0.0035527764948307104	None	18	1	139	73.14840651410887	52.38867667718391
+1797130869	2026-12-13 03:01	solana	METAewgxyPbgwsseH8T16a39CQ5VyVxZi9zXiDPY18m	MPLX	>7d	13994.5	22024948	762402	7009	-0.59	2.26	1.36	vol5m	networks/solana/trending_pools?duration=1h&page=2	27896	-0.025086908217754365	-0.010753073586866913	44	3	142	74.77763060321676	69.23608629301494
+1797130869	2026-12-13 03:01	solana	4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R	RAY	>7d	20397.6	300355382	1109135	1140	-0.16	0.77	0.9	vol5m,b/s	networks/solana/trending_pools?duration=1h&page=2	266918	0.0003746482989093988	0.0003746482989093988	23	3	203	85.39098829656022	79.6059810821771
+1797130869	2026-12-13 03:01	solana	4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump	XMAS	>7d	581.7	1044035	95994	1	0.08	1.7	0.5	vol5m,b/s,pool	networks/solana/trending_pools?duration=1h&page=2	3052	0.16409583196586808	0.03277613897082924	11	1	24	46.01686863787353	12.141206524531672
+1797130869	2026-12-13 03:01	solana	Hmonn6V5txqdG5sgjQs4nWLRFhqT3oySh1iC4j78urPU	TA	D	29.7	225907	37963	522	2.03	-12.79	0.8	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=1	2990	-0.9933774834437087	-0.4329004329004329	179	9	403	75	20.95775095945789
+1797130869	2026-12-13 03:01	solana	CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH	LAURA	>7d	176.5	772911	84416	1906	3.18	19.37	0.2	vol5m,b/s,pool	networks/solana/trending_pools?duration=24h&page=1	1400	0.8645533141210375	0.21474588403722264	57	7	198	65.16226576485995	24.147217252330037
+1797130869	2026-12-13 03:01	solana	5yC9BM8KUsJTPbWPLfA2N8qH1s9V8DQ3Vcw1G6Jdpump	AgenC	>7d	6987.1	1529666	144756	243	0.2	0.11	5.0	vol5m	networks/solana/trending_pools?duration=24h&page=1	5090	0.15741833923652104	0.019650225977598742	34	1	56	67.77923266769896	55.65835100280396
+1797130869	2026-12-13 03:01	solana	5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC	PONKE	>7d	26040.7	6828985	823570	185	-0.09	-1.17	0.0	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=1	69184	-0.007226582260185867	-0.0014454000144540002	17	2	40	75	28.283213823889998
+1797130869	2026-12-13 03:01	solana	97FCbGhuZRr8tkAH1YK5A5rLKJXzniRA6oQWizRrETCH	ADAM	C	21.0	163553	37743	578	1.29	22.18	1.5	vol5m,pool	networks/solana/trending_pools?duration=24h&page=1	1083	-0.6422018348623854	None	58	7	158	75	21.599806994560073
+1797130869	2026-12-13 03:01	solana	J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump	TripleT	>7d	7002.2	2048657	252575	0	0	0.74	0	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=1	25764	-0.023282887077997673	-0.01552312946289972	7	None	19	59.64089581511817	20.212773543964886
+1797130869	2026-12-13 03:01	solana	DvjbEsdca43oQcw2h3HW1CT7N3x5vRcr3QrvTUHnXvgV	DOOD	>7d	13982.0	8579911	441005	547	0.17	0.51	2.0	vol5m	networks/solana/trending_pools?duration=24h&page=1	108881	-0.0009184254514061094	-0.0009184254514061094	9	1	49	69.69890705319995	60.93120308695402
+1797130869	2026-12-13 03:01	solana	DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP	SI	>7d	1979.2	16443482	481837	0	0	-0.69	0	vol5m,b/s,pool	networks/solana/trending_pools?duration=24h&page=1	50612	-0.01777918255269552	None	21	3	37	80.11021667494612	19.27295442480655
+1797130869	2026-12-13 03:01	solana	A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL	QEPE	E	75.6	187543	46019	210	0.09	-0.55	1.14	vol5m,b/s,pool	networks/solana/trending_pools?duration=24h&page=2	3271	-0.426179604261796	0.03058103975535168	31	2	70	68.20060471883625	20.255063752439114
+1797130869	2026-12-13 03:01	solana	Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk	USELESS	>7d	13956.6	78484444	2209431	0	0	1.47	0	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2	71495	0.0013987187736033792	-0.00559448383893481	19	1	80	75	38.968185914107764
+1797130869	2026-12-13 03:01	solana	6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN	TRUMP	>7d	16643.1	241082864	95477	67	-0.02	0.55	2.0	vol5m	networks/solana/trending_pools?duration=24h&page=2	694441	-0.00043200027648017695	-0.00014400050688178422	15	1	101	71.22123249594392	80.06878706278329
+1797130869	2026-12-13 03:01	solana	7cPg9yKqdpVQ2dNrcGDivuofcbu9iN8UXGHfvcpzwYqk	モエ	C	13.0	14416	7542	9	-2.22	-7.82	0.0	liq,vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2								
+1797130869	2026-12-13 03:01	solana	52DmDqSRnvB359sQWmiHL7dmszjB6ikBMNjAL8ypump	ASTRA	C	23.0	62976	22532	199	2.53	-2.13	0.6	liq,vol5m,b/s,pool	networks/solana/trending_pools?duration=24h&page=2|gt_relleno	998	-1.383399209486166	-0.2997002997002997	18	2	52	65.73625660979349	24.15796330923517
+1797130869	2026-12-13 03:01	solana	4sWNB8zGWHkh6UnmwiEtzNxL4XrN7uK9tosbESbJFfVs	xSOL	>7d	1166.6	2179373	13902	0	0	-9.67	0	liq,vol5m,b/s,pool	networks/solana/trending_pools?duration=24h&page=2	28217	0.06383205078194262	None	27	6	132	84.79972302679163	38.52777390429758
+1797130869	2026-12-13 03:01	solana	9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump	ANSEM	>7d	4301.9	17307009	671860	0	0	-0.65	0	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2	152700	-0.009822217856792064	-0.00523875631924981	21	2	64	75	58.152050225089106
+1797130869	2026-12-13 03:01	solana	8V62jmYaDWiw9qqRqTaq3eKRnnd1ZC7hXRngv5N91MKs	Krillion	C	8.8	79482	18791	601	4.72	-7.07	1.73	liq,vol5m	networks/solana/trending_pools?duration=24h&page=2	852	-0.11723329425556857	-0.234192037470726	106	10	271	66.91980126673818	29.055254665825352
+1797130869	2026-12-13 03:01	solana	PreweJYECqtQwBtpxHL171nL2K6umo692gTm7Q3rpgF	OPENAI	>7d	873.9	1801727	380964	625	-0.12	-0.02	1.0	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2	98767	0.02430552039131888	-0.001012473675684432	199	12	254	87.36909744153463	48.761068576401755
+1797130869	2026-12-13 03:01	solana	a3W4qutoEJA4232T2gwZUfgYJTetr96pU4SJMwppump	WhiteWhale	>7d	10225.2	533203	104240	150	0.28	-2.21	99	vol5m	networks/solana/trending_pools?duration=24h&page=2	22235	0.08101903947427645	0.004497616263380409	21	1	32	52.277382146166445	67.69937355125694
+1797130869	2026-12-13 03:01	solana	AEtWwKRUfvgyMVDWLvNYgeTiVAC1YfRujmyssrG6pump	Moe	>7d	7164.2	10613	8654	0	0	-4.74	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2								
+1797130869	2026-12-13 03:01	solana	Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump	CATE	>7d	3346.4	17801675	1210282	38	0.45	1.22	99	vol5m	networks/solana/trending_pools?duration=24h&page=2	143051	None	-0.002097110182168971	24	1	81	69.56368914728915	14.778910579473589
+1797130869	2026-12-13 03:01	solana	A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS	ZEC	>7d	10079.5	17862	2841355	0	0	0.21	0	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2	154523	-0.019410817001287585	-0.0019414208612142942	64	4	231	94.03616837396687	33.4690786392257
+1797130869	2026-12-13 03:01	solana	BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump	MANIFEST	>7d	5038.8	1967579	183891	149	-0.16	0.87	0.0	vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2	35061	None	None	4	None	14	63.173801747367754	16.216460476258952
+1797130869	2026-12-13 03:01	solana	HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump	Suzy	>7d	206.4	84667	21460	0	0	-1.06	0	liq,vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2								
+1797130869	2026-12-13 03:01	solana	6WbVkm2pWN8AtMikthuRaY3APf6Rin8N5am6jX8pump	GAS	B	5.7	5969	4477	620	-23.43	-63.86	0.43	liq,vol5m,b/s	networks/solana/trending_pools?duration=24h&page=2								
+1797130869	2026-12-13 03:01	solana	8gMom771QEwgTXhC1KmWfw3iwwLMWv1JbMJP78vzpump	100x	<10m	0.1	892	351	0	0.0	-72.45	0	liq,vol5m,b/s	networks/solana/new_pools?page=1|gt_relleno								
+1797130869	2026-12-13 03:01	solana	GiJkvWih5yrHxfT5YsTg6yU5FmkaoHJwytYiBsgjpump	Cruz	<10m	0.1	1613	1280	0	0.0	-3.24	0	liq,vol5m,b/s	networks/solana/new_pools?page=1|gt_relleno								
+1797130869	2026-12-13 03:01	solana	7ewhDuDHCegR1s1idSg1G8XRY2ErknuT89m8h4fxpump	PHANTOM	<10m	0.2	3804	1497	0	0.0	17.61	0	liq,vol5m,b/s	networks/solana/new_pools?page=1|gt_relleno								
+1797130869	2026-12-13 03:01	solana	5sm2QeH2bshADbT3DE9uhi2Bokg9UTmkEimyafLVpump	ROADSTER	<10m	0.2	1611	0	0	0	-17.14	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	223yR7RmNXRukngg1XxnWZhD85CKCPtZAaoCLQC7pump	USMS	<10m	0.2	390	0	0	0	-75.91	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	2FrJWxsmxJcK6DeBHfdaLBxCYmz56BLfZUoGEeDapump	heavy cat	<10m	0.2	1611	0	0	0	-4.45	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	7y6xQp5ZXbQW5fAzf9pZwioocLp6d4oqNGRqYhbLdT55	CATI	<10m	0.2	3356	0	0	0	-20.03	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	GuT443S1X15Jzg1CLyRThbCBz9Cw9cJ5KXgXyuCMCaTc	FATCOIN	<10m	0.2	0	0	0	0	0	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	3AepBjYPv7c3iz9DBPXmuXWeRuhvFG3c4g6ZXgCxpump	sentry	<10m	0.2	1611	0	0	0	-19.8	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	8DbnwGXbykDcN89nx8G3bRR3TxWmugctVKr1vweGpump	Fatcoin	<10m	0.1	46	100	1	3.63	-98.71	2.0	liq,vol5m	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	5VFF6bv6tj6VehVd7z6cS9Ti4kRXKLKKDzQTm2zpump	Raindeer	<10m	0.2	9	0	0	0	-99.43	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	9Uu2WbDu55tz63pznR8a5394AM7GWsNqUz3PbyUTpump	SMB	<10m	0.2	0	0	0	0	0	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	Hfx9H6nrugG4g2EmwADXvRJcmor6UccnKRpoWUyRpump	BOOMER	<10m	0.2	1611	0	0	0	-17.14	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	2Ee5uZNqLPcvLS7PZMdAbgu3B54xnNNNNBJPBLWcpump	opencrack	<10m	0.2	1	0	139	-91.73	-99.93	1.13	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	5D26XfJoBTKxYrpTHbnbGVGai1Xs9Nzsj1Tt3bDDn93v	SHINYCAC	<10m	0.2	512	0	0	0	-68.32	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	kQTVGaPPypPwn5wexwcQCaeZwTHsi4rKdirrA3bpump	Gãto	<10m	0.2	384	0	0	0	-76.24	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	4T8MtJp5nA4fNNAqUcKHh6W4syH4SeCDbNXNY21jpump	$SLJK	<10m	0.2	3163	0	0	0	89.04	0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	8uh9nL5UBYs5NFv3TbNw6xjRsg9tf5rxC2Mi6pQPpump	$PURR1	<10m	0.2	1643	0	1	-0.14	1.82	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=1								
+1797130869	2026-12-13 03:01	solana	F4kEXmX6F6suHtoJRqoCyVGkiDgLoPLS3xBLzBgepump	OWM	<10m	0.2	1772	0	1	-0.1	-18.87	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	28mUdu3d1HBrpGGyvyTo75TWWE4HyXoEVDKXmwecpump	Fatcoin	<10m	0.2	1611	0	0	0	-6.27	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	Fp8wX59tkGdfjqqRG4gLvsrRPc1sT6pcDofmBEdbpump	SatGlyph	<10m	0.2	3068	0	0	0	-1.23	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	4wS8T3K23kfztv77oYcL7776kpmNsadZXHW3wayQpump	INFERNO	<10m	0.2	69	0	0	0	-95.71	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	6rNUC3gmydqTmoZRzxoFiRqYtxs5kW6m2Eh1nuWLpump	OWM	<10m	0.2	1611	0	0	0	-12.11	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	QjHbvZdRWoh2Cae8Sakuiv9PHm5adnf4JzMHiEVgrFL	CONCENTRIC	<10m	0.2	44226	77396	417798	6.88	35.46	1.65		networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	2FNGoQm468r1FXQHtFGmNWEvdF2oCKLd6varc9Mepump	MCH	<10m	0.2	1033	0	0	0	-41.99	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	cgeKt83uWdKUrBPWJqeD8DwQBc4w1rb24b42zpHpump	solana	<10m	0.2	1641	0	3	-0.3	1.8	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	9eHebKpq1vAA7myJGESxnwq1E92KbaqnrtSyhKLzpump	song	<10m	0.2	39	0	1	-5.15	-97.63	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	DWKtfB3EZRVSJbm8jqBn2ncmufsum31kWzg7Fq5opump	$Tiger	<10m	0.2	174	0	0	0	-89.23	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	FcPrb37wfUzTZvX8QikJcJcvwVEoKJqCJG8XYvD5pump	PHANTOM	<10m	0.2	1481	0	0	0	-8.62	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	3DVouKgNbVYZwgSaD2x9YojsX1ZoVa1sds16ykBvjPoX	33kry	<10m	0.2	1611	0	1	-0.16	-0.33	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	HeonUzALB65LGq5YWrcCqPuwjh9SSFbspDb9SEL1pump	pump.ape	<10m	0.2	2	0	0	0	-99.88	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	9qLacEgp5BK4XCasUGrk9wNCiAvp5KmK1bbZpRBRF4tU	XMAS PEPE	A	0.2	19726	30894	13749	23.32	58.95	5.39	vol5m	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	4Ktpzk3coZzhgqVuBksjpcYZdzUFc9jCtifSZLF9pump	PACA	A	0.2	1611	0	0	0	-17.17	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	D7LydDthqd4VtMmvyNJnZYr4gi7gYVYTJtH6KRx9pump	APPM	>7d	13668.3	1612	0	0	0	0	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	6feqCjgnWUai5ZBTeM3BNRE7wtC1Qc3n2uHcBMdhpump	SatGlyph	A	0.2	3066	0	0	0	0	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	91bLJKoVjLwfM68Mx2Tprz4fbmVjb4BCdNTcBTK5pump	MonkeyInu	A	0.2	70	0	0	0	-95.72	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	HXqPMA4KHhX1b77mJ8VyEYVxFv3iUbvfYjsX4sn7q4QT	33kry	A	0.2	1621	0	0	0	0	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	6eAdEz9DjhznTmFcfEsccB2FnVHabU4kAKYDYAEn4hWX	33kry	A	0.2	1621	0	0	0	0	0	liq,vol5m,b/s	networks/solana/new_pools?page=2								
+1797130869	2026-12-13 03:01	solana	Ev1B5mZtKNYh4Nx3V314jXUjCt6URDHhsuLSMXjQpump	 	A	0.2	3058	0	0	0	0	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	64cmsNQ6Wyny36dBtpt5btjLXcd2rksdKMFaPGVeH91j	GRLU31	A	0.2	1610	0	1	-0.16	-0.05	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	3TodFPmru7MXejPiSkZnVUTSzRV8dd76bzUkshzkpump	$CAT	A	0.2	1929	0	0	0	48.41	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	HZzebVGdeqY5HKLbhrKE3t1ZvUsHXP1uhpgFkcMdpump	Fox	A	0.2	3278	0	0	0	97.87	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	9J1GjWAyQU63gj36UJf2uyqbrY8EvzG4QfKYmRbPpump	EROSION	A	0.2	1611	0	0	0	-3.21	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	2yngEBYRW8VxmzvuVtWq6vZrVnForsNAwvovfPMfpump	PHANTOM	A	0.2	1285	0	0	0	-20.53	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	D68jzXhp8b9F2fBbn7Ndypjtb4biAtEQYFT4teAyXGdh	MEW	A	0.2	6	0	0	0	0.57	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	GkgVyRPgByFfhXpZrK8N7zGBUCuUWUNB2Z3j3FiYpump	down	A	0.2	1611	0	0	0	-17.17	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	BubDFSUewWEojqbEY7xrQXZzyJGUp69D1VRtkee7pump	cryinu	A	0.2	1611	0	0	0	-17.17	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	J7Jan7o8ig1mUoNyYa5GxMh1sbKWLbEU1PntuEEGpump	GOAT	A	0.2	1913	0	1	-0.06	11.31	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	6TPgNHCgmPkwns99Sa7GVAAUmMdFTjvxPjba2tTSpump	sbob	A	0.2	10996	0	0	0	573	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	5zKZuwjPMu5SG83SgEn8YSy2xmfJt1V6H5JKWLNQpump	CHAROC	A	0.2	3	0	0	0	-99.83	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	2S1cGfgC3bmy6svuAbSbRmD9w7nu4rAfzMcJocKepump	$LOBSTER	A	0.2	1611	0	0	0	-1.62	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	6cWMEe8BQg3WrLGZWejqN97MBsEJCGeZLZskmQsCAoym	GOLDRUSH	A	0.2	1632	0	0	0	0	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	Erq4zonuFmW9opGcF38SFFkcg6c7U3QVmbowWd3vpump	GOLDENINU	A	0.2	1611	0	0	0	-0.33	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	EoyVKqPrhrrUvBLqfDavU5qnCh58zYzzsMqGQsPUpump	34%	A	0.2	238	0	0	0	-85.3	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	2vwrzkuk7SBVJSpVzCvvST8Dz7RSi3YaqFmZ3SJcRZpY	GOTF	A	0.2	541	0	1	0.12	-17.75	99	liq,vol5m	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	9FEpXZ2aaeJPqrtVRuhXdZXYBgNvnSHnZjSZwnNJpump	Dharma	A	0.2	1611	0	0	0	-17.17	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	3tHfUy7ripHByHdJwhcPbBopUt7svXMJQXE7hDrXpump	DOGE PAID	A	0.2	135	0	0	0	-91.82	0	liq,vol5m,b/s	networks/solana/new_pools?page=4								
+1797130869	2026-12-13 03:01	solana	UCQsUkcUAR6DoTehqrHtNdmAF6eC4t9y5ZWUK3epump	$Tiger	A	0.2	14	0	0	0	-99.15	0	liq,vol5m,b/s	networks/solana/new_pools?page=5								
+1797130869	2026-12-13 03:01	solana	2u1RTF9keAY3vGB92PCnw1AhBxzyB4Ahw2Gb2xd47i4h	cryinu	A	0.2	1611	0	0	0	-17.36	0	liq,vol5m,b/s	networks/solana/new_pools?page=5								
+1797130869	2026-12-13 03:01	solana	3V3KdGHRebRG6cWmWE5ZWCSFTNdWytttPfuQeCaDpump	$CAT	A	0.2	477	0	0	0	-68.18	0	liq,vol5m,b/s	networks/solana/new_pools?page=6								
+1797130869	2026-12-13 03:01	solana	4EXdJaH2u6HEzv8eZ6ddnB5uSYzUSPHfQQhKSwyt4kJJ	ROYALCOF	A	0.2	62	0	0	0	-96.19	0	liq,vol5m,b/s	networks/solana/new_pools?page=6								
+1797130869	2026-12-13 03:01	solana	5F8meqvcWA6Hesbh9kwbUva1QrbFLBppfW4bohuypump	BetOnBlak	A	0.2	1683	0	0	0	3.64	0	liq,vol5m,b/s	networks/solana/new_pools?page=6								
+1797130869	2026-12-13 03:01	solana	CXPJzYvVFhmmeCmYVPqWTKQ95px3h9zncKkWBZ6Ppump	wwwbtc	A	0.2	1611	0	0	0	-6.27	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	CjanNxZw9VvZg42HCJyRWbHDZSUVFFYAZjVwWSJzibYB	GOLDINU	?		3459	0	28	-1.68	-30.93	0.0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	Gtn4uN6LatavW6Fv7K7sMCBK4QxCRhLhvw5bM9VUpump	FAGGOT	A	0.2	3083	0	148	-8.41	-35.57	0.0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	ANaMHE5AcMoEgj6h2Z51G3EQWgT3aVRFPVgJjFXjpump	PHANTOM	A	0.2	3192	0	0	0	97.41	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	87G22iwG1wLwQ7obTPHKgmRRXsg9XgGCfK1TqB7kpump	KORAK	A	0.2	1611	0	2	-0.18	-17.15	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	Em6h85r79ymjWARie5Ayn31tCTLSBCj4ZNgfBtDmpump	Trump Kill	A	0.2	1612	0	0	0	-1.2	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	BWFwnpYrndxWGAq2inDymuxCNeB4vyRKKbJVj3BdC34L	GOLD	A	0.2	3047	0	0	0	-14.51	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	FoPqfCz7QqKJHYKNSjgdt7hAKfNRYq2BKd74tvB4pump	GOLDRUSH	A	0.2	3046	0	176	-9.99	-35.92	0.0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	Gg5EYBKwER4w5G5pHx85NPmMK5yZuDDrkFVUyHTApump	GOLD	A	0.2	3503	0	0	0	-16.91	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	HDojq7zqRJg2Jo3oqfXU2kkknC85AVSWn11nX4Empump	Gold	A	0.2	3058	0	0	0	-17.95	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	CmSMkDYk5bykwzGtnTNws9QfSMbMnBD3iVnNbeoopump	DIT	A	0.2	1611	0	0	0	-6.27	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	2rSCRDpduafCxgh71K4ziQQN7dMEPeUKLKs6oR7Mpump	cap	A	0.2	1422	0	0	0	-20.16	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	8WJczS7mJmYcur7fbaZNXngYVhtXLS5yDvtwaJj6v8Wk	JSMITH	A	0.2	1639	0	2	-0.19	0.45	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	7EDUohSCXJtRvPnG7Vq8fTxCXTTRD1rn2ZxK1DhhRbpw	LUCKYSNA	A	0.2	1	0	0	0	-99.93	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	HqKN3JUrr6w6qQazc6xiPJhKGUafRdCucaLUYz3Pez6j	TEST	A	0.2	3058	0	0	0	-2.75	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	C1KMTKdFqPagJbVAdMEsVi5x88WZC9JotSuoe8jgpump	OVERT	A	0.2	1611	0	109	-11.47	-8.72	0.0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	GjLz3ZqXmTQEKLQZFwiTGX5De1YntzEau5Ma6xAL7iTj	CUBA	A	0.2	1611	0	0	0	-11.27	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	91YXYgcWW4Xt3GWuxk1X17HNqf898ghok29nJJ6hpump	zoo	A	0.2	1611	0	0	0	-16.67	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	DdQBE61B553VpYeUs6xc8WDpwvzd2MNfuhvUejnWpump	PERFECT	A	0.2	1614	0	0	0	-4.29	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	31k51iH42TG5CXxfqfqHjz6W1BpxR5UVv2jHXrkxpump	X	A	0.2	11	0	0	0	-99.34	0	liq,vol5m,b/s	networks/solana/new_pools?page=7								
+1797130869	2026-12-13 03:01	solana	3corM3icKkZENVC3aEKrZqWYjdE2PDMSbZzDLGnpWXGT	JTFM	?		1611	0	0	0	-1.38	0	liq,vol5m,b/s	networks/solana/new_pools?page=8								
+1797130869	2026-12-13 03:01	solana	HukGLRvy9bGmKixyz3hFZABr141zjrJXksq9ykvxpump	ACT:3	A	0.2	3068	0	0	0	-3.41	0	liq,vol5m,b/s,pool	networks/solana/new_pools?page=8								
+1797130869	2026-12-13 03:01	solana	FkYAu2bRcXST2RQD1Dsub6zqqMAuJKeZxLr5fmqppump	Maui	A	0.2	1611	0	0	0	-17.17	0	liq,vol5m,b/s	networks/solana/new_pools?page=8								
+1797130869	2026-12-13 03:01	solana	GhxacA7JjSybb5RWPY6DHDAkfAuM24Kkm5wFKSW4us1h	Anthropic	A	0.2	1631	0	0	0	-41.85	0	liq,vol5m,b/s	networks/solana/new_pools?page=8								
+1797130869	2026-12-13 03:01	solana	28mUUrS3GcnYAAxHoaVLg4uzEnZmEtjAsuhBPucjpump	GOAT	A	0.2	1611	0	0	0	-6.27	0	liq,vol5m,b/s	networks/solana/new_pools?page=8								
+1797130869	2026-12-13 03:01	solana	Ccd6qTVP4rFqYwjUVEMhccFYW5aFt1wxQGixnZrQH8WL	Optimus	A	0.2	52486	94300	422312	4.59	27.93	1.88		networks/solana/new_pools?page=8								
+1797130869	2026-12-13 03:01	solana	So11111111111111111111111111111111111111112	SOL	>7d	30284.6	809753358	14205156	12104	0.04	0.37	2.79	vol5m	networks/solana/pools?sort=h24_volume_usd_desc&page=1	3820662	None	None	20004	525	151211	98.8358998282007	0.5787244405990802
+1797130869	2026-12-13 03:01	solana	83MnLY51JsTwT6P4X73SE8rYpSCMNEV6Y1WGiGnCJnVi	SirCat	C	17.0	40	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	4QDz5A3mUWkXdBjHNA5tThHVWgAz3bCm6ASiUQN6Fm5p	UOF	C	10.3	5742627	1	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	DdJ8BFHzfDmGji7nMof4k2i9Mhjj3HxmXSNQ3CEvyviX	QRL	C	18.4	16811	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	HXpDYe1HEZKsGN2PDiHokF1xhx1yVkGAkTGTqmdTMotD	METH	D	24.3	16677	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	7x7gRqz2khJiixmJHwo5VhrKZ3CRHRfLhY9DXrWg17RS	PREDICT	D	37.4	371830	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	EXTGNgyxZqh562KRZCnbUCgjPS7feqDvsRbEkp4X9wpj	NBR	C	21.8	15946	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	HBdxqMHFNJmEjqRh8Sd1aAMTwy5Lw6DxQd9jCuLi53Yp	USOI	C	13.2	5785519	1	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	Hrk7z2xTbgqRbacP127d3qRNz4ehFjNinoaNJaGvZjEQ	BEAT	C	21.3	17715	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	HERVaXU15H8Nyq4U3G2f8k3D3kKEczKXEJKNsEAm78s9	NBR	B	4.4	29498920	1	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	C6jTM65DJPzKhvpLUQwJBJzQEqznDVXA22aSZ5e9fvSD	bnbxrpsola	C	23.5	17578	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	G45Gtw52f5xEBD5S2ha1vJ967xz29YXdCsApDGMBeTe1	ZETA	C	19.9	22640	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	9wsZqY3iXyXkJKE8jYeBrKB9aXrFqaFZLkPG39mYtHiN	UOF	D	24.2	18636	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	4rB3suzuCn1JfDC4UpQFfWDdTTk7ZJC3gtUtKrxbrqkz	GORF	C	6.3	17564	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	CcTAxaMxRAC9h7ubdCacE3k476oJNPKRERcrJYu85zEf	CALYPSO	D	27.9	23705	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	76mhGvU95i5Ww2Hp6SXoXx14mnnro2bx8E7vgBHGXkhn	SirCat	C	22.1	22214	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	8wFaUQ1mKoTusLqza7gn6HKJfDgiRVeNhEDnekFkCmMW	PARTNER	C	15.1	5787514	1	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	Hiy7aqCnRKHCEAD3sBVVNQdkWvwLZUxtMRdsEbFffvW5	QRL	C	21.1	16611	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=1								
+1797130869	2026-12-13 03:01	solana	AnkkXZVFgVRdKpS9TnFySosEAQmB4tVZ8hSb8ziXgGcD	UOF	C	11.2	20	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	5Sjq2bWkJBbLaPrFpLFaMm4e1Aybv5dicTcUQVMbXBKe	UOF	C	21.2	18726	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	8edMdSBmuB6zesj1LrBTDuYRoZB8yHRVcVtbnKTFBQJD	SirCat	C	20.3	23422	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	FKMMaEd6YS1SMaRPVx67eotS7ZpwaRLYG4yVYFwLhq82	Punch	C	15.7	6417269	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB	USDT	>7d	12806.5	171733834503	119949	4	-0.05	0.02	0.65	vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2	2305507	None	None	249	23	2811	100	34.731798169018745
+1797130869	2026-12-13 03:01	solana	2aSPDYz236T8RTYK9HSfpDi74d75nCmEwn1GmcY6Y26p	NBR	B	2.0	82157142857	2671	0	0	95569571	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	97Uy4WAdh1AbZ76WdrLEtjhtiuy1fkPFfwbhp3CUBsMj	MOTES	C	9.9	63711	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	7dnSXruTreW9xCMTo97S9K4Gv3hTrjoKHfpPUKV8ctS9	BEAT	C	7.7	158072	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	7kSR8BDb639qLKufPhp2rPQqYQRvQqZR983oeSRKNAC2	ITL	C	6.7	22608	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	5MSK6VgsjFh368WGhRbrLUetTcp28nPSnvA7451WJZ1z	UOF	C	13.9	0	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	5CZMsvv7t34dJkqKmomq5yExi8q7skFxZ12kjq4Xj31	Optimus	D	25.7	21153	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	DZH9y381dfVMwsME4RjPeraEzwBfsPLwAontwTY6bknB	BEAT	C	12.6	0	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	3BMp2yTqGzDYq2JUhpwUTH44XGzsjrBE4pcTvwh2uU7W	Optimus	B	4.3	102191911	4	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	3AyMELHyHZV72dSkzdLeWjjbGVphKVZoWBWTJ9hewYu5	SirCat	C	12.4	3405598	2	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	Q581bz1vKwQS8RBGNs9uKnvxEPj4aMh2yvLwj17JeMq	BEAT	C	20.7	71692	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	G4uCVHpz7ed6MrBnLj9maYhc8dkxb8WH1xEMp7oyR2EE	Avengers	C	6.6	46365	0	0	0	-99.96	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	LmJxxai6HmctzEaf3DJ4fZ4TWrV4Rg56wDfYgywwTb4	Wow	C	15.7	42999	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	JmZ6CNVM9RLD1pnQGweNvbuYW9uMEzaH1X2fWXwNzhd	NBR	C	10.4	76683	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	DTQ1WDKuM1TeE45vTaRRTpZaSLY9eKb5X95EDm5E1go	who	C	12.8	41431	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=2								
+1797130869	2026-12-13 03:01	solana	2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH	USDG	>7d	9479.8	10743857	3048418	761	-0.15	-0.04	3.9	vol5m	networks/solana/pools?sort=h24_volume_usd_desc&page=3	31260	None	-0.003198873996353284	47	3	118	87.90966086729257	66.51665269911348
+1797130869	2026-12-13 03:01	solana	3fSaSoKCNfxEM7q8JnSWtjK8tc5qPJVe29P7ZFxi2oPN	NBR	C	8.9	43	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	Qf7NfGFNTcH6rw5MckLUsEKMeWWzSvfn4WEJaY57jyV	CRM	C	8.9	482535684	2	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	H1HLpfhpofMyyYTnsHFMVkmdEEyVff2UPLNvaapidVcd	USOI	C	8.1	6375152	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	8EteNUHDpPCGQT6asdvjFTu1uoLkuTwbsR2uNpMVKdy	FAUCAT	C	10.2	38453	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	A1KNHw7XFsN6idLehhKNQnYNo7FiSE7EJNVfTjWf5di	CONCENTRIC	B	2.8	64958	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	7ujp9MQq49eeGNMQcRAE9pEBqNfuWHA7WcT4EYJhCyD	CALYPSO	C	23.2	67528	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	14NgNGwaAfQ3ET293SpWmvT7s1iyTvsA41SBmm5Vppux	BEAT	C	21.3	67614	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	EkuNwNKDjmp6A3xpSgTXyUYzPJXe8GpfLjuaeXWxugr	UOF	C	23.6	1235853	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	8cfKKXCZ954GQBcro8EF1JE1A5R2qeBJ5J2DKFjWqdSR	HATCAT	D	25.5	22075	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	RvwPXyfnUWMJFQL54wu8aVeNHwvA1tUahzXwjYoHZ5R	CONCENTRIC	B	2.7	2	0	0	0	-100	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	ECA3qjcPciom96pgjroHn5kYoSinV5yCWeN3BhBveHgM	HATCAT	B	3.2	21286	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	CypuKqm7FoA7HBkSYHb6JWrndNykfms2b6KAbPNPhjrM	CURSE	B	1.7	62	0	0	0	-99.9	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	DSqUobqk275mTYsPYAN4cH913joEpnh91qccp3f7TkRi	NBR	C	6.4	49315	0	0	0	-100	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	HHVZDCVzFNNmUbfa1YKBEFqqCrPpdyL3xKY3ggvcGcav	UOF	C	22.4	18973	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	9KZRa4AXHVZ8saZgb7mNnDAiZoNu8ojBBwWjwMXGtyo	QRL	C	17.8	60904	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	Kq3zfSwba9pZCg7qaBEvjfrRTjTAekVuuyv85z2JiEY	GAS	B	5.4	725362	0	0	0	0	0	liq,vol5m,b/s	networks/solana/pools?sort=h24_volume_usd_desc&page=3								
+1797130869	2026-12-13 03:01	solana	75vbgdcEoevu2Zd9CAAk5RLGMP5FxfD2qBxnJN15pump	kestrin	<10m	0.0	41031	12106	48813	69.35	69.35	1.69	liq,5m>=50	jupiter_toptrending/5m	726	520.5128205128206	520.5128205128206	659	None	849	0	7.366726178786837
+1797130869	2026-12-13 03:01	solana	5dvXTZ5qwgafnHtwu3Ls3QrWx1U4LQsFeCuJgkk4QEC6	EMBER	>7d	2260.5	2548081	246303	8384	10.07	12.68	0.03	vol5m,b/s,pool	jupiter_toptrending/5m	17972	-0.005563901407667056	-0.005563901407667056	4	1	32	58.48909510678429	23.049208941626663
+1797130869	2026-12-13 03:01	solana	cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij	cbBTC	>7d	13310.5	132288528	76903	562	0.01	0.2	1.5	vol5m	jupiter_toptrending/5m	87960	0.05573818976009828	0.007958796175229953	105	9	1333	94.40304414026681	13.093699314018176
+1797130869	2026-12-13 03:01	solana	EicWvteVi2fWepEzS3FYWsnuPoP6caZfjnKqNvydLjCH	LIT	>7d	7386.5	290044	292757	558	0.15	2.24	99	vol5m	jupiter_toptrending/5m	9406	-0.021258503401360544	None	5	None	30	41.02241170593783	33.596032896048634
+1797130869	2026-12-13 03:01	solana	J6pQQ3FAcJQeWPPGppWRb4nM8jU3wLyYbRrLh7feMfvd	2Z	>7d	5600.9	75073033	468421	593	0.65	1.28	1.2	vol5m	jupiter_toptrending/5m	9784	0.05112997238981491	0.010221813349688235	6	None	62	0	43.54798288236709
+1797130869	2026-12-13 03:01	solana	CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump	GOAT	>7d	19037.6	9963097	914118	0	0	2.19	0.0	vol5m,b/s	jupiter_toptrending/5m	88928	0.0011245178629662534	None	10	1	19	49.89997823977233	47.00290907427498
+1797130869	2026-12-13 03:01	solana	6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8	Poppy	E	131.5	269633	42771	1293	12.72	4.29	1.88	vol5m	jupiter_toptrending/5m	1896	1.7713365539452495	-0.05271481286241434	77	6	114	69.4926563418023	25.428171619748273
+1797130869	2026-12-13 03:01	solana	7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump	NIO	>7d	1259.0	1009079	120833	151	0.72	2.39	99	vol5m	jupiter_toptrending/5m	21846	None	0.01373437714599643	27	None	72	69.14908779732438	18.597300411424573
+1797130869	2026-12-13 03:01	solana	J8xJDFv4WL4JaFqWqiEwmE5NY44mYcCH7ZxjxmeJJXbU	SC	E	67.2	57162	18207	698	16.8	14.12	0.38	liq,vol5m,b/s,pool	jupiter_toptrending/5m	1245	-0.6384676775738228	None	68	1	94	56.359133028634126	24.301391039932554
+1797130869	2026-12-13 03:01	solana	7BFVuprDa5To3WBivJK9QuCHTwpoBHt7rZzCgbbdhigh	Sasha	D	47.7	58121	23819	20	0.33	23.06	99	liq,vol5m	jupiter_toptrending/5m	344	0.2915451895043732	0.2915451895043732	3	None	5	0	22.065060289114054
+1797130869	2026-12-13 03:01	solana	XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX	MSFTx	>7d	10550.5	445017	222724	0	0	-0.09	0	vol5m,b/s	jupiter_toptrending/5m	45932	-0.030470552387585427	None	42	9	78	51.65128430572935	95.89437248706956
+1797130869	2026-12-13 03:01	solana	7gKKy2p1SaMkRFPX7caF96YpfuMMpDj82ZpjaffuvaU5	PARK	>7d	2102.1	728651	66140	17	1.91	13.32	1.0	vol5m,b/s	jupiter_toptrending/5m	1261	-0.5520504731861199	-0.1583531274742676	15	3	38	59.75738202245688	25.337436249783885
+1797130869	2026-12-13 03:01	solana	AvvXpCVph4PtJ5urfhetPkdZYh8o4uW7CawUA2MK8hFT	STEADY	>7d	362.9	67647	36836	552	5.94	-6.01	0.67	vol5m,b/s	jupiter_toptrending/5m	1739	-0.22948938611589212	0.05753739930955121	10	None	22	0	29.889051608606916
+1797130869	2026-12-13 03:01	solana	DL5ArTF4A4oMgXS2H5BQn8PBJGvUGeVy3gCjxKz5pump	ZAP	E	125.0	219359	32323	18	-0.24	-5.83	0.0	vol5m,b/s	jupiter_toptrending/5m	451	2.5	-0.22123893805309736	33	4	94	55.806358970900384	24.889908602943002
+1797130869	2026-12-13 03:01	solana	GHWLHQPV3fgUzHBtGRNH43hoFby1YZSWoct8XvEpmfun	ROBOT	E	56.1	249827	38012	22	-0.08	5.44	1.0	vol5m,b/s	jupiter_toptrending/5m	146	1.3888888888888888	1.3888888888888888	8	None	13	0	56.956235751980756
+1797130869	2026-12-13 03:01	solana	6aqQf9dsYAUwyW3jRawBBxZ1oy8ehmBYb519MhjV2eab	SLC	>7d	972.1	30135323	846765	446	0.5	-0.5	99	vol5m	jupiter_toptrending/5m	227	0.8888888888888888	None	7	None	14	51.819672595705065	62.994283190138376
+1797130869	2026-12-13 03:01	solana	SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb	SPCX	>7d	4403.0	0	2557139	0	0	0	0	vol5m,b/s	jupiter_toptrending/5m	184008	0.0027173469997771775	-0.0005434516789939622	104	4	267	90.32945585601753	27.627235466900824
+1797130869	2026-12-13 03:01	solana	CFNunHXyEyAMn5VBHfgh4iUuePCdeuCc2rTG8Ppopump	POLYBEAR	>7d	172.3	73565	25524	167	0.61	15.9	1.0	liq,vol5m,b/s	jupiter_toptrending/5m	383	0.7894736842105263	0.2617801047120419	9	2	13	48.70529404851173	27.45637965287128
+1797130869	2026-12-13 03:01	solana	YQQyhsavZboNEJLgG9SZyLVt2KArwP1H3NTdhTtETCH	BALLS	E	73.6	23051	0	534	8.62	21.86	1.0	liq,vol5m,b/s,pool	jupiter_toptrending/5m	192	1.0526315789473684	-0.5181347150259068	14	2	23	43.75918964348744	24.737408195945985
+1797130869	2026-12-13 03:01	solana	FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump	jellyjelly	>7d	16371.4	53828375	3708453	365	0.03	-0.43	3.0	vol5m	jupiter_toptrending/5m	33768	-0.017765144785930005	-0.005922416345869114	7	None	21	0	71.26948052246016
+1797130869	2026-12-13 03:01	solana	61V8vBaqAGMpgDQi4JcAwo1dmBGHsyhzodcPqnEVpump	arc	>7d	17573.7	26343653	2200825	0	0	0.41	0	vol5m,b/s	jupiter_toptrending/5m	47375	None	None	14	None	18	51.222754534840576	65.30738963514905
+1797130869	2026-12-13 03:01	solana	HrXVHg2C2ckdaKtVL9N1Ls8BjTi5v9gkV4XhXErcETCH	MOONCAT	E	49.9	92605	30305	458	0.95	-9.45	2.0	vol5m,pool	jupiter_toptrending/5m	2933	-0.7445008460236886	0.034106412005457026	22	3	64	64.04539819488183	33.15078188425276
+1797130869	2026-12-13 03:01	solana	DdLy7GmyFbRoXNt5YCCGe6VF5hTs7gTmLp6PdnQQnMs9	RETURN	B	3.0	42875	12857	719	7.3	3.78	0.73	liq,vol5m,b/s	jupiter_toptrending/5m	515	-8.035714285714286	-1.1516314779270633	107	7	273	59.15345049814319	27.5364086041479
+1797130869	2026-12-13 03:01	solana	CrAr4RRJMBVwRsZtT62pEhfA9H5utymC2mVx8e7FreP2	MON	>7d	8073.8	381338	497	0	0	0	0	liq,vol5m,b/s,pool	jupiter_toptrending/5m	10573	None	0.009458948164964056	5	None	88	52.111861587182894	28.07218907910584
+1797130869	2026-12-13 03:01	solana	BPxxfRCXkUVhig4HS1Lh7kZqV6SPJhzfEk4x6fVBjPCy	BP	>7d	6350.3	153728616	1876804	0	0	0.5	0	vol5m,b/s	jupiter_toptrending/5m	31587	0.003165959602355474	None	13	1	42	75	94.53453608301979
+1797130869	2026-12-13 03:01	solana	2vV8RHzudprYR7mwoFz6i3HFAsq2bYuWgnM8WDXHkxkk	BTC	B	1.8	0	0	0	0	0	0	liq,vol5m,b/s,pool	jupiter_toptrending/5m	266	-6.338028169014084	0.37735849056603776	86	10	216	53.46519075605504	25.50023008309309
+1797130869	2026-12-13 03:01	solana	5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2	TROLL	>7d	14432.5	19587445	1580324	180	0.01	0.81	99	vol5m	jupiter_toptrending/5m	68750	-0.0029090062834535723	None	8	None	16	71.73276206795131	26.72133830794534
+1797130869	2026-12-13 03:01	solana	7Y6Rix8X2botuMaJ2mno4UqSWdQZqU4RezY6qp7zpump	BOLT 	>7d	15432.9	351495	60408	0	0	1.84	0	vol5m,b/s	jupiter_toptrending/5m	1482	None	None	3	None	3	0	20.13862399693508
+1797130869	2026-12-13 03:01	solana	27G8MtK7VtTcCHkpASjSDdkWWYfoqT6ggEuKidVJidD4	JLP	>7d	23828.7	45447145	415907	652	0	0.25	0.3	vol5m,b/s	jupiter_toptrending/5m	88907	None	-0.0011247581769919467	23	3	416	89.57430338628265	58.13382953608014
+1797130869	2026-12-13 03:01	solana	85VBFQZC9TZkfaptBWjvUw7YbZjy52A6mjtPGjstQAmQ	W	>7d	15179.1	46909480	92503	0	0.19	0.76	0.0	vol5m,b/s	jupiter_toptrending/5m	100491	None	0.0009951238929246692	7	1	21	59.899548342118834	28.603175373128753
+1797130869	2026-12-13 03:01	solana	HuAXPyDWDaMYFKuwQHpqL1oPnj93zdzWmtvFGzCeCUa7	MASK	>7d	1935.9	6586516	391930	0	0	-1.92	0	vol5m,b/s,pool	jupiter_toptrending/5m	18244	-0.005480953685941353	None	22	3	25	67.05162744978718	55.677476658477964
+1797130869	2026-12-13 03:01	solana	63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump	LDR	E	93.2	105331	22256	29	-1.55	4.12	2.0	liq,vol5m	jupiter_toptrending/5m	916	0.881057268722467	0.1092896174863388	49	6	106	60.126055663357036	19.441060001613724
+1797130869	2026-12-13 03:01	solana	797qSCYL7HCUkNkHEAQqLLHZzp9BsY6KP438YkEGEWwe	MORPH	C	6.7	53687	14091	272	7.52	-12.68	99	liq,vol5m	jupiter_toptrending/5m	256	-1.1583011583011582	0.7874015748031495	60	6	202	54.79382266618684	27.110918089438137
+1797130869	2026-12-13 03:01	solana	4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump	Jesus	>7d	213.4	88542	25025	275	0.08	-0.63	0.5	liq,vol5m,b/s	jupiter_toptrending/5m	4010	-0.12453300124533001	-0.02493143854400399	10	None	20	48.31077608850031	21.727972000110046
+1797130869	2026-12-13 03:01	solana	2enanS4thZH5N4R93gfQdHGjp2Jkikte3JG9Zj4NbETH	METH	D	30.4	80836	19680	217	4.38	-19.14	7.0	liq,vol5m	jupiter_toptrending/5m	553	-1.4260249554367201	1.4678899082568808	43	3	84	58.72874998801922	30.18290951708834
+1797130869	2026-12-13 03:01	solana	3oMHUefYjjSsrY1fUd4iAfmyijLZuQsZUCK5fUQT5Chx	FOOLCOIN	B	1.7	0	0	0	0	0	0	liq,vol5m,b/s,pool	jupiter_toptrending/5m	252	4.564315352697095	-0.7874015748031495	152	18	410	55.92778411197574	20.441886757659326
+1797130869	2026-12-13 03:01	solana	D3g7TDE64JvXDQkoVnswXPEv1i28kovsDYCvBs89pump	BIGP	>7d	626.6	74938	17984	112	3.07	4.16	99	liq,vol5m	jupiter_toptrending/5m	322	9.152542372881356	1.5772870662460567	30	None	35	0	29.251700094016396
+1797130869	2026-12-13 03:01	solana	D5g59XfeyDRyYyfNEjLg1Ydz6dUwcuniQdS1cLqLpump	UOX	D	31.2	101342024	640452	86	0.04	1.11	99	vol5m	jupiter_toptrending/5m	3309	-0.030211480362537763	None	27	None	28	0	0.3050241483083383
+1797130869	2026-12-13 03:01	solana	GinNabffZL4fUj9Vactxha74GDAW8kDPGaHqMtMzps2f	GINNAN	>7d	20834.5	218470	69773	1	0.71	8.32	99	vol5m	jupiter_toptrending/5m	20627	0.024245950926195328	None	6	1	20	45.18780879802804	10.48677430865372
+1797130869	2026-12-13 03:01	solana	74SBV4zDXxTRgv1pEMoECskKBkZHc2yGPnc7GYVepump	swarms	>7d	17350.2	6598590	1036022	0	0	0.85	0	vol5m,b/s	jupiter_toptrending/5m	28931	-0.003456380478363058	None	4	None	7	0	57.455665549109504
+1797130869	2026-12-13 03:01	solana	ngwxpGYdkauMcxLFrNTKp8qBgK7JV53zVvd7F2spump	duh	>7d	776.6	83798	23544	0	0	-13.5	0	liq,vol5m,b/s	jupiter_toptrending/5m	1102	4.257332071901608	0.09082652134423251	56	1	76	51.383934324119565	26.991700351970206
+1797130869	2026-12-13 03:01	solana	MEFNBXixkEbait3xn9bkm8WsJzXtVsaJEn4c8Sam21u	ME	>7d	17579.8	17560078	275047	0	0	0.23	0	vol5m,b/s	jupiter_toptrending/5m	151158	0.001984717673910886	0.0013231363624335124	4	None	15	0	68.93332107019664
+1797130869	2026-12-13 03:01	solana	6W3H5nEzuLUpTbcMrhRfMiDPCZ4QuBmZPBkeAMzypump	wizardcat	>7d	439.1	66907	17292	213	1.05	-8.37	3.33	liq,vol5m	jupiter_toptrending/5m	422	14.054054054054054	0.7159904534606205	70	None	90	52.61849991372324	25.03785843671979
+1797130869	2026-12-13 03:01	solana	8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU	FIGHT	>7d	7790.8	64826931	130931	0	0	0.41	0	vol5m,b/s	jupiter_toptrending/5m	5294	-0.0377643504531722	-0.018885741265344664	4	None	8	59.91608655803006	79.5393737828463
+1797130869	2026-12-13 03:01	solana	8g7BgshVGoSQzrXRkX83K4WBYr22FhPUttETF6RJpump	青鬼	>7d	413.3	115821	23591	53	3.84	4.92	0.67	liq,vol5m,b/s	jupiter_toptrending/5m	573	2.5044722719141324	-0.17421602787456447	31	None	46	48.13768844266462	25.090499430815825
+1797130869	2026-12-13 03:01	solana	5jjJWZfTTaZtG74zSpiEZbMBHNM2jieHEXM2UZvapump	GROKSIE	>7d	348.5	41611	14192	118	1.8	8.15	5.0	liq,vol5m	jupiter_toptrending/5m	296	None	None	36	None	61	0	27.260150544984217
+1797130869	2026-12-13 03:01	solana	CWZ6BsdnjkDVTGkmL6bGbJXXig6ceef12KvyGQW14cMt	ANTFUN	>7d	3740.2	10228279	7945741	120	0	0.86	99	vol5m	jupiter_toptrending/5m	227887	0.002632953164151465	0.000438815899177659	11	None	63	0	55.83471838191373
+1797130869	2026-12-13 03:01	solana	6AVAUKa9uxQpruHZUinFECpXEh1usRVtzQWK8N2wpump	SCAM	>7d	5506.4	74951	42894	62	1.7	2.19	99	vol5m	jupiter_toptrending/5m	7603	None	None	None	None	1	0	26.68193631595757
+1797130869	2026-12-13 03:01	solana	GwaFUDzWgmG3WYNP8raitkosYtBrnFKe9DRTsVMMrush	MMRUSH	>7d	1116.5	519051	46634	60	0.44	-1.23	99	vol5m,pool	jupiter_toptrending/5m	131	1.550387596899225	None	9	None	10	0	93.34902727933536
+1797130869	2026-12-13 03:01	solana	BdpN5F9DQwm3rFbzT3xJiCLeUbjQHUphLCKEKfYPtnaK	ZETA	E	58.8	37912216	47085	70	0.05	-2.13	2.0	vol5m	jupiter_toptrending/5m	8527	0.02346041055718475	0.01172882946281961	3	None	48	50.83798391325733	73.28665851137589
+1797130869	2026-12-13 03:01	solana	TTWofwAge91oFhZs7kpQdyrVRkmevgM88xijGvQFbKo	TTWO	>7d	2293.1	100	223244	0	0	0.01	0.0	vol5m,b/s	jupiter_toptrending/5m	231437	-0.01252883792868067	None	13	None	118	66.7751339287691	39.09358406818753
+1797130869	2026-12-13 03:01	solana	HkLmW2gMNcdRXTJUraMveE6JN7HepnsyAbMfJcz3pump	bun	E	71.4	31940	10794	58	1.1	-0.15	99	liq,vol5m	jupiter_toptrending/5m	219	-3.524229074889868	None	2	1	13	40.11556744450711	27.757540674288432
+1797130869	2026-12-13 03:01	solana	AUpmNmDVaBs5LZSef978pMwLmWSDXXjcxH23cC9kpump	GROKAMI	>7d	248.7	55340	16065	57	2.84	0.84	99	liq,vol5m	jupiter_toptrending/5m	418	-3.2407407407407405	0.2398081534772182	7	2	30	40.64076179010304	25.22434678153051
+1797130869	2026-12-13 03:01	solana	55Vr2VpSwxsDkB6uGGHAvRv86K6zax2Zb4TT8ivwDEzW	slopcannon	>7d	1866.9	56926	21246	57	1.42	1.41	99	liq,vol5m	jupiter_toptrending/5m	1707	-0.11702750146284377	None	4	None	10	0	27.03802887690976
+1797130869	2026-12-13 03:01	solana	8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ	QI	>7d	1558.2	351631	65915	183	2.07	5.94	1.0	vol5m,b/s	jupiter_toptrending/5m	9342	-0.03210272873194221	None	15	2	32	56.27927501976827	21.32016870923628
+1797130869	2026-12-13 03:01	solana	72QvBVwpxqmheEPfaCwWSWqEFsUy3rhWt6JhQBMNTwD1	ENA	>7d	3650.5	1314454236	7094	0	0	0.58	0	liq,vol5m,b/s	jupiter_toptrending/5m	2890	0.034614053305642094	None	4	None	5	0	29.487509219612466
+1797130869	2026-12-13 03:01	solana	5Kjxg6X13axntM98AxJGjNQCB82YZWhSnvJVX78cpump	DOOM	>7d	3489.8	414363	48799	47	1.25	-1.53	99	vol5m	jupiter_toptrending/5m	3057	-0.09803921568627451	None	1	None	5	0	27.00423681669479
+1797130869	2026-12-13 03:01	solana	GfJvYA6jDqSY4KcEYSxrfme4FmzhjcM2RzxhKyDjpump	GNOME	E	124.1	63445	15514	29	-1.11	-4.92	1.0	liq,vol5m,b/s	jupiter_toptrending/5m	366	-0.5434782608695652	-0.2724795640326975	13	1	29	46.43633209977445	24.668038229418148
+1797130869	2026-12-13 03:01	solana	ARBzQTYDCW2KnVEjs1Mc81LekB1ibVFZKbSVmorkoT9d	ARB	>7d	2162.5	114121	47279	66	0.08	0.4	99	vol5m	jupiter_toptrending/5m	2454	None	None	2	None	2	40.28601320845149	32.518063833063046
+1797130869	2026-12-13 03:01	solana	HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR	ZCAT	>7d	2499.5	15024333	471067	47	0.38	-0.03	0.0	vol5m,b/s,pool	jupiter_toptrending/5m	29696	-0.006734460233012323	0.0033675702980299716	27	5	40	75	18.334466541641238
+1797130869	2026-12-13 03:01	solana	HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz	STRK	>7d	7960.1	289681841	68431	82	-0.35	-1.21	0.5	vol5m,b/s	jupiter_toptrending/5m	14948	-0.006689410662920597	-0.006689410662920597	12	1	80	62.211778971089664	43.003103777945654
+1797130869	2026-12-13 03:01	solana	9gaCDFUN1Kvz1YfocbcowtzZq8PCebdfgT5AmJz5yEVY	TREE	>7d	2698.5	15365798	203901	39	0.25	0.63	99	vol5m	jupiter_toptrending/5m	60	None	None	1	None	2	0	58.959183557604014
+1797130869	2026-12-13 03:01	solana	WCTk5xWdn5SYg56twGj32sUF3W4WFQ48ogezLBuYTBY	WCT	>7d	3525.5	11569041	26856	0	0	1.49	0	liq,vol5m,b/s	jupiter_toptrending/5m	6559	None	None	3	None	5	0	64.82502533833838
+1797130869	2026-12-13 03:01	solana	hntyVP6YFm1Hg25TN9WGLqM12b8TQmcknKrdu1oxWux	HNT	>7d	31929.3	33085609	185277	2	0.13	-0.07	0.0	vol5m,b/s	jupiter_toptrending/5m	537032	-0.004282615374589195	None	4	1	40	62.19421430921067	28.177598404449423
+1797130869	2026-12-13 03:01	solana	HBqQNwMGG8GdEzSeqJTXdaDn8A67TrEQXJ8UxXgDpump	KOJI	>7d	1468.5	3145	2665	2	0.9	12.69	99	liq,vol5m	jupiter_toptrending/5m	105	0.9615384615384616	None	3	None	4	0	28.339911551903995
+1797130869	2026-12-13 03:01	solana	Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re	GLDx	>7d	1923.8	9636742	122691	0	0	0.02	0.0	vol5m,b/s	jupiter_toptrending/5m	45871	0.12441611734404331	-0.01743717169075176	59	None	117	72.0111265159544	92.06644217580427
+1797130869	2026-12-13 03:01	solana	98kfF7rmsg1QDUEoCqNE7g7M1FdrTt92TEp2CLzypump	PAID	>7d	2119.6	849934	172127	66	0.71	4.02	1.0	vol5m,b/s	jupiter_toptrending/5m	36797	None	0.002717686705076639	8	None	37	47.062271091522156	16.2094754613986
+1797130869	2026-12-13 03:01	solana	4nSRQK6B9x3BdssQyVf8ZEgkDdpTJdqYn8xPvFdQmeme	MEME	>7d	421.2	42788	14315	18	0.5	-7.64	99	liq,vol5m	jupiter_toptrending/5m	359	-1.912568306010929	None	3	None	15	44.292244077059	36.13063177217368
+1797130869	2026-12-13 03:01	solana	2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump	PsyopAnime	>7d	8089.9	503214	114627	28	2.02	0.62	99	vol5m	jupiter_toptrending/5m	10525	0.01900598688586905	None	3	1	9	53.6785266525241	19.747455006347646
+1797130869	2026-12-13 03:01	solana	6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump	PINO	>7d	1782.9	1214874	85233	39	0.06	2.65	2.0	vol5m	jupiter_toptrending/5m	1361	-0.5843681519357196	-0.07342143906020558	12	6	28	55.940985724932126	23.969791533363686
+1797130869	2026-12-13 03:01	solana	HEb2dwDNbBhnrCusoNXXvba9MymYTTmMQcHKaptxmfun	ORBIE	>7d	920.5	166959	32469	13	0.17	0.79	99	vol5m	jupiter_toptrending/5m	171	0.5882352941176471	None	5	None	10	0	71.58656128984762
+1797130869	2026-12-13 03:01	solana	CqpUBhhSxHsXbq6AGPKnbxDpWgECUXAVy3BCrwhGpump	ber	>7d	1187.1	77495	23790	101	2.71	7.97	2.0	liq,vol5m	jupiter_toptrending/5m	2071	-0.2888781896966779	None	4	None	20	0	28.842614415810488
+1797130869	2026-12-13 03:01	solana	5jngRiTtDLVKCZx349y6SB8HC96YWDcx3dkTHhkUpump	staysharp	>7d	171.0	21603	9150	4	0.25	0.07	99	liq,vol5m	jupiter_toptrending/5m	405	0.997506234413965	0.24752475247524752	15	None	25	45.09684584231762	22.732619585357714
+1797130869	2026-12-13 03:01	solana	GXjSWDoMQkDEbhon9ALxz8chUUsVKg3x8V3NajjDpump	MoonBoy	>7d	366.3	215470	57805	0	0	-1.39	0	vol5m,b/s,pool	jupiter_toptrending/5m	5156	-0.038774718883288095	None	5	1	12	44.087631250394445	16.260985171240574
+1797130869	2026-12-13 03:01	solana	C9dJfTGUzhuqPWxh9mcDr66JZN4uzXh2gh9EWnEdpump	WAR	>7d	6654.3	293710	54141	23	0	-1.75	0.86	vol5m,b/s	jupiter_toptrending/5m	18460	None	None	5	None	12	0	27.16566249649618
+1797130869	2026-12-13 03:01	solana	FNxVZo25dGerP4Tw49f4aHg9xac5qw1FER9F7EzK9cTs	HWAN	>7d	798.8	174985	32882	9	0.11	0.96	99	vol5m	jupiter_toptrending/5m	704	0.42796005706134094	None	5	None	7	0	34.0736083780059
+1797130869	2026-12-13 03:01	solana	6FhVPctYg363pQbs4iSvqyHe2cJzfsvFD96gePy6pump	EXFIL	>7d	1697.8	493310	56180	0	0.8	-0.99	99	vol5m	jupiter_toptrending/5m	1948	0.15424164524421594	0.05136106831022085	3	None	8	0	24.476132610510284
+1797130869	2026-12-13 03:01	solana	dTzEP9JU2NRDPuWtM32gaVKip2fTHBqjheU1APBpump	BITTY	>7d	12393.5	866048	123526	6	0.02	0.18	99	vol5m	jupiter_toptrending/5m	10579	-0.00945179584120983	None	1	None	5	0	12.565834673485487
+1797130869	2026-12-13 03:01	solana	4it4auVMDWy5Bf4VhvYPhfV4LERvei5sTmyeKm5fj1Ru	SANTAHAT	E	129.7	30902	13330	6	2.4	9.21	99	liq,vol5m	jupiter_toptrending/5m	2109	-0.33081285444234404	0.04743833017077799	11	1	24	52.161683108871706	19.39627202449869
+1797130869	2026-12-13 03:01	solana	65iH8k736QNhuUHm1tt8X7yJXpJ517HPPq8BrVdwring	Rings	>7d	775.8	1857680	129258	0	0	-5.93	0	vol5m,b/s	jupiter_toptrending/5m	3187	0.22012578616352202	0.28319697923222154	21	None	81	58.970661903736044	22.03510862763968
+1797130869	2026-12-13 03:01	solana	72ghv9CEhahxx2eZU2wQnquQPJETquSiEG6S4fwZpump	CASH	>7d	523.4	15479	7173	0	0	0.33	0	liq,vol5m,b/s	jupiter_toptrending/5m	220	None	None	2	None	37	0	None
+1797130869	2026-12-13 03:01	solana	GnY6RSduqXgJ3nas2CKTDkNbrm2FXYExFxP7BXYEpump	PAUL	>7d	970.2	47742	14603	6	0.08	3.02	99	liq,vol5m	jupiter_toptrending/5m	493	0.40733197556008144	None	6	None	8	0	31.56655764322171
+1797130869	2026-12-13 03:01	solana	C2725ZXzr2E1iTSfjJtaT1k7jiMai1NC6wnK2aukfray	QSD	C	12.6	35864	12092	28	-0.57	21.95	2.0	liq,vol5m	jupiter_toptrending/5m	208	-1.4218009478672986	None	8	None	18	50.40813609558453	27.744419413128472
+1797130869	2026-12-13 03:01	solana	HjiBij1BcEwjcgPEb22K8y7imdgaf1kHGMHuEgcDpump	AMD	>7d	938.5	637502	67971	5	14.34	9.33	99	vol5m,pool	jupiter_toptrending/5m	1388	0.1443001443001443	0.07209805335255948	None	None	1	0	34.202987581966894
+1797130869	2026-12-13 03:01	solana	ChMSoitxHt2cYCqqJzQ3S5ZzFmNVtkZ4HW5qqDRupump	nelson	>7d	345.8	9558	6379	1	0.16	-3.75	99	liq,vol5m	jupiter_toptrending/5m	1064	-0.09389671361502347	None	1	None	3	0	29.463000960479523
+1797130869	2026-12-13 03:01	solana	pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn	PUMP	>7d	12376.3	834886132	28565	747	-0.1	0.85	0.26	liq,vol5m,b/s	jupiter_toptrending/1h	474599	-0.00021070375052675936	-0.0008428096746122549	379	13	732	93.79703957215122	59.75347708721943
+1797130869	2026-12-13 03:01	solana	MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1	MU	>7d	4164.7	934094	3509750	0	0	0.2	0	vol5m,b/s	jupiter_toptrending/1h	6968	None	None	6	1	21	39.24410690861346	28.584135948325212
+1797130869	2026-12-13 03:01	solana	98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g	HYPE	>7d	9811.4	40275257	33443	65	0.06	0.91	99	vol5m	jupiter_toptrending/1h	87494	0.013717107519261104	-0.002285818780287099	31	3	238	85.65578822964481	21.234812715110802
+1797130869	2026-12-13 03:01	solana	593oJpmpSuZX6eEiHURRQfkWVnRiMa8QLezgwFhQSTNK	Fatcoin	A	0.5	68549	17232	12025	-6.35	211	1.94	liq,vol5m,pool	jupiter_toptrending/1h	928	1171.2328767123288	-2.928870292887029	1029	38	2144	44.98277733630878	23.687180983697605
+1797130869	2026-12-13 03:01	solana	ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82	BOME	>7d	24091.5	28410288	8086188	0	0	1.09	0	vol5m,b/s	jupiter_toptrending/1h	93470	0.0021397697607737406	None	11	None	21	53.710159145788325	16.28057262292408
+1797130869	2026-12-13 03:01	solana	AMD8XwJXgQ9WV45Wyj9yFLejxzf2J6VM1PJY8bJEjeES	AMD	>7d	2100.0	0	98508	0	0	0.43	0	vol5m,b/s	jupiter_toptrending/1h	16026	-0.012478163214374845	-0.006239470892868285	2	None	23	48.26590749041509	29.088710294095428
+1797130869	2026-12-13 03:01	solana	MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5	MEW	>7d	23805.6	22902395	5208198	0	0	0.79	0	vol5m,b/s	jupiter_toptrending/1h	158798	-0.003148555128051737	0.0006297348186678589	8	None	15	56.72945830984763	55.90577786967391
+1797130869	2026-12-13 03:01	solana	3ZLekZYq2qkZiSpnSvabjit34tUkjSwD1JFuW9as9wBG	NEAR	>7d	1975.3	3216769225	96564	85	-0.36	0.82	0.0	vol5m,b/s	jupiter_toptrending/1h	22132	-0.0541907514450867	None	13	1	87	68.0468505352419	23.161906166815356
+1797130869	2026-12-13 03:01	solana	CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp	CARDS	>7d	11288.0	120135211	2721203	205	0.01	0.31	99	vol5m	jupiter_toptrending/1h	63822	0.007834902925552754	None	17	3	122	75	72.2649067443026
+1797130869	2026-12-13 03:01	solana	suifhC9gU1VbJAPYPTBkHJyyyStKGLLYPVDTmPoqbvA	SUI	>7d	1858.9	2416021857	49770	0	0	0	0	vol5m,b/s	jupiter_toptrending/1h	6768	None	0.014777597162701344	6	None	23	47.701324183712835	24.589080139018137
+1797130869	2026-12-13 03:01	solana	8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn	ZEREBRO	>7d	18607.8	23549213	2046887	0	0	1.47	0	vol5m,b/s	jupiter_toptrending/1h	52804	-0.001893760060600322	None	7	1	54	58.44173053104946	28.440819768207515
+1797130869	2026-12-13 03:01	solana	EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm	$WIF	>7d	22518.2	113978546	82147	48	-0.13	1.22	0.0	vol5m,b/s	jupiter_toptrending/1h	269265	0.0025997370551664204	None	19	None	100	72.58727556282032	33.82777242702774
+1797130869	2026-12-13 03:01	solana	69LjZUUzxj3Cb3Fxeo1X4QpYEQTboApkhXTysPpbpump	CODEC	>7d	14333.0	2445046	176244	0	0	5.42	0	vol5m,b/s	jupiter_toptrending/1h	5879	None	None	3	None	16	57.43118584711973	38.88571388352315
+1797130869	2026-12-13 03:01	solana	XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1	CRCLx	>7d	7310.9	102171751	2179451	360	0.04	0.27	99	vol5m	jupiter_toptrending/1h	25590	-0.007814942169427946	None	12	2	24	64.62377990974494	55.69486762273481
+1797130869	2026-12-13 03:01	solana	JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN	JUP	>7d	25126.4	673432250	417425	95	-0.08	0.87	1.0	vol5m,b/s	jupiter_toptrending/1h	834765	-0.0013177187652735583	-0.0002395878131262975	43	4	283	98.32170440719632	14.999128379434643
+1797130869	2026-12-13 03:01	solana	HcfnJxLov6tY8i1dq9uYRRZKCvxADPpovcfkyXzdpump	Chonketha	>7d	3535.2	1084030	80764	0	0.04	16.43	0.0	vol5m,b/s	jupiter_toptrending/1h	4770	None	None	2	None	6	0	23.00773060323717
+1797130869	2026-12-13 03:01	solana	DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263	Bonk	>7d	34764.0	166382607	181498	111	-0.18	0.4	0.27	vol5m,b/s	jupiter_toptrending/1h	1021354	-0.0012728039969961825	-0.00029372687512789356	63	2	204	81.95294505858968	30.255385652665506
+1797130869	2026-12-13 03:01	solana	59uvJjAacYAY7MzzrvBeMt3mviXQq55v3ch4VbEvpump	Fatcoin	A	0.4	12206	0	5328	91.62	238	1.57	liq,vol5m,5m>=50,pool	jupiter_toptrending/1h	101	248.27586206896552	-1.9417475728155338	121	None	462	0	21.244942468084997
+1797130869	2026-12-13 03:01	solana	NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv	NVDA	>7d	774.6	505388	363943	0	0	0.35	0	vol5m,b/s	jupiter_toptrending/1h	21344	None	-0.004684937924572499	5	None	25	54.55747400872394	27.637047017077375
+1797130869	2026-12-13 03:01	solana	DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R	DOGE	>7d	2315.8	147	120435	0	0	-0.4	0	vol5m,b/s	jupiter_toptrending/1h	49857	-0.0060168471720818285	0.004011633737839735	18	None	72	69.3464742945978	27.30475861542068
+1797130869	2026-12-13 03:01	solana	B2HU7PEkoKmhkMhfZa5tFN3YJdwLeLq6Fg85saoo111	LEAN	>7d	253.3	893121	67936	53	-0.01	4.34	99	vol5m	jupiter_toptrending/1h	1096	0.8279668813247469	-0.09115770282588878	33	5	79	56.8762445612304	24.145608031056636
+1797130869	2026-12-13 03:01	solana	7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr	POPCAT	>7d	26309.9	24259389	1961645	0	0	0.77	0	vol5m,b/s	jupiter_toptrending/1h	142077	-0.0021114864864864866	-0.0007038387364687003	32	None	39	66.93892759232698	38.94946762177396
+1797130869	2026-12-13 03:01	solana	Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh	NVDAx	>7d	12697.2	128266787	2363623	2042	0.04	0.18	4.25	vol5m	jupiter_toptrending/1h	238376	0.03860939047523124	-0.0033559299281830995	585	4	982	86.74721841548097	57.41505479494826
+1797130869	2026-12-13 03:01	solana	Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ	QQQx	>7d	7313.0	78975697	2309820	0	0	0.05	0	vol5m,b/s	jupiter_toptrending/1h	45417	-0.006605019815059445	None	5	None	28	56.18167209516563	74.59825097556937
+1797130869	2026-12-13 03:01	solana	G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG	BIRB	>7d	7648.1	17107849	1513493	1511	-0.16	0.99	1.07	vol5m,b/s	jupiter_toptrending/1h	16319	-0.018380100477882612	None	5	None	7	54.74181491419793	87.21659874100574
+1797130869	2026-12-13 03:01	solana	DtJumTYXnViQPvvTm9BUB1mcCkNLxgtqquLMCLiypump	BSP	C	14.4	17536	7703	352	-6.82	148	1.18	liq,vol5m,b/s	jupiter_toptrending/1h	316	17.91044776119403	-3.6585365853658534	78	3	273	54.78768747568089	28.210995414648526
+1797130869	2026-12-13 03:01	solana	HXApoK3VQgXgBmWiY4nF3drCpH9zBKoPnzuXLhCPvjfz	HOHOHO	>7d	169.6	9170	0	386	-17.07	115	0.25	liq,vol5m,b/s,pool	jupiter_toptrending/1h	104	246.66666666666669	-16.8	102	8	337	45.943186412327975	23.243996217621625
+1797130869	2026-12-13 03:01	solana	C5xph2yL6gMdxmuLGxJBkGpmuDFfyi5fqkBNhvL6pump	BTC	>7d	2166.8	1882864	146004	0	0	7.27	0	vol5m,b/s,pool	jupiter_toptrending/1h	27901	-0.014334348683031715	-0.003583972475091391	41	3	70	66.3180193389921	30.867083400367417
+1797130869	2026-12-13 03:01	solana	x95HN3DWvbfCBtTjGm587z8suK3ec6cwQwgZNLbWKyp	$HACHI	>7d	9131.9	483637	27377	24	0.11	9.17	3.0	liq,vol5m	jupiter_toptrending/1h	43885	0.02963165572574763	0.004557573547843128	44	None	87	53.869741504458865	10.870801434355155
+1797130869	2026-12-13 03:01	solana	5EpUkeRekk1uzWKoJz9fyYYA3Vwt6bTtdRNpVtkMpump	scat	>7d	626.4	51083	14626	160	-1.61	53.09	0.33	liq,vol5m,b/s	jupiter_toptrending/1h	301	0.33333333333333337	-0.33112582781456956	25	2	60	43.526362146669314	30.603884789048934
+1797130869	2026-12-13 03:01	solana	TSPXcLV76s6V2zDiZQ18kBfcbnjaE2ZzNT3ga2Pd99v	tSpaceX	>7d	6937.9	644232	598351	2738	0.83	0.8	1.24	vol5m	jupiter_toptrending/1h	918	None	None	71	None	85	0	10.091311000237242
+1797130869	2026-12-13 03:01	solana	3gVoT2jMFisyEWMrrpZQRA4m7gsRPZgFpU7gdqrkpump	BEANCAT	>7d	369.3	356335	37741	2506	-2.74	23.19	2.0	vol5m	jupiter_toptrending/1h	276	7.392996108949417	1.4705882352941175	21	None	34	0	28.48696860323618
+1797130869	2026-12-13 03:01	solana	oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp	ORE	>7d	20580.1	38875228	149205	1	-1.26	0.42	0.0	vol5m,b/s	jupiter_toptrending/1h	34922	0.011455409817286214	None	6	3	102	70.24093158541099	29.59758120736507
+1797130869	2026-12-13 03:01	solana	23jVQ6vkJvzSgSTkJpRYQy2rhRuBAHacYcGd1JRkpump	OAI	D	28.7	0	0	0	-7.15	47.29	0.0	liq,vol5m,b/s,pool	jupiter_toptrending/1h	119	16.666666666666664	None	16	None	73	0	29.382012887134728
+1797130869	2026-12-13 03:01	solana	8RVBk8vxLiUHueLUW1f4izFVqN3nWippLhkohKg6EGkS	KNOTS	>7d	2349.0	2828198	215079	2	-1.27	3.02	0.0	vol5m,b/s,pool	jupiter_toptrending/1h	14401	None	-0.006943480072212192	9	1	11	59.27508031769361	20.91904895848392
+1797130869	2026-12-13 03:01	solana	2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv	PENGU	>7d	17414.0	204962600	1786566	0	0	1.24	0	vol5m,b/s	jupiter_toptrending/1h	562164	-0.00035576680197664035	0.00017788435026851643	11	None	122	75.74640170952864	34.07449045513318
+1797130869	2026-12-13 03:01	solana	HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3	PYTH	>7d	20397.3	328236621	251135	302	-0.02	0.54	0.5	vol5m,b/s	jupiter_toptrending/1h	299431	-0.0010018902329060827	None	8	1	31	72.48673801443542	44.59189454977976
+1797130869	2026-12-13 03:01	solana	Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump	CHILLGUY	>7d	18174.8	7221227	830326	0	0	0.21	0	vol5m,b/s	jupiter_toptrending/1h	117777	0.0008490694199157722	None	7	None	11	0	43.29656898905213
+1797130869	2026-12-13 03:01	solana	63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9	GIGA	>7d	25757.6	13988096	1013256	1076	-0.31	0.62	0.5	vol5m,b/s	jupiter_toptrending/1h	85577	-0.023365304858815144	None	13	3	58	75	34.777053121750015
+1797130869	2026-12-13 03:01	solana	XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB	TSLAx	>7d	7311.2	351111	1903460	55	0	0.11	0.0	vol5m,b/s	jupiter_toptrending/1h	71710	0.012552126190708637	-0.012548975864136423	45	1	92	75	65.93607884769503
+1797130869	2026-12-13 03:01	solana	XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN	GOOGLx	>7d	12508.8	271062	197670	1705	0.02	-0.07	0.14	vol5m,b/s	jupiter_toptrending/1h	66698	-0.014990705762427297	None	32	None	65	68.46134980156471	62.06739076751124
+1797130869	2026-12-13 03:01	solana	AZsHEMXd36Bj1EMNXhowJajpUXzrKcK57wW4ZGXVa7yR	GUAC	>7d	31663.6	526965	167541	0	0	2.31	0	vol5m,b/s	jupiter_toptrending/1h	21416	None	None	7	1	46	58.799057967974335	32.64406308137354
+1797130869	2026-12-13 03:01	solana	6nR8wBnfsmXfcdDr1hovJKjvFQxNSidN6XFyfAFZpump	Clash	>7d	10873.8	4740813	197061	0	0.12	2.6	0.0	vol5m,b/s	jupiter_toptrending/1h	10324	-0.2126425671757201	-0.10643444605708757	1	None	6	0	24.604542501115443
+1797130869	2026-12-13 03:01	solana	22r9JGoWRBYc4Z1pkSFw8p2tdjefS2ZZshw1vr8bBC2K	STONKS	>7d	945.0	125963	60585	0	0	11.98	0	vol5m,b/s,pool	jupiter_toptrending/1h	2558	0.3530796390741467	0.03910833007430582	17	None	23	0	23.76908416245804
+1797130869	2026-12-13 03:01	solana	2akXpuyFXAVN5YofZpZMfBp2Vxognpmv9NooBMuHpump	ELON	>7d	7611.9	52824	35029	0	0	12.5	0	vol5m,b/s	jupiter_toptrending/1h	14359	None	None	2	None	4	0	19.94223045250497
+1797130869	2026-12-13 03:01	solana	4qQeZ5LwSz6HuupUu8jCtgXyW1mYQcNbFAW1sWZp89HL	Cake	>7d	12543.8	449464429	49013	1	0	1.88	99	vol5m	jupiter_toptrending/1h	4292	0.1166316771635176	None	13	None	78	38.51837236986841	25.776855431708963
+1797130869	2026-12-13 03:01	solana	BcHEaaTCvycPwwsJ9yQTXdHP9X2gCLkznDbZ8VySpump	Jotchua	>7d	4533.7	1436319	210350	0	0	1.95	0	vol5m,b/s	jupiter_toptrending/1h	12541	None	None	5	None	10	0	20.352095284398803
+1797130869	2026-12-13 03:01	solana	Fh7mLxtPAysdvHcMcJ37A3vc6WvBVh7JVDwxmwk6pump	GBACK	>7d	9943.6	2900390	122755	0	0	0	0	vol5m,b/s	jupiter_toptrending/1h	3566	-0.02803476310625175	None	1	None	4	0	23.509182089836074
+1797130869	2026-12-13 03:01	solana	3HKKrXhDvGFWPdkALw3KofESZexsEx9opGtq37n9pump	SIB	>7d	1538.0	56763	28772	75	1.48	14.95	0.33	liq,vol5m,b/s,pool	jupiter_toptrending/1h	1862	0.16137708445400753	None	4	None	10	0	21.412825367002604
+1797130869	2026-12-13 03:01	solana	DRAMjSWR7HRfJKjRkvQWYL2bcaejaVhuxEcjf4pAY4Cw	DRAM	>7d	4069.5	423358	143473	0	0	0.22	0	vol5m,b/s	jupiter_toptrending/1h	3427	None	None	2	None	2	0	52.31936780761794
+1797130869	2026-12-13 03:01	solana	AShuGx4XeDNja4hKx3emdQoXD2PfrzPiMbhFHnmWpump	RAGEPROMPT	C	8.4	0	0	0	-3.19	11.7	1.75	liq,vol5m,pool	jupiter_toptrending/1h	905	-1.9501625135427951	-0.2205071664829107	28	1	75	66.72717961307562	26.43329750676944
+1797130869	2026-12-13 03:01	solana	Cy1GS2FqefgaMbi45UunrUzin1rfEmTUYnomddzBpump	MOBY	>7d	16760.8	805758	183198	0	0	2.25	0	vol5m,b/s	jupiter_toptrending/1h	21960	0.004553941436313129	None	2	None	12	0	18.920356177690365
+1797130869	2026-12-13 03:01	solana	XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4	PLTRx	>7d	6482.5	2838936	92196	0	0	0	0	vol5m,b/s	jupiter_toptrending/1h	11695	-0.025645409471704565	-0.008549931600547196	2	None	10	54.65257094485731	97.41046203449922
+1797130869	2026-12-13 03:01	solana	BABANGA4JE7Kkam4nTrALAwAVgsNJUuFJnnkF7S16BZp	BABA	>7d	2264.9	137824	103676	0	0	-0.27	0	vol5m,b/s	jupiter_toptrending/1h	10647	0.20705882352941174	None	38	None	138	0	28.958246223946553
+1797130869	2026-12-13 03:01	solana	6LCcrc9yR5K8oY9bquQTYo29SzJNt1XwLpJ2RzGtpump	OPENFACE	E	49.5	45715	14321	79	-1.89	21.27	0.0	liq,vol5m,b/s	jupiter_toptrending/1h	376	2.452316076294278	-1.0526315789473684	31	2	80	43.19036427753895	33.51989680922705
+1797130869	2026-12-13 03:01	solana	9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump	Fartcoin 	>7d	18860.8	58216128	3579444	0	0	0.11	0	vol5m,b/s	jupiter_toptrending/6h	193081	-0.0005179146683792379	None	20	3	112	76.91432070814719	32.43822488455271
+1797130869	2026-12-13 03:01	solana	7nutA3kwRriaeaMXqNgGBaKZFRFNPZ1c1P6QV9KAETCH	TAIL	B	3.8	0	0	0	0	0	0	liq,vol5m,b/s,pool	jupiter_toptrending/6h	260	-8.450704225352112	-1.8867924528301887	22	None	58	48.515219987068434	21.8340934657067
+1797130869	2026-12-13 03:01	solana	1zJX5gRnjLgmTpq5sVwkq69mNDQkCemqoasyjaPW6jm	KLED	>7d	13682.3	12292062	407867	0	0	0	0	vol5m,b/s	jupiter_toptrending/6h	14898	-0.013422818791946307	None	1	None	5	53.07938147311792	23.390400591800226
+1797130869	2026-12-13 03:01	solana	6NwarBvDkXhByqVp2Qkq5i9XbtA2B3Bwe8SWGu9vpump	Cupsey	>7d	7832.0	2150091	184258	122	1.52	1.98	99	vol5m	jupiter_toptrending/6h	14216	-0.014066676044450697	0.007034822370735138	5	None	11	52.17255116115725	31.273805438849056
+1797130869	2026-12-13 03:01	solana	Fm7akP4m7Am6NrmzQL7esqYr2gGbv4W3mzF1wF7opump	JEWDOLPH	B	1.1	57750	14955	1998	-8.74	-15.79	1.84	liq,vol5m	jupiter_toptrending/6h	412	-28.222996515679444	3.258145363408521	321	15	1249	57.399067095021756	26.125110904505316
+1797130869	2026-12-13 03:01	solana	Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump	Buttcoin	>7d	8101.4	4851399	421928	2	0.5	1.01	99	vol5m	jupiter_toptrending/6h	22577	-0.022141528651138075	-0.004429090264859598	9	2	47	59.433115991518335	14.344189002245775
+1797130869	2026-12-13 03:01	solana	WXMRyRZhsa19ety5erZhHg4N3xj3EVN92u94422teJp	XMR	>7d	5479.9	1287837	30094	0	0	0	0	vol5m,b/s	jupiter_toptrending/6h	53110	-0.011296031327660216	0.0018829200323862247	10	1	111	61.677362619161784	18.012799002725878
+1797130869	2026-12-13 03:01	solana	XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ	MSTRx	>7d	12729.9	79303161	234788	0	0	0.36	0	vol5m,b/s	jupiter_toptrending/6h	16723	0.011961007116799234	None	9	1	24	59.15548239049619	73.62701338957534
+1797130869	2026-12-13 03:01	solana	Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump	Jimothy	>7d	3592.7	1535328	255036	197	-1.12	-4.52	0.0	vol5m,b/s	jupiter_toptrending/6h	30210	-0.03639853082293769	-0.006619886137958427	12	3	66	70.34007481067678	15.800840461581197
+1797130869	2026-12-13 03:01	solana	jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL	JTO	>7d	26457.5	84396585	14794	0	0	0	0	liq,vol5m,b/s	jupiter_toptrending/6h	90044	-0.0011105558331945139	-0.0011105558331945139	11	1	44	67.58111209985513	52.560559482487925
+1797130869	2026-12-13 03:01	solana	69G8CpUVZAxbPMiEBrfCCCH445NwFxH6PzVL693Xpump	xavier	>7d	18627.2	755636	102202	0	0	0.34	0	vol5m,b/s	jupiter_toptrending/6h	3019	-0.033112582781456956	None	None	None	5	50.82914294734203	25.69662357229336
+1797130869	2026-12-13 03:01	solana	AnAL9QQBFE3QiAnVDUXFUSutaNXei4msP6sV1npQpump	NOVA	E	54.4	44862	13830	292	-1.64	-3.25	0.25	liq,vol5m,b/s	jupiter_toptrending/6h	485	-1.6227180527383367	-0.41067761806981523	26	None	62	58.40144216868018	29.714454927499688
+1797130869	2026-12-13 03:01	solana	WETZjtprkDMCcUxPi9PfWnowMRZkiGGHDb9rABuRZ2U	WET	>7d	8862.3	31752910	17334	0	0	0	0	liq,vol5m,b/s	jupiter_toptrending/6h	3826	None	None	None	None	None	0	94.11435688608995
+1797130869	2026-12-13 03:01	solana	DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump	AVA	>7d	18223.9	7258317	902155	0	0	-1.14	0	vol5m,b/s	jupiter_toptrending/6h	47570	-0.004204153703859413	None	4	None	14	0	71.59702120350113
+1797130869	2026-12-13 03:01	solana	zK42Ztz6TdFUgd1f7cULoJMduX2B91auZpFK7hvpump	DOOMSDAY	>7d	729.7	834774	92734	65	2.47	-0.34	0.67	vol5m,b/s,pool	jupiter_toptrending/6h	5497	-0.018188432157148052	None	10	None	19	44.140947715499145	20.055545532261625
+1797130869	2026-12-13 03:01	solana	orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE	ORCA	>7d	35424.3	62149651	505018	127	-0.11	0.03	0.0	vol5m,b/s	jupiter_toptrending/6h	92841	-0.0021541742511551757	None	1	None	41	73.50373661218674	50.09811086603905
+1797130869	2026-12-13 03:01	solana	6MQpbiTC2YcogidTmKqMLK82qvE9z5QEm7EP3AEDpump	MASK	>7d	13500.5	1059294	169104	0	0	0.12	0	vol5m,b/s	jupiter_toptrending/6h	27259	None	None	2	None	6	0	16.630898605849524
+1797130869	2026-12-13 03:01	solana	7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh	PQC	>7d	1584.2	93959	34604	17	-0.12	7.7	0.0	vol5m,b/s	jupiter_toptrending/6h	3772	0.13273161667109104	None	12	None	19	0	22.56471943297004
+1797130869	2026-12-13 03:01	solana	SV151D5pjygAKA8aJJcKzm4wFnRX5G92Fye94jQJk7g	SV151	>7d	4597.8	248390	42981	0	0	0	0	vol5m,b/s	jupiter_toptrending/6h	6620	None	None	3	None	29	0	18.384030762451093
+1797130869	2026-12-13 03:01	solana	poNSfquKq512ApeYjVghwViSun4x1MhCqHVH2Paq4jN	PONS	>7d	2482.5	69223	10777	57	-0.88	0.48	0.0	liq,vol5m,b/s	jupiter_toptrending/6h	4885	-0.020466639377814164	None	4	None	42	51.02133447511867	29.820335868031535
+1797130869	2026-12-13 03:01	solana	A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump	FWOG	>7d	20785.4	2568340	806374	0	0	0	0	vol5m,b/s	jupiter_toptrending/6h	71797	None	None	1	None	2	60.030462834448365	22.388668783677538
+1797130869	2026-12-13 03:01	solana	FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX	NATIX	>7d	20749.4	9352913	212776	0	0	-0.01	0	vol5m,b/s	jupiter_toptrending/6h	14366	None	None	None	None	16	54.243879483388966	58.251957069415084
+1797130869	2026-12-13 03:01	solana	rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof	RENDER	>7d	20397.5	437048649	246446	0	0	0.4	0	vol5m,b/s	jupiter_toptrending/6h	132684	0.000753676054958058	None	4	1	11	63.51645524545122	39.589830121614625
+1797130869	2026-12-13 03:01	solana	J3NKxxXZcnNiMjKw9hYb2K4LUxgwB6t1FtPtQVsv3KFr	SPX	>7d	26111.3	30137437	1277084	0	0	0.93	0	vol5m,b/s	jupiter_toptrending/6h	82092	-0.002436231636904037	None	11	4	26	72.0803044734487	15.661489934643438
+1797130869	2026-12-13 03:01	solana	XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo	AVGOx	>7d	7169.3	6381773	326025	0	0	-0.01	0	vol5m,b/s	jupiter_toptrending/6h	12536	-0.02392535289895526	None	7	2	33	54.59737911378913	91.98714552604963
+1797130869	2026-12-13 03:01	solana	taoC6xyv2v8tDLcev4uaGUgV4vdQsWJrGft2kcBRrBY	TAO	>7d	2304.8	301587	185338	0	0	0	0	vol5m,b/s	jupiter_toptrending/6h	11121	0.008992805755395683	None	4	None	11	57.67749615102748	17.77388873791353
+1797130869	2026-12-13 03:01	solana	F5tfztTnE4sYsMhZT5KrFpWvHmYSfJZoRjCuxKPbpump	Aliens	>7d	7226.8	154440	58797	0	0	-2.68	0	vol5m,b/s	jupiter_toptrending/6h	6631	-0.015078407720144751	None	3	1	12	46.77583715957224	28.104253095126268
+1797130869	2026-12-13 03:01	solana	PEAQjk7SRS6rXHVFFmpRr7zrC4g5ZuEebpwTxvaLr3b	PEAQ	>7d	2293.5	49589571	161260	0	0	0	0	vol5m,b/s	jupiter_toptrending/6h	1946	0.051413881748071974	0.051413881748071974	1	None	4	0	31.81954268673866
+1797130869	2026-12-13 03:01	solana	AGazYig7A8Co6ZapAPterBRLitdiP6AAaWiPH8jWLend	LENDR	>7d	417.5	642344	61555	92	-0.03	-5.44	1.0	vol5m,b/s	jupiter_toptrending/6h	1050	0.09532888465204957	0.09532888465204957	11	None	24	0	36.03125347918565
+1797130869	2026-12-13 03:01	solana	BcWS3Mn3eVFXBQDx6ee6jDRKyEZMG7yzfSnHwTU8pump	DOOM	>7d	766.4	26473	13955	18	-0.51	2.97	0.0	liq,vol5m,b/s,pool	jupiter_toptrending/6h	309	0.9803921568627451	None	7	None	7	0	26.256691817472067
+1797130869	2026-12-13 03:01	solana	ousd2mJsPEckLHcSCDxyKD7NDGARZcfLbDZkKiatYHB	OUSD	>7d	1766.4	801315277	15756219	0	0	0.04	0	vol5m,b/s	jupiter_toptrending/24h	20876	None	None	1	None	1	0	67.15389556697824
+1797130869	2026-12-13 03:01	solana	Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8	SPCXx	>7d	1952.9	85334897	162360	518	0.02	0.03	0.43	vol5m,b/s	jupiter_toptrending/24h	71158	-0.03792933904614736	-0.0014053036158462036	7	None	141	75.59201541841391	71.24858550147565
+1797130869	2026-12-13 03:01	solana	GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH	ETCHY	>7d	1450.1	4175324	193512	0	0	-3.82	0	vol5m,b/s,pool	jupiter_toptrending/24h	3829	-0.31241864097891175	-0.02610966057441253	35	3	234	73.85910504901065	47.39477485390963
+1797130869	2026-12-13 03:01	solana	7ga6rtE9qSb3wdEiDCpTu2kHqoGVfT52jD8ign1rYTvx	xHYPE	>7d	2813.5	166332	30420	0	0	-2.94	0	vol5m,b/s	jupiter_toptrending/24h	6604	0.015144631228229594	None	1	None	31	70.08404756425622	31.137316701672717
+1797130869	2026-12-13 03:01	solana	BANKJmvhT8tiJRsBSS1n2HryMBPvT5Ze4HU95DUAmeta	AVICI	>7d	10090.0	2759870	1094596	0	0	0	0	vol5m,b/s	jupiter_toptrending/24h	11282	None	None	None	None	None	0	25.742933382860343
+1797130869	2026-12-13 03:01	solana	7M3gDRgozcumFsiTeXwjB8cYxpg7Q9R7rH7rkw2Fpump	CRIME	>7d	18283.3	4393368	254536	0	0	0.29	0	vol5m,b/s	jupiter_toptrending/24h	2854	0.1052262364082778	None	3	None	10	0	26.149692384094475
+1797130869	2026-12-13 03:01	solana	RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE	RBLX	>7d	2264.8	304511	97108	151	-0.55	-0.01	2.0	vol5m	jupiter_toptrending/24h	7948	-0.0628693574751666	None	30	None	53	70.89801500171981	21.546427890679567
+1797130869	2026-12-13 03:01	solana	KENJSUYLASHUMfHyy5o4Hp2FdNqZg1AsUPhfH2kYvEP	GRIFFAIN	>7d	18482.5	8592471	1112770	0	0	0.61	0	vol5m,b/s	jupiter_toptrending/24h	51042	-0.0058771672054069935	None	1	None	7	51.31597800133271	47.84075542029044
+1797130869	2026-12-13 03:01	solana	Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu	COINx	>7d	6421.4	99641	810451	0	0	0	0	vol5m,b/s	jupiter_toptrending/24h	15001	-0.01999466808850973	None	1	None	15	50.102209995748154	70.0565046837421
+1797130869	2026-12-13 03:01	solana	98nFrkJZYBLW6g6HJJEKdLoj7tZWsCVdKcf6D74wpump	CRAP	C	8.6	53400	14382	419	-4.22	-1.24	1.16	liq,vol5m,b/s	jupiter_toptrending/24h	1793	0.6172839506172839	-0.27808676307007785	41	1	81	54.228686074527815	27.941499824971338
+1797130869	2026-12-13 03:01	solana	SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3	SKR	>7d	7825.0	64411551	475943	0	0	0.61	0	vol5m,b/s	jupiter_toptrending/24h	46249	0.0064870475284348915	None	23	1	84	65.6033147274417	60.98179804853269
+1797130869	2026-12-13 03:01	solana	9gP2kCy3wA1ctvYWQk75guqXuHfrEomqydHLtcTCqiLa	WBNB	>7d	21360.2	743920	63186	0	0	0	0	vol5m,b/s	jupiter_toptrending/24h	18772	0.0053273666826487666	None	2	None	12	0	40.21631845193999
+1797130869	2026-12-13 03:01	solana	qntUzPUsJ51abNP7VYNxkmsQ4RnvEZAhavUxsCxpxH4	QNT	>7d	1759.3	234132	40076	0	0	-0.31	0	vol5m,b/s	jupiter_toptrending/24h	4182	-0.02390628735357399	None	None	None	6	0	33.614676673243196
+1797130869	2026-12-13 03:01	solana	258Aex5rd2F7jHpyuVJbvsVd8gFprLftDSv7gM3spump	xQc	D	35.8	0	0	0	-6.1	-9.85	1.8	liq,vol5m,pool	jupiter_toptrending/24h	862	-0.9195402298850575	0.11614401858304298	42	None	91	67.98086990240061	25.29994631326678
+1797130869	2026-12-13 03:01	solana	TSLAqBbv4CNCnzWFeB7LmydAyEiNMJtve7DYKLpdK4S	TSLA	>7d	1279.8	943309	888184	0	0	0.33	0	vol5m,b/s	jupiter_toptrending/24h	1090	None	None	1	None	5	0	14.498946551561986
+1797130869	2026-12-13 03:01	solana	DBRiDgJAMsM95moTzJs7M9LnkGErpbv9v6CUR1DXnUu5	DBR	>7d	18899.5	87179637	4965640	0	0	-0.43	0	vol5m,b/s	jupiter_toptrending/24h	81425	None	-0.0012281089578267384	1	None	2	50.01840436929817	82.29073682012728
+1797130869	2026-12-13 03:01	solana	BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH	OPCAT	>7d	221.2	1226170	106291	31	-2.72	2.14	0.0	vol5m,b/s,pool	jupiter_toptrending/24h	2517	-0.11904761904761905	-0.03971405877680699	23	1	56	67.29605596868288	27.95858577999397
+1797130869	2026-12-13 03:01	solana	7JA5eZdCzztSfQbJvS8aVVxMFfd81Rs9VvwnocV1mKHu	GEOD	>7d	18938.8	142652990	122161	14	-0.05	0.27	0.0	vol5m,b/s	jupiter_toptrending/24h	47309	-0.004227346705840079	-0.004227346705840079	6	None	25	66.47914671637528	49.17893849911194
+1797130869	2026-12-13 03:01	solana	9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump	Ban	>7d	18684.0	55475494	1973733	0	0	-0.19	0	vol5m,b/s	jupiter_toptrending/24h	28888	0.0034617648076989646	None	4	None	7	0	61.0128368462511
+1797130869	2026-12-13 03:01	solana	J1Wpmugrooj1yMyQKrdZ2vwRXG5rhfx3vTnYE39gpump	WOULD	>7d	20934.5	3250026	225030	0	0	0	0	vol5m,b/s	jupiter_toptrending/24h	6462	None	None	None	None	None	0	12.623939418984742
+1797130869	2026-12-13 03:01	solana	9fQdbtgJDvBXAX9QefbsSXBiEzMsv79ve4Lj7cbJeh2M	CC	>7d	226.8	1	86777	251	-0.14	0.03	0.2	vol5m,b/s	jupiter_toptrending/24h	167	None	None	2	None	5	0	46.64867663921059
+1797130869	2026-12-13 03:01	solana	9QT8K685Hrae4k11dhGXirdtpfAaimExtyfwt8cPpump	DIGS	>7d	1094.4	145754	48974	2111	1.18	-0.66	1.18	vol5m,b/s	jupiter_toptrending/24h	7039	0.199288256227758	None	95	None	174	0	18.23953056099471
+1797130869	2026-12-13 03:01	solana	4htgg1WaAis8nui7d5PrHiou6YyNykzzA35yA53Vpump	Grokia	>7d	613.9	34505	12417	32	-2.79	2.06	0.0	liq,vol5m,b/s	jupiter_toptrending/24h	423	-2.5345622119815667	None	7	1	19	48.179711380335846	29.16942902942833
+1797130869	2026-12-13 03:01	solana	GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump	ACT	>7d	18831.3	12129828	1246136	13	0.5	0.75	2.0	vol5m	jupiter_toptrending/24h	45676	-0.004378475414860546	None	6	None	12	50.77839896911884	22.442914590410943
+1797130869	2026-12-13 03:01	solana	CfNmk6r5zDChpbmYtqmv5aEcPptqaqh93kBpmbDrpump	AVENGERS	>7d	950.3	142560	25270	26	-0.09	1.47	1.0	liq,vol5m,b/s	jupiter_toptrending/24h	710	-0.5602240896358543	-0.2808988764044944	9	None	18	0	36.41541321285979
+1797130869	2026-12-13 03:01	solana	8vGr1eX9vfpootWiUPYa5kYoGx9bTuRy2Xc4dNMrpump	Fapcoin	>7d	10105.9	943089	87904	5	0.18	0.5	99	vol5m	jupiter_toptrending/24h	6399	-0.015625	None	4	None	8	0	33.75927626798605
+1797130869	2026-12-13 03:01	solana	2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump	Pnut 	>7d	18539.8	22836070	1693061	918	-0.06	0.28	0.0	vol5m,b/s	jupiter_toptraded/5m	88652	-0.0011279934125184709	None	1	None	6	57.73625332940438	42.12475047973005
+1797130869	2026-12-13 03:01	solana	ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe	ANT	>7d	559.5	1834268	162651	1368	0	0.3	1.25	vol5m	jupiter_toptraded/5m	32907	-0.1547423994174404	-0.01822987877130617	241	16	539	89.63285198320976	22.774357758889945
+1797130869	2026-12-13 03:01	solana	METvsvVRapdj9cFLzq4Tr43xK4tAjQfwX76z3n6mWQL	MET	>7d	9481.6	91161963	2031396	0	0	0.14	0	vol5m,b/s	jupiter_toptraded/5m	43421	-0.0023029800561927133	0.0023030861354214646	12	2	79	72.91911303254412	27.524157756682328
+1797130869	2026-12-13 03:01	solana	cbLTC4T5NpzSUtQ7ekgEMZGaUPVJY1ko6BUikqa4gGf	cbLTC	>7d	1880.8	180493	55583	11	0	0.35	0.0	vol5m,b/s	jupiter_toptraded/5m	4219	-0.4483246814535158	-0.023696682464454978	2	None	79	70.70426953262297	15.217041400416262
+1797130869	2026-12-13 03:01	solana	2bpT3ksMdwdZ6DuHyq3FDUr7HDwvZ5DRZoT1fUPALJaH	RIV	>7d	6348.5	4915744	214598	824	0.03	0.37	1.0	vol5m,b/s	jupiter_toptraded/5m	4958	None	None	6	None	8	0	86.3247279583638
+1797130869	2026-12-13 03:01	solana	8mnJZnxaNLqVwkaWWGH7dKmoEzyYzGJx5pHaCp7spump	PATRICK	>7d	548.0	27326	13443	310	9.56	-6.61	15.0	liq,vol5m	jupiter_toptraded/5m	1672	0.2398081534772182	0.36014405762304924	21	None	30	40.86638757281935	22.140957783631098
+1797130869	2026-12-13 03:01	solana	DJTu7vi8norVzdVAffgvb39VP7wjKeTsgaMBJrzfxvoF	DJT	>7d	2265.0	61071	91881	14	-0.6	-0.93	0.0	vol5m,b/s	jupiter_toptraded/5m	83614	-0.009566860395589677	-0.0011959576630987262	53	2	100	64.40198628714695	32.33078386379716
+1797130869	2026-12-13 03:01	solana	E25hS13Q4vNntgEpP8wDdZqBLPU6HbueqMnSTjbepump	FOLD	>7d	285.9	182890	31746	669	-1.53	-11.91	4.0	vol5m	jupiter_toptraded/5m	1085	3.5305343511450387	0.7428040854224698	61	6	100	58.426584743446035	28.64264529478408
+1797130869	2026-12-13 03:01	solana	B7e4nEFFZcPj5i1E3pg8HNfm4LFucAUNVQZ82Yd3tech	MER	E	114.3	44237	14194	757	-11.28	1.07	0.0	liq,vol5m,b/s	jupiter_toptraded/5m	196	1.5544041450777202	None	7	1	16	40.0723416971221	34.064037784614946
+1797130869	2026-12-13 03:01	solana	Xs6B6zawENwAbWVi7w92rjazLuAr5Az59qgWKcNb45x	BRK.Bx	>7d	10994.0	2178478	40292	72	-0.02	0.29	0.0	vol5m,b/s	jupiter_toptraded/5m	10496	-0.019051247856734618	-0.00952653138992093	4	None	86	42.60798088378917	95.81620142321702
+1797130869	2026-12-13 03:01	solana	CLoUDKc4Ane7HeQcPpE3YHnznRxhMimJ4MyaUqyHFzAu	CLOUD	>7d	21058.7	23767915	404439	632	-0.2	0.2	4.5	vol5m	jupiter_toptraded/5m	77744	-0.003858669787901784	-0.0012862563508907324	8	None	16	70.5468410648942	72.11504080305632
+1797130869	2026-12-13 03:01	solana	EngayhhahJGPZ4mqbnDQtVRnhjjf1uoEmbpevBVFJdLM	chomik	>7d	13541.2	324801	48454	2	-0.09	6.57	99	vol5m	jupiter_toptraded/5m	876	-1.0169491525423728	None	6	None	20	55.88071538948629	24.657936684842642
+1797130869	2026-12-13 03:01	solana	CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump	Pois	>7d	10653.5	417910	59388	108	-0.83	-0.04	0.0	vol5m,b/s	jupiter_toptraded/5m	5942	-0.435656836461126	-0.033647375504710635	33	5	110	70.67827012309111	23.381747539969584
+1797130869	2026-12-13 03:01	solana	FjPKUGnF5zBpdEv18gT8FJCtxh3MKrFkoeYekgYr1win	1WIN	>7d	966.1	6550665	604671	572	-0.08	0.2	1.0	vol5m,b/s	jupiter_toptraded/5m	5207	-0.03839508542906508	None	22	1	55	66.12516016717606	82.37999230227861
+1797130869	2026-12-13 03:01	solana	ApZuxdpzMrbEYTGEzeY9afh5pj9d6qPRJCTgQYiipbKg	CYBERLEEK	>7d	2861.8	741959	216856	0	0	1.53	0	vol5m,b/s	jupiter_toptraded/5m	51207	0.0078120422631486434	None	6	None	8	56.16279210492681	20.320883329886733
+1797130869	2026-12-13 03:01	solana	GMzuntWYJLpNuCizrSR7ZXggiMdDzTNiEmSNHHunpump	dreams	>7d	16620.5	2606063	254894	500	0.41	1.41	99	vol5m	jupiter_toptraded/5m	5976	0.01673640167364017	0.01673640167364017	1	None	7	44.297909532772024	32.56973810143061
+1797130869	2026-12-13 03:01	solana	43VWkd99HjqkhFTZbWBpMpRhjG469nWa7x7uEsgSH7We	STNK	>7d	17998.0	1069872	133742	491	-1.05	-1.05	1.0	vol5m,b/s	jupiter_toptraded/5m	10496	None	None	None	None	2	0	26.324987124770804
+1797130869	2026-12-13 03:01	solana	Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg	AMZNx	>7d	12699.3	9771163	415676	0	0	0.04	0	vol5m,b/s	jupiter_toptraded/1h	24356	-0.012315776509708937	-0.00410559592724884	79	1	174	56.76144771699894	90.90635378552359
+1797130869	2026-12-13 03:01	solana	XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W	SPYx	>7d	7311.7	82162323	1882604	1	0	0	0.0	vol5m,b/s	jupiter_toptraded/1h	86774	0.0853517877739331	None	11	None	86	75	63.96729774975628
+1797130869	2026-12-13 03:01	solana	ondohH8Vssxiqcy5u6Efi4AYN17KZrzQtv2a91dnrgW	ONDO	>7d	1716.9	168448	39861	0	0	-2.45	0	vol5m,b/s	jupiter_toptraded/1h	2712	0.03688675765400221	None	45	None	66	0	21.163096954366452
+1797130869	2026-12-13 03:01	solana	AMZNw7cwU9L9c7ewZXxTws2PwQYxBGm2Rxg3FLDBJz9B	AMZN	>7d	1231.3	356052	302925	0	0	0	0	vol5m,b/s	jupiter_toptraded/1h	1322	0.0757002271006813	None	5	None	44	0	10.700606946044159
+1797130869	2026-12-13 03:01	solana	AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc	AMC	>7d	2389.0	129056	57971	139	0	-0.06	0.57	vol5m,b/s	jupiter_toptraded/1h	15325	-0.03261578604044357	0.006525711302531976	22	2	57	59.66162333088624	8.860700788075187
+1797130869	2026-12-13 03:01	solana	MukLDtJ8Cx9DxLbeyLRSWPSposTMWuwHANbuaudpump	OTC	>7d	2557.4	412844	124057	12	2.03	-9.57	99	vol5m	jupiter_toptraded/1h	19551	0.1485503534473927	None	78	None	117	53.013818828848265	26.601528069115005
+1797130869	2026-12-13 03:01	solana	6UpQcMAb5xMzxc7ZfPaVMgx3KqsvKZdT5U718BzD5We2	wXRP	>7d	6931.3	1	469104	0	0	-0.06	99	vol5m	jupiter_toptraded/1h	21863	0.009148712318741137	0.009148712318741137	24	1	43	55.784095575867354	28.646297010056927
+1797130869	2026-12-13 03:01	solana	NFLX7qV57zuVxCoHy3s1jiGZyALraLNwttbxdvmYJLJ	NFLX	>7d	1782.8	354505	119522	0	0	-0.02	0	vol5m,b/s	jupiter_toptraded/24h	7394	-0.06757669955399379	None	1	None	7	59.67796976496944	23.521765672332997
+1797130869	2026-12-13 03:01	solana	METAwkXcqyXKy1AtsSgJ8JiUHwGCafnZL38n3vYmeta	META	>7d	11624.5	40832898	197152	0	0	-0.32	0	vol5m,b/s	jupiter_toptraded/24h	6778	None	None	4	2	17	64.25552522406092	42.635693997941196
+1797130869	2026-12-13 03:01	solana	2j4aTp4AkEFGmPcAHyyRnJuMnzpZyV3kdUFnfrP2r2nQ	WDOG	C	19.0	7206	4550	3	-2.71	-9.48	0.93	liq,vol5m,b/s	jupiter_toptraded/24h	201	-3.827751196172249	-0.49504950495049505	10	1	38	55.80578191932214	29.801793593103643
+1797130869	2026-12-13 03:01	solana	PEPEqnuuCDbBC89p1u9vpnP1KQ2oj1xTcQBsjt9X55m	PEPE	>7d	2044.8	526235	56813	0	0	0.44	0	vol5m,b/s	jupiter_toptraded/24h	29515	-0.016937669376693765	-0.006775756343801877	4	2	32	61.233530850915606	24.196283775912345
+1797130869	2026-12-13 03:01	solana	DYxN4rtm6pdVpW523M2Pn9Ero3Rm6Wu3ciN49BcRpump	Punch	D	40.6	43039	13935	1635	-11.34	-24.43	6.0	liq,vol5m	jupiter_toptraded/24h	725	-0.2751031636863824	-0.13774104683195593	15	None	25	57.317025844745274	26.919054784384283
+1797130869	2026-12-13 03:01	solana	MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz	MSTR	>7d	3301.5	325614	156922	0	0	0	0	vol5m,b/s	jupiter_toptraded/24h	437	None	None	1	None	6	0	32.09542503381721
+1797130869	2026-12-13 03:01	solana	Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs	GRASS	>7d	18612.5	236573388	248205	0	0	0.14	0	vol5m,b/s	jupiter_toptraded/24h	376818	-0.00026537939965872207	None	7	2	20	69.11428634169079	50.13438020204567
+1797130869	2026-12-13 03:01	solana	EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v	USDC	>7d	13073.4	69685486780	531640	1065	-0.06	0.04	1.02	vol5m,b/s	jupiter_toporganicscore/5m	5248202	None	None	2527	190	13113	100	24.339017299640535
+1797130869	2026-12-13 03:01	solana	3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh	WBTC	>7d	27010.7	185014936	1500766	1213	0.1	0.26	4.1	vol5m	jupiter_toporganicscore/5m	248806	0.03859917172610671	-0.006430299571581291	1918	81	3398	97.27394104577645	7.7851401985240445
+1797130869	2026-12-13 03:01	solana	JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD	JupUSD	>7d	8194.9	64520002	3853630	479	0	0	0.0	vol5m,b/s	jupiter_toporganicscore/5m	14623	0.013678954927843514	-0.020511418022699304	50	18	96	87.6590788698606	48.17195153431874
+1797130869	2026-12-13 03:01	solana	2nB8hRZcSGKbxpfazRd749nXbWRgG27q6yQcasWcThse	OREY	>7d	557.4	60336	16081	170	-3.13	-15.09	0.0	liq,vol5m,b/s	jupiter_toporganicscore/5m	331	3.115264797507788	None	19	4	26	55.82867177175013	26.102705142133882
+1797130869	2026-12-13 03:01	solana	Bv1a7cEj5aRnJQhMw4kRQqAFesMSd5LwcDnUzq52BMmr	FLOAT	>7d	1084.7	858875	144170	0	0	-0.68	0	vol5m,b/s	jupiter_toporganicscore/5m	12123	0.016500288755053213	0.016500288755053213	18	2	32	51.041588437691914	22.058589050135723
+1797130869	2026-12-13 03:01	solana	USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB	USD1	>7d	11264.6	157831386	9914454	193	0	0	0.17	vol5m,b/s	jupiter_toporganicscore/5m	37437	-0.0026710828569902235	None	40	1	540	68.77476664818091	3.1124032006629347
+1797130869	2026-12-13 03:01	solana	TNSRxcUxoT9xBG3de7PiJyTDYu7kskLqcpddxnEJAS6	TNSR	>7d	15006.9	5292045	26116	0	0	-7.71	0	liq,vol5m,b/s	jupiter_toporganicscore/5m	22140	None	None	58	1	124	50.64321828495509	56.42630666512586
+1797130869	2026-12-13 03:01	solana	HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr	EURC	>7d	15423.8	43126015	446370	0	0	0.01	0	vol5m,b/s	jupiter_toporganicscore/5m	65061	-0.0030739437160905584	-0.0015369954812332852	6	1	108	73.3702377974279	72.27516385442438
+1797130869	2026-12-13 03:01	solana	HmCxqpgxaQng3A73F7vLgJjc9sr6ACFt8CEJwWY2hMGR	OpiumBird	>7d	7757.7	615554	73125	23	-0.06	1.81	0.5	vol5m,b/s	jupiter_toporganicscore/5m	3130	0.09593859929645027	None	9	1	15	39.531872133213135	27.98272228423545
+1797130869	2026-12-13 03:01	solana	H74CYmXgMkYHYuSRsZt6RJb4NYp2u72Vw8BS5huApump	LMAO!	>7d	10104.0	400335	94653	0	0	-0.07	0	vol5m,b/s	jupiter_toporganicscore/5m	15394	0.006496459429610862	-0.012990387113535985	7	1	12	43.8901894310804	24.75760983984572
+1797130869	2026-12-13 03:01	solana	DYHe8XLXtdDoFHYp5zxjjqqthkN85esNettvdeSgKQhy	MINT	E	160.0	72970	17918	25	0.16	-8.81	0.5	liq,vol5m,b/s	jupiter_toporganicscore/5m	524	4.590818363273453	None	41	3	87	51.40698412288913	29.600016537627216
+1797130869	2026-12-13 03:01	solana	A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD	bob	E	58.5	44336	15282	0	0	7.95	0	liq,vol5m,b/s	jupiter_toporganicscore/5m	1495	None	None	6	1	11	56.7356320624	21.722904626893133
+1797130869	2026-12-13 03:01	solana	8RNUw4N655VSrZKuhGdywhbSMDTrheguFPfxbpE2NZHQ	PURR	>7d	2761.8	1215297	136285	0	0	1.53	0	vol5m,b/s,pool	jupiter_toporganicscore/5m	13850	None	None	9	2	14	57.98719349696937	22.46933189974274
+1797130869	2026-12-13 03:01	solana	63jDWWFwp25ChLvsofbVRMprRbhiXuWoWVxrwFfypump	DEXDATA	>7d	389.5	132549	27151	3	2.28	3.06	0.83	liq,vol5m,b/s	jupiter_toporganicscore/5m	890	-0.5586592178770949	None	3	1	30	49.70512564927503	25.989784898003126
+1797130869	2026-12-13 03:01	solana	5oVNBeEEQvYi1cX3ir8Dx5n1P7pdxydbGF2X4TxVusJm	INF	>7d	24133.7	47427168	102926	0	0	0.43	0	vol5m,b/s	jupiter_toporganicscore/5m	41939	0.002384472316276408	None	4	1	35	75	67.4756005693051
+1797130869	2026-12-13 03:01	solana	3umHFkiMHyphCkLxtbf8Aabie8r5hxn86QeBAovTpump	HUSS	>7d	538.8	66440	20139	7	1.1	2.13	99	liq,vol5m	jupiter_toporganicscore/5m	770	-2.6548672566371683	-1.0282776349614395	11	None	28	47.86393396666569	24.98038455076999
+1797130869	2026-12-13 03:01	solana	2uQsyo1fXXQkDtcpXnLofWy88PxcvnfH2L8FPSE62FVU	jlWSOL	>7d	4606.5	471639	2158	0	0	0	0	liq,vol5m,b/s	jupiter_toporganicscore/5m	7317	0.06838074398249452	-0.013664935774801858	13	3	17	75	53.421949527755515
+1797130869	2026-12-13 03:01	solana	h649hRTwuLGWh68BzEq8EZqburVdLoiX8ckRcV3pump	LIANG	>7d	241.8	99380	23888	61	3.01	-4.84	3.0	liq,vol5m	jupiter_toporganicscore/1h	1404	-1.3352073085031624	0.07127583749109052	52	6	103	60.68375561744922	18.86053027556603
+1797130869	2026-12-13 03:01	solana	jupSoLaHXQiZZTSfEWMTRRgpnyFm8f6sZdosWBjx93v	JupSOL	>7d	23190.3	268606284	164487	0	0	0.51	0	vol5m,b/s	jupiter_toporganicscore/1h	34153	0.002928086202857812	None	13	5	41	86.64318998120349	57.8109432800424
+1797130869	2026-12-13 03:01	solana	BBMpZ9mse6hiG2SyWVBSgZFwNqRQSoZ8PaarMzvZpump	QNTS	E	77.9	152453	25250	2	-1.04	-0.49	0.0	liq,vol5m,b/s	jupiter_toporganicscore/1h	541	0.1851851851851852	-0.3683241252302026	8	2	10	44.53708570618993	82.19068286578003
+1797130869	2026-12-13 03:01	solana	ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump	Slingoor	>7d	445.4	174358	35455	33	1.41	-1.14	1.0	vol5m,b/s	jupiter_toporganicscore/1h	1744	0.634737449509521	None	29	2	54	51.57106842632948	26.730661379819644
+1797130869	2026-12-13 03:01	solana	9BEcn9aPEmhSPbPQeFGjidRiEKki46fVQDyPpSQXPA2D	jlUSDC	>7d	11497.2	1399833	187	0	0	0	99	liq,vol5m	jupiter_toporganicscore/1h	12875	-0.023295542786146917	-0.007766387076731904	13	2	34	75	61.3145426193074
+1797130869	2026-12-13 03:01	solana	8Wxs9YQ4dUnYEDzxTHsnHLzoaNcfh7a9viEj6bcRpump	BELL	C	22.5	0	0	0	0	0	99	liq,vol5m,pool	jupiter_toporganicscore/1h	73	8.955223880597014	None	7	2	14	43.51485206743082	24.288553932273192
+1797130869	2026-12-13 03:01	solana	5YMkXAYccHSGnHn9nob9xEvv6Pvka9DZWH7nTbotTu9E	hyUSD	>7d	11146.0	7943879	169451	0	0	0.21	0	vol5m,b/s,pool	jupiter_toporganicscore/1h	4428	None	None	2	2	34	79.16713843730896	74.51981394702614
+1797130869	2026-12-13 03:01	solana	2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo	PYUSD	>7d	15940.0	154337174	15790787	2	-0.02	-0.02	0.0	vol5m,b/s	jupiter_toporganicscore/1h	59607	0.030206917384080954	0.008388980235562565	25	2	202	89.5006172133916	83.35565397318385
+1797130869	2026-12-13 03:01	solana	pSo1f9nQXWgXibFtKf7NWYxb5enAM4qfP6UJSiXRQfL	PSOL	>7d	14036.1	93192915	781511	5	-0.02	0.49	0.0	vol5m,b/s	jupiter_toporganicscore/24h	118947	-0.0025220680958385876	-0.0008407035006893769	5	1	20	84.1706395111459	14.063212049185994
+1797130869	2026-12-13 03:01	solana	J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn	JitoSOL	>7d	30942.9	607527063	189912	3	0	0.28	0.0	vol5m,b/s	jupiter_toporganicscore/24h	183203	None	-0.0010916732621926257	19	None	147	93.4867981182589	27.708640528141387
+1797130869	2026-12-13 03:01	solana	24DAbYi94FaFHLHk4JQpD6oGpTRh1Gs6X3WBuRWQpump	Koji	D	41.1	37085	12136	0	-0.18	-6.48	0.0	liq,vol5m,b/s	jupiter_toporganicscore/24h	562	-2.0905923344947737	-0.3546099290780142	6	None	23	59.761146206088085	25.248931293962663
+1797130869	2026-12-13 03:01	solana	WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk	WEN	>7d	25250.8	3503621	44423	0	0	0	0	vol5m,b/s	jupiter_toporganicscore/24h	206801	-0.0004835543176565024	None	1	1	15	71.23508812214223	20.12953871114405
+1797130869	2026-12-13 03:01	solana	Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw	ANTHROPIC	>7d	5763.8	5965431	34572	0	-0.41	-2.91	0.0	vol5m,b/s	jupiter_toporganicscore/24h	112439	-0.013338787415298701	None	17	1	36	63.91330107653231	48.480198743794006
+1797130869	2026-12-13 03:01	solana	mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So	mSOL	>7d	35424.5	324049811	112252	7	0	0.48	99	vol5m	jupiter_toporganicscore/24h	151679	-0.0032963265736663063	None	7	None	166	79.29377667444338	28.404897488148055
+1797130869	2026-12-13 03:01	solana	Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump	neet	>7d	14282.0	18183291	1053518	26	-0.1	0.54	0.0	vol5m,b/s	jupiter_toporganicscore/24h	36059	-0.011091700634999861	None	6	1	48	67.90181010894787	17.687046225927936
+1797130869	2026-12-13 03:01	solana	DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump	CBUCKS	>7d	1616.5	2243605	177063	289	-2.01	-1	0.0	vol5m,b/s	jupiter_toporganicscore/24h	3139	None	None	6	1	15	65.28094236820934	34.110912584174514
+1797130869	2026-12-13 03:01	solana	5Y8NV33Vv7WbnLfq3zBcKSdYPrk7g2KoiQoe7M2tcxp5	ONe	>7d	13687.5	117369012	214373	7	0	0	99	vol5m	jupiter_toporganicscore/24h	8881	-0.01125872551227201	None	2	None	37	83.98576313931096	86.7156434324537
+1797130869	2026-12-13 03:01	solana	4er6zJmBG3mAa36AZJ3G7HdBGdTvdwpkxc7vr2bkpump	AFTERNOON	<10m	0.0	1655	0	376	-14.9	-14.9	1.25	liq,vol5m	jupiter_recent	2	None	None	1	None	5	0	None
+1797130869	2026-12-13 03:01	solana	4ZwkjsKzGoZmJ1Dn2yyeTguytofbtykL6MX3uee3LGRx	TRILL	<10m	0.0	1936	0	221	12.56	12.56	3.0	liq,vol5m	jupiter_recent	7	-12.5	-12.5	11	None	19	0	9.4491050996676
+1797130869	2026-12-13 03:01	solana	2Fty7xPYwsR177bVh8J5a6fFYFrmnHNYj1fRqWybpump	Rudolph	<10m	0.0	756	0	58	-53.36	-53.36	1.22	liq,vol5m	jupiter_recent	6	20	20	4	None	7	0	50.372912424458605
+1797130869	2026-12-13 03:01	solana	6LGRztRF2sDk6JutEvrY6kNAxKyeRVfrats6hydPJG5w	NEX Ai	<10m	0.0	12142	23657	1186	4.56	4.56	6.67	liq,vol5m	jupiter_recent	30	7.142857142857142	7.142857142857142	27	None	31	0	1.5107814546257188
+1797130869	2026-12-13 03:01	solana	3uG4GVeKVwrjWz1BgiEj87ZX54tXVSbGncjnc74qpump	claudeligula	<10m	0.0	1872	0	10910	14.11	14.11	1.15	liq,vol5m,b/s	jupiter_recent	16	-11.11111111111111	-11.11111111111111	41	None	109	0	4.7384869740419
+1797130869	2026-12-13 03:01	solana	5zfstaNDVk1Ha2og7CfzgJ1WMSneTN8xiP4aYfHVpump	Fatcoin	<10m	0.0	190	0	671	-88.56	-88.56	1.76	liq,vol5m	jupiter_recent	25	13.636363636363635	13.636363636363635	18	None	26	0	46.771348587063656
+1797130869	2026-12-13 03:01	solana	95EJhFztHfKGhR3GZvHTeBHxipxr7pCfyL2Q6o4Hpump	GPP	<10m	0.0	1802	0	1611	34.42	34.42	1.43	liq,vol5m	jupiter_recent	8	14.285714285714285	14.285714285714285	8	None	13	0	56.08329678115509
+1797130869	2026-12-13 03:01	solana	8ksakoXki3Q9RhwMmrDr3pqQcAX8w9YeH9ioi6aspump	XDCFE	<10m	0.0	1629	0	2242	-16.24	-16.24	0.82	liq,vol5m,b/s	jupiter_recent	6	-71.42857142857143	-71.42857142857143	7	None	40	0	0.5977687854261
+1797130869	2026-12-13 03:01	solana	Cwd4zcSpPeCUa5cPs1Y5QbtweE4ASSNptnCGHegrpump	pruple	<10m	0.0	1777	0	36	9.6	9.6	1.33	liq,vol5m	jupiter_recent	2	-33.33333333333333	-33.33333333333333	3	None	3	0	50.44043408778599
+1797130869	2026-12-13 03:01	solana	9ay9ThqtZpRJQ5Uvw9gdZrFQzCYXgA4GgRMG2fCEbonk	Ottract	<10m	0.0	72462	80310	10455	16.46	16.46	4.09	vol5m	jupiter_recent	77	7600	7600	60	None	75	0	3.567363717
+1797130869	2026-12-13 03:01	solana	BbdgAXajaSqQwbbx6hz3LQrw53GAdBcsRcV6mJaxvjEN	NEOOTT	<10m	0.0	1630	0	10	0.33	0.33	99	liq,vol5m	jupiter_recent	4	None	None	3	None	3	0	None
+1797130869	2026-12-13 03:01	solana	G8HyD7QeNUdfbzcZWPG3jCJBF6MPLcfKZ3ULdJoTdead	entropy	<10m	0.1	10320	0	21398	-14.21	150	1.48	liq	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	CZFuSZCZfSr97vXE9bWLomqaRiDzjwsQtrsz7VNMR52s	OWM	A	0.6	7019	5476	3347	-27.27	-65.27	1.07	liq,vol5m,b/s,pool	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	7qQRYFn6xmfiSSVLkxUEtmcrBjoeYVTd7g9TLAC5pump	GIFT	C	7.2	11470	0	280	-5.16	119	1.4	liq,vol5m	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	HKe3kKmoUe6UoNC8J2JMjMTodBT6zwbLhkpLMWfDpump	Cryptillion	A	0.8	1514	1469	0	0	-93.44	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	DHahqL6nkfT4aHRpSs4QnuTqWipDwuFnezese7SYpump	Kittens	B	2.3	9245	0	197	-7.43	-12.92	1.25	liq,vol5m	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	DiL8hAviq9Lozkvd3sGu9pkDqb77y1bdubux9RULpump	crack	B	2.2	3762	2917	74	4.15	-53.81	4.0	liq,vol5m	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	BPgHF78rieEpbXYfGeZAgqprmABYwfBcE65e4CgGpump	Obby	B	1.3	1183	1183	0	0	-6.79	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	Hxo4Wv19fcGTQN5YbEDS5a9ghEBDNwcSXMfoCcYypump	FLOOR	B	1.5	1668	0	0	0	-3.74	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	BbDpeco82944tEwZ613dcr43LCKMSEDvnN8A91Yrpump	Catemas	B	1.9	1697	0	0	0	0.25	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	6siMmnfxnQzWGg5CKzKc6jpdGjr2NwVNJjCaVzEjETCH	ABTC	B	3.1	4788	0	6	-0.32	-25.82	0.0	liq,vol5m,b/s,pool	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	9Yhb7KbLmQhwK7Z9K11DUtqWiLu49uo888zhCTr2pump	BURNT	B	2.1	2099	0	14	-0.3	-18.43	1.0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	Gr28gxj3ZJwRQ5j2LofVJumkuiU6gmo1q9xzsgCEWN5d	CTO	B	2.8	2009	1973	7	-0.6	-18.95	1.0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	H1doUrYGTxSTYxezGsdV8yRbf1o731G5QTsTv2cgpump	AGI	B	3.3	10377	0	718	10.76	1.09	0.83	liq,vol5m,b/s,pool	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	GsJ8AkpNQqbZWZvvnLrmrL9TA8F6QE6pxJC47MCHpump	TRIBUTES	B	2.6	1743	0	0	0	-7.19	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	Px42FCTjGgJAYhhPVMHXJRGCsSxQz1FGfta3jZapump	Rep	D	37.4	3592	0	0	0	-5.45	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	EwUVBpdM5vw1CJHRMSLywzVjyQSJZpy6qboxEPBKpump	PumpMas	>7d	678.0	54401	16215	0	0	-6.7	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	2mcNM3oNfyeGpw8S3sdsLtPgpRB9XXfjw9KBQs28pump	QOGE	C	23.7	13399	0	27	-1.08	0.38	0.0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	ApFAMGJ8P1BhDpUFWe1S88cKQMzuus1Fen6Frb7rpump	CC	E	54.9	3007	0	0	0	22.27	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	FemqKZ91eHuUswF5EzUCNCQPhyKi2Fk757tirCd4TRRA	TERRA	B	3.1	1771	0	0	0	-5.47	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	EemqQ1v6bo5yb7Fpxrv2LiuWXHrRYPk9fhT7Qppip37Q	SMH	B	5.2	28475	11145	0	0	0.1	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	29JU4mA9A66F6GLkdGUwL3rKdBpL8Mw6VZZHb8t8pump	ORANMAMA	>7d	7202.6	10714	9692	0	0	-0.95	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	CHtXwJ3qa2ozS9vQkxhR3MmNwkoUqkh3icGXgZPepump	FEAR	>7d	971.3	4834	3886	0	0.01	2.52	99	liq,vol5m	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	CYqq3NPX1N2yxCxX1Qy8mV8vgr9e3pHhZp7RSV8Apump	FOMOCAT	C	10.0	13846	0	68	0	-0.75	1.0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	AT13ipG8K4HDyEJm3H1ZVQV2Bw8sihewoLQReSMsYo3o	AU79	>7d	12223.0	878832	133593	12	-0.05	-6.47	0.5	vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	FTLJdc8JjibSAYtteRFLuyyGYKDvNWKE6GTsMWrFpump	CREATOR	C	10.7	3111	0	0	0	-1.29	0	liq,vol5m,b/s	dexscreener_perfil								
+1797130869	2026-12-13 03:01	solana	A9ysh156UYKjLeCStTQRt8EmsArKhpER8MGvsnyDLHAX	HAX	D	40.3	12032	0	514	-15.14	-16.54	1.33	liq,vol5m	dexscreener_perfil								
+1797130869	2026-12-13 03:01	bsc	0x3b1Db420666cF8E32694b620F6e2FFb8EcAD7777	币安慈善	C	14.7	18637	11321	491	-1.64	-37.02	41.5	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x9be61A38725b265BC3eb7Bfdf17AfDFc9d26C130	AT	>7d	9984.9	34861540	1305885	228082	2.81	2.94	0.85	b/s									
+1797130869	2026-12-13 03:01	bsc	0xCae117ca6Bc8A341D2E7207F30E180f0e5618B9D	ARK	>7d	11367.7	221569008	58377316	39880	0.03	0.04	0.98	b/s									
+1797130869	2026-12-13 03:01	bsc	0x9dC44ae5BE187ECA9e2A67e33f27A4c91cEA1223	POWER	>7d	8922.9	26289709	2126	135	2.21	6.29	2.8	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x40b8129B786D766267A7a118cF8C07E31CDB6Fde	UB	>7d	11008.6	198432535	2493669	52666	0.01	5.73	1.05	b/s									
+1797130869	2026-12-13 03:01	bsc	0x9b0189B80C7041c98cE354531e039b8f0fa7258D	STRN	E	88.4	3551134	31371	46	-0.2	4.77	0.67	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x10D4183389e99233db3cc981c43443Ebd28Ebd5e	DGAI	>7d	2659.0	127092247	2955718	37930	0.02	0.91	1.14	b/s									
+1797130869	2026-12-13 03:01	bsc	0x3B4de3c7855C03bB9F50ea252cD2c9FA1125Ab07	IDOL	>7d	13213.4	61679537	1089370	14906	-0.51	1.41	0.94	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xA991F61940095AEA0724ef54077223B048c5CF7b	DNA	>7d	1181.2	12756252	22804	0	0	1.55	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	bsc	0x92aa03137385F18539301349dcfC9EbC923fFb10	SKYAI	>7d	14447.3	44264635	4861078	5893	-0.02	-8.86	1.09	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x4fa7C69a7B69f8Bc48233024D546bc299d6B03bf	quq	>7d	15164.5	1290300	118611	16	0.04	0.05	0.0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xdA7AD9dea9397cffdDAE2F8a052B82f1484252B3	RIVER	>7d	10722.1	44412567	160681	239	0.63	-1.62	3.5	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x904567252D8F48555b7447c67dCA23F0372E16be	KITE	>7d	9712.4	179879194	718	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x9b8E987e6fEc8Cf1380C4dcA7071e2C7853AEEA1	FXIon	>7d	2206.6	3774258	253642	4940	0.06	0.06	0.43	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xaa036928c9c0Df07d525B55ea8EE690Bb5a628C1	EVAA	>7d	10481.9	12435998	152227	5116	-0.84	-2.37	0.97	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xd5eaAaC47bD1993d661bc087E15dfb079a7f3C19	KOMA	>7d	19140.8	5524739	1405400	7393	-1.83	3.09	0.24	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xbe9D156892E55e7154BcD3cB0FEA677F9D3103E1	SPCXB	>7d	4397.4	125794335	1374588	6	0	0.01	0.0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x5d3A12c42E5372B2CC3264AB3cdcF660a1555238	ARIA	>7d	11537.8	35697568	930884	5929	0.35	0.29	1.23	vol5m									
+1797130869	2026-12-13 03:01	bsc	0xB2D97C4ed2d0Ef452654F5CAB3da3735B5e6F3ab	FIGHT	>7d	5850.3	64624531	3213	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x544028231562a43b106FbceCA722B65Cb5C861b0	OLY	>7d	11986.0	126836274	6725231	1222	-0.06	0.28	0.64	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x208bF3E7dA9639f1Eaefa2DE78c23396B0682025	TAG	>7d	17191.1	88587118	1503182	1465	0.1	-0.89	1.42	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x7C8217517ed4711fe2DECCdFefFE8d906b9Ae11F	BLESS	>7d	10722.6	25591860	237133	3632	-0.49	1.11	0.78	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x81D3A238b02827F62B9f390f947D36d4A5bf89D2	CLO	>7d	10193.2	8546563	19332	0	0	1.72	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xc8Fb80fCc03f699C70ff0CC08C09106288888888	CTM	>7d	6155.2	58054591	2115203	1469	0.1	0.37	1.07	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xe50E3d1A46070444F44df911359033F2937fcC13	SQD	>7d	13577.9	689688	141217	725	0.16	0.25	1.5	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x91152B4Ef635403efBAe860edD0F8c321d7c035d	IRYS	>7d	8630.3	24697380	356834	3631	0.16	3.27	0.86	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x9BeEE89723cEeC27d7c2834bec6834208FFdc202	AVL	>7d	13950.2	1645545	148368	2757	0.02	-1.85	0.83	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x205812CdBed920aFf76C6580abD681a46D11efc7	QQQB	>7d	3636.3	86167108	483645	1856	0	0.02	0.5	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x595dEaad1eB5476Ff1E649fDb7EFC36F1E4679cc	BSB	>7d	6808.5	3793019	7726	0	0	0.26	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x9123400446a56176Eb1B6BE9ee5CF703e409F492	TRADOOR	>7d	11177.2	37550970	818069	2848	0.18	-0.54	2.5	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x500A02a20B0B0A3F3efCCFc0559543F5743bd1C4	O	>7d	4339.3	95923301	2880738	718	0.68	-0.3	1.08	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x97693439EA2f0ecdeb9135881E49f354656a911c	RAVE	>7d	8774.1	18272537	280	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x5dBde81fcE337FF4bcaaEe4Ca3466C00aeCaE274	AGT	>7d	13838.1	103101505	1421484	4600	0.29	-0.37	0.9	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xA5C8e1513B6A08334b479fe4D71F1253259469BE	GUA	>7d	9139.1	36981164	2786	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x4eF9d3062c7F6ebA4AAE4990c5036598C6eff4ec	BABAB	>7d	3163.9	8061922	2437415	2564	0	0.03	0.9	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x3d4f0513E8a29669B960f9dBcA61861548A9A760	BANANAS31	>7d	18114.0	55671020	2775400	3777	0.1	0.5	0.42	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x5e0d6791EdbEEBa6a14D1d38e2b8233257118EB1	MGO	>7d	12905.6	16507615	589740	32	0.07	0	0.0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x444045B0EE1ee319A660a5E3d604CA0ffA35ACaA	BTW	>7d	6856.3	9463063613	179648	735	0.23	0.17	2.0	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x0E63B9C287E32A05E6b9AB8ee8dF88A2760225A9	PIEVERSE	>7d	9448.3	1248891817	9463	3	0.02	0.08	99	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x4902C5ebc598265Ed2212b559B042De8a5Eeec3f	BNCB	>7d	2109.0	23065639	171514	3714	0.01	0.22	1.0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x924fa68a0FC644485b8df8AbfA0A41C2e7744444	币安人生	>7d	10427.9	487852983	6256301	331	0.07	0.17	2.0	vol5m									
+1797130869	2026-12-13 03:01	bsc	0xe766023f5a0fa6ce91b9f98D327771437DfcA077	AGX	>7d	3541.6	2530358	9550449	44	0.05	0.05	5.2	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x82Ec31D69b3c289E541b50E30681FD1ACAd24444	哈基米	>7d	10347.8	11920527	1062724	308	0.21	1.04	1.25	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x69C98386f337109d5E3AfC734A8c07c4251F6666	RATS	E	112.9	642466	121725	1431	-0.92	-3.04	1.29	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x7ec43Cf65F1663F820427C62A5780b8f2E25593A	LAB	?		13035372	53939	0	0	0	0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x2c3a8Ee94dDD97244a93Bc48298f97d2C412F7Db	AKE	>7d	11515.3	13134168	257026	367	0.11	-0.85	1.43	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x1d28D989F9e3CCb8B15D0cec601734514f958E4D	BASED	>7d	6189.8	3659039	1740	0	0	1.88	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x6Ec90334d89dBdc89E08A133271be3d104128Edb	WKC	>7d	41483.4	20533404	678593	259	0.29	1.15	2.0	vol5m									
+1797130869	2026-12-13 03:01	bsc	0x67B8CADfF32994ab5cC22B884a32bec874357777	丁未	D	30.6	199538	39659	1580	-1.92	17.54	0.86	vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	bsc	0x8888cef3923385c7F90ADE66d09f41fB16668888	PREDICT	>7d	1073.8	857085586	57314	0	0	0.37	0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8fce7206E3043DD360F115AFa956EE31b90B787C	STAR	>7d	11132.8	14372003	906554	2494	0.03	0.18	1.0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x4B3D30992f003c8167699735F5Ab2831B2A087D3	COLLECT	>7d	8431.1	92414123	1171	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x0A43fC31a73013089DF59194872Ecae4cAe14444	4	>7d	10510.8	8039113	788902	47	0.07	-0.14	0.0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x031f214A31481F0174f004b8BfB16BAF2BbdfFff	雪球人生	<10m	0.1	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xc80476D535BDc5c93603d4Ec8b3C594c22B9Ffff	雪球人生	<10m	0.1	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x47EE4c1EF0D73F14A070A1F50D2A028f543Bffff	发财	<10m	0.1	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8D894245711f6BD451044A588fAbDf4a50c8ffFf	发财	<10m	0.1	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x3EF6F1797172FAFD7363aA243a01E50d2ec47777	滚雪球	<10m	0.1	14880	12737	12382	45.48	412	1.31	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0xda503c243b3713FC78cBD1Bc317f157D6b51d723	发财熊猫头	<10m	0.1	454	457	13850	-98.31	-30.47	0.19	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x907BA6b07060C336818BC52c86055D94C24bffFf	BOOMER	<10m	0.1	2549	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xDB81f8B340D8D4a7F5EbDfeEce4804492a7cffFf	发财熊猫头	<10m	0.1	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8BcC521B33dF0d4Bb788f5332eBC7C9e97a2ffFF	发财熊猫头	<10m	0.1	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xa148EDCE32aD7586631CC1Bb9156607977E6fffF	白小喵	<10m	0.2	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8f641dabB877E4e3e045F0a9ce6d9dA858027777	Fatcoin	A	0.2	10391	10615	2979	10.45	257	1.26	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x09881bdFe8CBf8B05178d9Cdf600076EcDd1FfFf	DIT	A	0.2	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x69032D25f7F89ccDC1519c87E414E514f18e29A3	SKC	>7d	3186.5	0	1484	0	0	0.53	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x958C0Da0Af96483d62005E4778c4579F804EFFfF	OWM	A	0.2	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xF3C8fFC4b1Eb935635B188B0174fFF2DB00BFFff	OWM	A	0.2	2553	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xE47a52c0f846C37C334B66Aa968fBcf73F37FFfF	Optimism	A	0.2	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xFdb4462859E598179F5DE7278526dC6D4dEdFffF	DC	A	0.2	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x2aB08bc253863771b8Faccc8f68af9f3fDe0FffF	Claudia	A	0.2	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xf0153cbda36ce88DFBaE2D8F600Fb20F4680FfFF	SBC	A	0.2	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x38C31021153635fFF0357556366d0AeA0a0d2486	Bull X	A	0.2	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8Bce20C1A1a2D9F95931773c7c6379c94d047777	SnowBall	A	0.2	0	0	5804	-100	-100	1.67	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x40379d6c654FeD5e6F6ed4983eDBF282d72ffffF	Claudia	A	0.2	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x766910cFaC043C89798a10ABeEaeAA2a06ade693	TRUMPMAS	A	0.2	8995	5698	0	0	465	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x21ea0b0476A92033F4413703852a73a4a1C4FFff	DC	A	0.3	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xD0cB2269e9C46F18272d16aAf859EdCd7Aae7777	Fatcoin	<10m	0.2	22422	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x7c7620B342708a0c87B039818d96e64E4BC5fFff	Floor	A	0.3	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x363a724b4f020F5771E66db1705fc70117bAFfFF	BitDNS	A	0.3	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8f0B071Ed12e4876b8576FA5646E416AD6Bb60c5	ZLDA 	A	0.3	6820	11225	310	2.49	42.54	1.5	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x02270b3cA74f2e39dA2a83AE5aB8d7a2b904fFfF	HELD	A	0.3	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x812A4b667bB3A1637Ce52d5103BCA35D4a44CCeD	ERIC	A	0.3	0	0	855	-100	-100	8.0	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x0db0E679918c47C1e91b59CbD04fD476cA88dC9e	ATNS	A	0.3	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xe4Cc2372336E22a734EA9327Bd84e28fe0217777	滚雪球	A	0.3	0	0	0	0	-99.99	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xba27ffFF421b711a074E935025213D429acA9c30	CNET	A	0.3	7	0	90	-99.85	-99.78	1.67	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x4883777a6bb2B7542012513ba4f651eFf4C4FfFF	NFTS	A	0.3	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x5DD627eE129E9d66aD0a47fBED95c32E27f77777	我羊你	A	0.3	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x626035C2F83f74F50B2f6e7BE09954bCCbF8b4cf	MEME	A	0.3	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x7113B5a3BfC01F879E090BFf61696A324750FFFf	外星仔	A	0.3	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xc7d3b26e8EE17965BC63ce0d6a5f1801acABFffF	ATM	A	0.4	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xf315ce4A8315c668058277Fdfae4BEA34116fFff	ATM	A	0.4	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x88e72fbd0Ed0a0202FE26Cc03FA20DD27530ffFf	Fatcoin	A	0.4	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x4B5DeA0d83d6B94837F7FA4eEB3BCF0A736cfFff	Fatcoin	A	0.4	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x71dcE1e2a6Fa4b0CF602fAa0AB15004cd138FfFf	PARCEL	A	0.4	2552	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x0b5E53104Abe997c0fb58e1655298B1074E71a11	🍜CLUB	A	0.4	19869	23670	6290	41.88	178	0.79	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xDb782DCd73041206EB35B0b86A4791CD935fE7c3	ATOS	A	0.4	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x7a0eb54ffE510034e2c32bF91D9dAe0B3de6C1b3	MOONCAT	A	0.4	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x926d15Cc09d997B674841cAD298995d889257777	滚雪球	A	0.4	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x93F067ed389175D7E76Ba976DCd88956eA1AbA59	APM	A	0.4	11	0	0	0	-99.66	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x34B72D421cE8325162A23029d1b87c908161FFFf	CALLCAT	A	0.4	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xb552A18B606D060FeFf88CDF93652B9235657777	VirusBall	A	0.5	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x83528C96cc17a3Fb3c6eaF2d60E8615198C54444	我踏马羊你	A	0.5	2553	0	0	0	-7.65	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xe67D80aF3544FD473405c25bBd45046126792DE7	Wow	A	0.5	453	460	0	0	-30.56	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xA49e5265C500844c2536FF421A1CA892535A7777	SnowBall	A	0.5	0	0	0	0	-99.99	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x7Df57d0A47F26064720Cd9327ee486502443Ffff	筷子	A	0.5	2984	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xCBd0b35F6757d12329Fe15b6CAa620F91E623792	Wow	A	0.5	453	454	0	0	-30.56	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xE3fD9758046a35bFf4e61F95A90446608FDc12c9	AZ4	A	0.5	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x45560a81A46F659B5532d00895af668daBb37777	滚雪球	A	0.5	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xa747be4BdEb8d097731DA2f3C062eb03bc25fFFf	noesis	A	0.5	2553	0	0	0	0.06	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xF5989B1b1Fe2E1c0865c910665E061BbF7D349bE	Wow	A	0.5	453	454	0	0	-30.53	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xf0DDB2C0d829357442B42635373E8A5537a2F645	Wow	A	0.5	454	454	0	0	-30.44	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x4028beF1F20baBdC6E2ce72551DFa4e8bA10FfFF	MEMO	A	0.5	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xa2750F4B19EAf555B395369a89e597828F07B058	HOPE	A	0.6	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xfDB3EE403Efc843ac2be7A24f06900ec8B47a48b	AZ4	A	0.6	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x61276176E4599C254d4294c4D52dE1997Fd65F6A	牛逼	A	0.6	459110	4286	32	3.05	45811	99	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x7BAaD6a69519CCA6829EdBc6688D2d0a4be5DfDB	☀️SAFE	A	0.6	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x6Fe457165e688eb356d3A4273De976B2882A5c09	SOOSIE	A	0.6	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8E9E4df83478302fa98b2A723940f1ce36b0FFfF	鸡把羊喂了	A	0.6	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x38b0B4a9aBB2847874571Ba2A322dE0D5B1aFFff	鸡把羊喂了	A	0.6	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x77Cb7047B6179017E2411C305eC92e798395ffFf	CALYPSO	A	0.6	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x30140Ae4eb991D4b760A41670793D5602E497777	滚雪球	A	0.6	0	0	0	0	-100	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xa216e233bB1D379B618702E55A9B2542eb9cFfff	COLLAT	A	0.6	2551	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x7fBFF1F7464705fD14516946040AA73b29fAffff	ONDO	A	0.6	2550	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x3af17Ca6c6049c9AaefcD03024C9A5B34008FfFF	龙行天下	A	0.6	2554	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x9174980A30C268044Eb1DBB1a2476d1af275ffFf	龙行天下	A	0.6	2554	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x537312A67a70767CFd727f58945e7d5d4b1BFfff	羊年大吉	A	0.6	2554	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xf0f50e9B4bdC768CF16a944f9Db1e7695EC87777	我羊你啊	C	16.9	0	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xa993779197474F0cBb1003f17273bD22B8e57777	BEAT	C	7.0	129430752	1696375	676707	6.19	2.52	1.28										
+1797130869	2026-12-13 03:01	bsc	0xc3A5a01F674426C7089411b3A0943aBa51DE4fdf	EVAA	B	3.5	21398360	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xb0b76E1dF5B67fDEAf98b0573593D341543f7777	CALYPSO	D	24.4	0	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xba4f6e1905e8B3aE58D72BC98BE1C69505dc0754	EVAA	B	2.0	20872146	6266694	0	0	0	0	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x55d398326f99059fF775485246999027B3197955	USDT	>7d	4128.2	9180327635	494269	6588	0	-0.01	0.47	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x996AcCed85b1Fbf6d96524844D113E2dC3208b80	CALYPSO	C	22.0	69704	27476	252	3.77	43.99	99	liq,vol5m									
+1797130869	2026-12-13 03:01	bsc	0x7130d2A12B9BCbFAe4f2634d864A1Ee1Ce3Ead9c	BTCB	>7d	32383.9	3130328262	6019685	16014	0.06	0.21	0.69	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d	USDC	>7d	11866.7	0	110545	1795	0	0.01	0.56	vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x96022D24DDdb90BffC07Cb32BBa05C6378f77777	团结	D	30.4	607345	202352	24225	1.25	-4.76	1.44										
+1797130869	2026-12-13 03:01	bsc	0xe6b18f32AcE56B11141DF5f69d427662AaA8b28b	TWO	D	26.4	3529	7057	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x65a4fb74CED27d141dC6A8fcdCb737D35E8F453E	GLCS	>7d	24215.5	5583	1006	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x67af266696FB38aC72C3FF5c6EB265c3A12De281	BSCJS	>7d	977.9	2808	2986	0	0	-2.23	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c	WBNB	>7d	32340.8	708694088	7088398	107601	0.1	0.43	0.79	b/s									
+1797130869	2026-12-13 03:01	bsc	0x4950682B13C074abB7B9ed1C3d4aa991a2eb7777	ALM	C	7.5	305450	123328	35798	-8.6	14.59	1.38										
+1797130869	2026-12-13 03:01	bsc	0xB697EAd91C38AB55DdA0598C7aa5C6C12E607777	2026	C	19.0	2553	4694	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	bsc	0x8AC1055320D434D25667af20b412225eB95fFfFF	羊年大吉	A	0.6	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x87DdAdA6beAaa28D1a386827dc6191Be4218FfFf	羊头	A	0.6	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xBeaB7cE4A54C9888F65cC8e48e44b890cF73ffFF	羊头	A	0.6	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x7AfaAF26Bb2512E8E3a790706976954DCAB4Ffff	DRIFT	A	0.6	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x9F56a243269a8895AaEB8D884DA17d612D1C7777	筷子	A	0.7	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xaBAeD73f46Aa5AFe35e86Cc6D204631e9e0dfFb5	FLOAT	A	0.7	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x85EbBe02da393Be83F471D3b8d63A48fcb2D7777	羊屎蛋	A	0.7	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xAAc3936C6BA0198694993B619Ce829A2Eb76FFFf	屎壳郎	A	0.7	2553	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xa627Dc6479EfB9DDC3b0E309909E5Ab6ccB07777	Wow	A	0.7	0	0	0	0	-99.99	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xC0d20dD4112953716952CeA7E1e49206b7ba7777	滚雪球	A	0.7	11195622	0	0	0	134722	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x0f01CfE212bD67E371b0f9e53B85114b331DFfFF	XSTOCK	A	0.7	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x26A04C7b07C8E47b2340342Fb5e7523B30c9FfFF	苟伯伯	A	0.7	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x23854fe5C70820330da4d3d102071C6272C9ffFf	苟伯伯	A	0.7	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xC363C8B3339eB32b818493Ee53A721DaBA358f40	RPOOL	A	0.7	0	0	0	0	9.29	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xFE9A50c29fC34737D99582F2047E18Db8E217777	我羊你	A	0.7	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xd8661848e40d06648F1184B4Dc36F3Eb9c9e6993	MINE 	A	0.7	7	0	0	0	-99.87	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x8CCF8Aa9b8b7A78bF0f1257c61Ebf2dC2d2dC3D0	QBR	A	0.7	6	0	0	0	-99.84	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xc8902dF79Ab01b8698CCb00B8c0563d7d07AFfff	大卫	A	0.7	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x6c550dE9b3F89e9F19f2beF220cB556FAF38824B	NINJ	A	0.7	10615	13934	1234	8.42	127	1.0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x88FA7cDb1e6F2ab46563596Eb097f7Acfc327E9C	中国小伙	A	0.7	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x36693c43A8365D806158FCc5f11b97cC67c2fFFF	Flake	A	0.7	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x9fb7a83c033590673Bb247AbCB84D9953443FFFF	yume	A	0.7	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xfa1657cf413Be083d02D18981B336D17590bfFff	tst	A	0.8	0	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	bsc	0xB668D1dCCAa6DA6be0E04EB27330D6f7Ef4AFFFF	IRA	A	0.8	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xB90EF3a700cb0E937CBf9405aC0ad89296aAFFff	BeggingMouse	A	0.8	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x0357e2b9fAC04B654BA56e19F37d06462B1EffFF	筷子	A	0.8	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x7CED2a5A4F15F9f87996D12d8c1ef8FCa69Cf07d	小蚂蚁	A	0.8	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x872811c0E15Ce3adE9D3e309accb19925Fe1FFfF	蓝雨	A	0.8	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xC411a044947aAef389b4686Ff629269c1BE356F5	SPACEMOON	A	0.8	452	456	0	0	-30.5	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x1a353D6dc7A8546Ec7AE7a82A8D815aa26ad7777	我羊你	A	0.8	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xe6b358ae54fD32505684860F232288C4251bFFFf	RATS	A	0.8	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x2ee93153aC3874A8bdD0aE4e7EA933311615ffFf	RATS	A	0.8	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x2570F254e2c2e4714628967DF3C7F7346A12FFFF	DOTSPAD	A	0.8	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x4E590a14026eDCd40F18BD630EeaF885880c7777	滚雪球	A	0.8	0	0	0	0	-99.99	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xB3c055D3d33E9668e9F4c2B912162Ce89D8FFFff	蓝雨	A	0.8	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xcaAA2Da5D400302236BC3437E879aE97B1AaffFF	蓝雨	A	0.8	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x183D9Df9e1dB1E36F46536f901163fFE197D7777	滚雪球	A	0.9	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xEA93B37DeAEe234C3373fb88800f0c870Dd1fFFF	Rudolph	A	0.9	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xAA69D6624fE4AA0C324256110aFe799339eEFffF	OAI	A	0.9	2554	0	0	0	0.11	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xe98996D96956Fd1276EC15A325fCe47b87EfffFF	REALITA	A	0.9	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x611bC817Ab6D750165ea69eb6F770F655C176119	Binance Pay	A	0.9	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xa1f01B5E6e7E4FFA192152042cdd822A8f29fFFF	领头羊协议	A	0.9	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xabc712401a6Ce75f12F6ac89BCfA0D667b07fffF	领头羊协议	A	0.9	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x1D05918cE698F8e9daFF72159f81C10f8E3f7777	Wow	A	0.9	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x9A13CDe77C635ec1d93c27484B1970fcE99AbeBa	BabyGoat	A	0.9	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xa446302c3C4F7160a4800692356AF3d7DE4efffF	SILVER	A	0.9	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x93746b60e63Ca60c0626424feF6e3979aed5662e	RATS	A	0.9	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xFD2Ab8C3Df6Ed49EfBd920161f636Be3267BffFf	MSHR	A	0.9	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xeA4cD16d0AaE16A9203da78351BCA6Aa2ca4ffff	SUSIY	A	0.9	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x2ae6A3E30F2B08298f9e44C7bD928BC725f0ffFF	屎壳郎病毒	A	0.9	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xf311b31F6EDa0dD56EE7C1608194e9f2B384fFfF	Grok4.1	A	1.0	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xE53C5efeB39fbE5923910295870f3321a535fFFF	滚雪球	A	1.0	2554	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x5e79eaeB6551079f8bcEAcFfA582A53F70dD432e	RPOOL	A	1.0	0	0	0	0	9.29	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x8654C55850383a8F9fc0ec1865E01E572E57ffFF	Dihval	A	1.0	2552	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x3B1845caEDCb65e1c2a9722Cfaa76fB7dd90F0Da	FLG	A	1.0	9	0	0	0	-99.77	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xEaD5fB44bE6CDB01AE7e630D1f5E06169E30FfFf	CLAVICULAR	B	1.0	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x8aed12C42C2c3a5477b97d0F5Bb4493Bc075FFFF	BAA	B	1.0	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x929e8869B6B2699Dc43a60eabCcEce3Ae5a27777	滚雪球	B	1.0	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x08b38A469c3A1111f3d82A9Df0aEA1e6B52C7A81	NPM	B	1.0	28	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x3C6C500ED702622e7E123Da2eC2267872b0ab36A	Fxsale	B	1.0	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x2e32fB858dB5B86ff872FED4e5566f9D46897777	滚雪球	B	1.0	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xE3fcb10D9a35259ED6C59778269643aA2d0DfFFf	EMM	B	1.0	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x19Ac013e8bE7C8403a73145dbC2f095eD4ea7777	羊屎蛋	B	1.0	0	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xBa3AfCc9904cE7e0684999315ae191784d7B53f6	2027牛来	B	1.7	1	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x054BD8dA7e61d95a9B1d8cD4bdf1f306c2187777	SnowBall	B	1.1	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x80c22fAE4d6d8652F1aea51d61beA4F90da1FffF	JEWDOLPH	B	1.1	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x50Dac3E129b17e2cBf64CE09C27AABB0Ff0b3786	SnowBall	B	1.1	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x1e7E569c4360865d5a68Db6E09CB28B93ceeFfff	pedolon	B	1.1	2551	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x1bA3340cf40eb83B84c0FFE19A9433479E487777	SnowBall	B	1.1	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0x61566d02fD6E71726368C932A5d6178e24B9552D	BANK	B	1.1	1	1	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xecEf0C6CFE13200C4c130B8aD52C27dC55b47BdC	NOVA 	B	1.1	7	0	0	0	-99.88	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xdeBD7734006127B3431cD0D018Dd8CFDa66afFff	ELONDRY	B	1.1	2550	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	bsc	0xdC3da7e643bD61b662875858dBb5c0f7a01f7777	我羊你啊	C	17.9	344941	55168	5125	-3.17	-29.28	2.75	vol5m,pool	w2								
+1797130869	2026-12-13 03:01	bsc	0xD4DF8a0Ef60772d15e3277d2a9E8eB93320FaFa3	吉羊羊	B	1.9	782407	37324	13853	-4.6	5.95	1.05	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x11582724a2FF273B156a88e349B453c6C4288aB4	KOMP	E	72.2	201990	32084	2	0	14.83	0.0	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xAabb5C9c687790508d921fFC36B3C5295f831E18	HOOD	C	10.6	19998	0	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0xc5249815A254C5d2C3694E5C7ea1FD0298B34B34	POLYNIUM	C	11.0	19535	11442	0	0	6.65	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x02887E3D9826D2FF72D8F1013c9F678cBC5211B4	BEAT	B	1.8	230182	0	0	0.04	0.04	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x564a4e0Ee88fA146abC32B7CeEa7ee73a9820087	QORE	B	1.6	892	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7fAce61afaDb3Dd0e5A6726710DD67c2fDA2564f	STBEAT	C	8.6	65708	47479	0	0	0	0	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x8BFAa022B1C56fC6e840DacbCB7FbF879D761B3F	CALYPSO	A	1.0	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xF177d86a28b520e3E396E4F3B96cd8e72D7dabd8	UNI	>7d	2059.2	423170	296635	0	0	2.06	0	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x4d9cb9C12a5828aB87EC540b7d217BEdD1B9C32F	BEARDUSMAX	B	2.1	10573	10570	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x4db7374E966097be94C6680d49156D580F097Bbf	TIBBIR	>7d	1784.7	106014854	488665	0	0	0.04	0	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x68c4b18C943dE67922A5659C4ea24cd71a670FFf	SI	C	10.9	8072934	58571	5856	1.77	13.81	3.33	vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0xbE711113eF65Cc50909320222eB07A6C7948F7b8	PONS	B	5.8	121575182	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7AF2daC82CE7c223Af166B1b28C3F5856A9c264E	SERPENTAR	A	0.3	11246	0	0	0	0.95	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x1b58a16D78F51BcF38BBEa9c61725118dd269583	BEAT	B	1.7	230387	0	0	0.04	0.04	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xf4373838Ba6aCbe609A0132387382820730a0087	ALTSEASON	B	1.1	893	0	0	0	-0.71	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x6756cA933E848644fF90317c4E7CaCb89C050087	OTTER	B	1.4	892	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x39dBED3a2bd333467115dE45665cC57F813C4571	PONS	>7d	3654.3	101209736	1532461	6970	-1.26	0.38	0.13	vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x79Fe86b963255Ce884bdcaC6388C50a599Ba277f	ROBINHOOD	>7d	4236.7	11147	8432	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880	MRV	>7d	236.5	23440	10919	0	0	-7.88	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x2A63f690923866418bAd91e549e9D7b593861E18	CATI	<10m	0.1	20030	20030	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x407b88C4a841F23Ac79b5F4B24a289588d60F0a4	STOCKRUNES	B	1.7	3274	3219	0	0	16.2	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xe04D436Da5A11890AA64aB51dCA62f893072fa59	Fatcoin	A	0.2	7127	0	0	0	56.2	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x94641b97010608C3827fB058074889f19868FF33	VRAX	>7d	1779.5	2971520	140088	123	0.35	0.35	99	vol5m,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xbF49dBCbad22Cd50234C44B49fa3d1856470DE5A	BTC	B	1.5	34765	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x316Bf97fB43994166B12B0319E458908fc8c370C	OWM	<10m	0.1	2556	2555	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x073408ab1c4631Deb3a13feC3FD62e3075b4d8Cd	POOH	>7d	2356.9	3010	2899	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0xbbB6c29bCc3a1028A2B54310DF73F4F7A3bcB373	ANT	>7d	610.7	3290446	977902	2709	0	0.24	0.2	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x56Ae1D461bC7d4dd18e8260E32c0A7a32286791f	RBDIG	B	1.2	182970535	0	0	-0.02	-0.02	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xf1e680cb0E228D4a8EbfBe2Dee9d9B48DBe40087	beater	B	1.8	892	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x0781d10B313614194Fa06E73F1463a15f5aeF8EB	BEAT	B	2.0	230073	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x6470B3310D895Da4C31341aC943B69f681b90087	CHOMSKY	A	0.5	894	0	0	0	-0.56	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x6e43F3cC555c37f0f649cFFF0aDe9e239AdCa6D3	BEAT	B	1.8	230184	0	0	-0.01	-0.01	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x2932B2f5761cadCa5cB3e09D940092cA723D9EE2	Hood	>7d	1107.6	147183	28475	0	0	0.1	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x3031fb40a880A3e00cE1FB019890A7c2B19505f8	Cryptillio	A	0.7	20772	0	0	0	356	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x382bB50Ba7A4FFdffa9943DF947ce5726c4b52D4	OWM	A	0.2	2495	2495	14	-1.18	-0.04	0.0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x9F9CFb8401E18Af4e9Ac07d8014694AaBD701E18	MSFT	B	1.2	20006	20008	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x48a8c1BBF6Cc160E1Eda769A9F1744be83fD9c08	BEAT	B	1.7	230386	0	0	0.11	0.11	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7e95A82c781E6c0F1FA27497Db5Dc65234bD1E18	GPT6.3	C	9.3	7585	7464	62	1.71	-96.29	99	liq,vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0xe3975ef1f0afa953486d580180902e97C5fF0015	SERPENTAR	A	0.6	699614	0	0	0	6186	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x762c43B50301149Af28e43271087AdC60440DB4E	BEAT	A	1.0	51042	0	0	0	16.11	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xdfAbd0212D91434cAb39B31C709F22DfDa100087	Anthropic	A	0.2	894	0	2	-0.5	-0.5	0.0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x9Bf72901f9Ef6Ad8882FC9948e10df39523B5B88	VLAD	A	1.0	0	0	4	-100	-100	7.0	liq,vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0xb7C49eE2c93673B855Ca7146b9cBDCC67cdF1156	TWO	A	0.4	0	17688	1456	20.67	349	2.67	liq,vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0xe8ffd7e24187F72afB08d75B1bb13088A989a791	DELTA	>7d	3220.0	2415321	272005	30	0.05	1.27	99	vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x0F626143761CDA5a7E388F0a31627C00F69c33c7	SERPENTAR	A	0.5	703051	0	0	0	6210	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x483B75FC8439ccF517A50421bABEAbF24060eB00	BEAT	B	2.0	230074	0	0	-0.05	-0.05	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xBa4D4Ca78d0743a16B391161907cE36a6fDef039	PJ21	B	2.0	2471	2471	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x18E674231A58c239Dc7DaeDcffE15Ec3A24cff5c	HOOKR	>7d	3094.6	4874077	440141	0	0	-0.12	0	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x47b537f7c2c2183967fE5ba883291B8ADA490dB6	OFFROUTER	>7d	1622.2	853001	70477	617	2.16	9.19	1.5	vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0xC45aD99751b4fDA31bf631c4A77C87A59859e67E	BEAT	B	2.1	230161	0	0	0.04	0.04	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa	SPCX	?		15207101	242650	1595	0.01	0.1	99	vol5m,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x3582A6540D5711B978Cf25B06C4AE7e9f09A1e18	CHUNKY	B	2.1	19980	19980	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x49BCbF37D79580b168627c0613b7B0Ef91AD301f	BEAT	B	1.9	230074	0	0	-0.05	-0.05	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x4f3B25591fdB58C46A9bFf1dF39e8575a270E6A4	MTC	<10m	0.1	88090	161041	6938	16.91	16.91	99	vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x90AF97D8Ab00682790437b2b4238eE6F9e253dA7	Fatcoin	<10m	0.2	37780	0	17716	74.34	728	1.21	liq,vol5m,5m>=50	w2								
+1797130869	2026-12-13 03:01	robinhood	0x604e799babf2DB41025410fE15a6A6da8D911e18	FAT	A	0.5	22486	22424	294	2.75	11.99	0.5	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x255979302fD6a5E2Ff6dce0D8b018F51e06e243A	UNIWALL	>7d	1422.9	494124	6675	466	0.22	0.44	0.68	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x87eC194B106F7A6A3bF8EB7Cdd6CAC0F5e9C5520	HOOD	>7d	1733.6	2946	5050	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x9D2B9f819072F77bD93335b08C3DA4c3B49C145E	CASHCAT	C	6.4	53261010	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xe60F994b4b12A943DE4018a6CdcBac23E2442845	PONS	C	23.7	111959475	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xb1D3ea3466D3b0598d2f7A308840965A3b771e18	CALYPSO	E	92.9	364776	164088	2363	4.95	10.27	0.67	vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0xc824Fc6cFf207517D083B97455613a6624840a05	Krillion	B	1.2	82721	38238	23194	-48.82	-5.04	2.39										
+1797130869	2026-12-13 03:01	robinhood	0x66C090e327A147122B36A83F729c03E3418EFeaC	VERIQ	C	20.0	17968	11080	70	1.42	26.12	1.5	liq,vol5m									
+1797130869	2026-12-13 03:01	robinhood	0x51250B135174Ca09450EC01c4afF73CF69DBb590	NOVAAI	>7d	2786.2	176553832	1011565	18872	5.49	-22.85	3.86	vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7739DB021d90343FeaB88212cF3A6cf10C95af69	CALYPSO	A	0.5	112740	0	0	0	53.57	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x03604D3972258F17c82446b2a614714a619E6EC9	SERPENTAR	A	0.3	13000	0	0	0	16.69	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x23bf86647dEA0Ad6DEBd72270E70d5de9d016a01	SERPENTAR	A	0.4	11594	0	0	0	4.07	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7ACD8400cbF3c9998Db1A64fF79f6BC3F1e79D8F	FOOLCOIN	B	1.7	38628	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x8f100e99dDF699320724e37Cb866770381d47382	ROBINHOOD	>7d	3621.7	8836	6473	0	0	5.01	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xdEEdACcCAC827f0966a7d30542D01CCaD666BbB2	CASHCAT	C	21.0	52736354	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xB315A040412a5C39872237253D062c59C81DfC86	ROBINHOOD	>7d	1780.1	2078	3705	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x32aC8C1D7672667D5EbdEa22935F7B06fC8D496f	HOOD	>7d	2421.4	399426	50791	0	0	0.26	0	vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0xEcB043cb522c0A3199fc935e8c9bc79002fD2699	CASHCAT	C	13.1	53340958	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x6511c233790Ec10f7d673c64DC82C3F941D57828	OAK	>7d	982.0	332861	43736	81	-0.56	-1.33	0.0	vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xA3116F4Fad50c4C3C29f51D61bAd2a6430EB2960	Anticipate	A	0.9	75418	0	0	0	71.51	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xd4DACBa8C623cF8cA32D7A9f478F76458AE90087	QMM	B	1.9	891	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xe1D51aFbdc9e50DcCb6D2E13e9eB332c0099cc66	AI	C	21.4	15161161	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x008Df4b3E857D06c4603Aeb11F267ccD32ce2005	ROBINHOOD	>7d	2271.2	474714	48831	0	0	0.55	0	vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xa2f137d802d4DC49a02bc9714856369EdD552Dc5	FOLD	A	0.8	13687	12695	602	-3.95	15.34	0.44	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xF0dab59e87C8a02A4b8eBFf363aD0a37d9170087	PUMP2	A	0.4	895	0	0	0	-0.32	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xAbAAFa1D08E43dBd07a1b5921dAb72F87994ED42	SERPENTAR	A	0.5	702343	0	0	0	6212	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x9D04650643bE9BD3f9272331225629454556e42E	OPCAT	B	1.2	30576	18991	761	8.24	115	1.55	liq,vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x65cCE9c3022cbddaf21D814563c34340d3841E18	FATCOIN	A	0.5	19638	19638	0	0	-7.07	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x9FaE5C14252275BEA63CB5bCaAc9793cd87C1E18	CLAWDE	E	98.7	2798019	497297	917	-0.62	-6.73	1.57	vol5m,pool									
+1797130869	2026-12-13 03:01	robinhood	0xEBe9dBe8395b7ee40756A6E390eC97f75Dea8905	ASTRA	C	22.4	1463	1463	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x5E0Fa4d4023c0C7648280F4814561DdB16D6D514	SERPENTAR	A	0.3	13091	0	0	0	17.51	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xF51fb54DE60f6e16252E852A5Ed0E60B8307606A	NVDAx3L	>7d	2624.2	55604	21157	0	0	-1.85	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x75d4D928C5fe844a290053dF72795449d4c217c0	SERPENTAR	A	0.5	11441	0	0	0	2.7	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x79D2234Ed4Ee24880835F261DF9A98FcEfC7600e	HOOD	>7d	3947.3	3999	4002	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x830dab35b5a9B133e2A16EcB4eB63D43B8d8CEbf	JEWDOLPH	A	0.7	1147151	0	0	0.03	25074	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xED96Db32Dff74446725114761c6A253f1edDE900	MSHR	A	0.9	11055	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xE10195999A422314155b1e158281DBd4F27adc46	COOK	>7d	2098.2	3325	3144	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x817f5b72C79dE355f6767Df4550B434C851B2B87	パンチ	B	1.7	0	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xaFb7f16232D7aE2BAEf22E9e3A0D8F7ed6b2D6Ff	CASHCAT	C	22.7	51992826	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x99d70D0ee49E9B43fbAf5A9A8F6582acfE2d2A1e	CASHCAT	C	15.0	52921245	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x06b451839DFD0469B4Fe5c43944bF6F10A57c2da	koinu	B	2.0	28648	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x5103E0fE48B672eBAE815219A165D69CE4dFcb36	RBDIG	A	0.9	15429	0	0	0	38.64	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xCA9c78Dd337A67F6e0077F65F5E9218719d30eDf	NET	>7d	3585.4	538983	277922	0	0	-2.76	0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x02CD867A077d30507f12C7b85f580507a679e6F6	BEAT	B	2.1	230161	0	0	-0.01	-0.01	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x0E0d2C89a5a019FE1cF762e5e33187631DACC21B	CHUMP	>7d	3241.2	1061303	168715	1	-0.01	0.47	0.0	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x664be172f09592Fe0800989ABda828DedCf1179D	AI	C	16.7	15114236	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xa3A0700DbC4F2FdbA15856825B96944c5f550087	POOP	B	1.2	893	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x31d0Bcd38D431E542a8777eAC605B4C696B8052a	FROSH	D	27.5	64666	24525	0	0	-18.96	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x071925a55F1eE4A941d204Eaa85BF3660E366642	パンチ	B	1.8	0	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xB46d080A6bCB476543F6eadeF3B7587866461E18	OWM	A	0.6	26195	25805	0	0	30.54	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x5f456F4Dc6dB2F09401D25b2387f661805d7Ef82	SERPENTAR	A	0.7	13329	0	0	0	19.79	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x46150ed37F9892277c55156Cdb2dF640B79F4d61	RBDIG	A	0.9	13043	0	0	0	17.23	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x15EED2FB2db67f3b3D3fA680dA0d767dF97b0c10	SERPENTAR	A	0.7	13505	0	0	0.04	21.37	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xfCE34D21A92069100E3226638140706cF03a266E	GLDSTN	>7d	2149.6	2306343	594741	808	-0.02	0.01	0.33	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x3fa43b112317e623a8E212F57FE856F10485f8F0	BEAT	A	0.9	65317	0	0	0	48.44	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7b8AC089237b51AEEa8A86F393F95a2257E90fAe	CALYPSO	B	1.2	34183	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x06629946F09d1ccC242a45e15836376DD45607A0	LATCH	C	20.6	20533	11818	0	0	1.72	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xeca28C7b34AFF2d308f8A329B7B520B728544E93	AI	A	1.0	15732602	5493167	0	0	0	0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xA14955d289d4864c22247f31d5E3E466ee089bFa	BEAT	B	1.5	1466	1466	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x026a769b4ABAFf10baBaDB41Cfcb97814b672981	パンチ	B	1.9	9	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x85da07B5912cEa9044514bEe620870E55FeD49ed	PONS	C	11.2	111970670	2	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x20a24bA15db7154C04EceA66C695A72Fa17Db0fA	SERPENTAR	A	0.5	704297	0	0	0	6224	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xb8aaF333f2D193ED928136711a9379c082afbf85	PONS	C	17.5	110314757	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x192E53b0e025AbdE9269B3254089cF50316af5cc	Robinhood	>7d	3291.6	1994	1997	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x7648F37c2314466726a28f7a5EdBdB8Dc7B3E23F	CUCK	>7d	2406.4	53528	22650	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0xE2d8D45c7031703dFf035Dc01b7FaB8F208CFAB1	KERMIT	>7d	2421.1	2873	2786	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x36f69967D54bBC90746e197A505c847C66490087	BeggingMou	A	0.8	894	0	0	0	-0.32	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168	USDG	>7d	3918.1	651537860	7964555	24845	-0.08	-0.03	1.19	b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xa8dD55DEF41809e49992973872Da9308823A5EaA	BONER	A	0.4	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x51cb89B5280Ff1993D9601282319855ffEe29A31	RBDIG	A	0.8	13899	0	0	0	24.3	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xC3a31210E13629F62B405B611a26AEe50bD87F8F	Anticipate	A	0.5	1470	1470	0	0	-94.04	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xE9c8C63753a6d45DCd848dd5c9693C98f3474D26	WORKSHOP	D	35.9	26280	13670	0	0	0.6	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xbB55b1d09B919bcf675A55Da78271461151e1642	BEAT	B	1.4	1465	1465	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x764B4F601a78e3f1b718b2Bc8e1506eb6CFDc4DB	MASKS	A	0.5	2644	2641	0	0	-0.01	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xC46aa5cF9EF3E4163C6f3fAF6Aa96aa57cB030d6	PONS	C	20.2	108857357	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xdF9315Ed3642FB70Eb3705444447e392823F8588	CALYPSO	B	1.1	0	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xCd904ae13b6eBF11481f7f35088b9Af28bfCfD63	HOODCOIN	B	1.8	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xf796B417eac8586B819DC2296C86f148a0D4596F	CALYPSO	A	0.3	127598	120171	1224	2.07	73.8	2.33	vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x9Eb0526711AF74261c0c6fB93369a7FC299Ee510	CASHCAT	C	9.3	55473338	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x4883379aB099E3ca0D9717D08a3849d1563c2B67	BROCCOLI	A	0.6	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xce21838Aed252f77F3DdBC3881dA571ead521c11	CONCENTRIC	B	1.6	217576	0	0	0.13	0.13	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x23B55573663c266c8A109126569632E11C0C099e	TWO	A	0.6	0	39335	4704	6.56	73.47	1.33	vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x8A25bc407235E9d0e03132D4109dEd792bE06B3a	PENGUIN	A	0.6	29177	36333	2411	4.77	23.69	1.14	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x04Ab4EA618821d5D3f655fc62A22be27f4947859	CALYPSO	B	2.0	188104	0	0	0	4.31	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x2b2957B4D08BB9de8980Bffa62Ef9cbeb948Bd05	SERPENTAR	A	0.4	12111	0	0	0	8.69	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x78058113AA89D12fd4CEB5745d8F14D1a2890087	SILVER	A	0.7	894	0	0	0	-0.89	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xA51c4692d2cb167a5c1eAA67cD97eC6B1090D5Ae	PONS	C	21.9	112082692	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x27203472553594C69FDF3a679A3cD6Dc89f786bd	Krillion	B	1.3	13924	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xF864B703066dC1596331Ecd1460738A9846E7444	RBDIG	B	1.3	183066557	0	0	0.05	0.05	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xB3b1C63f2F3e3A85a30C8EcAa36A1b7DfB6B02cc	ROBINHOOD	>7d	3292.4	2419	2396	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xf18f03CC4C03980c539876832325Ac6AF4270087	kestrin	<10m	0.1	899	899	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x400bFBd45825d9C6fa4b84005E07bB4Ae06e2923	BEAT	C	8.9	1462	1462	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x74388FCaF6f82DB26107B57f37C6e5c1D752Cdb6	PONS	C	8.0	125390304	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x0000138E741416D9369B2cd9ADbEA8BE3b1F78f2	DDD	C	10.9	57608413	5755	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x88A4D0CeBbC8d666500B0a3e62D3949E7b371E18	GABERIL	B	1.9	20015	20015	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xfb9571a7A33E6C4D6AF1b332b3d0542274eb0087	degen	A	0.9	893	0	0	0	-0.98	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x973660023DCf9fc9e68018D0A94de68BF91E4eE1	QI	B	2.1	13241	3	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xfaeDD374E212795f66B6A7c700d7B8fd02dF1403	PONS	C	14.5	114027091	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xA17D65E8888a09a4507c60e22ee18982fFCCAeBb	SERPENTAR	A	0.2	11321	0	0	0.03	1.62	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xA4a7091378360EeEBAf97B8B8E862Ed96619e7a2	PONS	B	3.4	123252139	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x02F7475a546e852EB04486E68702cf0a7d598871	Anticipate	A	1.0	419525	0	0	-0.03	9117	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x3d5cBf115630a64E2b618260A1429CF31ed64730	washington	A	1.0	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x6640C1731D1afDE2F9Ec6883d7274c983B3E0941	CASHCAT	B	4.8	54212075	16268672	2	0	0	1.0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x6d1C2C4DFc2853C1E3B58DDAC5966FBe78eB7619	RBDIG	B	1.1	125326	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x75eabed1239B4136ce41ff2107a1E5abDA8ddfB2	BEAT	A	1.0	55889	0	0	0	27.12	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xAE58D1795c684d5f019B8779bEb5fA3EB78AbAf0	SERPENTAR	A	0.4	13023	0	0	0	16.92	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xD7f197b363Da04326d579A2eC4A63b41c3dcbc95	BEAT	B	1.3	0	14	0	0	210	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x4f8F3D7F3fCf7B01791a43F3d986FB8c09F2e125	TRUSTMEBRO	<10m	0.1	4084	3886	1555	-31.94	62.7	1.0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x4A1e0F8Ff0cD1Fca1ae03304AFE72253b6F2bB25	BEAT	A	0.2	11148	0	0	0.01	0.01	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xBF3781dB2098f67e9a8602F12Af72AbD5D4C2fcC	BEAT	B	1.9	230072	0	0	-0.02	-0.02	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xb35969428A255cB10f2a82d74bBcEbd22e810087	REPLAY	B	1.5	892	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7EEA118E1c56f3dc98ec2D2cF894bb01F58Ad0Bf	SERPENTAR	A	0.6	726682	0	0	0	6428	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xA01B54974cf885ba294DB573E42f08F2d4Da8aD3	TripleT	A	0.5	0	15600	1774	16.2	568	2.75	liq,vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x37A9f1f5d595adB7B7ecBe78FD95fd7E9419b8BC	SERPENTAR	A	0.3	12685	0	0	0	13.88	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x2E8c31162b855A2ffa90F6F8634643Ad6F111e18	AI	>7d	3633.2	18698405	1068074	0	0.03	0.15	0.0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0xB7b726f877C03fa3B02417C48cd71cb87B90F321	CONCENTRIC	B	1.8	30292	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x21C929F3cFD3225CA3F22Cf65F9fD32ecEc6ABa3	STEVE	B	1.8	20810	17544	0	0	0.32	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x35129FAc6488830019C7d2Fae54B2a1A2910b37e	Mojimoji	B	2.1	891	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x93DF49249048896F243d8Faa9B5e07148759d34a	PENGUIN	B	1.0	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x623eB51C9dBF7DFF0A22443874349c59Ab7cf834	RBDIG	A	0.9	14070	0	0	0	26.5	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x385F4f8ae47651ce5F58F5265395a669f8281e18	MEME	>7d	2406.5	4955602	989565	0	0	2.79	0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x7B9786c3A58C5C050B1D5D738149312AbEd3831E	varn	B	1.3	424326	0	0	0.03	0.03	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xeEC414174F7dCBA9E3Aa1672A1cf57078E65aE28	ROBINHOOD	>7d	1780.0	4108	5209	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x98096d17e191B3dA1d5f99a6D7b3584351b11E18	BONER	>7d	2742.0	4663371	502209	0	0	11.12	0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x440e339a46eaa3bE8d723c2cBED2A30af74536D5	SPRING	>7d	2146.5	615067	100791	0	0	0	0	vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x484a3ba6d86f40688606Df2d2C3992fe3810e39B	SERPENTAR	A	0.7	13077	0	0	0	17.49	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x2a10D89cFd169bDa3A9cFFa4e31Dd918D7aAF9e3	RBDIG	A	0.8	13289	0	0	0	18.88	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x5BCdf86b46c140fDb4581a5C1a742b02f9Dc21FC	RBDIG	B	1.0	131986	0	0	-0.01	-0.01	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x0B7C6c138dc75622f4200d157B13FB93e6BD94FA	MOW	>7d	1715.0	276646112	27665494	0	0	0	0	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x38Bc4Fe062D91397d3B568470718E9Ef35224e91	Krillion	B	1.2	38596	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xf2915d1e3C1B0c769d0c756Ec43F1c1f6c99cD03	ARROW	>7d	3891.6	1284335	113093	828	-1.1	12.33	0.43	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x2F86C0088E5e8871aaDaC483331f9DeC62f2963d	AU79	A	0.3	14430	13027	487	8.34	21.76	1.86	liq,vol5m	w2								
+1797130869	2026-12-13 03:01	robinhood	0x89baF66f3C98b07CEF3D4f9e91da5956acA6252D	HOODCAT	>7d	2421.0	3596	3347	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x0D38Fad2b63f16F8246206B33aEa3CDCf1973a3C	BEAT	<10m	0.2	11212	0	0	-0.01	0.6	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x53aF3BaDb243041B3c5131ab524c360933455f8c	Krillion	B	1.3	17793	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73	WETH	E	83.0	49361481	153580	19	-0.02	0.21	1.0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x018486dF60c41a7C616F7092a8fb561d33AD73BD	SERPENTAR	A	0.4	11893	0	0	0	6.76	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x78361062BB157BEf9767CeB07e2EB033f915e565	HOOD	B	2.8	0	0	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xfB5b5778d45AE47F15323fb59B666c655174A79C	HOODon	>7d	3427.4	436442	12942	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x7A6F949416Cfb3E1a4391d42Ba3d0bf6dacd8Cc6	SERPENTAR	A	0.5	702706	0	0	0	6216	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xE501d3EEe09588256D4065C4dfd765c379573c50	JEWDOLPH	A	0.8	17751	0	0	0	290	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x61E9F7cfa7F5baD196f6d5961110c0391655f05F	PONS	B	2.0	125239934	43693399	1	0	0	1.0	vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x0339f5459FC690aC85F1782e15782A151b4A9E1b	WALLET	>7d	3745.9	13010081	1387283	0	0.03	0.04	0	vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0xF59fCF36D4d44e33E83448772f6c24835fCEc700	Poppy	B	2.0	1	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xD78a08453eD3f375ce87ccF313B8c8ac4639540e	CASHCAT	C	19.1	54157892	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x2f36bA966BF29F702Bb290245406a5b0e3e1a66E	SWOLE	>7d	2617.7	12258	11046	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x71DA4ba821ef3AdA89024367297e1D1271Dad67E	Fatcoin	A	0.5	1094250	0	0	0	23895	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xF3bB54a9047AE7a889de92e58dC484D982beFacd	CALYPSO	D	29.9	63758	9	0	-0.05	-0.05	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x53c17c595A05a3d3648c71D5F78d3Dc7cf2802F2	SERPENTAR	A	0.7	13928	0	0	0	25.13	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x00bb864BC662d3Fec3Bba5C87f0fE3adcF361e18	CLAWD	B	1.7	23087	22987	0	0	15.18	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x03B2012907863a59131c012cc29f12068D37b0D6	BEAT	A	0.2	12302	0	0	-0.01	10.36	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x35808567fF2Acc3D840BB0b957E89d0006368b66	CALYPSO	B	2.1	81884	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x1084596E6c3e9a77F712ddbf7E4131e4D8E47A01	CONCENTRIC	B	2.1	16020	0	0	0	0	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x67a9963Bd1814Aa4a7cF09f4aF1eC3B7733f8EaF	PONS	C	9.6	130103393	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x418d41Cdd2B85534e74Ea104b25b50197F8B1c80	🖖	>7d	2285.2	1967	659	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC	NVDA	>7d	3396.4	18768691	1444540	3572	-0.03	0.1	0.14	vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xF3E1F62496490e80ef1bB67De07f685A0D880EBA	SERPENTAR	A	0.6	717152	0	0	0	6342	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xd21Dfc0EDd39DEe618D06Fe8D2D31080F554f250	RBDIG	A	0.9	14372	0	0	0	28.52	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0xADaC2f7A78a2D4528D67e3E477061268b05Bb210	CASHCAT	C	11.1	42204050	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x8cAE1f1d7517331907c5d4d6bD74835c7B68c1a2	HOOD	>7d	3424.6	3743	117	0	0	0	0	liq,vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x4C03f34A4a954067de077F53688187E84Ca960D8	Fatcoin	A	0.3	924478	0	0	-0.01	20176	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x020bfC650A365f8BB26819deAAbF3E21291018b4	CASHCAT	>7d	4254.9	53864067	893181	0	-0.01	1.75	0	vol5m,b/s									
+1797130869	2026-12-13 03:01	robinhood	0x28f23Da2BFb3eb80Da80980165b63043eFDaF546	MOONCAT	B	1.3	0	0	0	0	-100	0	liq,vol5m,b/s	w2								
+1797130869	2026-12-13 03:01	robinhood	0x1f2786172Dd1dbC1892f311E72D7D0F6DC977ef9	WAAI	>7d	2382.0	2384	2364	0	0	0	0	liq,vol5m,b/s,pool									
+1797130869	2026-12-13 03:01	robinhood	0x8D7e324891CdE53Fd022A2c948495CfC9856c8D6	CASHCAT	C	16.9	53635126	0	0	0	0	0	liq,vol5m,b/s,pool	w2								
+1797130869	2026-12-13 03:01	robinhood	0x5FC5DDCc7725a4F0b81F79B0301dC2924866aDb3	HOOD	E	80.6	1944	3386	0	0	0	0	liq,vol5m,b/s,pool									
