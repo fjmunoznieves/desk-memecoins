@@ -1,7 +1,7 @@
-FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-13 20:50 UTC | desde 09-dic 14:15 UTC
-Ciclo: candidatos 1291 (bsc 775, robinhood 516) | con datos DS 1291 | en población 24 | señales nuevas 0 | total señales 139 | medidas 105 | esperando 24 h 24
+FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-13 20:55 UTC | desde 09-dic 14:15 UTC
+Ciclo: candidatos 1257 (bsc 757, robinhood 500) | con datos DS 1257 | en población 24 | señales nuevas 0 | total señales 139 | medidas 107 | esperando 24 h 22
   bsc: n 34 | acierto 44 % | ganancias +2241.6 / pérdidas -139.7 | neto +2101.9 USD (regla W en los mismos +149.3) | sin top3 +989.3 | mitades +719.7 / +1382.2
-  robinhood: n 71 | acierto 44 % | ganancias +674.3 / pérdidas -291.6 | neto +382.7 USD (regla W en los mismos +367.1) | sin top3 +300.5 | mitades +128.1 / +254.7
+  robinhood: n 73 | acierto 44 % | ganancias +694.0 / pérdidas -292.4 | neto +401.6 USD (regla W en los mismos +386.0) | sin top3 +319.4 | mitades +145.7 / +255.9
 Señales W-R (más recientes primero):
   2026-12-13 20:28 UTC | FOLD | robinhood | 0x7fB55A743C170c9751a4e882043fb8DABdf273d4 | MC 46k | puntaje 0.32 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/robinhood/0x7fB55A743C170c9751a4e882043fb8DABdf273d4
   2026-12-13 20:23 UTC | EGC | robinhood | 0xE5cEE5f2Ca445a01949EBcBACD3CCB4A04782144 | MC 30k | puntaje 0.32 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/robinhood/0xE5cEE5f2Ca445a01949EBcBACD3CCB4A04782144
@@ -25,8 +25,8 @@ Señales W-R (más recientes primero):
   2026-12-12 23:53 UTC | SPIN | bsc | 0xc2B257f854A6686d185439a332228aA071134435 | MC 55k | puntaje 0.33 | 1.ª vista: bajo corte (0.2303) | pendiente | https://dexscreener.com/bsc/0xc2B257f854A6686d185439a332228aA071134435
   2026-12-12 21:52 UTC | BEAT | bsc | 0x90eE8d46Fac7077a144E7A26cE82B68d2b5D0a56 | MC 463k | puntaje 0.32 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0x90eE8d46Fac7077a144E7A26cE82B68d2b5D0a56
   2026-12-12 20:52 UTC | OXVA | robinhood | 0x6B3dB987b90880EFb7548C2b22Bc4bc4ba51B7a8 | MC 85k | puntaje 0.32 | 1.ª vista: bajo corte (0.2918) | pendiente | https://dexscreener.com/robinhood/0x6B3dB987b90880EFb7548C2b22Bc4bc4ba51B7a8
-  2026-12-12 20:42 UTC | FOLD | robinhood | 0x33f885477ea3405d9D7E5667c207620495014d60 | MC 57k | puntaje 0.33 | 1.ª vista: bajo corte (0.2996) | pendiente | https://dexscreener.com/robinhood/0x33f885477ea3405d9D7E5667c207620495014d60
-  2026-12-12 20:42 UTC | TESSERA | robinhood | 0xe567F4A49711c973ECf7478b40AF0FB3730EC08b | MC 67k | puntaje 0.32 | 1.ª vista: bajo corte (0.2697) | pendiente | https://dexscreener.com/robinhood/0xe567F4A49711c973ECf7478b40AF0FB3730EC08b
+  2026-12-12 20:42 UTC | FOLD | robinhood | 0x33f885477ea3405d9D7E5667c207620495014d60 | MC 57k | puntaje 0.33 | 1.ª vista: bajo corte (0.2996) | fin 24 h x1.02 -0.8 USD (pico x1.02) | https://dexscreener.com/robinhood/0x33f885477ea3405d9D7E5667c207620495014d60
+  2026-12-12 20:42 UTC | TESSERA | robinhood | 0xe567F4A49711c973ECf7478b40AF0FB3730EC08b | MC 67k | puntaje 0.32 | 1.ª vista: bajo corte (0.2697) | TP x2 x2.11 +19.7 USD (pico x5.09) | https://dexscreener.com/robinhood/0xe567F4A49711c973ECf7478b40AF0FB3730EC08b
   2026-12-12 20:27 UTC | MOONKIN | bsc | 0xd35a27A8E1c6CaCe12744B85B269B78eDefb82Bf | MC 367k | puntaje 0.32 | 1.ª vista: fuera de población | piso -35 % x0.00 -20.0 USD (pico x1.08) | https://dexscreener.com/bsc/0xd35a27A8E1c6CaCe12744B85B269B78eDefb82Bf
   2026-12-12 18:22 UTC | GPT6.3 | robinhood | 0x7e95A82c781E6c0F1FA27497Db5Dc65234bD1E18 | MC 55k | puntaje 0.32 | 1.ª vista: bajo corte (0.3183) | TP x2 x2.05 +18.5 USD (pico x4.06) | https://dexscreener.com/robinhood/0x7e95A82c781E6c0F1FA27497Db5Dc65234bD1E18
   2026-12-12 18:17 UTC | BEAT | robinhood | 0x8B423eb8B41dd97738b2FAB6068A72cF599cd5F2 | MC 47k | puntaje 0.32 | 1.ª vista: bajo corte (0.2796) | TP x2 x2.04 +18.3 USD (pico x3.48) | https://dexscreener.com/robinhood/0x8B423eb8B41dd97738b2FAB6068A72cF599cd5F2
