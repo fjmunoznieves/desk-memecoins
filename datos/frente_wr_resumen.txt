@@ -1,6 +1,6 @@
-FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-13 08:59 UTC | desde 09-dic 14:15 UTC
-Ciclo: candidatos 1139 (bsc 908, robinhood 231) | con datos DS 1139 | en población 16 | señales nuevas 0 | total señales 124 | medidas 88 | esperando 24 h 28
-  bsc: n 22 | acierto 45 % | ganancias +1006.8 / pérdidas -76.1 | neto +930.7 USD (regla W en los mismos +120.0) | sin top3 +211.6 | mitades +240.2 / +690.6
+FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-13 09:05 UTC | desde 09-dic 14:15 UTC
+Ciclo: candidatos 1139 (bsc 908, robinhood 231) | con datos DS 1139 | en población 16 | señales nuevas 0 | total señales 124 | medidas 91 | esperando 24 h 25
+  bsc: n 25 | acierto 52 % | ganancias +1379.7 / pérdidas -77.3 | neto +1302.4 USD (regla W en los mismos +174.8) | sin top3 +583.3 | mitades +261.9 / +1040.5
   robinhood: n 66 | acierto 42 % | ganancias +619.4 / pérdidas -275.6 | neto +343.8 USD (regla W en los mismos +328.1) | sin top3 +261.5 | mitades +111.4 / +232.4
 Señales W-R (más recientes primero):
   2026-12-13 07:07 UTC | SWARM | robinhood | 0x7EeBdA046d451bC7a7D12491eff72a861AA8136e | MC 858k | puntaje 0.91 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/robinhood/0x7EeBdA046d451bC7a7D12491eff72a861AA8136e
@@ -28,8 +28,8 @@ Señales W-R (más recientes primero):
   2026-12-12 11:32 UTC | PARITY | robinhood | 0xAC9F4CF485D0d294E2103eF7f262e2B2Ed3BFbA7 | MC 263k | puntaje 0.32 | 1.ª vista: bajo corte (0.2999) | pendiente | https://dexscreener.com/robinhood/0xAC9F4CF485D0d294E2103eF7f262e2B2Ed3BFbA7
   2026-12-12 09:17 UTC | GLDF | bsc | 0x2e14e616ae926B2832f57B40aCD9f9aa2BbeD226 | MC 3746k | puntaje 0.33 | 1.ª vista: bajo corte (0.2777) | pendiente | https://dexscreener.com/bsc/0x2e14e616ae926B2832f57B40aCD9f9aa2BbeD226
   2026-12-12 08:57 UTC | 羊来 | bsc | 0xbc3407c2ff5e9A3918A915459e899E1f193b430f | MC 178k | puntaje 0.35 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xbc3407c2ff5e9A3918A915459e899E1f193b430f
-  2026-12-12 08:52 UTC | 币安量子 | bsc | 0xC6413aa8BcCDa2ac5Dc06E3eECbd513F4e5606F4 | MC 182k | puntaje 0.34 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xC6413aa8BcCDa2ac5Dc06E3eECbd513F4e5606F4
-  2026-12-12 08:52 UTC | 币安股票 | bsc | 0x2Dfb503018A1422031bD07aEc854C9Ca1fb5C5b7 | MC 199k | puntaje 0.34 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0x2Dfb503018A1422031bD07aEc854C9Ca1fb5C5b7
-  2026-12-12 08:52 UTC | 币安银行 | bsc | 0xE26D5007a972EF15EFd8DA0b242D454dEA9d6C0b | MC 184k | puntaje 0.34 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xE26D5007a972EF15EFd8DA0b242D454dEA9d6C0b
+  2026-12-12 08:52 UTC | 币安量子 | bsc | 0xC6413aa8BcCDa2ac5Dc06E3eECbd513F4e5606F4 | MC 182k | puntaje 0.34 | 1.ª vista: fuera de población | mitad x2 + fin 24 h x11.53 +196.8 USD (pico x21.03) | https://dexscreener.com/bsc/0xC6413aa8BcCDa2ac5Dc06E3eECbd513F4e5606F4
+  2026-12-12 08:52 UTC | 币安股票 | bsc | 0x2Dfb503018A1422031bD07aEc854C9Ca1fb5C5b7 | MC 199k | puntaje 0.34 | 1.ª vista: fuera de población | mitad x2 + fin 24 h x10.43 +176.1 USD (pico x18.79) | https://dexscreener.com/bsc/0x2Dfb503018A1422031bD07aEc854C9Ca1fb5C5b7
+  2026-12-12 08:52 UTC | 币安银行 | bsc | 0xE26D5007a972EF15EFd8DA0b242D454dEA9d6C0b | MC 184k | puntaje 0.34 | 1.ª vista: fuera de población | mitad x2 + trail 30 % (máx x19.82) x1.00 -1.2 USD (pico x19.82) | https://dexscreener.com/bsc/0xE26D5007a972EF15EFd8DA0b242D454dEA9d6C0b
   2026-12-12 08:47 UTC | PREDICT | bsc | 0x932402D4b3dEB97aE565D37F8E4C9788d5118Ac8 | MC 155k | puntaje 0.34 | 1.ª vista: fuera de población | mitad x2 + fin 24 h x13.02 +224.8 USD (pico x23.88) | https://dexscreener.com/bsc/0x932402D4b3dEB97aE565D37F8E4C9788d5118Ac8
   2026-12-12 08:32 UTC | TWO | robinhood | 0xfCd5096A8DBD4bF1445f03bDE15e65DEDC1ed5fD | MC 52k | puntaje 0.36 | 1.ª vista: bajo corte (0.2950) | sin datos | https://dexscreener.com/robinhood/0xfCd5096A8DBD4bF1445f03bDE15e65DEDC1ed5fD
