@@ -51,6 +51,13 @@ jobs:
         run: |
           git config user.name "desk-bot"
           git config user.email "desk-bot@users.noreply.github.com"
+          # 15-dic (Fran OK): menciones_a/b.tsv pasaron los 100 MB y GitHub rechazaba todo el push desde el 7-dic.
+          # Se recorta cada archivo a su cola (~40 MB, unos 4 días) antes de guardar; scan.py solo lee los últimos 3 MB.
+          for f in datos/telegram/menciones_a.tsv datos/telegram/menciones_b.tsv; do
+            if [ -f "$f" ] && [ "$(stat -c%s "$f")" -gt 60000000 ]; then
+              { head -1 "$f"; tail -c 40000000 "$f" | tail -n +2; } > "$f.tmp" && mv "$f.tmp" "$f" && echo "recortado $f a $(stat -c%s "$f") bytes"
+            fi
+          done
           git add datos/escucha datos/telegram || true
           git commit -m "Escucha A $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
           for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 7; done
