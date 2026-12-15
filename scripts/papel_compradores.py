@@ -51,9 +51,17 @@ for a in archs:
         elif ty in ("ps_buy", "ps_sell"):
             TR[m].append((t, ty == "ps_buy", d.get("trader"), d.get("sol") or 0, d.get("precio"), 1))
             if d.get("pool"): POOL.setdefault(m, d["pool"])
-ntok = collections.Counter()
+# 15-dic arreglo de medición: un comprador es "serial" si YA había comprado >=20 tokens distintos ANTES del cruce
+# (antes se contaban también tokens comprados después: la regla en vivo no puede ver el futuro y las filas cambiaban con cada corrida)
+import bisect
+PRIM = collections.defaultdict(list)
 for m, L in TR.items():
-    for w in {x[2] for x in L if x[1]}: ntok[w] += 1
+    pb = {}
+    for x in L:
+        if x[1] and (x[2] not in pb or x[0] < pb[x[2]]): pb[x[2]] = x[0]
+    for w, t1 in pb.items(): PRIM[w].append(t1)
+for w in PRIM: PRIM[w].sort()
+def nser(w, t): return bisect.bisect_right(PRIM.get(w, []), t)
 ant = {}
 if os.path.exists("datos/papel_compradores.tsv"):
     for l in open("datos/papel_compradores.tsv").read().splitlines()[1:]:
@@ -75,7 +83,7 @@ for m, L in TR.items():
         cw = collections.Counter()
         for y in B: cw[y[2]] += y[3]
         bsol = sum(cw.values())
-        ser = sum(v for w, v in cw.items() if ntok[w] >= 20) / bsol * 100 if bsol else 100
+        ser = sum(v for w, v in cw.items() if nser(w, tk) >= 20) / bsol * 100 if bsol else 100
         ult5 = [y for y in H if y[0] > tk - 300]; prev = {y[2] for y in H if y[0] <= tk - 300}
         nuevos = len({y[2] for y in ult5 if y[1]} - prev); tpm = len(ult5) / 5
         if not (ser < SER_MAX and nuevos > NUEVOS_MIN and tpm > TPM_MIN): continue
