@@ -1,0 +1,36 @@
+name: Medición frente W diaria (paper, solo mide)
+# Fran 15-dic 10:29 UTC ("ok" a la propuesta 2): la medición W por cadena pasa a GitHub porque en el equipo de Claude
+# se cortaba por el tope de 2 h. Manual (sin horario): la lanza la tarea diaria de Claude. No cambia ninguna regla congelada.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: medicion-w
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Medir (velas GT, caché guardada cada 20 tokens)
+        run: |
+          set -u
+          timeout 16200 python scripts/medicion_frente_w.py && echo "MEDICION OK" || { echo "::error::medición W no terminó (código $?)"; touch /tmp/fallo; }
+      - name: Guardar (aunque no termine, para no perder la caché)
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/medicion_w/ 2>/dev/null || true
+          git commit -qm "Medición frente W $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nada que guardar"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git push -q && echo "subido" && break
+            git pull -q --rebase origin main || { git rebase --abort || true; git pull -q --no-rebase -X ours origin main || true; }
+            sleep $((RANDOM % 10 + 3))
+            [ $i -eq 6 ] && { echo "::error::no se pudo guardar la medición W"; exit 1; }
+          done
+          [ ! -f /tmp/fallo ] || exit 1
