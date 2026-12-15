@@ -1,0 +1,4 @@
+# 15-dic: los turnos solapados de la escucha (y el turno saliente con el entrante) escriben los mismos TSV de solo agregar;
+# union guarda las filas de los dos lados en vez de chocar en el rebase (antes se perdía ~la mitad de los guardados).
+datos/escucha/*.tsv merge=union
+datos/telegram/menciones*.tsv merge=union

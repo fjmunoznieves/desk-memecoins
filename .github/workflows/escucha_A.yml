@@ -61,7 +61,7 @@ jobs:
           done
           git add datos/escucha datos/telegram || true
           git commit -m "Escucha A $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "sin cambios"; exit 0; }
-          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 7; done
+          for i in 1 2 3 4; do git pull --rebase && git push && break; git rebase --abort 2>/dev/null || true; sleep 7; done
       - name: Relevo (25-nov)
         # 25-nov: GitHub dejó caer las corridas de 06 y 12 UTC (sin escucha de 07:33 a 15:00 UTC; se perdió Pompom).
         # Al terminar, la escucha dispara la siguiente; la concurrencia "escucha" evita duplicadas.
