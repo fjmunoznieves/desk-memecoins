@@ -37,9 +37,16 @@ for a in archs:
             TR[m].append((t, ty == "ps_buy", d.get("trader"), d.get("sol") or 0, d.get("precio"), 1))
 q(f"QUIÉN COMPRA (trades del grabador) | archivos {len(archs)} | tokens con trades {len(TR)} | create {len(CRE)} | migraron {len(MIG)}")
 # billeteras seriales: compran en muchos tokens distintos (bots / cazadores)
-ntok = collections.Counter()
+# 15-dic: sin mirar el futuro. Serial = ya había comprado >=20 tokens distintos ANTES del cruce (1.ª compra por token, bisect).
+import bisect
+PRIM = collections.defaultdict(list)
 for m, L in TR.items():
-    for w in {x[2] for x in L if x[1]}: ntok[w] += 1
+    pb = {}
+    for x in L:
+        if x[1] and (x[2] not in pb or x[0] < pb[x[2]]): pb[x[2]] = x[0]
+    for w, t1 in pb.items(): PRIM[w].append(t1)
+for w in PRIM: PRIM[w].sort()
+def nser(w, t): return bisect.bisect_right(PRIM.get(w, []), t)
 NIV = [0.05, 0.1, 0.2, 0.3, 0.5]; E = []; RECH = collections.Counter()
 for m, L in TR.items():
     if m not in MIG: continue
@@ -79,7 +86,7 @@ for m, L in TR.items():
         snip_vend = sum(1 for w in snip if por[w] < 0.2 * compras_w[w])
         ult5 = [y for y in H if y[0] > tk - 300]; nb5 = {y[2] for y in ult5 if y[1]}
         prev = {y[2] for y in H if y[0] <= tk - 300}
-        ser = {w for w in compras_w if ntok[w] >= 20}
+        ser = {w for w in compras_w if nser(w, tk) >= 20}
         cre_neto = (compras_w.get(cre, 0) - sum(y[3] for y in S if y[2] == cre)) if cre else np.nan
         r = {"min desde creación": (tk - t0) / 60, "min desde migración": (tk - MIG[m]) / 60, "compradores únicos": len(compras_w),
              "vendedores únicos": len({y[2] for y in S}), "SOL compra / venta": bsol / max(ssol, 1e-9),
