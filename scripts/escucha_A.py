@@ -298,7 +298,10 @@ class Escucha:
             except Exception: self.n["X_err"] += 1
 
     def escribir(self, fila):
-        dia = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d")
+        # 16-dic: el ev_ del día llegaba a ~110 MB y GitHub rechaza archivos >100 MB; se parte en dos mitades
+        # (00-12 UTC: ev_AAAAMMDD[_b].tsv; 12-24 UTC: ev_AAAAMMDD_t2[_b].tsv). basename[3:11] sigue siendo la fecha.
+        ahora_ = dt.datetime.now(dt.timezone.utc)
+        dia = ahora_.strftime("%Y%m%d") + ("_t2" if ahora_.hour >= 12 else "")
         if dia != self.dia:
             if self.f: self.f.close()
             ruta = f"datos/escucha/ev_{dia}{SUFIJO}.tsv"
