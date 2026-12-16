@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-16 22:04",
+ "hora_utc": "2026-12-16 23:31",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -9,27 +9,6 @@
   "x_chainbase"
  ],
  "narrativas": [
-  {
-   "tema": "Pons",
-   "fuentes": [
-    "coingecko",
-    "trends"
-   ],
-   "calor": 80,
-   "porque": [
-    "entre lo más buscado en CoinGecko (PONS, puesto de capitalización 233)",
-    "búsqueda en tendencia en Google (500+)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "2K6N3AwwC9ZXbkBTpkwGCpW9DMasz9686sC2QZHQbuim",
-    "sym": "PONS",
-    "liq": 463410689,
-    "vol24": 81619,
-    "c24": 0,
-    "edad_h": 2344.4
-   }
-  },
   {
    "tema": "Trump Attends G20 Summit",
    "fuentes": [
@@ -162,12 +141,12 @@
    ],
    "token": {
     "cadena": "solana",
-    "token": "2fzQ1WfETPtW6zsBPoPS8ro6SwmA2zPdyL7MvHQYJQUY",
+    "token": "5mu9tEAtq5hbB3ZCqoViC4Hc8q6hfpn7mMnTWJWZ7VEs",
     "sym": "A5",
-    "liq": 17748,
-    "vol24": 100363,
-    "c24": 62760,
-    "edad_h": 0.7
+    "liq": 18673,
+    "vol24": 51226,
+    "c24": 68936,
+    "edad_h": 0.5
    }
   },
   {
@@ -182,41 +161,52 @@
    "token": null
   },
   {
-   "tema": "Collector Crypt",
+   "tema": "Starknet",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (CARDS, puesto de capitalización 187)"
+    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 112)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "98ZqwGWzZpWmPYYoEjGRuhjRaVz38dA4Xa5CmLpu3cLX",
-    "sym": "CARDS",
-    "liq": 644110426,
-    "vol24": 3,
-    "c24": 0.01,
-    "edad_h": 4906.6
+    "token": "8SnedPft1eMMMaDYjYiFZk36nP8xkS7S687Aeqp6Bp71",
+    "sym": "STRK",
+    "liq": 52145818,
+    "vol24": 81608,
+    "c24": -0.02,
+    "edad_h": 1771.8
    }
   },
   {
-   "tema": "Grass",
+   "tema": "Aero",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (GRASS, puesto de capitalización 134)"
+    "entre lo más buscado en CoinGecko (AERO, puesto de capitalización 121)"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Pendle",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (PENDLE, puesto de capitalización 175)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
-    "sym": "GRASS",
-    "liq": 215127,
-    "vol24": 350,
-    "c24": -6.91,
-    "edad_h": 18703.6
+    "token": "2cWnZTGudu8EZ6J7D95YC2CUxunG7Mcu1mLsfsDR9Jam",
+    "sym": "PENDLE",
+    "liq": 2119755875,
+    "vol24": 81619,
+    "c24": 0,
+    "edad_h": 1472.4
    }
   },
   {
@@ -226,16 +216,16 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (CLO, puesto 593)"
+    "entre lo más buscado en CoinMarketCap (CLO, puesto 589)"
    ],
    "token": {
     "cadena": "bsc",
     "token": "0x81D3A238b02827F62B9f390f947D36d4A5bf89D2",
     "sym": "CLO",
-    "liq": 25894,
-    "vol24": 23237,
-    "c24": 112,
-    "edad_h": 10284.3
+    "liq": 26016,
+    "vol24": 23355,
+    "c24": 114,
+    "edad_h": 10285.7
    }
   },
   {
@@ -251,10 +241,10 @@
     "cadena": "solana",
     "token": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
     "sym": "PENGU",
-    "liq": 1700677,
-    "vol24": 52418,
-    "c24": 1.38,
-    "edad_h": 17505.1
+    "liq": 1715915,
+    "vol24": 52742,
+    "c24": 3.35,
+    "edad_h": 17506.5
    }
   },
   {
@@ -264,35 +254,16 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (BARD, puesto 380)"
+    "entre lo más buscado en CoinMarketCap (BARD, puesto 379)"
    ],
    "token": {
     "cadena": "solana",
     "token": "LBTCgU4b3wsFKsPwBn1rRZDx5DoFutM6RPiEt1TPDsY",
     "sym": "LBTC",
-    "liq": 439229,
-    "vol24": 13385,
-    "c24": -2.35,
-    "edad_h": 11436.2
-   }
-  },
-  {
-   "tema": "Power Protocol",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (POWER, puesto 464)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "9syUs2ov9y7mgn4SqFtpoWQfpkNY3LKxK9U4HMpfGL1",
-    "sym": "POWER",
-    "liq": 187397590,
-    "vol24": 522863,
-    "c24": 0,
-    "edad_h": 220.5
+    "liq": 441972,
+    "vol24": 5555,
+    "c24": -1.13,
+    "edad_h": 11437.7
    }
   },
   {
@@ -311,7 +282,26 @@
     "liq": 231421,
     "vol24": 0,
     "c24": 9.38,
-    "edad_h": 10689.0
+    "edad_h": 10690.5
+   }
+  },
+  {
+   "tema": "Power Protocol",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (POWER, puesto 461)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "9syUs2ov9y7mgn4SqFtpoWQfpkNY3LKxK9U4HMpfGL1",
+    "sym": "POWER",
+    "liq": 187397590,
+    "vol24": 482423,
+    "c24": 0,
+    "edad_h": 222.0
    }
   },
   {
@@ -321,16 +311,16 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (FLOKI, puesto 125)"
+    "entre lo más buscado en CoinMarketCap (FLOKI, puesto 126)"
    ],
    "token": {
     "cadena": "bsc",
     "token": "0xfb5B838b6cfEEdC2873aB27866079AC55363D37E",
     "sym": "FLOKI",
-    "liq": 5386420,
-    "vol24": 504550,
-    "c24": 7.58,
-    "edad_h": 42921.8
+    "liq": 5385063,
+    "vol24": 517396,
+    "c24": 7.86,
+    "edad_h": 42923.3
    }
   },
   {
@@ -340,7 +330,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (BASED, puesto 665)"
+    "entre lo más buscado en CoinMarketCap (BASED, puesto 669)"
    ],
    "token": {
     "cadena": "solana",
@@ -349,17 +339,17 @@
     "liq": 3519,
     "vol24": 4,
     "c24": -0.55,
-    "edad_h": 9722.0
+    "edad_h": 9723.5
    }
   },
   {
-   "tema": "Anna's Archive announces likely shutdown",
+   "tema": "Booker, Padilla urge ICE training",
    "fuentes": [
     "bluesky"
    ],
    "calor": 70,
    "porque": [
-    "tendencia en Bluesky: The shadow library says an apparent enforcement action locked its team out of servers and data."
+    "tendencia en Bluesky: Senators Booker and Padilla say ICE agents need instruction, not new pain-inflicting tools."
    ],
    "token": null
   },
@@ -377,85 +367,25 @@
  ],
  "cruces_h18": [
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "Canada Emergency Cash Warning",
-   "fuentes": "x_chainbase,trending 1h",
+   "fuentes": "x_chainbase,trending 5m",
    "cadena": "solana",
    "token": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
    "sym": "CASH",
-   "liq": 2658995,
-   "mc": 104469,
-   "c1": 0,
+   "liq": 2659206,
+   "mc": 104490,
+   "c1": 0.02,
    "seguridad": "top10",
    "aviso": "no",
    "nuestras": "A2 B0 C0"
-  },
-  {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
-   "tema": "Collector Crypt",
-   "fuentes": "coingecko,trending 24h",
-   "cadena": "solana",
-   "token": "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp",
-   "sym": "CARDS",
-   "liq": 2633242,
-   "mc": 131179278,
-   "c1": 0.47,
-   "seguridad": "top10",
-   "aviso": "no",
-   "nuestras": "A15 B16 C0"
-  },
-  {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
-   "tema": "Anna's Archive announces likely shutdown",
-   "fuentes": "bluesky,trending 5m",
-   "cadena": "solana",
-   "token": "BAyzxtgJV82un3DLaWMUC9vwinpt5xofCbiEaij9pump",
-   "sym": "Anna",
-   "liq": 5916,
-   "mc": 11553,
-   "c1": -48.25,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
-   "tema": "Anna's Archive announces likely shutdown",
-   "fuentes": "bluesky,trending 5m",
-   "cadena": "solana",
-   "token": "38uk9Tvc23j8nwtrGWPcR5E5TwpYMnDnHcg4AP4YjfzQ",
-   "sym": "Anna",
-   "liq": 10,
-   "mc": 24462,
-   "c1": 60.16,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
-   "tema": "Anna's Archive announces likely shutdown",
-   "fuentes": "bluesky,trending 5m",
-   "cadena": "solana",
-   "token": "HFuMVqYkno5bxT2ksSmzpcxcqQtn9WtuF2swKZHjjHm3",
-   "sym": "ANNA",
-   "liq": 0,
-   "mc": 14366,
-   "c1": 212.38,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "Trump Attends G20 Summit",
    "fuentes": "x_chainbase",
    "calor": 90,
@@ -463,8 +393,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "TSMC Texas Plant Site",
    "fuentes": "x_chainbase",
    "calor": 88,
@@ -472,8 +402,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "Anthropic Singularity Begins",
    "fuentes": "x_chainbase",
    "calor": 86,
@@ -481,8 +411,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "King (2026 film)",
    "fuentes": "wikipedia",
    "calor": 86,
@@ -490,8 +420,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "Anthropic Singularity Claim",
    "fuentes": "x_chainbase",
    "calor": 84,
@@ -499,8 +429,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "Jensen Huang Hearing Disclosure",
    "fuentes": "x_chainbase",
    "calor": 82,
@@ -508,8 +438,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "Canada Emergency Cash Warning",
    "fuentes": "x_chainbase",
    "calor": 80,
@@ -517,8 +447,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797458672,
-   "hora_utc": "2026-12-16 22:04",
+   "ts": 1797463861,
+   "hora_utc": "2026-12-16 23:31",
    "tema": "SpaceX Starship Flight 16",
    "fuentes": "x_chainbase",
    "calor": 78,
