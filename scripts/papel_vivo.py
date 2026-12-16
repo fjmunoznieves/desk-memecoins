@@ -98,14 +98,14 @@ def evaluar():
     """Misma lógica de papel_compradores.py; solo registra cruces nuevos (no detectados antes)."""
     ahora = time.time(); ts_snap = SNAP.get("ts", 0); cnt = SNAP.get("c", {})
     # seriales: tokens que cada billetera compró por primera vez DESPUÉS del conteo horario (sin haberlos comprado antes en lo cargado)
-    PRIM = {w: sorted(t for t in v.values() if t > ts_snap) for w, v in FB.items()}
-    for m in [m for m in TR if m not in MIG and ahora - NACE.get(m, ahora) > 3 * 3600]: TR.pop(m, None)   # poda: no migró en 3 h
+    PRIM = {w: sorted(t for t in list(v.values()) if t > ts_snap) for w, v in list(FB.items())}   # list(): el grabador agrega en paralelo (RuntimeError h15)
+    for m in [m for m in list(TR) if m not in MIG and ahora - NACE.get(m, ahora) > 3 * 3600]: TR.pop(m, None)   # poda: no migró en 3 h
     if len(SIGS) > 3_000_000: SIGS.clear()
     def nser(w, t): return cnt.get(w, 0) + bisect.bisect_right(PRIM.get(w, []), t)
     nuevas = []
     for m, L in list(TR.items()):
         if m not in MIG or m in DET or m in DET_TARDE: continue
-        L.sort(key=lambda x: x[0]); ps = [x for x in L if x[5] == 1 and x[4]]
+        L = sorted(list(L), key=lambda x: x[0]); ps = [x for x in L if x[5] == 1 and x[4]]
         if len(ps) < 20: continue
         cur = [x for x in L if x[5] == 0 and x[4]]; p0 = ps[0][4]
         if cur and not (0.5 <= p0 / cur[-1][4] <= 2): continue
