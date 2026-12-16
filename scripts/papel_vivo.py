@@ -14,7 +14,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", ""); GTOKEN = os.environ.get("GITHUB_
 TR = collections.defaultdict(list); SIGS = set(); MIG = {}; SYM = {}; NACE = {}
 FB = collections.defaultdict(dict)   # billetera -> {mint: 1.ª compra} en lo cargado/en vivo; cuentan solo las posteriores al conteo horario
 SNAP = {"ts": 0, "c": {}}; DET = {}; DET_TARDE = set(); n = collections.Counter()
-SOLV = None
+SOLV = None; CARGADOS = set()   # sha de archivos de la rama ya cargados (16-dic: recarga en cada ciclo)
 def _api(metodo, ruta, cuerpo=None, raw=False):
     q = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{ruta}", data=json.dumps(cuerpo).encode() if cuerpo else None, method=metodo,
                                headers={"Authorization": f"Bearer {GTOKEN}", "Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json",
@@ -45,13 +45,18 @@ def agregar(d, solo_mig=False):
             TR[m].append((t, ty == "buy", d.get("trader") or d.get("traderPublicKey"), d.get("sol") or d.get("solAmount") or 0, p, 0))
         else:
             TR[m].append((t, ty == "ps_buy", d.get("trader"), d.get("sol") or 0, d.get("precio"), 1))
-def cargar_historia():
-    """Archivos de las últimas HORAS_HIST horas de la rama datos-solana-min + conteo de seriales + detecciones ya hechas."""
+def cargar_historia(inicial=True):
+    """Archivos de las últimas HORAS_HIST horas de la rama datos-solana-min + conteo de seriales + detecciones ya hechas.
+    16-dic (hueco BR8R…pump: migró 13:44 en el turno anterior, cruzó 13:57 y el archivo del turno anterior se subió 14:09, después de
+    la carga inicial): con inicial=False se llama en cada ciclo y solo baja archivos nuevos o cambiados (por sha)."""
     global SNAP, SOLV
+    if not inicial: return _cargar_rama(False)
     try: SNAP = json.load(gzip.open("datos/estudios/compradores/seriales_cuenta.json.gz", "rt")); n["seriales_snap"] = len(SNAP["c"])
     except Exception as e: n["seriales_snap_error " + type(e).__name__] += 1
     try: SOLV = sorted(json.load(open("datos/estudios/compradores/sol_usd_hora.json"))["data"]["attributes"]["ohlcv_list"])
     except Exception as e: n["sol_usd_error"] += 1
+    _cargar_rama(True)
+def _cargar_rama(inicial):
     if not (REPO and GTOKEN): return
     BRUTO = []; ahora = time.time(); dias = sorted({time.strftime("%Y-%m-%d", time.gmtime(ahora - h * 3600)) for h in range(int(HORAS_HIST) + 2)})
     for dia in dias:
@@ -61,8 +66,10 @@ def cargar_historia():
             try: hh = int(it["name"][:2])
             except Exception: continue
             t_arch = calendar.timegm(time.strptime(f"{dia} {hh}", "%Y-%m-%d %H"))
-            if ahora - t_arch > HORAS_HIST * 3600 + 3600: continue
-            try: BRUTO.append(gzip.decompress(_api("GET", f"contents/solana_min/{dia}/{it['name']}?ref=datos-solana-min", raw=True)).decode()); n["hist_archivos"] += 1
+            if ahora - t_arch > HORAS_HIST * 3600 + 3600 or it.get("sha") in CARGADOS: continue
+            try:
+                BRUTO.append(gzip.decompress(_api("GET", f"contents/solana_min/{dia}/{it['name']}?ref=datos-solana-min", raw=True)).decode())
+                CARGADOS.add(it.get("sha")); n["hist_archivos" if inicial else "hist_archivos_nuevos"] += 1
             except Exception as e: n["hist_error " + type(e).__name__] += 1
     for txt in BRUTO:   # 1.ª pasada: migraciones y símbolos (para guardar solo trades de migrados)
         for l in txt.splitlines():
@@ -77,7 +84,9 @@ def cargar_historia():
     BRUTO.clear(); n["hist_tokens_migrados"] = len(MIG)
     try:
         for it in _api("GET", "contents/papel_vivo?ref=datos-solana-min"):
+            if it.get("sha") in CARGADOS: continue
             try:
+                CARGADOS.add(it.get("sha"))
                 for k, v in json.loads(_api("GET", f"contents/papel_vivo/{it['name']}?ref=datos-solana-min", raw=True)).items(): DET.setdefault(k, v)
             except Exception: pass
     except Exception: pass

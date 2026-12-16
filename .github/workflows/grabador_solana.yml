@@ -12,7 +12,7 @@ jobs:
   grabar:
     runs-on: ubuntu-latest
     timeout-minutes: 355
-    permissions: { contents: write }
+    permissions: { contents: write, issues: write }   # 16-dic: avisos de papel en vivo en el issue #526
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

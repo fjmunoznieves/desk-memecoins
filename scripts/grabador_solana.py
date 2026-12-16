@@ -155,6 +155,7 @@ async def papel_cada_5min():
     except Exception as ex: n["papel_vivo_carga_error " + type(ex).__name__] += 1
     while time.time() - t0 < MINUTOS * 60 - 30:
         try:
+            await asyncio.to_thread(PV.cargar_historia, False)   # archivos que el turno anterior subió después de la carga inicial
             nuevas = await asyncio.to_thread(PV.evaluar)
             if nuevas: await asyncio.to_thread(PV.subir, nuevas)
         except Exception as ex: n["papel_vivo_error " + type(ex).__name__] += 1
@@ -183,6 +184,9 @@ async def main():
                          *[bucle(lambda u=u: logs_ps(u), "ps" + str(i)) for i, u in enumerate(RPCS)], pools_cada_10min(), papel_cada_5min())
 asyncio.run(main())
 if f: f.close()
+try:   # 16-dic: última evaluación con todo lo grabado (cubre cruces de los últimos minutos del turno, antes que el turno siguiente tenga la historia)
+    PV.cargar_historia(False); _nv = PV.evaluar(); PV.subir(_nv); PV.n["detecciones_cierre"] += len(_nv)
+except Exception as ex: PV.n["error_cierre " + type(ex).__name__] += 1
 pools_subir()
 res = dict(turno=TURNO, inicio=dt.datetime.fromtimestamp(t0, dt.UTC).strftime("%Y-%m-%d %H:%M"), minutos=round((time.time() - t0) / 60, 1), **n)
 res.update({"papel_vivo " + k: v for k, v in PV.n.items()})
