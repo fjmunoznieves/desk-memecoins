@@ -16,6 +16,8 @@ _src = open("scripts/escucha_A.py").read()
 _ns = dict(base64=base64, struct=struct, hashlib=hashlib, time=time)
 exec(_src[_src.index("PUMP = "):_src.index("class Conexion")], _ns)
 decodificar, PUMP, PSWAP = _ns["decodificar"], _ns["PUMP"], _ns["PSWAP"]
+# 16-dic (Fran OK 13:12 UTC): papel compradores EN VIVO cada 5 min dentro del grabador (regla congelada, solo registra). Ver scripts/papel_vivo.py
+import papel_vivo as PV
 # 4-dic prueba2: mainnet-beta cortó 14 veces en 15 min -> dos servidores a la vez, sin duplicar (por firma)
 RPCS = [u for u in os.environ.get("GRAB_WS", "wss://api.mainnet-beta.solana.com,wss://solana-rpc.publicnode.com").split(",") if u]
 VISTAS = collections.OrderedDict()
@@ -88,6 +90,7 @@ async def sesion():
             n[tipo] += 1; ahora = time.time()
             e = {k: m[k] for k in CAMPOS if k in m}; e["t"] = round(ahora, 2)
             archivo().write(json.dumps(e, separators=(",", ":")) + "\n")
+            if tipo in ("create", "migrate"): PV.agregar(e)
             if tipo == "create" and m.get("mint"):
                 vivos[m["mint"]] = ahora
             elif tipo in ("buy", "sell"): n["trades"] += 1
@@ -114,8 +117,9 @@ async def logs(RPC):
                 n["logs_trades_pf"] += 1
                 if e["clave"] in vivos:
                     n["trades"] += 1
-                    archivo().write(json.dumps(dict(txType="buy" if e["compra"] else "sell", mint=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
-                                                    precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=v.get("signature")), separators=(",", ":")) + "\n")
+                    ev = dict(txType="buy" if e["compra"] else "sell", mint=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
+                              precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=v.get("signature"))
+                    archivo().write(json.dumps(ev, separators=(",", ":")) + "\n"); PV.agregar(ev)
 async def logs_ps(RPC):
     import websockets
     async with websockets.connect(RPC, open_timeout=20, max_size=2**24, ping_interval=20) as ws:
@@ -141,8 +145,20 @@ async def logs_ps(RPC):
                 mint, tc = POOLS[e["clave"]]
                 if time.time() - tc > SEGUIR_PS: continue
                 n["ps_trades"] += 1
-                archivo().write(json.dumps(dict(txType="ps_buy" if e["compra"] else "ps_sell", mint=mint, pool=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
-                                                precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=sig), separators=(",", ":")) + "\n")
+                ev = dict(txType="ps_buy" if e["compra"] else "ps_sell", mint=mint, pool=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
+                          precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=sig)
+                archivo().write(json.dumps(ev, separators=(",", ":")) + "\n"); PV.agregar(ev)
+async def papel_cada_5min():
+    # espera 6 min para que el turno anterior haya subido sus archivos, carga historia y evalúa cada 5 min (errores no tumban el grabador)
+    await asyncio.sleep(360)
+    try: await asyncio.to_thread(PV.cargar_historia)
+    except Exception as ex: n["papel_vivo_carga_error " + type(ex).__name__] += 1
+    while time.time() - t0 < MINUTOS * 60 - 30:
+        try:
+            nuevas = await asyncio.to_thread(PV.evaluar)
+            if nuevas: await asyncio.to_thread(PV.subir, nuevas)
+        except Exception as ex: n["papel_vivo_error " + type(ex).__name__] += 1
+        await asyncio.sleep(PV.CADA)
 async def pools_cada_10min():
     while time.time() - t0 < MINUTOS * 60 - 30:
         await asyncio.sleep(600); await asyncio.to_thread(pools_subir)
@@ -164,11 +180,12 @@ async def bucle(f_, etiqueta):
 async def main():
     await asyncio.to_thread(pools_previos)
     await asyncio.gather(bucle(sesion, "pp"), *[bucle(lambda u=u: logs(u), "rpc" + str(i)) for i, u in enumerate(RPCS)],
-                         *[bucle(lambda u=u: logs_ps(u), "ps" + str(i)) for i, u in enumerate(RPCS)], pools_cada_10min())
+                         *[bucle(lambda u=u: logs_ps(u), "ps" + str(i)) for i, u in enumerate(RPCS)], pools_cada_10min(), papel_cada_5min())
 asyncio.run(main())
 if f: f.close()
 pools_subir()
 res = dict(turno=TURNO, inicio=dt.datetime.fromtimestamp(t0, dt.UTC).strftime("%Y-%m-%d %H:%M"), minutos=round((time.time() - t0) / 60, 1), **n)
+res.update({"papel_vivo " + k: v for k, v in PV.n.items()})
 os.makedirs(BASE + "turnos", exist_ok=True)   # un archivo por turno (los turnos se solapan; sin choques al guardar)
 json.dump(res, open(BASE + f"turnos/{dt.datetime.fromtimestamp(t0, dt.UTC):%Y-%m-%d_%H%M}_{TURNO}.json", "w"))
 print(json.dumps(res))

@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q websockets
+      - run: pip install -q websockets numpy
       - run: MINUTOS="${{ inputs.minutos }}" TURNO="${{ inputs.turno }}" python scripts/grabador_solana.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -62,6 +62,15 @@ for m, L in TR.items():
     for w, t1 in pb.items(): PRIM[w].append(t1)
 for w in PRIM: PRIM[w].sort()
 def nser(w, t): return bisect.bisect_right(PRIM.get(w, []), t)
+# 16-dic: conteo de seriales para el evaluador EN VIVO del grabador (scripts/papel_vivo.py): tokens distintos por billetera hasta TS
+# Se rehace cada 6 h (no cada hora: el archivo pesa ~3 MB y engordaría el repo); el evaluador suma lo posterior con sus 7 h de historia.
+SERF = "datos/estudios/compradores/seriales_cuenta.json.gz"
+try: _ts_prev = json.load(gzip.open(SERF, "rt"))["ts"]
+except Exception: _ts_prev = 0
+TS_ALL = max((x[0] for L in TR.values() for x in L if x[0]), default=0)
+if TS_ALL - _ts_prev >= 6 * 3600:
+    with gzip.open(SERF, "wt") as _f:
+        json.dump({"ts": TS_ALL, "c": {w: len(v) for w, v in PRIM.items() if len(v) >= 10}}, _f)
 ant = {}
 if os.path.exists("datos/papel_compradores.tsv"):
     for l in open("datos/papel_compradores.tsv").read().splitlines()[1:]:
@@ -112,6 +121,48 @@ for e in E:
         e["gt"] = "ok" if lo * 0.9 <= p <= hi * 1.1 else f"fuera({p / ((lo + hi) / 2):.2f}x)"
     except Exception:
         e["gt"] = "sin_gt"
+# 16-dic (Fran OK 13:12 UTC): PAPEL EN VIVO. Detecciones del grabador cada 5 min (rama datos-solana-min, papel_vivo/*.json).
+# Entrada = 1.er trade de PumpSwap >= max(cruce + 60 s, detección): lo que de verdad se habría podido comprar. Misma salida y costos.
+V = []
+DETV = {}
+for l in subprocess.run(["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD"], capture_output=True, text=True).stdout.split():
+    if l.startswith("papel_vivo/") and l.endswith(".json"):
+        try:
+            for k, v in json.loads(subprocess.run(["git", "show", f"FETCH_HEAD:{l}"], capture_output=True).stdout).items(): DETV.setdefault(k, v)
+        except Exception: pass
+for m, d in DETV.items():
+    L = sorted(TR.get(m, []), key=lambda x: x[0]); ps = [x for x in L if x[5] == 1 and x[4]]
+    if not ps: V.append(dict(d, est="sin trades", pct=np.nan, usd=np.nan, tent=d["t_det"], px_usd=np.nan, mc_ent=np.nan, pool=POOL.get(m, ""))); continue
+    su = solusd(ps[0][0]); mc = np.array([x[4] * 1e9 * su / 1e6 for x in ps]); tt = np.array([x[0] for x in ps])
+    ent = np.flatnonzero(tt >= max(d["tcruce"] + 60, d["t_det"]))
+    if not len(ent): V.append(dict(d, est="esperando", pct=np.nan, usd=np.nan, tent=d["t_det"], px_usd=np.nan, mc_ent=np.nan, pool=POOL.get(m, ""))); continue
+    je = ent[0]; e = mc[je]; r_ = mc[je:] / e; tr_ = tt[je:]
+    h = np.flatnonzero(((r_ >= 1.5) | (r_ <= 0.75)) & (tr_ <= tt[je] + 6 * 3600))
+    if len(h): res = (0.5 if r_[h[0]] >= 1.5 else r_[h[0]] - 1); est = "TP" if r_[h[0]] >= 1.5 else "piso"
+    elif ahora - tt[je] >= 6 * 3600 + 3600: w = np.flatnonzero(tr_ <= tt[je] + 6 * 3600)[-1]; res = r_[w] - 1; est = "6h"
+    else: res = r_[-1] - 1; est = "abierta"
+    V.append(dict(d, est=est, pct=res * 100, usd=20 * (res - 0.02) if est != "abierta" else np.nan, tent=tt[je], px_usd=ps[je][4] * su, mc_ent=e * 1e6, pool=POOL.get(m, "")))
+antv = {}
+if os.path.exists("datos/papel_vivo.tsv"):
+    for l in open("datos/papel_vivo.tsv").read().splitlines()[1:]:
+        c = l.split("\t"); antv[c[0]] = c
+for e in V:
+    c = antv.get(e["tok"]); e["gt"] = c[-1] if c and c[-1] not in ("", "sin_gt") else ""
+    if e["gt"] or not e["pool"] or e["est"] not in ("TP", "piso", "6h"): continue
+    t = int(e["tent"]); o = get(f"https://api.geckoterminal.com/api/v2/networks/solana/pools/{e['pool']}/ohlcv/minute?aggregate=1&before_timestamp={t + 120}&limit=10&currency=usd")
+    time.sleep(2.2)
+    try:
+        v = [x for x in o["data"]["attributes"]["ohlcv_list"] if x[0] <= t < x[0] + 60]
+        lo, hi = v[0][3], v[0][2]; p = e["px_usd"]
+        e["gt"] = "ok" if lo * 0.9 <= p <= hi * 1.1 else f"fuera({p / ((lo + hi) / 2):.2f}x)"
+    except Exception:
+        e["gt"] = "sin_gt"
+V.sort(key=lambda e: e["t_det"])
+colsv = ["tok", "sym", "niv", "tcruce", "t_det", "atraso_min", "tent", "mc_ent", "ser", "nuevos", "tpm", "est", "pct", "usd", "pool", "gt"]
+with open("datos/papel_vivo.tsv", "w") as f:
+    f.write("\t".join(colsv) + "\n")
+    for e in V:
+        f.write("\t".join(str(round(e[c], 4)) if isinstance(e[c], float) else str(e[c]) for c in colsv) + "\n")
 E.sort(key=lambda e: e["tent"])
 cols = ["tok", "niv", "tmig", "tcruce", "tent", "mc_ent", "ser", "nuevos", "tpm", "est", "pct", "usd", "pool", "ofi", "gt"]
 with open("datos/papel_compradores.tsv", "w") as f:
@@ -131,6 +182,17 @@ q(f"PAPEL COMPRADORES | actualizado {time.strftime('%Y-%m-%d %H:%M', time.gmtime
 q(f"Regla: cruce 0,05/0,1/0,2M en PumpSwap, seriales <{SER_MAX} %, nuevos 5 min >{NUEVOS_MIN}, trades/min >{TPM_MIN}; +60 s; TP x1,5 / piso -25 / 6 h; 2 %; 20 USD")
 bloque("OFICIAL desde congelado", [e for e in E if e["ofi"]])
 bloque("Referencia antes de congelar (dentro de muestra)", [e for e in E if not e["ofi"]])
+q("")
+VC = [e for e in V if e["est"] in ("TP", "piso", "6h", "abierta")]
+bloque("EN VIVO cada 5 min (desde 16-dic; entrada = 1.er trade desde max(cruce+60 s, detección))", VC)
+if V:
+    q(f"   detecciones {len(V)} | atraso mediano {np.median([e['atraso_min'] for e in V]):.1f} min | sin trades/esperando {sum(e['est'] in ('sin trades', 'esperando') for e in V)}")
+    of = {e["tok"] for e in E if e["ofi"] and e["tent"] >= min(e2["t_det"] for e2 in V) - 3600}; vi = {e["tok"] for e in V}
+    q(f"   comparación con el cálculo horario (mismo periodo): ambos {len(of & vi)} | solo horario {len(of - vi)} | solo en vivo {len(vi - of)}")
+    for e in V[-10:]:
+        q(f"   {time.strftime('%m-%d %H:%M', time.gmtime(e['t_det']))} {e['sym'] or '?'} {e['tok']} {e['niv']}M atraso {e['atraso_min']} min {e['est']} "
+          + (f"{e['pct']:+.0f} %" if e['pct'] == e['pct'] else "") + f" GT {e['gt'] or '-'} https://dexscreener.com/solana/{e['tok']}")
+q("")
 for e in [e for e in E if e["ofi"]][-10:]:
     q(f"   {time.strftime('%m-%d %H:%M', time.gmtime(e['tent']))} {e['tok']} {e['niv']}M MC {e['mc_ent'] / 1e3:.0f}k {e['est']} {e['pct']:+.0f} % GT {e['gt'] or '-'} https://dexscreener.com/solana/{e['tok']}")
 open("datos/papel_compradores_resumen.txt", "w").write("\n".join(O) + "\n")
