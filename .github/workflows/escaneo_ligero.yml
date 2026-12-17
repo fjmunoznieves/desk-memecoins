@@ -9,8 +9,11 @@ on:
 permissions:
   contents: write
   issues: write
+# 17-dic (Fran OK): grupo propio. En h16 la corrida en cola del ligero se cancelaba cuando otra del grupo (escaneo, reloj,
+# frente_w) entraba a la cola (GitHub deja solo 1 pendiente por grupo): 15-dic 05:56, 16-dic 06:56, 08:56 y 22:56 UTC.
+# El choque al guardar con frente_w.yml lo resuelve scripts/guardar_frente.sh (recalcula sobre main).
 concurrency:
-  group: h16
+  group: ligero
   cancel-in-progress: false
 jobs:
   ligero:

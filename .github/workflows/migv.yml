@@ -1,0 +1,52 @@
+name: Migraciones con velas (Solana M, paper, solo mide)
+# 17-dic (Fran OK): el paso (0c) del resumen diario (migraciones del grabador + velas GT 1 min + velocidad y rango R1-R3 sobre M)
+# pasa a GitHub como medicion_w.yml: en el equipo de Claude pasaba de 2 h y los cortes dañaban velas.jsonl.gz.
+# Manual (sin horario): lo lanza la tarea diaria de Claude. No cambia ninguna regla congelada; solo mide.
+on:
+  workflow_dispatch:
+    inputs:
+      max_min:
+        description: "Minutos máximos bajando velas (corte limpio, reanudable)"
+        default: "200"
+permissions:
+  contents: write
+concurrency:
+  group: migv
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q numpy
+      - name: Migraciones del grabador (rama datos-solana-min, 3 últimos días)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse -b datos-solana-min "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama_solana
+          # solana_min pesa ~3,3 GB: solo los 3 últimos días (mig_json.py agrega con setdefault; lo anterior ya está en el json)
+          git -C /tmp/rama_solana sparse-checkout set $(for d in 0 1 2; do echo solana_min/$(date -u -d "-$d day" +%F); done)
+          du -sh /tmp/rama_solana/solana_min || true
+          python3 scripts/mig_json.py .
+      - name: Velas GT 1 min (corte limpio con MAX_MIN, no se mata el proceso)
+        run: MAX_MIN=${{ github.event.inputs.max_min || '200' }} python3 scripts/solana_migraciones_velas.py
+      - name: Velocidad y rango R1-R3 sobre M (reglas congeladas)
+        run: |
+          python3 scripts/solana_velocidad.py > /tmp/velocidad.log 2>&1 || { tail -20 /tmp/velocidad.log; echo "::error::solana_velocidad.py falló"; touch /tmp/fallo; }
+          python3 scripts/solana_rango_forward.py > /tmp/rango.log 2>&1 || { tail -20 /tmp/rango.log; echo "::error::solana_rango_forward.py falló"; touch /tmp/fallo; }
+          cat datos/estudios/integral/solana_rango_forward.txt || true
+      - name: Guardar (aunque falle, para no perder velas)
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/solana_migraciones/ datos/estudios/integral/solana_velocidad.txt datos/estudios/integral/solana_rango_forward.txt 2>/dev/null || true
+          git commit -qm "Migraciones con velas $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nada que guardar"; exit 0; }
+          for i in 1 2 3 4 5 6; do
+            git push -q && echo "subido" && break
+            git pull -q --rebase origin main || { git rebase --abort || true; git pull -q --no-rebase -X ours origin main || true; }
+            sleep $((RANDOM % 10 + 3))
+            [ $i -eq 6 ] && { echo "::error::no se pudo guardar"; exit 1; }
+          done
+          [ ! -f /tmp/fallo ] || exit 1

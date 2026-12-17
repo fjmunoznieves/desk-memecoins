@@ -69,10 +69,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [ "$(date -u +%Y%m%d)" -gt 20261211 ]; then echo "fin de la escucha, sin relevo"; exit 0; fi
           if [ -f /tmp/no_corrio ]; then echo "no corrió: sin relevo"; exit 0; fi
+          # 17-dic (Fran OK): las velas de respaldo se disparan siempre al terminar el turno; antes quedaban detrás de la
+          # fecha de fin (11-dic) y estuvieron paradas del 11 al 17-dic. La fecha solo frena el relevo de respaldo de la escucha.
           curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/velas_escucha.yml/dispatches" -d '{"ref":"main"}' && echo "velas de respaldo disparadas"
+          if [ "$(date -u +%Y%m%d)" -gt 20261211 ]; then echo "fin de la escucha, sin relevo de respaldo"; exit 0; fi
           # el relevo normal es solapado (lo dispara el script 20 min antes); este es solo de respaldo si aquel falló
           if [ -f /tmp/relevo_hecho ]; then echo "relevo solapado ya hecho (turno $(cat /tmp/relevo_hecho))"; exit 0; fi
           otro=$([ "${{ github.event.inputs.turno || 'a' }}" = "a" ] && echo b || echo a)
