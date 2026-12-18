@@ -96,7 +96,7 @@ def resumen(wr, fotos):
                  f"{'' if st is None else st}\t{'' if imp is None else round(imp * 100, 3)}\t{fu}")
     open(RES, "w").write("\n".join(L) + "\n"); print("\n".join(L[:7]))
 def main():
-    wr = leer("datos/frente_wr.tsv"); fotos = leer(OUT); ya = {f["token"].lower() for f in fotos if not f.get("error")}
+    wr = leer("datos/frente_wr.tsv"); fotos = leer(OUT); ya = {f["token"].lower() for f in fotos}
     ahora = int(time.time()); nuevas = []
     for s in wr:
         if s.get("cadena") != "bsc" or not s.get("pool") or s["token"].lower() in ya: continue
