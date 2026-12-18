@@ -1,0 +1,22 @@
+# Configuración del bot W-R. Copiar a config.ini y editar. Este archivo NO lleva llaves: el bot solo funciona en modo papel.
+[bot]
+modo = papel
+# reglas activas: bsc (W-R BSC, salida W-3) y/o robinhood (W-R RH, salida W-4)
+reglas = bsc,robinhood
+# montos y límites (CRITERIO provisional: los valores con datos llegan en el documento del 20-dic)
+monto_usd = 20
+max_abiertas = 5
+tope_perdida_diaria_usd = 60
+pausa_tras_perdidas_seguidas = 4
+horas_de_pausa = 12
+# filtros antes de entrar
+impuesto_max = 0.10
+impacto_max = 0.03
+# no entrar si la señal tiene más de estos minutos (el estudio re-medido usa 2-6 min)
+atraso_max_min = 15
+gas_usd = 0.10
+# avisos por Telegram (opcional): token de @BotFather y tu chat id
+telegram_token =
+telegram_chat_id =
+# opcional: token de GitHub de solo lectura para revisar señales cada 30 s (sin token: cada 75 s)
+github_token =
