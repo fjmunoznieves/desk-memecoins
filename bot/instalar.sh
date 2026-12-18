@@ -7,6 +7,7 @@ id botwr >/dev/null 2>&1 || useradd --system --home "$DIR" --shell /usr/sbin/nol
 mkdir -p "$DIR"
 curl -fsSL "$URL/bot_wr.py" -o "$DIR/bot_wr.py"
 curl -fsSL "$URL/config.ini.ejemplo" -o "$DIR/config.ini.ejemplo"
+curl -fsSL "$URL/telegram.sh" -o "$DIR/telegram.sh"
 [ -f "$DIR/config.ini" ] || cp "$DIR/config.ini.ejemplo" "$DIR/config.ini"
 chown -R botwr:botwr "$DIR"; chmod 600 "$DIR/config.ini"
 cat > /etc/systemd/system/bot-wr.service <<UNIT
@@ -27,5 +28,5 @@ systemctl daemon-reload
 systemctl enable --now bot-wr
 systemctl restart bot-wr
 sleep 3; systemctl --no-pager status bot-wr | head -5
-echo "Listo. Configuración: sudo nano $DIR/config.ini  (luego: sudo systemctl restart bot-wr)"
+echo "Listo. Para avisos en Telegram: sudo bash $DIR/telegram.sh"
 echo "Ver lo que hace: sudo journalctl -u bot-wr -f   |   operaciones: $DIR/operaciones.tsv"

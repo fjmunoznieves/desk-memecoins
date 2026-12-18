@@ -12,7 +12,7 @@ Antes de cada entrada revisa: límite de posiciones abiertas, tope de pérdida d
 1. Entrar al servidor desde Windows: abrir **PowerShell** y escribir `ssh root@IP_DEL_SERVIDOR` (la IP y la clave las da el proveedor).
 2. Instalar el bot con un solo comando:
    `curl -fsSL https://raw.githubusercontent.com/fjmunoznieves/desk-memecoins/main/bot/instalar.sh | sudo bash`
-3. (Opcional) Avisos por Telegram:
+3. Avisos por Telegram: crear el bot con **@BotFather** (`/newbot`, copiar el token) y correr `sudo bash /opt/bot-wr/telegram.sh`, que pide el token y detecta tu chat solo. (Forma manual:)
    - En Telegram, hablar con **@BotFather** → `/newbot` → copiar el token.
    - Escribirle cualquier mensaje a tu bot nuevo y abrir `https://api.telegram.org/bot<TOKEN>/getUpdates` para ver tu `chat id`.
    - `sudo nano /opt/bot-wr/config.ini` → pegar `telegram_token` y `telegram_chat_id` → guardar (Ctrl+O, Enter, Ctrl+X).

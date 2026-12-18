@@ -80,7 +80,7 @@ def puede_entrar(E):
     if E["pausa_manual"]: return "pausado a mano (/reanudar)"
     if t < E["pausado_hasta"]: return f"pausa hasta {hora(E['pausado_hasta'])}"
     if len(E["abiertas"]) >= MAX_ABIERTAS: return f"máximo {MAX_ABIERTAS} posiciones abiertas"
-    if E["pnl_dia"] <= -TOPE_DIA: return f"tope de pérdida diaria ({E['pnl_dia']:+.2f} USD)"
+    if TOPE_DIA > 0 and E["pnl_dia"] <= -TOPE_DIA: return f"tope de pérdida diaria ({E['pnl_dia']:+.2f} USD)"
     return None
 
 def entrar(E, s, par):
@@ -116,7 +116,7 @@ def cerrar(E, tok, motivo):
     E["perdidas_seguidas"] = E["perdidas_seguidas"] + 1 if pnl < 0 else 0
     registrar([hora(), "CIERRE (papel)", p["cadena"], tok, p["sym"], "", f"{p['cobrado']:.2f}", f"{pnl:+.2f}", motivo])
     avisar(f"{'✅' if pnl >= 0 else '🔴'} CIERRE (papel) {p['sym']} {p['cadena']} | {motivo} | {pnl:+.2f} USD | día {E['pnl_dia']:+.2f}")
-    if E["perdidas_seguidas"] >= PAUSA_N:
+    if PAUSA_N > 0 and E["perdidas_seguidas"] >= PAUSA_N:
         E["pausado_hasta"] = ahora() + PAUSA_H * 3600; E["perdidas_seguidas"] = 0
         avisar(f"⏸ {PAUSA_N} pérdidas seguidas: pausa de entradas hasta {hora(E['pausado_hasta'])}")
 
