@@ -45,8 +45,10 @@ def foto(s, ahora):
         t0, t1, r0, r1 = v2(d["pool"]); tok = s["token"].lower()
         q, rq = (t1, r1) if t0 == tok else (t0, r0) if t1 == tok else (None, None)
         if q is None: raise RuntimeError("el pool no contiene el token")
-        usd = rq / 10 ** decimales(q) * (b if q == WBNB else 1 if q in STABLE else float("nan"))
-        d.update(tipo_pool="v2", quote=q, reserva_quote_usd=round(usd), impacto20_pct=round(20 / (usd + 20) * 100, 3) if usd == usd else "")
+        if q != WBNB and q not in STABLE:
+            d.update(tipo_pool="v2_quote_otro", quote=q, error="quote sin precio USD (se usa liq de la señal)"); return d
+        usd = rq / 10 ** decimales(q) * (b if q == WBNB else 1)
+        d.update(tipo_pool="v2", quote=q, reserva_quote_usd=round(usd), impacto20_pct=round(20 / (usd + 20) * 100, 3))
     except Exception as e: d.update(tipo_pool="no_v2_o_error", error=str(e)[:120])
     return d
 def num(x):
