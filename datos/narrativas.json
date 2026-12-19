@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-19 09:59",
+ "hora_utc": "2026-12-19 15:06",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -10,17 +10,25 @@
  ],
  "narrativas": [
   {
-   "tema": "SpaceX Starship Flight 16",
+   "tema": "Virtuals Protocol",
    "fuentes": [
-    "x_chainbase",
-    "trends"
+    "coingecko",
+    "coinmarketcap"
    ],
-   "calor": 88,
+   "calor": 80,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 7): The Federal Aviation Administration has approved SpaceX's Starship Flight 16, targeting a December 20 launch with attempts to catch both the Super Heavy booster…",
-    "búsqueda en tendencia en Google (100+)"
+    "entre lo más buscado en CoinGecko (VIRTUAL, puesto de capitalización 143)",
+    "entre lo más buscado en CoinMarketCap (VIRTUAL, puesto 105)"
    ],
-   "token": null
+   "token": {
+    "cadena": "robinhood",
+    "token": "0xc6911796042b15d7Fa4F6CDe69e245DdCd3d9c31",
+    "sym": "VIRTUAL",
+    "liq": 804551,
+    "vol24": 225371,
+    "c24": 14.51,
+    "edad_h": 4091.7
+   }
   },
   {
    "tema": "Luigi Mangione",
@@ -35,10 +43,10 @@
     "cadena": "solana",
     "token": "5XyKkFaJpAmsH4Tf2EFj3S61W3hC5cJhxNZQQ5h1pump",
     "sym": "Luigi",
-    "liq": 86904,
-    "vol24": 211751,
-    "c24": -31.22,
-    "edad_h": 17751.6
+    "liq": 84755,
+    "vol24": 219376,
+    "c24": -35.3,
+    "edad_h": 17756.7
    }
   },
   {
@@ -108,6 +116,17 @@
    "token": null
   },
   {
+   "tema": "SpaceX Starship Flight 16",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 78,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 7): The Federal Aviation Administration has approved SpaceX's Starship Flight 16, targeting a December 20 launch with attempts to catch both the Super Heavy booster…"
+   ],
+   "token": null
+  },
+  {
    "tema": "US Iraq Oil Deal Advance",
    "fuentes": [
     "x_chainbase"
@@ -152,41 +171,41 @@
    "token": null
   },
   {
-   "tema": "Pons",
+   "tema": "NATIX Network",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (PONS, puesto de capitalización 226)"
+    "entre lo más buscado en CoinGecko (NATIX, puesto de capitalización 828)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "2K6N3AwwC9ZXbkBTpkwGCpW9DMasz9686sC2QZHQbuim",
-    "sym": "PONS",
-    "liq": 463410704,
-    "vol24": 145070,
-    "c24": 0,
-    "edad_h": 2404.3
+    "token": "FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
+    "sym": "NATIX",
+    "liq": 296221,
+    "vol24": 36064,
+    "c24": -1.4,
+    "edad_h": 20905.5
    }
   },
   {
-   "tema": "Pendle",
+   "tema": "Starknet",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (PENDLE, puesto de capitalización 160)"
+    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 109)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "2cWnZTGudu8EZ6J7D95YC2CUxunG7Mcu1mLsfsDR9Jam",
-    "sym": "PENDLE",
-    "liq": 2119755889,
-    "vol24": 123949,
-    "c24": 0,
-    "edad_h": 1530.9
+    "token": "8SnedPft1eMMMaDYjYiFZk36nP8xkS7S687Aeqp6Bp71",
+    "sym": "STRK",
+    "liq": 52145835,
+    "vol24": 130837,
+    "c24": -0.01,
+    "edad_h": 1835.4
    }
   },
   {
@@ -196,36 +215,58 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (GALA, puesto de capitalización 359)"
+    "entre lo más buscado en CoinGecko (GALA, puesto de capitalización 365)"
    ],
    "token": {
     "cadena": "bsc",
     "token": "0x7dDEE176F665cD201F93eEDE625770E2fD911990",
     "sym": "GALA",
     "liq": 4414,
-    "vol24": 960,
-    "c24": -1.26,
-    "edad_h": 43920.1
+    "vol24": 615,
+    "c24": 16.57,
+    "edad_h": 43925.2
    }
   },
   {
-   "tema": "Virtuals Protocol",
+   "tema": "Kinetiq",
    "fuentes": [
-    "coinmarketcap"
+    "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (VIRTUAL, puesto 105)"
+    "entre lo más buscado en CoinGecko (KNTQ, puesto de capitalización 263)"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Useless Coin",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (USELESS, puesto de capitalización 228)"
    ],
    "token": {
-    "cadena": "robinhood",
-    "token": "0xc6911796042b15d7Fa4F6CDe69e245DdCd3d9c31",
-    "sym": "VIRTUAL",
-    "liq": 805381,
-    "vol24": 200995,
-    "c24": 17.56,
-    "edad_h": 4086.6
+    "cadena": "solana",
+    "token": "94uoHWi64G2kXZhW4upYuQ6Zo49AVVJcdzPHwNEDQheN",
+    "sym": "USELESS",
+    "liq": 246836807,
+    "vol24": 132194,
+    "c24": 0,
+    "edad_h": 2544.0
    }
+  },
+  {
+   "tema": "Laqira Protocol",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (LQR, puesto de capitalización 992)"
+   ],
+   "token": null
   },
   {
    "tema": "SKYAI",
@@ -234,74 +275,85 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (SKYAI, puesto 186)"
+    "entre lo más buscado en CoinMarketCap (SKYAI, puesto 181)"
    ],
    "token": {
     "cadena": "solana",
     "token": "9ZXBcoaw7fg8HqHUjXrRD9myUEKpTPSHh6uhZQBz2VRf",
     "sym": "SKYAI",
-    "liq": 1639966585,
-    "vol24": 558285,
+    "liq": 1639966598,
+    "vol24": 516394,
     "c24": 0,
-    "edad_h": 211.2
+    "edad_h": 216.4
    }
   },
   {
-   "tema": "MarsCoin",
+   "tema": "EVAA Protocol",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (MARSCOIN, puesto 340)"
+    "entre lo más buscado en CoinMarketCap (EVAA, puesto 814)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "2aw78BWKp7nPtD6aeq26Hfb2D8MaR4LMXhWEhrni4zdx",
-    "sym": "MARSCOIN",
-    "liq": 170538996,
-    "vol24": 1,
+    "token": "8abK1TcPrppYxY4JjKiqNPQiLpzJMAA9XjaWcWyngLPu",
+    "sym": "EVAA",
+    "liq": 1099873580,
+    "vol24": 237656,
     "c24": 0,
-    "edad_h": 2538.9
+    "edad_h": 357.2
    }
   },
   {
-   "tema": "Dogelon Mars",
+   "tema": "Momentum",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (ELON, puesto 768)"
+    "entre lo más buscado en CoinMarketCap (MMT, puesto 345)"
    ],
    "token": {
-    "cadena": "bsc",
-    "token": "0x7bd6FaBD64813c48545C9c0e312A0099d9be2540",
-    "sym": "ELON",
-    "liq": 1910,
-    "vol24": 6,
-    "c24": 15.53,
-    "edad_h": 26233.7
+    "cadena": "solana",
+    "token": "2SESmE4AN8KSKu3MUtF6QJTFC5LT6WzodGW7JMQRyxvP",
+    "sym": "MMT",
+    "liq": 296885405,
+    "vol24": 130794,
+    "c24": 0,
+    "edad_h": 3393.9
    }
   },
   {
-   "tema": "Epstein files",
+   "tema": "Initia",
+   "fuentes": [
+    "coinmarketcap"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinMarketCap (INIT, puesto 183)"
+   ],
+   "token": {
+    "cadena": "robinhood",
+    "token": "0x91C4B7A5C655c2fCD7bC173c1E8e2469352695c2",
+    "sym": "INITIAL",
+    "liq": 8040,
+    "vol24": 69,
+    "c24": 1.59,
+    "edad_h": 3381.3
+   }
+  },
+  {
+   "tema": "UK PM proposes daily school PE",
    "fuentes": [
     "bluesky"
    ],
    "calor": 70,
    "porque": [
-    "tendencia en Bluesky: Users debate calls for Trump to release Jeffrey Epstein records, plus viral claims about them."
+    "tendencia en Bluesky: The prime minister wants physical education to be compulsory every day in schools across the UK."
    ],
-   "token": {
-    "cadena": "solana",
-    "token": "7APXGvH2h6poikT93z6suH9wnVhVc54W4JAeyF6pump",
-    "sym": "EPSTEIN",
-    "liq": 15388,
-    "vol24": 1076,
-    "c24": -0.29,
-    "edad_h": 16647.3
-   }
+   "token": null
   },
   {
    "tema": "Claude Broadcast Mode Launch",
@@ -313,82 +365,44 @@
     "tema caliente en X según Chainbase Tops (puesto 12): Anthropic has rolled out several updates to the Claude platform, including a beta broadcast mode for the desktop app that hides sensitive on-screen data like em…"
    ],
    "token": null
-  },
-  {
-   "tema": "Hegseth misspeaks at Turning Point",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 68,
-   "porque": [
-    "tendencia en Bluesky: Defense Secretary Pete Hegseth said \"Women should be men\" during a Turning Point speech."
-   ],
-   "token": null
-  },
-  {
-   "tema": "Australia Sells Half Gold Reserves",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 66,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 13): The Reserve Bank of Australia sold 36 metric tons of gold, representing nearly half of its total reserves, for approximately $4.6 billion. This marks the centra…"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Boreen daily trivia scores",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 66,
-   "porque": [
-    "tendencia en Bluesky: Users share their mileage from puzzle 016 of the English trivia game that rewards rare answers."
-   ],
-   "token": null
-  },
-  {
-   "tema": "NY Subway Gates Funding",
-   "fuentes": [
-    "x_chainbase"
-   ],
-   "calor": 64,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 14): New York Governor Kathy Hochul has announced a $350 million investment to install modern fare gates at 50 additional subway stations across New York City. This …"
-   ],
-   "token": null
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
-   "tema": "Canada Emergency Cash Warning",
-   "fuentes": "x_chainbase,trending 1h",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
+   "tema": "Anthropic Singularity Begins",
+   "fuentes": "x_chainbase,trending 5m",
    "cadena": "solana",
-   "token": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
-   "sym": "CASH",
-   "liq": 2659367,
-   "mc": 104488,
-   "c1": 0.02,
+   "token": "Gmj77rE3LFhrJUD5Ak6GgWbDxF1FZ5nJEbWGHfg9cqKY",
+   "sym": "JINPING",
+   "liq": 40094,
+   "mc": 32605,
+   "c1": 159,
+   "seguridad": "lp",
+   "aviso": "no",
+   "nuestras": "A0 B0 C0"
+  },
+  {
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
+   "tema": "Useless Coin",
+   "fuentes": "coingecko,trending 1h",
+   "cadena": "solana",
+   "token": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+   "sym": "USELESS",
+   "liq": 2578642,
+   "mc": 101456097,
+   "c1": 1.34,
    "seguridad": "top10",
    "aviso": "no",
-   "nuestras": "A2 B0 C0"
+   "nuestras": "A3 B12 C0"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
-   "tema": "SpaceX Starship Flight 16",
-   "fuentes": "x_chainbase,trends",
-   "calor": 88,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 7): The Federal Aviation Administration has approved SpaceX's Starship Flight 16, targeting a December 20 launch with attempts to catch both the Super Heavy booster… | búsqueda en tendencia en Google (100+)",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
    "tema": "Trump Attends G20 Summit",
    "fuentes": "x_chainbase",
    "calor": 90,
@@ -396,8 +410,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
    "tema": "TSMC Texas Plant Site",
    "fuentes": "x_chainbase",
    "calor": 88,
@@ -405,8 +419,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
    "tema": "Anthropic Singularity Begins",
    "fuentes": "x_chainbase",
    "calor": 86,
@@ -414,8 +428,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
    "tema": "Anthropic Singularity Claim",
    "fuentes": "x_chainbase",
    "calor": 84,
@@ -423,8 +437,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
    "tema": "Jensen Huang Hearing Disclosure",
    "fuentes": "x_chainbase",
    "calor": 82,
@@ -432,8 +446,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
    "tema": "Canada Emergency Cash Warning",
    "fuentes": "x_chainbase",
    "calor": 80,
@@ -441,8 +455,17 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797674361,
-   "hora_utc": "2026-12-19 09:59",
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
+   "tema": "SpaceX Starship Flight 16",
+   "fuentes": "x_chainbase",
+   "calor": 78,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 7): The Federal Aviation Administration has approved SpaceX's Starship Flight 16, targeting a December 20 launch with attempts to catch both the Super Heavy booster…",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1797692792,
+   "hora_utc": "2026-12-19 15:06",
    "tema": "US Iraq Oil Deal Advance",
    "fuentes": "x_chainbase",
    "calor": 76,
