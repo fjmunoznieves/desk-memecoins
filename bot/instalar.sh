@@ -10,6 +10,7 @@ curl -fsSL "$URL/config.ini.ejemplo" -o "$DIR/config.ini.ejemplo"
 curl -fsSL "$URL/telegram.sh" -o "$DIR/telegram.sh"
 curl -fsSL "$URL/real_bsc.py" -o "$DIR/real_bsc.py"
 curl -fsSL "$URL/crear_llave.sh" -o "$DIR/crear_llave.sh"
+curl -fsSL "$URL/retirar.sh" -o "$DIR/retirar.sh"
 # librería para firmar órdenes (solo se usa en modo real); ~80 MB en disco
 [ -x "$DIR/venv/bin/python" ] || python3 -m venv "$DIR/venv"
 "$DIR/venv/bin/pip" install -q --disable-pip-version-check "web3==8.0.0"
