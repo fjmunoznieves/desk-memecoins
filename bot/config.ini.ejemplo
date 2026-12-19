@@ -3,11 +3,11 @@
 modo = papel
 # reglas activas: bsc (W-R BSC, salida W-3) y/o robinhood (W-R RH, salida W-4)
 reglas = bsc,robinhood
-# Igual que el estudio: 20 USD por señal, entra en todas. En el estudio W-R hubo hasta 17 abiertas a la vez (262 medidas)
+# Igual que el estudio: 20 USD por señal, entra en todas. En el estudio W-R hubo hasta 17 abiertas a la vez (24 si los rugs se cuentan 24 h abiertos; 303 operaciones al 19-dic)
 # y ningún día cerró en pérdida, así que estos topes no frenan nada de lo estudiado; son solo un freno de emergencia.
 # (0 = desactivado). Los valores finales con datos llegan en el documento del 20-dic.
 monto_usd = 20
-max_abiertas = 20
+max_abiertas = 30
 tope_perdida_diaria_usd = 200
 pausa_tras_perdidas_seguidas = 0
 horas_de_pausa = 12
