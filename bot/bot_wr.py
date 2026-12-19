@@ -19,9 +19,11 @@ MONTO = c("monto_usd", 20, float); MAX_ABIERTAS = c("max_abiertas", 5, int)
 TOPE_DIA = c("tope_perdida_diaria_usd", 60, float); PAUSA_N = c("pausa_tras_perdidas_seguidas", 4, int)
 PAUSA_H = c("horas_de_pausa", 12, float); IMP_MAX = c("impuesto_max", 0.10, float); IMPACTO_MAX = c("impacto_max", 0.03, float)
 ATRASO_MAX = c("atraso_max_min", 15, float); FEE = 0.0025; GAS = c("gas_usd", 0.10, float)
-TG_TOKEN = c("telegram_token", ""); TG_CHAT = c("telegram_chat_id", ""); GH_TOKEN = c("github_token", "")
+TG_TOKEN = c("telegram_token", ""); TG_CHAT = c("telegram_chat_id", ""); GH_TOKEN = c("github_token", "") or os.environ.get("GH_TOKEN_BOT", "")
 SEG_PRECIO = c("segundos_precio", 15, int); SEG_SENAL = c("segundos_senal", 30 if GH_TOKEN else 75, int)
-EST = os.path.join(DIR, "estado.json"); OPS = os.path.join(DIR, "operaciones.tsv"); LOG = os.path.join(DIR, "bot.log")
+SDIR = os.environ.get("BOT_DIR") or DIR; os.makedirs(SDIR, exist_ok=True)  # BOT_DIR: carpeta de estado (GitHub Actions)
+EST = os.path.join(SDIR, "estado.json"); OPS = os.path.join(SDIR, "operaciones.tsv"); LOG = os.path.join(SDIR, "bot.log")
+FIN = time.time() + 60 * float(os.environ.get("BOT_MINUTOS") or 0) if os.environ.get("BOT_MINUTOS") else None  # turnos en Actions
 DS_CHAIN = {"bsc": "bsc", "robinhood": "robinhood"}
 
 def ahora(): return time.time()
@@ -184,7 +186,7 @@ def main():
     E = cargar(); avisar(f"🤖 bot W-R iniciado en modo {MODO} | reglas {','.join(sorted(REGLAS))} | {MONTO:.0f} USD por entrada | "
                          f"máx {MAX_ABIERTAS} abiertas | tope día -{TOPE_DIA:.0f} USD | abiertas ahora {len(E['abiertas'])}")
     ult_senal = 0
-    while True:
+    while FIN is None or ahora() < FIN:
         try:
             dia = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             if dia != E["dia"]:
@@ -194,5 +196,6 @@ def main():
             vigilar(E); telegram_comandos(E); guardar(E)
         except Exception as e: log(f"error en el ciclo: {e}")
         time.sleep(SEG_PRECIO)
+    guardar(E); log(f"fin de turno | abiertas {len(E['abiertas'])} | resultado del día {E['pnl_dia']:+.2f} USD")
 
 if __name__ == "__main__": main()

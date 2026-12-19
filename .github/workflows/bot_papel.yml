@@ -1,0 +1,38 @@
+name: Bot W-R en papel (sin llave, solo simula)
+# Fran 19-dic 09:13 UTC pidió alternativa al servidor: el bot de bot/ corre aquí en MODO PAPEL, turnos de 58 min lanzados por la
+# tarea horaria. Estado y operaciones en datos/bot_papel/. No tiene llave ni puede mover dinero.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { default: "58" }
+concurrency:
+  group: bot-papel
+  cancel-in-progress: false
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Correr bot (papel)
+        env:
+          GH_TOKEN_BOT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp bot/config.ini.ejemplo bot/config.ini
+          BOT_DIR=datos/bot_papel BOT_MINUTOS="${{ inputs.minutos }}" python bot/bot_wr.py
+      - name: Guardar estado y operaciones
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          mkdir -p /tmp/bp && cp datos/bot_papel/estado.json /tmp/bp/ && { cp datos/bot_papel/operaciones.tsv /tmp/bp/ 2>/dev/null || true; } || { echo "::error::Bot papel: sin estado"; exit 1; }
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/bot_papel && cp /tmp/bp/* datos/bot_papel/ && git add datos/bot_papel/estado.json && { git add datos/bot_papel/operaciones.tsv 2>/dev/null || true; }
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Bot W-R papel $(date -u +%FT%H:%MZ)" && git push -q origin HEAD:main && exit 0
+            sleep $((i*7))
+          done
+          echo "::error::Bot papel: no pudo guardar"; exit 1
