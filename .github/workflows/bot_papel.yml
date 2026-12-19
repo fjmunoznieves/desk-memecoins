@@ -15,6 +15,9 @@ jobs:
     permissions: { contents: write }
     steps:
       - uses: actions/checkout@v4
+      - name: Traer el estado más reciente
+        # el turno en cola hace checkout del commit de cuando se lanzó; el estado del turno anterior se guarda después
+        run: git fetch -q origin main && git reset -q --hard FETCH_HEAD && ls -la datos/bot_papel/ || true
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Correr bot (papel)
