@@ -7,6 +7,10 @@ reglas = bsc,robinhood
 # y ningún día cerró en pérdida, así que estos topes no frenan nada de lo estudiado; son solo un freno de emergencia.
 # (0 = desactivado). Los valores finales con datos llegan en el documento del 20-dic.
 monto_usd = 20
+# Caja por red, igual que el estudio: empieza en 100 USD y reinvierte (cupos = caja / 20). BSC y Robinhood son redes
+# distintas: cada una tiene su propia caja. 0 = sin caja. El gas de compra se paga aparte (reserva de BNB/ETH para gas).
+capital_bsc = 100
+capital_robinhood = 100
 max_abiertas = 30
 tope_perdida_diaria_usd = 200
 pausa_tras_perdidas_seguidas = 0

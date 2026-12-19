@@ -18,6 +18,7 @@ REGLAS = {r.strip() for r in c("reglas", "bsc,robinhood").split(",") if r.strip(
 MONTO = c("monto_usd", 20, float); MAX_ABIERTAS = c("max_abiertas", 5, int)
 TOPE_DIA = c("tope_perdida_diaria_usd", 60, float); PAUSA_N = c("pausa_tras_perdidas_seguidas", 4, int)
 PAUSA_H = c("horas_de_pausa", 12, float); IMP_MAX = c("impuesto_max", 0.10, float); IMPACTO_MAX = c("impacto_max", 0.03, float)
+CAPITAL = {k: c(f"capital_{k}", 0, float) for k in ("bsc", "robinhood")}  # 0 = sin caja (solo tope de abiertas)
 ATRASO_MAX = c("atraso_max_min", 15, float); FEE = 0.0025; GAS = c("gas_usd", 0.10, float)
 TG_TOKEN = c("telegram_token", ""); TG_CHAT = c("telegram_chat_id", ""); GH_TOKEN = c("github_token", "") or os.environ.get("GH_TOKEN_BOT", "")
 SEG_PRECIO = c("segundos_precio", 15, int); SEG_SENAL = c("segundos_senal", 30 if GH_TOKEN else 75, int)
@@ -44,6 +45,11 @@ def cargar():
     if os.path.exists(EST): return json.load(open(EST))
     return {"inicio": ahora(), "vistos": [], "abiertas": {}, "pausado_hasta": 0, "pausa_manual": False, "perdidas_seguidas": 0,
             "dia": "", "pnl_dia": 0.0, "tg_offset": 0, "ultimo_sha": ""}
+def caja(E):
+    E.setdefault("caja", {})
+    for k, v in CAPITAL.items():
+        if v > 0: E["caja"].setdefault(k, v)
+    return E["caja"]
 def guardar(E):
     tmp = EST + ".tmp"; json.dump(E, open(tmp, "w"), indent=1); os.replace(tmp, EST)
 def registrar(fila):
@@ -77,11 +83,13 @@ def impuestos(cadena, token):
     return f("buy_tax"), f("sell_tax"), r.get("is_honeypot") == "1"
 
 # ---------- reglas de riesgo ----------
-def puede_entrar(E):
+def puede_entrar(E, cad=None):
     t = ahora()
     if E["pausa_manual"]: return "pausado a mano (/reanudar)"
     if t < E["pausado_hasta"]: return f"pausa hasta {hora(E['pausado_hasta'])}"
     if len(E["abiertas"]) >= MAX_ABIERTAS: return f"máximo {MAX_ABIERTAS} posiciones abiertas"
+    if cad and CAPITAL.get(cad, 0) > 0 and caja(E)[cad] < MONTO - 1e-9:
+        return f"caja {cad} insuficiente ({caja(E)[cad]:.2f} USD; cupos = caja / {MONTO:.0f})"
     if TOPE_DIA > 0 and E["pnl_dia"] <= -TOPE_DIA: return f"tope de pérdida diaria ({E['pnl_dia']:+.2f} USD)"
     return None
 
@@ -94,6 +102,7 @@ def entrar(E, s, par):
     bt, st, hp = impuestos(cad, tok)
     if hp: return "honeypot según GoPlus"
     if (bt or 0) > IMP_MAX or (st or 0) > IMP_MAX: return f"impuesto compra {bt} / venta {st} > {IMP_MAX}"
+    if CAPITAL.get(cad, 0) > 0: caja(E)[cad] -= MONTO  # el gas de compra sale de la reserva de gas (BNB), no de la caja
     tokens = MONTO * (1 - FEE) * (1 - (bt or 0)) * (1 - impacto) / precio
     E["abiertas"][tok] = {"cadena": cad, "sym": s["sym"], "pool": s["pool"], "ts_senal": float(s["ts"]), "t_entrada": ahora(), "p_entrada": precio,
                           "tokens": tokens, "cobrado": 0.0, "max": precio, "armado": False, "sell_tax": st or 0.0,
@@ -108,6 +117,7 @@ def vender(E, tok, frac, precio, motivo, par):
     impacto = 1.0 if liq <= 0 else (p["tokens"] * frac * precio) / (liq / 2 + p["tokens"] * frac * precio)
     usd = p["tokens"] * frac * precio * (1 - FEE) * (1 - p["sell_tax"]) * (1 - impacto) - GAS
     p["cobrado"] += usd
+    if CAPITAL.get(p["cadena"], 0) > 0: caja(E)[p["cadena"]] += usd
     p["tokens"] -= p["tokens"] * frac
     registrar([hora(), f"VENTA (papel) {motivo}", p["cadena"], tok, p["sym"], f"{precio:.10g}", f"{usd:.2f}", "", f"fracción {frac:.2f} impacto {impacto:.2%}"])
     return usd
@@ -117,7 +127,8 @@ def cerrar(E, tok, motivo):
     E["pnl_dia"] += pnl
     E["perdidas_seguidas"] = E["perdidas_seguidas"] + 1 if pnl < 0 else 0
     registrar([hora(), "CIERRE (papel)", p["cadena"], tok, p["sym"], "", f"{p['cobrado']:.2f}", f"{pnl:+.2f}", motivo])
-    avisar(f"{'✅' if pnl >= 0 else '🔴'} CIERRE (papel) {p['sym']} {p['cadena']} | {motivo} | {pnl:+.2f} USD | día {E['pnl_dia']:+.2f}")
+    cj = f" | caja {p['cadena']} {caja(E)[p['cadena']]:.2f}" if CAPITAL.get(p["cadena"], 0) > 0 else ""
+    avisar(f"{'✅' if pnl >= 0 else '🔴'} CIERRE (papel) {p['sym']} {p['cadena']} | {motivo} | {pnl:+.2f} USD | día {E['pnl_dia']:+.2f}{cj}")
     if PAUSA_N > 0 and E["perdidas_seguidas"] >= PAUSA_N:
         E["pausado_hasta"] = ahora() + PAUSA_H * 3600; E["perdidas_seguidas"] = 0
         avisar(f"⏸ {PAUSA_N} pérdidas seguidas: pausa de entradas hasta {hora(E['pausado_hasta'])}")
@@ -159,7 +170,7 @@ def revisar_senales(E):
         if float(s["ts"]) < E["inicio"] or atraso > ATRASO_MAX: continue
         nuevas.append((s, atraso))
     for s, atraso in nuevas:
-        motivo = puede_entrar(E)
+        motivo = puede_entrar(E, s["cadena"])
         if not motivo:
             try: motivo = entrar(E, s, pares(s["cadena"], [s["pool"]]).get(s["pool"].lower()) or {})
             except Exception as e: motivo = f"error al consultar: {e}"
@@ -184,7 +195,7 @@ def telegram_comandos(E):
 
 def main():
     E = cargar(); avisar(f"🤖 bot W-R iniciado en modo {MODO} | reglas {','.join(sorted(REGLAS))} | {MONTO:.0f} USD por entrada | "
-                         f"máx {MAX_ABIERTAS} abiertas | tope día -{TOPE_DIA:.0f} USD | abiertas ahora {len(E['abiertas'])}")
+                         f"cajas {caja(E)} | máx {MAX_ABIERTAS} abiertas | tope día -{TOPE_DIA:.0f} USD | abiertas ahora {len(E['abiertas'])}")
     ult_senal = 0
     while FIN is None or ahora() < FIN:
         try:
