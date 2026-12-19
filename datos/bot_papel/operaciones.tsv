@@ -33,3 +33,5 @@ hora_utc	evento	cadena	token	sym	precio	usd	pnl_usd	detalle
 2026-12-19 17:51:24 UTC	CIERRE (papel)	robinhood	0x7B2A83f997c5c83a997e578A23f66c1e40f4d672	NODR		6.98	-13.12	piso -50 %
 2026-12-19 19:15:46 UTC	SALTADA	bsc	0x2AbE412185365e04BA3998C894Fc616Ee58E8b89	VRIA				caja bsc insuficiente (12.23 USD; cupos = caja / 20)
 2026-12-19 19:42:10 UTC	SALTADA	bsc	0x6F984066609066E1618bd5f65d33f036F6817777	善绵绵				caja bsc insuficiente (12.23 USD; cupos = caja / 20)
+2026-12-19 20:17:10 UTC	SALTADA	robinhood	0x28ef474e25A15330b66Ad3d03Ae044C87e932da2	OVRD				error al consultar: HTTP Error 429: Too Many Requests
+2026-12-19 20:36:34 UTC	COMPRA (papel)	robinhood	0x1a7D69c533a52A74D91678dc241f0c128d8F6c1a	OLLIE	4.224e-05	20.00		impacto 0.11% imp None/None liq 37572 
