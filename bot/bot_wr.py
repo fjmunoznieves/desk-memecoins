@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""BOT W-R (MODO PAPEL). Sigue las señales del frente W-R (repo desk-memecoins, datos/frente_wr.tsv) y simula compra y venta
+"""BOT W-R. Sigue las señales del frente W-R (repo desk-memecoins, datos/frente_wr.tsv) y simula compra y venta
 con las mismas salidas del estudio: BSC = W-3 (mitad en x2 + trailing 30 % desde el máximo, piso -35 %), Robinhood = W-4
-(TP x2 / piso -50 %), cierre a las 24 h. No tiene llave ni firma nada: este archivo NO puede mover dinero.
+(TP x2 / piso -50 %), cierre a las 24 h. Por defecto MODO PAPEL: no tiene llave ni firma nada.
+Modo real (solo BSC, PancakeSwap V2) exige tres cosas a la vez: modo = real, confirmo_real = si y llave.env creada en el servidor.
+El módulo real solo compra y vende contra BNB; no tiene ninguna función para transferir fondos a otra dirección.
 Solo librería estándar de Python 3.10+. Configuración: config.ini (copiar de config.ini.ejemplo)."""
 import configparser, csv, io, json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -12,7 +14,19 @@ def c(k, d=None, t=str):
     v = CFG.get("bot", k, fallback=None)
     return d if v in (None, "") else t(v)
 MODO = c("modo", "papel")
-if MODO != "papel": sys.exit("Este bot solo funciona en modo papel (no tiene función de compra real).")
+REAL = MODO == "real"
+if MODO not in ("papel", "real"): sys.exit("modo debe ser papel o real")
+if REAL:  # triple seguro: modo = real, confirmo_real = si y llave.env en el servidor. Solo BSC opera real; Robinhood sigue en papel.
+    if c("confirmo_real", "no") != "si": sys.exit("modo real exige confirmo_real = si en config.ini")
+    _f = os.path.join(DIR, "llave.env")
+    if not os.path.exists(_f): sys.exit("modo real exige llave.env (créala con: sudo bash /opt/bot-wr/crear_llave.sh)")
+    _llave = [l.split("=", 1)[1].strip() for l in open(_f) if l.startswith("LLAVE=")][0]
+    sys.path.insert(0, DIR); import real_bsc
+    EX = real_bsc.Ejecutor(_llave, desliz=c("deslizamiento_max", 0.12, float), reserva_gas_bnb=c("reserva_gas_bnb", 0.005, float))
+    del _llave
+elif os.environ.get("BOT_SIMULAR_REAL"):  # prueba: arma las órdenes reales contra BSC y las estima, SIN llave y sin enviar nada
+    sys.path.insert(0, DIR); import real_bsc; REAL = True
+    EX = real_bsc.Ejecutor(None, simular_desde=os.environ["BOT_SIMULAR_REAL"], desliz=c("deslizamiento_max", 0.12, float))
 REPO = c("repo", "fjmunoznieves/desk-memecoins")
 REGLAS = {r.strip() for r in c("reglas", "bsc,robinhood").split(",") if r.strip()}
 MONTO = c("monto_usd", 20, float); MAX_ABIERTAS = c("max_abiertas", 5, int)
@@ -95,6 +109,7 @@ def puede_entrar(E, cad=None):
 
 def entrar(E, s, par):
     cad, tok = s["cadena"], s["token"]
+    if CAPITAL.get(cad, 0) > 0 and caja(E)[cad] < MONTO: return f"caja {cad} insuficiente ({caja(E)[cad]:.2f} USD)"  # segundo seguro
     precio = float(par.get("priceUsd") or 0); liq = float((par.get("liquidity") or {}).get("usd") or 0)
     if precio <= 0 or liq <= 0: return f"sin precio/liquidez en DexScreener"
     impacto = MONTO / (liq / 2 + MONTO)
@@ -103,17 +118,35 @@ def entrar(E, s, par):
     if hp: return "honeypot según GoPlus"
     if (bt or 0) > IMP_MAX or (st or 0) > IMP_MAX: return f"impuesto compra {bt} / venta {st} > {IMP_MAX}"
     if CAPITAL.get(cad, 0) > 0: caja(E)[cad] -= MONTO  # el gas de compra sale de la reserva de gas (BNB), no de la caja
-    tokens = MONTO * (1 - FEE) * (1 - (bt or 0)) * (1 - impacto) / precio
-    E["abiertas"][tok] = {"cadena": cad, "sym": s["sym"], "pool": s["pool"], "ts_senal": float(s["ts"]), "t_entrada": ahora(), "p_entrada": precio,
+    tokens = MONTO * (1 - FEE) * (1 - (bt or 0)) * (1 - impacto) / precio; real = REAL and cad == "bsc"; tx = ""
+    if real:
+        try: res = EX.comprar(s["pool"], tok, MONTO, bt or 0, st or 0, ida_vuelta_min=c("ida_vuelta_min", 0.85, float))
+        except Exception as e: res = {"error": f"compra falló, sin tx: {str(e)[:150]}"}
+        if res.get("error"):
+            if CAPITAL.get(cad, 0) > 0: caja(E)[cad] += MONTO  # no se compró: devuelve la caja
+            return f"real: {res['error']}"
+        tx = res.get("tx") or "SIMULADO"  # precio de entrada sigue siendo el de DexScreener: las salidas x2/-35 % se miden igual que el estudio
+    E["abiertas"][tok] = {"real": real, "cadena": cad, "sym": s["sym"], "pool": s["pool"], "ts_senal": float(s["ts"]), "t_entrada": ahora(), "p_entrada": precio,
                           "tokens": tokens, "cobrado": 0.0, "max": precio, "armado": False, "sell_tax": st or 0.0,
-                          "sin_precio_desde": 0}
-    registrar([hora(), "COMPRA (papel)", cad, tok, s["sym"], f"{precio:.10g}", f"{MONTO:.2f}", "", f"impacto {impacto:.2%} imp {bt}/{st} liq {liq:.0f}"])
-    avisar(f"🟢 COMPRA (papel) {s['sym']} {cad}\n{tok}\nprecio {precio:.6g} | {MONTO:.0f} USD | impacto {impacto:.2%} | impuestos {bt}/{st}\n"
+                          "sin_precio_desde": 0, "gas_compra": res.get("gas_usd", GAS) if real else GAS}
+    et = "REAL" if real else "papel"
+    registrar([hora(), f"COMPRA ({et})", cad, tok, s["sym"], f"{precio:.10g}", f"{MONTO:.2f}", "", f"impacto {impacto:.2%} imp {bt}/{st} liq {liq:.0f} {tx}"])
+    avisar(f"🟢 COMPRA ({et}) {s['sym']} {cad} {('tx ' + tx) if tx else ''}\n{tok}\nprecio {precio:.6g} | {MONTO:.0f} USD | impacto {impacto:.2%} | impuestos {bt}/{st}\n"
            f"https://dexscreener.com/{DS_CHAIN[cad]}/{s['pool']}")
     return None
 
 def vender(E, tok, frac, precio, motivo, par):
     p = E["abiertas"][tok]; liq = float(((par or {}).get("liquidity") or {}).get("usd") or 0)
+    if p.get("real"):
+        try: res = EX.vender(p["pool"], tok, frac, p["sell_tax"])
+        except Exception as e: res = {"error": str(e)[:150]}
+        if res.get("error"):
+            log(f"venta REAL {p['sym']} falló ({motivo}): {res['error']} — se reintenta en el próximo ciclo"); return None
+        usd = res["usd"]; p["cobrado"] += usd
+        if CAPITAL.get(p["cadena"], 0) > 0: caja(E)[p["cadena"]] += usd
+        p["tokens"] -= p["tokens"] * frac
+        registrar([hora(), f"VENTA (REAL) {motivo}", p["cadena"], tok, p["sym"], f"{precio:.10g}", f"{usd:.2f}", "", f"fracción {frac:.2f} tx {res.get('tx', 'SIMULADO')}"])
+        return usd
     impacto = 1.0 if liq <= 0 else (p["tokens"] * frac * precio) / (liq / 2 + p["tokens"] * frac * precio)
     usd = p["tokens"] * frac * precio * (1 - FEE) * (1 - p["sell_tax"]) * (1 - impacto) - GAS
     p["cobrado"] += usd
@@ -123,12 +156,12 @@ def vender(E, tok, frac, precio, motivo, par):
     return usd
 
 def cerrar(E, tok, motivo):
-    p = E["abiertas"].pop(tok); pnl = p["cobrado"] - MONTO - GAS
+    p = E["abiertas"].pop(tok); pnl = p["cobrado"] - MONTO - p.get("gas_compra", GAS)
     E["pnl_dia"] += pnl
     E["perdidas_seguidas"] = E["perdidas_seguidas"] + 1 if pnl < 0 else 0
-    registrar([hora(), "CIERRE (papel)", p["cadena"], tok, p["sym"], "", f"{p['cobrado']:.2f}", f"{pnl:+.2f}", motivo])
+    registrar([hora(), f"CIERRE ({'REAL' if p.get('real') else 'papel'})", p["cadena"], tok, p["sym"], "", f"{p['cobrado']:.2f}", f"{pnl:+.2f}", motivo])
     cj = f" | caja {p['cadena']} {caja(E)[p['cadena']]:.2f}" if CAPITAL.get(p["cadena"], 0) > 0 else ""
-    avisar(f"{'✅' if pnl >= 0 else '🔴'} CIERRE (papel) {p['sym']} {p['cadena']} | {motivo} | {pnl:+.2f} USD | día {E['pnl_dia']:+.2f}{cj}")
+    avisar(f"{'✅' if pnl >= 0 else '🔴'} CIERRE ({'REAL' if p.get('real') else 'papel'}) {p['sym']} {p['cadena']} | {motivo} | {pnl:+.2f} USD | día {E['pnl_dia']:+.2f}{cj}")
     if PAUSA_N > 0 and E["perdidas_seguidas"] >= PAUSA_N:
         E["pausado_hasta"] = ahora() + PAUSA_H * 3600; E["perdidas_seguidas"] = 0
         avisar(f"⏸ {PAUSA_N} pérdidas seguidas: pausa de entradas hasta {hora(E['pausado_hasta'])}")
@@ -142,19 +175,27 @@ def vigilar(E):
             p = E["abiertas"][tok]; par = P.get(p["pool"].lower()); x = float((par or {}).get("priceUsd") or 0)
             if x <= 0:
                 p["sin_precio_desde"] = p["sin_precio_desde"] or ahora()
-                if ahora() - p["sin_precio_desde"] > 1800: cerrar(E, tok, "sin precio 30 min (rug): pérdida total")
+                if ahora() - p["sin_precio_desde"] > 1800:
+                    if p.get("real"): vender(E, tok, 1.0, 0, "sin precio 30 min", par)  # intenta rescatar algo; si falla, igual se da por perdida
+                    cerrar(E, tok, "sin precio 30 min (rug): pérdida total")
                 continue
             p["sin_precio_desde"] = 0; p["max"] = max(p["max"], x); r = x / p["p_entrada"]; vence = ahora() - p["t_entrada"] > 86400
             if cad == "bsc":  # W-3
-                if not p["armado"] and r < 0.65: vender(E, tok, 1.0, x, "piso -35 %", par); cerrar(E, tok, "piso -35 %")
-                elif not p["armado"] and r >= 2: vender(E, tok, 0.5, x, "mitad en x2", par); p["armado"] = True; avisar(f"💰 mitad vendida en x2 {p['sym']} (papel)")
+                if not p["armado"] and r < 0.65:
+                    if vender(E, tok, 1.0, x, "piso -35 %", par) is not None: cerrar(E, tok, "piso -35 %")
+                elif not p["armado"] and r >= 2:
+                    if vender(E, tok, 0.5, x, "mitad en x2", par) is not None: p["armado"] = True; avisar(f"💰 mitad vendida en x2 {p['sym']} ({'REAL' if p.get('real') else 'papel'})")
                 elif p["armado"] and x < p["max"] * 0.70:
-                    vender(E, tok, 1.0, x, "trailing 30 %", par); cerrar(E, tok, f"mitad x2 + trailing 30 % (máx x{p['max'] / p['p_entrada']:.2f})")
-                elif vence: vender(E, tok, 1.0, x, "fin 24 h", par); cerrar(E, tok, "fin 24 h")
+                    if vender(E, tok, 1.0, x, "trailing 30 %", par) is not None: cerrar(E, tok, f"mitad x2 + trailing 30 % (máx x{p['max'] / p['p_entrada']:.2f})")
+                elif vence:
+                    if vender(E, tok, 1.0, x, "fin 24 h", par) is not None: cerrar(E, tok, "fin 24 h")
             else:  # W-4 Robinhood
-                if r >= 2: vender(E, tok, 1.0, x, "TP x2", par); cerrar(E, tok, "TP x2")
-                elif r < 0.5: vender(E, tok, 1.0, x, "piso -50 %", par); cerrar(E, tok, "piso -50 %")
-                elif vence: vender(E, tok, 1.0, x, "fin 24 h", par); cerrar(E, tok, "fin 24 h")
+                if r >= 2:
+                    if vender(E, tok, 1.0, x, "TP x2", par) is not None: cerrar(E, tok, "TP x2")
+                elif r < 0.5:
+                    if vender(E, tok, 1.0, x, "piso -50 %", par) is not None: cerrar(E, tok, "piso -50 %")
+                elif vence:
+                    if vender(E, tok, 1.0, x, "fin 24 h", par) is not None: cerrar(E, tok, "fin 24 h")
 
 def revisar_senales(E):
     try: S = senales(E)

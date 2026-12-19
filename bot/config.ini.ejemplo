@@ -1,6 +1,9 @@
-# Configuración del bot W-R. Copiar a config.ini y editar. Este archivo NO lleva llaves: el bot solo funciona en modo papel.
+# Configuración del bot W-R. Copiar a config.ini y editar. Este archivo NUNCA lleva llaves.
 [bot]
+# papel = simula (por defecto). real = compra y vende de verdad, SOLO en BSC (Robinhood sigue en papel).
+# Para real hacen falta las tres cosas: modo = real, confirmo_real = si y la llave creada con crear_llave.sh.
 modo = papel
+confirmo_real = no
 # reglas activas: bsc (W-R BSC, salida W-3) y/o robinhood (W-R RH, salida W-4)
 reglas = bsc,robinhood
 # Igual que el estudio: 20 USD por señal, entra en todas. En el estudio W-R hubo hasta 17 abiertas a la vez (24 si los rugs se cuentan 24 h abiertos; 303 operaciones al 19-dic)
@@ -21,6 +24,11 @@ impacto_max = 0.03
 # no entrar si la señal tiene más de estos minutos (el estudio re-medido usa 2-6 min)
 atraso_max_min = 15
 gas_usd = 0.10
+# solo modo real: deslizamiento máximo aceptado (la orden se cancela sola si el precio se mueve más), BNB que siempre
+# se deja para gas, y prueba de ida y vuelta (si vender de inmediato devolvería menos de este % de lo pagado, no compra)
+deslizamiento_max = 0.12
+reserva_gas_bnb = 0.005
+ida_vuelta_min = 0.85
 # avisos por Telegram (opcional): token de @BotFather y tu chat id
 telegram_token =
 telegram_chat_id =
