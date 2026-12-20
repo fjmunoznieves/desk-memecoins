@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-20 10:11",
+ "hora_utc": "2026-12-20 14:48",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -9,6 +9,27 @@
   "x_chainbase"
  ],
  "narrativas": [
+  {
+   "tema": "SkyAI",
+   "fuentes": [
+    "coingecko",
+    "coinmarketcap"
+   ],
+   "calor": 80,
+   "porque": [
+    "entre lo más buscado en CoinGecko (SKYAI, puesto de capitalización 207)",
+    "entre lo más buscado en CoinMarketCap (SKYAI, puesto 140)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "9ZXBcoaw7fg8HqHUjXrRD9myUEKpTPSHh6uhZQBz2VRf",
+    "sym": "SKYAI",
+    "liq": 1639966637,
+    "vol24": 506482,
+    "c24": 0,
+    "edad_h": 240.1
+   }
+  },
   {
    "tema": "Going postal",
    "fuentes": [
@@ -33,10 +54,10 @@
     "cadena": "bsc",
     "token": "0x319558c8aD708dc42f45ab70eADA4750d6c942d7",
     "sym": "TABBY",
-    "liq": 24647,
-    "vol24": 1492,
-    "c24": 3.01,
-    "edad_h": 15019.9
+    "liq": 24651,
+    "vol24": 1353,
+    "c24": 3.03,
+    "edad_h": 15024.5
    }
   },
   {
@@ -52,10 +73,10 @@
     "cadena": "robinhood",
     "token": "0xe8ffd7e24187F72afB08d75B1bb13088A989a791",
     "sym": "DELTA",
-    "liq": 322661,
-    "vol24": 43135,
-    "c24": -11.41,
-    "edad_h": 3395.2
+    "liq": 320814,
+    "vol24": 34645,
+    "c24": -5.75,
+    "edad_h": 3399.8
    }
   },
   {
@@ -186,92 +207,92 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (NATIX, puesto de capitalización 913)"
+    "entre lo más buscado en CoinGecko (NATIX, puesto de capitalización 901)"
    ],
    "token": {
     "cadena": "solana",
     "token": "FRySi8LPkuByB7VPSCCggxpewFUeeJiwEGRKKuhwpKcX",
     "sym": "NATIX",
-    "liq": 264228,
-    "vol24": 44024,
-    "c24": -15.91,
-    "edad_h": 20924.6
+    "liq": 263736,
+    "vol24": 42810,
+    "c24": -16.02,
+    "edad_h": 20929.2
    }
   },
   {
-   "tema": "VeChain",
+   "tema": "Starknet",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (VET, puesto de capitalización 105)"
+    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 101)"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "D48WTMeiSaKn3nKrT8xPDJsGS6zs8ZZQwcRkHjvbgq1n",
-    "sym": "VET",
-    "liq": 9173185,
-    "vol24": 44,
+    "cadena": "robinhood",
+    "token": "0x250e4f43e002E68D80CCddF17F16E526AAF6683F",
+    "sym": "STRK",
+    "liq": 111928835,
+    "vol24": 0,
     "c24": 0,
-    "edad_h": 2057.8
+    "edad_h": 3781.5
    }
   },
   {
-   "tema": "Pons",
+   "tema": "Backpack",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (PONS, puesto de capitalización 221)"
+    "entre lo más buscado en CoinGecko (BP, puesto de capitalización 167)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "2K6N3AwwC9ZXbkBTpkwGCpW9DMasz9686sC2QZHQbuim",
-    "sym": "PONS",
-    "liq": 463410701,
-    "vol24": 106238,
+    "token": "GMWrcQ185wqe7HNKg5m4qCtC3NQhAwS5fFMhbEgm8BiN",
+    "sym": "BP",
+    "liq": 1249791647,
+    "vol24": 98839,
     "c24": 0,
-    "edad_h": 2428.5
+    "edad_h": 1725.9
    }
   },
   {
-   "tema": "Useless Coin",
+   "tema": "GALA",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (USELESS, puesto de capitalización 205)"
+    "entre lo más buscado en CoinGecko (GALA, puesto de capitalización 377)"
    ],
    "token": {
-    "cadena": "solana",
-    "token": "94uoHWi64G2kXZhW4upYuQ6Zo49AVVJcdzPHwNEDQheN",
-    "sym": "USELESS",
-    "liq": 246836815,
-    "vol24": 106195,
+    "cadena": "robinhood",
+    "token": "0xAC747A64d557590BcE5Eb1AE336CD3453590FfDc",
+    "sym": "GALA",
+    "liq": 55742786,
+    "vol24": 0,
     "c24": 0,
-    "edad_h": 2563.1
+    "edad_h": 3856.9
    }
   },
   {
-   "tema": "Jelly-My-Jelly",
+   "tema": "Monad",
    "fuentes": [
-    "coinmarketcap"
+    "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (JELLYJELLY, puesto 487)"
+    "entre lo más buscado en CoinGecko (MON, puesto de capitalización 135)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
-    "sym": "jellyjelly",
-    "liq": 2577112,
-    "vol24": 9994499,
-    "c24": -67.2,
-    "edad_h": 16546.6
+    "token": "FWyU3X2eBZm7uvgUxBQkxwKEfERMJD76L4FwbrJND1k8",
+    "sym": "MON",
+    "liq": 48804240,
+    "vol24": 154647,
+    "c24": 0,
+    "edad_h": 148.0
    }
   },
   {
@@ -281,7 +302,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (CYS, puesto 907)"
+    "entre lo más buscado en CoinMarketCap (CYS, puesto 980)"
    ],
    "token": {
     "cadena": "robinhood",
@@ -290,56 +311,45 @@
     "liq": 106090047,
     "vol24": 0,
     "c24": 0,
-    "edad_h": 3889.6
+    "edad_h": 3894.2
    }
   },
   {
-   "tema": "Resolv",
+   "tema": "Jelly-My-Jelly",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (RESOLV, puesto 1032)"
+    "entre lo más buscado en CoinMarketCap (JELLYJELLY, puesto 498)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "75SARoKGXiXzV5P26Cnj59UhJofWMJkCeq9omos4KaGV",
-    "sym": "RESOLVE",
-    "liq": 2176,
-    "vol24": 7202,
-    "c24": -95.11,
-    "edad_h": 11.1
+    "token": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
+    "sym": "jellyjelly",
+    "liq": 2586231,
+    "vol24": 9467577,
+    "c24": -64.99,
+    "edad_h": 16551.2
    }
   },
   {
-   "tema": "WOO",
+   "tema": "Bitway",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (WOO, puesto 621)"
-   ],
-   "token": null
-  },
-  {
-   "tema": "o1.exchange",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (O, puesto 168)"
+    "entre lo más buscado en CoinMarketCap (BTW, puesto 201)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "8Ry1aVoEHcxZEJua7r16EQ92xe1jFhLEvXoj4U2a9YYM",
-    "sym": "O",
-    "liq": 855148900,
-    "vol24": 506368,
+    "token": "CR51KvtyUWnvarjgBjmMSshqEUuEdCixUBw7m7r6VQca",
+    "sym": "BTW",
+    "liq": 2249866849,
+    "vol24": 907748,
     "c24": 0,
-    "edad_h": 508.5
+    "edad_h": 454.6
    }
   },
   {
@@ -349,7 +359,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (EGLD, puesto 161)"
+    "entre lo más buscado en CoinMarketCap (EGLD, puesto 165)"
    ],
    "token": {
     "cadena": "robinhood",
@@ -358,39 +368,39 @@
     "liq": 46035771,
     "vol24": 0,
     "c24": 0,
-    "edad_h": 3890.8
+    "edad_h": 3895.4
    }
   },
   {
-   "tema": "Lombard",
+   "tema": "Resolv",
    "fuentes": [
     "coinmarketcap"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (BARD, puesto 353)"
+    "entre lo más buscado en CoinMarketCap (RESOLV, puesto 1022)"
    ],
    "token": {
-    "cadena": "robinhood",
-    "token": "0xC887a081c6514c2B6E1b32A66bd1eE05C150b63f",
-    "sym": "BARD",
-    "liq": 2317330,
-    "vol24": 0,
-    "c24": 0,
-    "edad_h": 3838.6
+    "cadena": "solana",
+    "token": "75SARoKGXiXzV5P26Cnj59UhJofWMJkCeq9omos4KaGV",
+    "sym": "RESOLVE",
+    "liq": 2009,
+    "vol24": 7203,
+    "c24": -95.48,
+    "edad_h": 15.7
    }
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Canada Emergency Cash Warning",
    "fuentes": "x_chainbase,trending 24h",
    "cadena": "solana",
    "token": "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH",
    "sym": "CASH",
-   "liq": 2659175,
+   "liq": 2659177,
    "mc": 104466,
    "c1": 0,
    "seguridad": "top10",
@@ -398,31 +408,31 @@
    "nuestras": "A2 B0 C0"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
-   "tema": "Useless Coin",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
+   "tema": "Backpack",
    "fuentes": "coingecko,trending 1h",
    "cadena": "solana",
-   "token": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
-   "sym": "USELESS",
-   "liq": 2762432,
-   "mc": 117502467,
-   "c1": 0.76,
-   "seguridad": "top10",
+   "token": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+   "sym": "SPCX",
+   "liq": 2358925,
+   "mc": 16261328,
+   "c1": -0.23,
+   "seguridad": "top10,mint/freeze",
    "aviso": "no",
-   "nuestras": "A3 B12 C0"
+   "nuestras": "A19 B7 C2"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Jelly-My-Jelly",
    "fuentes": "coinmarketcap,trending 5m",
    "cadena": "solana",
    "token": "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump",
    "sym": "jellyjelly",
-   "liq": 2533392,
-   "mc": 23487944,
-   "c1": -4.35,
+   "liq": 2577416,
+   "mc": 24005800,
+   "c1": -4.42,
    "seguridad": "top10",
    "aviso": "no",
    "nuestras": "A0 B1 C0"
@@ -430,8 +440,8 @@
  ],
  "huecos_h19": [
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Going postal",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -439,8 +449,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Trump Attends G20 Summit",
    "fuentes": "x_chainbase",
    "calor": 90,
@@ -448,8 +458,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "TSMC Texas Plant Site",
    "fuentes": "x_chainbase",
    "calor": 88,
@@ -457,8 +467,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Anthropic Singularity Begins",
    "fuentes": "x_chainbase",
    "calor": 86,
@@ -466,8 +476,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Anthropic Singularity Claim",
    "fuentes": "x_chainbase",
    "calor": 84,
@@ -475,8 +485,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Jensen Huang Hearing Disclosure",
    "fuentes": "x_chainbase",
    "calor": 82,
@@ -484,8 +494,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "Canada Emergency Cash Warning",
    "fuentes": "x_chainbase",
    "calor": 80,
@@ -493,8 +503,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797761489,
-   "hora_utc": "2026-12-20 10:11",
+   "ts": 1797778105,
+   "hora_utc": "2026-12-20 14:48",
    "tema": "SpaceX Starship Flight 16",
    "fuentes": "x_chainbase",
    "calor": 78,
