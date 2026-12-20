@@ -20,7 +20,7 @@ def get(u):
     return None
 if not os.path.exists(SOLF) or time.time() - os.path.getmtime(SOLF) > 3 * 3600:
     g = get("https://api.geckoterminal.com/api/v2/networks/solana/pools/58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2/ohlcv/hour?aggregate=1&limit=1000")
-    if g and g.get("data"):
+    if g and g.get("data") and ((g["data"].get("attributes") or {}).get("ohlcv_list") or []):  # 20-dic: GT devolvió lista vacía y borró el precio SOL
         os.makedirs(os.path.dirname(SOLF), exist_ok=True); json.dump(g, open(SOLF, "w"))
 SOLV = sorted(json.load(open(SOLF))["data"]["attributes"]["ohlcv_list"])
 SOLT = np.array([x[0] for x in SOLV]); SOLP = np.array([x[4] for x in SOLV])
