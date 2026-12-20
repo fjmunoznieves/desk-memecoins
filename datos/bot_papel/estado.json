@@ -373,7 +373,10 @@
   "0x583ad04e43d15423b7cd5b9c4816c68677807777",
   "0x39346208b669df59d90114f0dce11689e8ad6c44",
   "0xc5725830a22e67561a76d3794674fc9199d0f7ac",
-  "0xffa0c873d4e71b8eff26141c60ee50e59e9d63f3"
+  "0xffa0c873d4e71b8eff26141c60ee50e59e9d63f3",
+  "0xb922e4bcd0695a77dabce796fe35e99d4977260d",
+  "0x3ea8b57848946fd1e9adfca66a533acab7010e16",
+  "0xf9e5e0ed4dcb663d3914f0dbc6f431b3ea53c285"
  ],
  "abiertas": {
   "0xc8E64fe35E2C081df0409E4EA07d3180235678e3": {
@@ -386,7 +389,7 @@
    "p_entrada": 0.107,
    "tokens": 93.04798541660762,
    "cobrado": 20.273407101837957,
-   "max": 0.3476,
+   "max": 0.3556,
    "armado": true,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
@@ -418,7 +421,7 @@
    "p_entrada": 1.69e-07,
    "tokens": 117765717.16303903,
    "cobrado": 0.0,
-   "max": 1.94e-07,
+   "max": 2.572e-07,
    "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
@@ -434,7 +437,7 @@
    "p_entrada": 1.932e-07,
    "tokens": 103030225.32121763,
    "cobrado": 0.0,
-   "max": 2.035e-07,
+   "max": 2.76e-07,
    "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
@@ -450,7 +453,23 @@
    "p_entrada": 1.499e-07,
    "tokens": 132751535.81363356,
    "cobrado": 0.0,
-   "max": 1.839e-07,
+   "max": 2.451e-07,
+   "armado": false,
+   "sell_tax": 0.0,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
+  },
+  "0x3ea8B57848946fd1e9Adfca66a533acAB7010e16": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "AI\u72c2\u6f6e",
+   "pool": "0x978e19C398da5eb3f5e6b59De6C87E4FF8444f72",
+   "ts_senal": 1797805546.0,
+   "t_entrada": 1797805759.6760023,
+   "p_entrada": 1.63e-07,
+   "tokens": 122095882.02956553,
+   "cobrado": 0.0,
+   "max": 2.061e-07,
    "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
@@ -463,9 +482,9 @@
  "dia": "2026-12-20",
  "pnl_dia": 513.2136377038216,
  "tg_offset": 0,
- "ultimo_sha": "df08bc7a071067e85ba0886f0583c191ae80c172",
+ "ultimo_sha": "85cd39e628ba0f065492b29f5ef1553eecac54c3",
  "caja": {
-  "bsc": 585.6518604725119,
+  "bsc": 565.6518604725119,
   "robinhood": 19.841283224650354
  }
 }
