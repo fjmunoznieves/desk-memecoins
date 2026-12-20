@@ -5,7 +5,7 @@ set -euo pipefail
 DIR=/opt/bot-wr
 [ "$(id -u)" = 0 ] || { echo "Ejecuta con sudo"; exit 1; }
 [ -f "$DIR/llave.env" ] || { echo "No hay llave en este servidor."; exit 1; }
-exec "$DIR/venv/bin/python" - "$DIR/llave.env" <<'PY'
+exec "$DIR/venv/bin/python" /dev/fd/3 "$DIR/llave.env" 3<<'PY'
 import sys, json, urllib.request
 from web3 import Web3
 from eth_account import Account
