@@ -28,57 +28,100 @@ def solusd(t): return float(SOLP[max(0, min(len(SOLP) - 1, np.searchsorted(SOLT,
 subprocess.run(["git", "fetch", "-q", "origin", "datos-solana-min"], check=True)
 archs = [l for l in subprocess.run(["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD"], capture_output=True, text=True).stdout.split()
          if l.startswith("solana_min/2026") and l.endswith(".jsonl.gz")]
-TR = collections.defaultdict(list); CRE = {}; MIG = {}; POOL = {}; vistos = set()
+# 20-dic arreglo de MEMORIA (sin cambio de regla): desde ~18-dic el proceso moría por falta de memoria (tuplas + set de firmas, ~36 M trades).
+# Ahora columnas compactas (array) con ids enteros para mint/billetera y hash de firma; dedupe "primera aparición gana" igual que antes.
+from array import array
+import bisect
+CRE = {}; MIG = {}; POOL = {}
+MID = {}; MNAME = []; WID = {}; WNAME = []
+def _mid(m):
+    i = MID.get(m)
+    if i is None: i = MID[m] = len(MNAME); MNAME.append(m)
+    return i
+def _wid(w):
+    i = WID.get(w)
+    if i is None: i = WID[w] = len(WNAME); WNAME.append(w)
+    return i
+A_H = array("q"); A_TY = array("b"); A_M = array("i"); A_T = array("d"); A_W = array("i"); A_S = array("d"); A_P = array("d"); A_PS = array("b")
+POOLC = []  # (fila, mint, pool) candidatos; se aplica setdefault solo a filas que sobreviven al dedupe
+TYC = {"create": 1, "migrate": 2, "buy": 3, "sell": 4, "ps_buy": 5, "ps_sell": 6}
+nan = float("nan")
 for a in archs:
     raw = subprocess.run(["git", "show", f"FETCH_HEAD:{a}"], capture_output=True).stdout
     try: txt = gzip.decompress(raw).decode()
     except Exception: continue
+    del raw
     for l in txt.splitlines():
         try: d = json.loads(l)
         except Exception: continue
-        ty = d.get("txType"); m = d.get("mint")
+        m = d.get("mint")
         if not m: continue
+        ty = TYC.get(d.get("txType"), 0)
         sig = d.get("sig") or d.get("signature")
-        if sig in vistos: continue
-        vistos.add(sig)
         t = d.get("t") or d.get("ts")
-        if ty == "create": CRE[m] = t; continue
-        if ty == "migrate": MIG.setdefault(m, t); continue
-        if ty in ("buy", "sell"):
+        if ty in (3, 4):
             vs, vt = d.get("vSolInBondingCurve"), d.get("vTokensInBondingCurve")
             p = d.get("precio") or (vs / vt if vs and vt else None)
-            TR[m].append((t, ty == "buy", d.get("trader") or d.get("traderPublicKey"), d.get("sol") or d.get("solAmount") or 0, p, 0))
-        elif ty in ("ps_buy", "ps_sell"):
-            TR[m].append((t, ty == "ps_buy", d.get("trader"), d.get("sol") or 0, d.get("precio"), 1))
-            if d.get("pool"): POOL.setdefault(m, d["pool"])
-# 15-dic arreglo de medición: un comprador es "serial" si YA había comprado >=20 tokens distintos ANTES del cruce
-# (antes se contaban también tokens comprados después: la regla en vivo no puede ver el futuro y las filas cambiaban con cada corrida)
-import bisect
-PRIM = collections.defaultdict(list)
-for m, L in TR.items():
-    pb = {}
-    for x in L:
-        if x[1] and (x[2] not in pb or x[0] < pb[x[2]]): pb[x[2]] = x[0]
-    for w, t1 in pb.items(): PRIM[w].append(t1)
-for w in PRIM: PRIM[w].sort()
-def nser(w, t): return bisect.bisect_right(PRIM.get(w, []), t)
-# 16-dic: conteo de seriales para el evaluador EN VIVO del grabador (scripts/papel_vivo.py): tokens distintos por billetera hasta TS
-# Se rehace cada 6 h (no cada hora: el archivo pesa ~3 MB y engordaría el repo); el evaluador suma lo posterior con sus 7 h de historia.
+            w = d.get("trader") or d.get("traderPublicKey"); s = d.get("sol") or d.get("solAmount") or 0
+        elif ty in (5, 6):
+            p = d.get("precio"); w = d.get("trader"); s = d.get("sol") or 0
+            if d.get("pool"): POOLC.append((len(A_H), m, d["pool"]))
+        else:
+            p = None; w = None; s = 0
+        A_H.append(hash(sig)); A_TY.append(ty); A_M.append(_mid(m)); A_T.append(t if t is not None else nan)
+        A_W.append(_wid(w)); A_S.append(s); A_P.append(p if p else nan)
+    del txt
+H = np.frombuffer(A_H, dtype=np.int64); del A_H
+_, keep = np.unique(H, return_index=True); del H
+OK = np.zeros(len(A_TY), bool); OK[keep] = True; del keep
+TY = np.frombuffer(A_TY, dtype=np.int8)[OK]; MM = np.frombuffer(A_M, dtype=np.int32)[OK]; TT = np.frombuffer(A_T, dtype=np.float64)[OK]
+WW = np.frombuffer(A_W, dtype=np.int32)[OK]; SS = np.frombuffer(A_S, dtype=np.float64)[OK]; PP = np.frombuffer(A_P, dtype=np.float64)[OK]
+del A_TY, A_M, A_T, A_W, A_S, A_P
+for i, m, pool in POOLC:
+    if OK[i]: POOL.setdefault(m, pool)
+del POOLC
+_idx = np.flatnonzero(OK); del OK
+for k in np.flatnonzero(TY == 1): CRE[MNAME[MM[k]]] = TT[k]
+for k in np.flatnonzero(TY == 2): MIG.setdefault(MNAME[MM[k]], TT[k])
+del _idx
+TRD = TY >= 3
+TY, MM, TT, WW, SS, PP = TY[TRD], MM[TRD], TT[TRD], WW[TRD], SS[TRD], PP[TRD]
+_o = np.lexsort((TT, MM))  # estable: empates en t conservan el orden de archivo (igual que L.sort)
+TY, MM, TT, WW, SS, PP = TY[_o], MM[_o], TT[_o], WW[_o], SS[_o], PP[_o]; del _o
+_ini = np.searchsorted(MM, np.arange(len(MNAME))); _fin = np.searchsorted(MM, np.arange(len(MNAME)), side="right")
+def trades(m):
+    i = MID.get(m)
+    if i is None: return []
+    a, b = _ini[i], _fin[i]
+    return [(float(TT[k]), bool(TY[k] in (3, 5)), WNAME[WW[k]], float(SS[k]), (None if PP[k] != PP[k] else float(PP[k])), int(TY[k] >= 5)) for k in range(a, b)]
+# 15-dic: serial = ya había comprado >=20 tokens distintos ANTES del cruce. Primera compra por (mint, billetera), agrupada por billetera.
+_b = np.flatnonzero((TY == 3) | (TY == 5))
+_o = np.lexsort((TT[_b], WW[_b], MM[_b])); _b = _b[_o]
+_bm, _bw, _bt = MM[_b], WW[_b], TT[_b]; del _b, _o
+_pri = np.ones(len(_bm), bool); _pri[1:] = (_bm[1:] != _bm[:-1]) | (_bw[1:] != _bw[:-1])
+_pw, _pt = _bw[_pri], _bt[_pri]; del _bm, _bw, _bt, _pri
+_o = np.lexsort((_pt, _pw)); PW, PT = _pw[_o], _pt[_o]; del _o, _pw, _pt
+_pi = np.searchsorted(PW, np.arange(len(WNAME))); _pf = np.searchsorted(PW, np.arange(len(WNAME)), side="right")
+def nser(w, t):
+    i = WID.get(w)
+    if i is None: return 0
+    return int(np.searchsorted(PT[_pi[i]:_pf[i]], t, side="right"))
 SERF = "datos/estudios/compradores/seriales_cuenta.json.gz"
 try: _ts_prev = json.load(gzip.open(SERF, "rt"))["ts"]
 except Exception: _ts_prev = 0
-TS_ALL = max((x[0] for L in TR.values() for x in L if x[0]), default=0)
+_tv = TT[(TT == TT) & (TT != 0)]
+TS_ALL = float(_tv.max()) if len(_tv) else 0; del _tv
 if TS_ALL - _ts_prev >= 6 * 3600:
+    _n = _pf - _pi
     with gzip.open(SERF, "wt") as _f:
-        json.dump({"ts": TS_ALL, "c": {w: len(v) for w, v in PRIM.items() if len(v) >= 10}}, _f)
+        json.dump({"ts": TS_ALL, "c": {WNAME[i]: int(_n[i]) for i in np.flatnonzero(_n >= 10)}}, _f)
 ant = {}
 if os.path.exists("datos/papel_compradores.tsv"):
     for l in open("datos/papel_compradores.tsv").read().splitlines()[1:]:
         c = l.split("\t"); ant[c[0]] = c
 E = []; ahora = time.time()
-for m, L in TR.items():
-    if m not in MIG: continue
-    L.sort(key=lambda x: x[0]); ps = [x for x in L if x[5] == 1 and x[4]]
+for m in MIG:
+    L = trades(m); ps = [x for x in L if x[5] == 1 and x[4]]
     if len(ps) < 20: continue
     cur = [x for x in L if x[5] == 0 and x[4]]; p0 = ps[0][4]
     if cur and not (0.5 <= p0 / cur[-1][4] <= 2): continue
@@ -131,7 +174,7 @@ for l in subprocess.run(["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD"], c
             for k, v in json.loads(subprocess.run(["git", "show", f"FETCH_HEAD:{l}"], capture_output=True).stdout).items(): DETV.setdefault(k, v)
         except Exception: pass
 for m, d in DETV.items():
-    L = sorted(TR.get(m, []), key=lambda x: x[0]); ps = [x for x in L if x[5] == 1 and x[4]]
+    L = trades(m); ps = [x for x in L if x[5] == 1 and x[4]]
     if not ps: V.append(dict(d, est="sin trades", pct=np.nan, usd=np.nan, tent=d["t_det"], px_usd=np.nan, mc_ent=np.nan, pool=POOL.get(m, ""))); continue
     su = solusd(ps[0][0]); mc = np.array([x[4] * 1e9 * su / 1e6 for x in ps]); tt = np.array([x[0] for x in ps])
     ent = np.flatnonzero(tt >= max(d["tcruce"] + 60, d["t_det"]))
