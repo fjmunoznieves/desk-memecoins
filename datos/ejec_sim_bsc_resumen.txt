@@ -1,10 +1,10 @@
-EJECUCIÓN SIMULADA BSC frente W-R (paper, sin firmar) | 2026-12-20 07:17 UTC
+EJECUCIÓN SIMULADA BSC frente W-R (paper, sin firmar) | 2026-12-20 07:24 UTC
 real = 20*mult*(1-imp. compra)(1-imp. venta)(1-0,25 % comisión pool)^2(1-impacto)^2 - 20 - 0,10 gas | papel = 20*mult*0,94 - 20 | rug = -20
 impacto de la venta = el de la compra (criterio: la liquidez al salir no se conoce)
-Todas (con rugs): n101 | papel +3230.8 (gana +3902.2 / pierde -671.4, sin top3 +1766.0, mitades +2561.1/+669.7) | REAL ESTIMADO +3472.2 (gana +4132.5 / pierde -660.3, sin top3 +1925.6, mitades +2736.0/+736.2) | diferencia +241.4
-Solo medidas (sin rugs): n92 | papel +3410.8 (gana +3902.2 / pierde -491.4, sin top3 +1946.0, mitades +2668.5/+742.3) | REAL ESTIMADO +3653.1 (gana +4132.5 / pierde -479.4, sin top3 +2106.5, mitades +2843.6/+809.5) | diferencia +242.3
-Con impuestos GoPlus medidos: n86 | papel +3364.0 (gana +3894.0 / pierde -530.1, sin top3 +1899.1, mitades +2818.7/+545.2) | REAL ESTIMADO +3597.6 (gana +4121.6 / pierde -524.0, sin top3 +2051.0, mitades +2996.4/+601.2) | diferencia +233.7
-sin impuestos GoPlus: 15 (se asumió 0 %) | honeypot GoPlus: 0 | impacto por foto en vivo: 1, por liq de la señal: 100
+Todas (con rugs): n102 | papel +3302.1 (gana +3973.5 / pierde -671.4, sin top3 +1837.3, mitades +2568.5/+733.6) | REAL ESTIMADO +3548.3 (gana +4208.6 / pierde -660.3, sin top3 +2001.6, mitades +2743.1/+805.1) | diferencia +246.1
+Solo medidas (sin rugs): n93 | papel +3482.1 (gana +3973.5 / pierde -491.4, sin top3 +2017.3, mitades +2668.5/+813.6) | REAL ESTIMADO +3729.2 (gana +4208.6 / pierde -479.4, sin top3 +2182.5, mitades +2843.6/+885.5) | diferencia +247.0
+Con impuestos GoPlus medidos: n87 | papel +3435.3 (gana +3965.3 / pierde -530.1, sin top3 +1970.4, mitades +2818.7/+616.6) | REAL ESTIMADO +3673.7 (gana +4197.7 / pierde -524.0, sin top3 +2127.0, mitades +2996.4/+677.3) | diferencia +238.4
+sin impuestos GoPlus: 15 (se asumió 0 %) | honeypot GoPlus: 0 | impacto por foto en vivo: 2, por liq de la señal: 100
 
 hora_senal	token	sym	estado	papel	real_est	buy_tax	sell_tax	impacto20_pct	fuente_impacto
 2026-12-09 14:17	0x98D40C1095AA5eCe5C632398920165dbeD057777	STRN	medido	-8.53	-7.96			0.003	liq señal
@@ -108,3 +108,4 @@ hora_senal	token	sym	estado	papel	real_est	buy_tax	sell_tax	impacto20_pct	fuente
 2026-12-18 17:33	0x8538CDD6Fd820cEE7d89A39673C34F6FdA007777	电子羊	medido	-9.30	-9.50	0.03	0.03	0.249	liq señal
 2026-12-18 17:48	0x89A2B755de7Dd7A4623e7Da16D412BaB83E17777	CHEPE	medido	-8.61	-8.22	0.01	0.0	0.205	liq señal
 2026-12-18 22:56	0xc60d06E542Db0003f515B61BFfE47a2257C181dD	MAR🦅	medido	-20.00	-20.10	0.0002	0.0	0.148	vivo
+2026-12-19 07:09	0x2B576a17777dA3ff081d45c9C19BD2B70defD381	币安银行	medido	+71.31	+76.07	0.0	0.0	0.25	vivo
