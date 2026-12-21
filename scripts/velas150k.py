@@ -3,7 +3,7 @@ Entrada: datos/estudios/t150/entradas.json {"cadena|token": [ts, mc, liq, sym]}.
 Salida: datos/estudios/t150/velas_<cadena>.json.gz (se guarda cada 50 tokens; retoma si ya existe)."""
 import json, gzip, os, sys, time, urllib.request
 ch = sys.argv[1]; E = json.load(open("datos/estudios/t150/entradas.json"))
-out = f"datos/estudios/t150/velas_{ch}.json.gz"
+out = f"datos/estudios/t150/velas50_{ch}.json.gz"
 V = json.load(gzip.open(out, "rt")) if os.path.exists(out) else {}
 def get(u):
     for i in range(6):
@@ -15,7 +15,8 @@ def get(u):
     return None
 red = {"solana": "solana", "bsc": "bsc", "robinhood": "robinhood"}[ch]
 n = 0
-for k, (ts, mc, liq, sym) in E.items():
+for k, ent in E.items():
+    ts, mc, liq, sym = ent[:4]; ts = ent[4] if len(ent) > 4 else ts   # 21-dic Fran: desde 50k de MC
     c, t = k.split("|", 1)
     if c != ch or t in V: continue
     p = get(f"https://api.geckoterminal.com/api/v2/networks/{red}/tokens/{t}/pools?page=1")

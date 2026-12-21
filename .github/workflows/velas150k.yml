@@ -16,6 +16,6 @@ jobs:
       - run: timeout 280m python3 scripts/velas150k.py ${{ inputs.cadena }} || true
       - run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/estudios/t150/velas_*.json.gz
+          git add datos/estudios/t150/velas*.json.gz
           git commit -m "Velas 150k ${{ inputs.cadena }} $(date -u +%FT%H:%MZ)" || exit 0
           for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
