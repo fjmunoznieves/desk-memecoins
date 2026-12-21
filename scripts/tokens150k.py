@@ -79,6 +79,10 @@ def evm(ch, t):
          "trampa_codigo": ",".join(k for k, v in MARCAS.items() if v in b) or "-",
          "palabras": ",".join(p.decode() for p in PALABRAS if p in b.lower()) or "-",
          "actualizable": "si" if int(imp, 16) or int(bea, 16) else "no", "dueno": dueno, "venta_sim": "no_probada"}
+    try:   # 21-dic: oferta para calcular MC en estudios 180 d (precio de vela x oferta)
+        ts_ = rpc(ch, "eth_call", [{"to": t, "data": "0x18160ddd"}, "latest"]); de = rpc(ch, "eth_call", [{"to": t, "data": "0x313ce567"}, "latest"])
+        d["oferta"] = int(ts_, 16) / 10 ** int(de, 16) if isinstance(ts_, str) and isinstance(de, str) and len(ts_) > 2 and len(de) > 2 else ""
+    except Exception: d["oferta"] = ""
     if ch == "bsc" and b:
         try: d["venta_sim"] = venta_bsc(t)
         except Exception as e: d["venta_sim"] = "error_sim"
@@ -178,7 +182,7 @@ for ch in ("bsc", "robinhood", "solana"):
     print(ch, "dexscreener", len(dx[ch]), flush=True)
 
 COLS = ["estado_red", "bytes", "trampa_codigo", "palabras", "actualizable", "dueno", "venta_sim",
-        "programa", "mint_auth", "freeze_auth", "metadatos", "ext_peligrosas"]
+        "programa", "mint_auth", "freeze_auth", "metadatos", "ext_peligrosas", "oferta"]
 o = open(SALIDA, "w")
 o.write("\t".join(list(filas[0].keys()) + COLS + ["mc_actual", "liq_actual", "clase"]) + "\n")
 for f in filas:
