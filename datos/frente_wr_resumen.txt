@@ -1,6 +1,6 @@
-FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-21 21:19 UTC | desde 09-dic 14:15 UTC
-Ciclo: candidatos 1183 (bsc 780, robinhood 403) | con datos DS 1183 | en población 88 | señales nuevas 0 | total señales 396 | medidas 336 | esperando 24 h 26
-  bsc: n 112 | acierto 33 % | ganancias +5024.1 / pérdidas -632.1 | neto +4392.0 USD (regla W en los mismos +162.7) | sin top3 +2840.8 | mitades +2965.8 / +1426.2
+FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-21 21:25 UTC | desde 09-dic 14:15 UTC
+Ciclo: candidatos 1315 (bsc 869, robinhood 446) | con datos DS 1315 | en población 107 | señales nuevas 0 | total señales 396 | medidas 338 | esperando 24 h 24
+  bsc: n 114 | acierto 34 % | ganancias +5131.2 / pérdidas -632.8 | neto +4498.3 USD (regla W en los mismos +200.5) | sin top3 +2947.1 | mitades +2964.6 / +1533.7
   robinhood: n 224 | acierto 35 % | ganancias +1824.2 / pérdidas -962.6 | neto +861.5 USD (regla W en los mismos +883.8) | sin top3 +766.6 | mitades +478.1 / +383.5
 Señales W-R (más recientes primero):
   2026-12-21 19:38 UTC | Triangle | robinhood | 0x0cB84dF6A838dD458B58D0e995da3e8266741101 | MC 1694k | puntaje 0.50 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/robinhood/0x0cB84dF6A838dD458B58D0e995da3e8266741101
@@ -27,8 +27,8 @@ Señales W-R (más recientes primero):
   2026-12-20 22:25 UTC | AI狂潮 | bsc | 0x3ea8B57848946fd1e9Adfca66a533acAB7010e16 | MC 129k | puntaje 0.34 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0x3ea8B57848946fd1e9Adfca66a533acAB7010e16
   2026-12-20 22:20 UTC | SATOSHI | robinhood | 0xB922e4BcD0695a77DabcE796fe35E99d4977260d | MC 104k | puntaje 0.32 | 1.ª vista: bajo corte (0.2984) | pendiente | https://dexscreener.com/robinhood/0xB922e4BcD0695a77DabcE796fe35E99d4977260d
   2026-12-20 21:20 UTC | 打羊人生 | bsc | 0xfFa0C873D4e71b8EFF26141c60eE50E59e9d63f3 | MC 125k | puntaje 0.35 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xfFa0C873D4e71b8EFF26141c60eE50E59e9d63f3
-  2026-12-20 21:10 UTC | 币安基金会 | bsc | 0x39346208B669dF59D90114f0DCE11689e8ad6C44 | MC 147k | puntaje 0.34 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0x39346208B669dF59D90114f0DCE11689e8ad6C44
-  2026-12-20 21:10 UTC | 币安人不打羊 | bsc | 0xC5725830a22e67561A76d3794674FC9199d0F7ac | MC 161k | puntaje 0.35 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xC5725830a22e67561A76d3794674FC9199d0F7ac
+  2026-12-20 21:10 UTC | 币安基金会 | bsc | 0x39346208B669dF59D90114f0DCE11689e8ad6C44 | MC 147k | puntaje 0.34 | 1.ª vista: fuera de población | mitad x2 + fin 24 h x6.76 +107.1 USD (pico x11.44) | https://dexscreener.com/bsc/0x39346208B669dF59D90114f0DCE11689e8ad6C44
+  2026-12-20 21:10 UTC | 币安人不打羊 | bsc | 0xC5725830a22e67561A76d3794674FC9199d0F7ac | MC 161k | puntaje 0.35 | 1.ª vista: fuera de población | mitad x2 + trail 30 % (máx x8.22) x1.02 -0.8 USD (pico x8.22) | https://dexscreener.com/bsc/0xC5725830a22e67561A76d3794674FC9199d0F7ac
   2026-12-20 17:36 UTC | QRL | bsc | 0x4ff46E8B9e221774b111ba87AfbB12bcA5b97777 | MC 371k | puntaje 0.35 | 1.ª vista: bajo corte (0.2917) | piso -35 % x0.61 -8.4 USD (pico x2.10) | https://dexscreener.com/bsc/0x4ff46E8B9e221774b111ba87AfbB12bcA5b97777
   2026-12-20 17:36 UTC | ZC | bsc | 0x583Ad04E43d15423b7CD5b9c4816c68677807777 | MC 77k | puntaje 0.37 | 1.ª vista: bajo corte (0.2895) | piso -35 % x0.59 -8.8 USD (pico x1.27) | https://dexscreener.com/bsc/0x583Ad04E43d15423b7CD5b9c4816c68677807777
   2026-12-20 17:20 UTC | 量子羊 | bsc | 0x15F178819349de92b49f2a8F6f51a17D2D657777 | MC 40k | puntaje 0.33 | 1.ª vista: fuera de población | piso -35 % x0.63 -8.2 USD (pico x3.23) | https://dexscreener.com/bsc/0x15F178819349de92b49f2a8F6f51a17D2D657777
