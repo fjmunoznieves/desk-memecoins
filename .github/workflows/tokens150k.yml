@@ -1,0 +1,19 @@
+name: "Tokens 150k sin trampa (manual)"
+# Solo manual y solo lectura de la red: tokens vistos 8-21 dic que pasaron 150.000 de MC; trampa, modificable, venta simulada BSC.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q solders
+      - run: python3 scripts/tokens150k.py
+      - run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/t150/resultado.tsv
+          git commit -m "Tokens 150k $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
