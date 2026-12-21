@@ -64,6 +64,40 @@ class Ejecutor:
         if q == USDT: return [WBNB, USDT, tok], None
         return None, f"pool contra {q} (solo WBNB o USDT)"
 
+    # --- antitrampa (21-dic): el 20-dic el bot compró 6 tokens que congelan al comprador 1 año (función del dueño
+    # 0x16503bfe, texto "Token is frozen") y 8 que bloquean la venta por el router ("Blocked DEX"). GoPlus y getAmountsOut
+    # no los detectan. Dos pruebas antes de comprar; si alguna no se puede hacer, NO se compra.
+    MARCAS_TRAMPA = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
+
+    def codigo_trampa(self, token):
+        """Busca en el código del token (o de su implementación si es un proxy mínimo) funciones de congelar compradores."""
+        c = bytes(self.w3.eth.get_code(Web3.to_checksum_address(token)))
+        if c[:10] == bytes.fromhex("363d3d373d3d3d363d73") and len(c) >= 30:
+            c = bytes(self.w3.eth.get_code(Web3.to_checksum_address("0x" + c[10:30].hex())))
+        for m in self.MARCAS_TRAMPA:
+            if m in c: return f"código trampa ({m.decode(errors='replace') if m[:1] != b'c' else '0x16503bfe'})"
+        return None
+
+    def prueba_venta(self, ruta, wei):
+        """Simula en la red (eth_simulateV1, gratis, no envía nada): compra con esta billetera, aprueba y vende la mitad
+        en el bloque siguiente (+3 min). Devuelve None si la venta pasa, o el motivo si falla."""
+        P = lambda a: a.lower().replace("0x", "").rjust(64, "0"); U = lambda n: hex(n)[2:].rjust(64, "0")
+        yo = self.yo.lower(); tok = ruta[-1].lower(); dl = int(time.time()) + 3600
+        ruta_c = "".join(P(a) for a in ruta); ruta_v = "".join(P(a) for a in reversed(ruta))
+        esperado = self.router.functions.getAmountsOut(wei, ruta).call()[-1]
+        compra = "0xb6f9de95" + U(0) + U(0x80) + P(yo) + U(dl) + U(len(ruta)) + ruta_c
+        aprueba = "0x095ea7b3" + P(ROUTER) + "f" * 64
+        venta = "0x791ac947" + U(esperado // 2) + U(0) + U(0xa0) + P(yo) + U(dl) + U(len(ruta)) + ruta_v
+        b1 = {"stateOverrides": {yo: {"balance": hex(wei * 2 + 10 ** 18)}},
+              "calls": [{"from": yo, "to": ROUTER.lower(), "value": hex(wei), "data": compra}, {"from": yo, "to": tok, "data": aprueba}]}
+        b2 = {"blockOverrides": {"time": hex(int(time.time()) + 180)}, "calls": [{"from": yo, "to": ROUTER.lower(), "data": venta}]}
+        r = self.w3.provider.make_request("eth_simulateV1", [{"blockStateCalls": [b1, b2], "validation": False}, "latest"])
+        if "result" not in r: return f"no se pudo simular la venta ({str(r.get('error'))[:60]})"
+        c1, c2 = r["result"][0]["calls"], r["result"][1]["calls"][0]
+        if c1[0]["status"] != "0x1": return f"compra simulada falla ({str(c1[0].get('error', {}).get('message', ''))[:60]})"
+        if c2["status"] != "0x1": return f"VENTA SIMULADA FALLA ({str(c2.get('error', {}).get('message', ''))[:60]})"
+        return None
+
     def saldo_bnb(self): return self.w3.eth.get_balance(self.yo)
     def saldo_token(self, token): return self.w3.eth.contract(address=Web3.to_checksum_address(token), abi=ABI_ERC20).functions.balanceOf(self.yo).call()
 
@@ -91,6 +125,9 @@ class Ejecutor:
         except Exception as e: return {"error": f"no se puede cotizar la venta ({str(e)[:80]})"}
         if vuelta < wei * ida_vuelta_min:
             return {"error": f"ida y vuelta {vuelta / wei:.0%} < {ida_vuelta_min:.0%}: pool sin liquidez real"}
+        try: trampa = self.codigo_trampa(ruta[-1]) or self.prueba_venta(ruta, wei)
+        except Exception as e: trampa = f"antitrampa no se pudo hacer ({str(e)[:60]})"
+        if trampa: return {"error": trampa}
         antes = self.saldo_token(token)
         tx = self.router.functions.swapExactETHForTokensSupportingFeeOnTransferTokens(
             minimo, ruta, self.yo, int(time.time()) + 120).build_transaction({"from": self.yo, "value": wei, "gas": 0, "gasPrice": 0, "nonce": 0})
