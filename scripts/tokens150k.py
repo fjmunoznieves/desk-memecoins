@@ -57,7 +57,10 @@ def venta_bsc(tok):
         if not isinstance(r, list): return "no_simulable"
         c1, c2 = r[0]["calls"], r[1]["calls"][0]
         if c1[0]["status"] != "0x1": return "compra_falla"
-        return "vende_ok" if c2["status"] == "0x1" else "VENTA_FALLA:" + str(c2.get("error", {}).get("message", ""))[:50].replace("\t", " ")
+        if c2["status"] == "0x1": return "vende_ok"
+        msg = str(c2.get("error", {}).get("message", ""))
+        if "INSUFFICIENT" in msg or "PancakeLibrary" in msg or "Pancake: INSU" in msg: return "pool_sin_liquidez"
+        return "VENTA_FALLA:" + msg[:50].replace("\t", " ")
     return "sin_par_v2"
 
 
@@ -85,7 +88,7 @@ def evm(ch, t):
 # ---------------- Solana ----------------
 def solana(mints):
     from solders.pubkey import Pubkey
-    META = Pubkey.from_string("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bgBN8jdBf")
+    META = Pubkey.from_string("metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bgBN8x1s")
     out = {}
     def valida(m):
         try: Pubkey.from_string(m); return True
