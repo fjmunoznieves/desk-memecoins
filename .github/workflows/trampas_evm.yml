@@ -1,0 +1,18 @@
+name: "Trampas EVM (manual)"
+# Solo manual y solo lectura de la red: revisa el código de los tokens de señales W-R (BSC + Robinhood) y guarda el resultado.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/trampas_evm.py
+      - run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/trampas_evm.tsv
+          git commit -m "Trampas EVM $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
