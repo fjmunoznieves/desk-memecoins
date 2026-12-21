@@ -71,6 +71,21 @@ elif FASE == "muestra":
         L = sorted(pordia[d], key=lambda z: z["par"]); rng.shuffle(L)
         for p in L[:POR_DIA]: M[p["tok"]] = {"par": p["par"], "t": int(p["t"])}
     json.dump(M, open(f"{D}/muestra.json", "w")); print("pares", len(P), "días", len(pordia), "muestra", len(M), "por día (mediana)", sorted(len(v) for v in pordia.values())[len(pordia)//2])
+elif FASE == "fechas":
+    # 21-dic 16:20: la fecha de muestra era lineal por bloque (aprox.); aquí se pone la hora EXACTA del bloque de creación.
+    M = json.load(open(f"{D}/muestra.json")); pb = {}
+    want = {v["par"] for v in M.values()}
+    for l in gzip.open(f"{D}/pares.jsonl.gz", "rt"):
+        o = json.loads(l)
+        if o["par"] in want: pb[o["par"]] = o["bloque"]
+    n = 0
+    for t, v in M.items():
+        if time.time() > FIN: break
+        if v.get("exacta"): continue
+        b = pb.get(v["par"]); ts = bloque_ts(b) if b else None
+        if ts: v["t"] = ts; v["bloque"] = b; v["exacta"] = 1; n += 1
+        if n % 500 == 0: json.dump(M, open(f"{D}/muestra.json", "w"))
+    json.dump(M, open(f"{D}/muestra.json", "w")); print("fechas exactas nuevas", n, "total", sum(1 for v in M.values() if v.get("exacta")), "de", len(M))
 elif FASE == "velas":
     SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); OUT = f"{D}/velas_{SH:02d}.jsonl.gz"
     M = json.load(open(f"{D}/muestra.json")); hecho = set()

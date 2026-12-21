@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       fase:
-        description: "lista | muestra | velas"
+        description: "lista | muestra | fechas | velas"
         default: "lista"
       por_dia:
         default: "50"
