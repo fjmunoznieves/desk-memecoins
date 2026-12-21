@@ -1,0 +1,13 @@
+name: Edad cadena Robinhood (manual, solo lectura)
+on:
+  workflow_dispatch:
+jobs:
+  edad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          U=https://rpc.mainnet.chain.robinhood.com
+          for b in 0x1 0x2 latest; do
+            curl -s -m 30 -X POST $U -H 'Content-Type: application/json' -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_getBlockByNumber\",\"params\":[\"$b\",false]}" | python3 -c "import sys,json,datetime;r=json.load(sys.stdin)['result'];print('$b',int(r['number'],16),datetime.datetime.utcfromtimestamp(int(r['timestamp'],16)))"
+          done
