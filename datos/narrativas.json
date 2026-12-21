@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-21 22:23",
+ "hora_utc": "2026-12-21 23:55",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -9,32 +9,6 @@
   "x_chainbase"
  ],
  "narrativas": [
-  {
-   "tema": "Chalamet Urges AI Safety",
-   "fuentes": [
-    "x_chainbase",
-    "trends"
-   ],
-   "calor": 82,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 10): Actor Timothée Chalamet used his closing monologue on Saturday Night Live to issue an unscripted warning regarding artificial intelligence safety. He urged poli…",
-    "búsqueda en tendencia en Google (200+)"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Nike ends Kevin Durant partnership",
-   "fuentes": [
-    "bluesky",
-    "trends"
-   ],
-   "calor": 70,
-   "porque": [
-    "tendencia en Bluesky: Houston Rockets star loses his lifetime shoe deal effective immediately, ESPN reports.",
-    "búsqueda en tendencia en Google (50000+)"
-   ],
-   "token": null
-  },
   {
    "tema": "Bigg Boss (Hindi TV series) season 20",
    "fuentes": [
@@ -190,23 +164,15 @@
    "token": null
   },
   {
-   "tema": "Starknet",
+   "tema": "Aero",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (STRK, puesto de capitalización 102)"
+    "entre lo más buscado en CoinGecko (AERO, puesto de capitalización 117)"
    ],
-   "token": {
-    "cadena": "solana",
-    "token": "8SnedPft1eMMMaDYjYiFZk36nP8xkS7S687Aeqp6Bp71",
-    "sym": "STRK",
-    "liq": 52145806,
-    "vol24": 85239,
-    "c24": 0,
-    "edad_h": 1890.7
-   }
+   "token": null
   },
   {
    "tema": "Flare",
@@ -215,7 +181,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (FLR, puesto de capitalización 107)"
+    "entre lo más buscado en CoinGecko (FET, puesto de capitalización 150)"
    ],
    "token": {
     "cadena": "solana",
@@ -228,34 +194,42 @@
    }
   },
   {
-   "tema": "SPX6900",
+   "tema": "Pendle",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (SPX, puesto de capitalización 130)"
+    "entre lo más buscado en CoinGecko (PENDLE, puesto de capitalización 164)"
    ],
    "token": {
-    "cadena": "robinhood",
-    "token": "0x9E722ee888BCC282A20f16B85EC1a48Be15D32cf",
-    "sym": "SPX6900",
-    "liq": 4674,
-    "vol24": 5,
+    "cadena": "solana",
+    "token": "2cWnZTGudu8EZ6J7D95YC2CUxunG7Mcu1mLsfsDR9Jam",
+    "sym": "PENDLE",
+    "liq": 2119755863,
+    "vol24": 85239,
     "c24": 0,
-    "edad_h": 3221.6
+    "edad_h": 1592.8
    }
   },
   {
-   "tema": "GenLayer",
+   "tema": "GALA",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (GEN, puesto de capitalización 707)"
+    "entre lo más buscado en CoinGecko (GALA, puesto de capitalización 391)"
    ],
-   "token": null
+   "token": {
+    "cadena": "solana",
+    "token": "7xW7DNRxKBm5t1n7wMaQ8kT5xotZ7NnSfKtCoXdeRAtE",
+    "sym": "GALA",
+    "liq": 23178680,
+    "vol24": 85239,
+    "c24": 0,
+    "edad_h": 2001.0
+   }
   },
   {
    "tema": "Defi App",
@@ -264,16 +238,16 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (HOME, puesto 408)"
+    "entre lo más buscado en CoinMarketCap (HOME, puesto 427)"
    ],
    "token": {
     "cadena": "solana",
     "token": "E9dXLdDmGv3ja5Sc55y8RnXmsBPNCC1X3Zca1aM3k7WT",
     "sym": "HOME",
     "liq": 8236986,
-    "vol24": 108195,
-    "c24": -0.05,
-    "edad_h": 3390.4
+    "vol24": 85196,
+    "c24": -0.04,
+    "edad_h": 3392.0
    }
   },
   {
@@ -283,7 +257,7 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (KAT, puesto 814)"
+    "entre lo más buscado en CoinMarketCap (KAT, puesto 830)"
    ],
    "token": {
     "cadena": "solana",
@@ -292,26 +266,7 @@
     "liq": 1611395,
     "vol24": 1,
     "c24": 0,
-    "edad_h": 6704.4
-   }
-  },
-  {
-   "tema": "Billions Network",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (BILL, puesto 872)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "Bi11Je4MH3PpyCNiuTAepRbsA5U6DK3DJy79ZFthddX",
-    "sym": "BILL",
-    "liq": 18224,
-    "vol24": 13,
-    "c24": -8.22,
-    "edad_h": 5119.5
+    "edad_h": 6706.0
    }
   },
   {
@@ -335,31 +290,35 @@
     "tema caliente en X según Chainbase Tops (puesto 12): The US Senate unanimously approved a rule prohibiting sexual relationships between senators and their employees during an overnight session. This legislative mo…"
    ],
    "token": null
+  },
+  {
+   "tema": "Kushner gives Europe Russia ultimatum",
+   "fuentes": [
+    "bluesky"
+   ],
+   "calor": 68,
+   "porque": [
+    "tendencia en Bluesky: Jared Kushner says Europe must reach a security deal with Russia or lose US help protecting Ukraine."
+   ],
+   "token": null
+  },
+  {
+   "tema": "ICE detention and deaths",
+   "fuentes": [
+    "bluesky"
+   ],
+   "calor": 66,
+   "porque": [
+    "tendencia en Bluesky: Users point to deaths, child detention at Dilley, and tuberculosis cases as Tom Homan vows more arrests."
+   ],
+   "token": null
   }
  ],
  "cruces_h18": [],
  "huecos_h19": [
   {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
-   "tema": "Chalamet Urges AI Safety",
-   "fuentes": "x_chainbase,trends",
-   "calor": 82,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 10): Actor Timothée Chalamet used his closing monologue on Saturday Night Live to issue an unscripted warning regarding artificial intelligence safety. He urged poli… | búsqueda en tendencia en Google (200+)",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
-   "tema": "Nike ends Kevin Durant partnership",
-   "fuentes": "bluesky,trends",
-   "calor": 70,
-   "porque": "tendencia en Bluesky: Houston Rockets star loses his lifetime shoe deal effective immediately, ESPN reports. | búsqueda en tendencia en Google (50000+)",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
    "tema": "Bigg Boss (Hindi TV series) season 20",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -367,8 +326,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
    "tema": "Antti Niemi (ice hockey)",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -376,8 +335,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
    "tema": "Worlds End (2026)",
    "fuentes": "wikipedia",
    "calor": 100,
@@ -385,8 +344,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
    "tema": "Crypto Market Santa Rally Expectation",
    "fuentes": "x_chainbase",
    "calor": 90,
@@ -394,8 +353,8 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
    "tema": "John Tuggle",
    "fuentes": "wikipedia",
    "calor": 89,
@@ -403,12 +362,30 @@
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1797891829,
-   "hora_utc": "2026-12-21 22:23",
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
    "tema": "Anthropic Closed Model Criticism",
    "fuentes": "x_chainbase",
    "calor": 88,
    "porque": "tema caliente en X según Chainbase Tops (puesto 2): Discussions surrounding Anthropic highlight growing tension regarding its shift toward closed-source models and data pretraining practices. Critics argue that r…",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
+   "tema": "US Bank Loans Surge AI Demand",
+   "fuentes": "x_chainbase",
+   "calor": 86,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Commercial and industrial loans at US banks have risen by $316 billion year-over-year, reaching $3.03 trillion, primarily fueled by financing needs for AI infra…",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1797897323,
+   "hora_utc": "2026-12-21 23:55",
+   "tema": "ECDLP Agents Elliptic Curve Research",
+   "fuentes": "x_chainbase",
+   "calor": 84,
+   "porque": "tema caliente en X según Chainbase Tops (puesto 4): The ECDLP project utilizes a swarm of AI agents to investigate the Elliptic Curve Discrete Logarithm Problem, which underpins Bitcoin's security. The platform o…",
    "idea": "idea paper (no se crea nada)"
   }
  ]
