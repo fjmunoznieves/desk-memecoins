@@ -44,7 +44,7 @@ print("cadenas", ids, {k: v[:2] for k, v in RPC.items()})
 filas = list(csv.DictReader(open("datos/frente_wr.tsv"), delimiter="\t"))
 os.makedirs("datos/estudios", exist_ok=True)
 out = open("datos/estudios/trampas_evm.tsv", "w")
-out.write("hora_utc\tcadena\ttoken\tsym\testado\tusd20\tbytes\tmarcas\tpalabras\n")
+out.write("hora_utc\tcadena\ttoken\tsym\testado\tusd20\tbytes\tmarcas\tpalabras\tactualizable\tdueno\n")
 vistos = {}
 for r in filas:
     ch = r["cadena"]
@@ -55,10 +55,18 @@ for r in filas:
         m = re.match(r"0x363d3d373d3d3d363d73([0-9a-fA-F]{40})5af4", c)
         if m: c = rpc(RPC[ch], "eth_getCode", ["0x" + m.group(1), "latest"]) or "0x"
         b = bytes.fromhex(c[2:]) if len(c) > 2 else b""
+        # actualizable: proxy mínimo (1167, fijo) no cuenta; EIP-1967 (ranura de implementación) o beacon sí
+        imp = rpc(RPC[ch], "eth_getStorageAt", [t, "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc", "latest"]) or "0x0"
+        bea = rpc(RPC[ch], "eth_getStorageAt", [t, "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50", "latest"]) or "0x0"
+        act = "si" if int(imp, 16) or int(bea, 16) else "no"
+        o = rpc(RPC[ch], "eth_call", [{"to": t, "data": "0x8da5cb5b"}, "latest"])
+        if not o or len(o) < 66: dueno = "sin_funcion"
+        else:
+            a = int(o[-40:], 16); dueno = "renunciado" if a in (0, 0xdead, 0x000000000000000000000000000000000000dEaD) else "activo"
         vistos[(ch, t)] = (len(b), ",".join(k for k, v in MARCAS.items() if v in b) or "-",
-                           ",".join(p.decode() for p in PALABRAS if p in b.lower()) or "-")
-    L, mk, pw = vistos[(ch, t)]
-    out.write("\t".join([r["hora_utc"], ch, t, r["sym"], r["estado"], r["usd20"] or "", str(L), mk, pw]) + "\n")
+                           ",".join(p.decode() for p in PALABRAS if p in b.lower()) or "-", act, dueno)
+    L, mk, pw, act, dueno = vistos[(ch, t)]
+    out.write("\t".join([r["hora_utc"], ch, t, r["sym"], r["estado"], r["usd20"] or "", str(L), mk, pw, act, dueno]) + "\n")
 out.close()
 for ch in RPC:
     rs = [l.rstrip("\n").split("\t") for l in open("datos/estudios/trampas_evm.tsv")][1:]
@@ -72,3 +80,8 @@ for ch in RPC:
     print("  todas     ", s(rs)); print("  trampa    ", s(tr)); print("  sin trampa", s([x for x in rs if x[7] == "-"]))
     from collections import Counter
     print("  palabras  ", Counter(x[8] for x in rs).most_common(8))
+    print("  actualizable/dueno", Counter((x[9], x[10]) for x in rs).most_common())
+    lim = [x for x in rs if x[7] == "-"]
+    for k in ("si", "no"): print(f"  limpias actualizable={k}", s([x for x in lim if x[9] == k]))
+    for k in ("activo", "renunciado", "sin_funcion"): print(f"  limpias dueno={k}", s([x for x in lim if x[10] == k]))
+    print("  limpias NO actualizable y dueno no activo", s([x for x in lim if x[9] == "no" and x[10] != "activo"]))
