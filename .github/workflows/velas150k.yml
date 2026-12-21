@@ -1,0 +1,21 @@
+name: "Velas 150k (manual)"
+# Solo manual y solo lectura: velas GT de los tokens limpios que cruzaron 150k (estudio 21-dic).
+on:
+  workflow_dispatch:
+    inputs:
+      cadena:
+        default: "solana"
+permissions:
+  contents: write
+jobs:
+  velas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: timeout 280m python3 scripts/velas150k.py ${{ inputs.cadena }} || true
+      - run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/t150/velas_*.json.gz
+          git commit -m "Velas 150k ${{ inputs.cadena }} $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
