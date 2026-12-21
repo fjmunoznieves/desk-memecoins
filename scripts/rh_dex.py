@@ -2,7 +2,7 @@
 import json,urllib.request,time
 U="https://rpc.mainnet.chain.robinhood.com"
 def rpc(m,p):
-    q=urllib.request.Request(U,data=json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),headers={"Content-Type":"application/json"})
+    q=urllib.request.Request(U,data=json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),headers={"Content-Type":"application/json","User-Agent":"desk-scan"})
     return json.load(urllib.request.urlopen(q,timeout=40))
 def gt(u):
     try: return json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"Accept":"application/json","User-Agent":"desk"}),timeout=30))
