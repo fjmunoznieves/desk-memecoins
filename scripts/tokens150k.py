@@ -156,7 +156,9 @@ def dex(ch, toks):
     return out
 
 
-filas = list(csv.DictReader(open("datos/estudios/t150/lista.tsv"), delimiter="\t"))
+import os
+LISTA = os.environ.get("LISTA", "datos/estudios/t150/lista.tsv"); SALIDA = os.environ.get("SALIDA", "datos/estudios/t150/resultado.tsv")
+filas = list(csv.DictReader(open(LISTA), delimiter="\t"))
 print({c: sum(1 for f in filas if f["cadena"] == c) for c in ("bsc", "robinhood", "solana")}, flush=True)
 res = {}
 for ch in ("bsc", "robinhood"):
@@ -177,7 +179,7 @@ for ch in ("bsc", "robinhood", "solana"):
 
 COLS = ["estado_red", "bytes", "trampa_codigo", "palabras", "actualizable", "dueno", "venta_sim",
         "programa", "mint_auth", "freeze_auth", "metadatos", "ext_peligrosas"]
-o = open("datos/estudios/t150/resultado.tsv", "w")
+o = open(SALIDA, "w")
 o.write("\t".join(list(filas[0].keys()) + COLS + ["mc_actual", "liq_actual", "clase"]) + "\n")
 for f in filas:
     ch, t = f["cadena"], f["token"]; d = res.get((ch, t), {"estado_red": "sin_respuesta"})
@@ -196,7 +198,7 @@ for f in filas:
                       [str(round(mc)) if mc != "" else "", str(round(liq)) if liq != "" else "", clase]) + "\n")
 o.close()
 from collections import Counter
-rs = list(csv.DictReader(open("datos/estudios/t150/resultado.tsv"), delimiter="\t"))
+rs = list(csv.DictReader(open(SALIDA), delimiter="\t"))
 for ch in ("bsc", "robinhood", "solana"):
     x = [r for r in rs if r["cadena"] == ch]
     print(ch, len(x), Counter(r["clase"] for r in x).most_common())
