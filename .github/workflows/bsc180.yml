@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       fase:
-        description: "lista | muestra | velas"
+        description: "lista | muestra | indices | junta | velas"
         default: "lista"
       por_dia:
         default: "50"
@@ -14,7 +14,7 @@ concurrency:
   group: bsc180-${{ inputs.fase }}
 jobs:
   uno:
-    if: inputs.fase != 'velas'
+    if: inputs.fase != 'velas' && inputs.fase != 'indices'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -31,7 +31,7 @@ jobs:
             if [ -f datos/estudios/bsc180/lista_fin ]; then break; fi
           done
   velas:
-    if: inputs.fase == 'velas'
+    if: inputs.fase == 'velas' || inputs.fase == 'indices'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -45,8 +45,8 @@ jobs:
         run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           for tramo in 1 2 3 4 5 6 7; do
-            FASE=velas SHARD=${{ matrix.shard }} NSHARDS=4 SEGUNDOS=2400 python3 scripts/bsc180.py || true
-            git add datos/estudios/bsc180/velas_0${{ matrix.shard }}.jsonl.gz || true
-            git commit -m "bsc180 velas shard ${{ matrix.shard }} tramo $tramo" || echo "sin cambios"
+            FASE=${{ inputs.fase }} SHARD=${{ matrix.shard }} NSHARDS=4 SEGUNDOS=2400 python3 scripts/bsc180.py || true
+            git add datos/estudios/bsc180/ || true
+            git commit -m "bsc180 ${{ inputs.fase }} shard ${{ matrix.shard }} tramo $tramo" || echo "sin cambios"
             for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
           done

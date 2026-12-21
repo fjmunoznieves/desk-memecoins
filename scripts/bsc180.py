@@ -60,6 +60,68 @@ elif FASE == "muestra":
         L = sorted(pordia[d], key=lambda z: z["par"]); rng.shuffle(L)
         for p in L[:POR_DIA]: M[p["tok"]] = {"par": p["par"], "t": int(p["t"])}
     json.dump(M, open(f"{D}/muestra.json", "w")); print("pares", len(P), "días", len(pordia), "muestra", len(M), "por día (mediana)", sorted(len(v) for v in pordia.values())[len(pordia)//2])
+elif FASE == "indices":
+    # 21-dic 16:30: los RPC públicos no dan eth_getLogs histórico en BSC (403/limit exceeded/solo 50-250 bloques; sonda bsc_sonda.yml).
+    # Ruta alterna: la fábrica guarda los pares en orden de creación (allPairs). Sorteo al azar de índices de los últimos DIAS días;
+    # fecha exacta del par = pool_created_at de GeckoTerminal. Pares sin GT = nunca operados (se cuentan aparte).
+    SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); K = int(os.environ.get("K", 9000))
+    G = "https://api.geckoterminal.com/api/v2/networks/bsc"
+    def get(u):
+        for i in range(6):
+            try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-estudio", "Accept": "application/json"}), timeout=25))
+            except urllib.error.HTTPError as e:
+                if e.code in (404, 401): return None
+                time.sleep(8 * (i + 1))
+            except Exception: time.sleep(4)
+    def par(i):
+        r = rpc("eth_call", [{"to": FAB, "data": "0x1e3dd18b" + hex(i)[2:].rjust(64, "0")}, "latest"]); return ("0x" + r[-40:]) if r else None
+    def tok01(p):
+        a = rpc("eth_call", [{"to": p, "data": "0x0dfe1681"}, "latest"]); b = rpc("eth_call", [{"to": p, "data": "0xd21220a7"}, "latest"])
+        return ("0x" + a[-40:]).lower() if a else None, ("0x" + b[-40:]).lower() if b else None
+    def creado(p):
+        r = get(f"{G}/pools/{p}"); time.sleep(2.1)
+        try:
+            c = r["data"]["attributes"]["pool_created_at"]; return int(time.mktime(time.strptime(c[:19], "%Y-%m-%dT%H:%M:%S")) - time.timezone)
+        except Exception: return None
+    n = int(rpc("eth_call", [{"to": FAB, "data": "0x574f2ba3"}, "latest"]), 16); corte = time.time() - DIAS * 86400
+    est = f"{D}/indices_ini.json"
+    if os.path.exists(est): E = json.load(open(est))
+    else:
+        lo, hi = max(0, n - 6000000), n - 1
+        while hi - lo > 200:
+            mid = (lo + hi) // 2; t = None
+            for j in range(mid, mid + 8):
+                t = creado(par(j))
+                if t: break
+            if t is None: lo = mid; continue
+            lo, hi = (mid, hi) if t < corte else (lo, mid)
+        E = {"n": n, "i0": lo, "corte": int(corte)}; json.dump(E, open(est, "w"))
+    print("pares totales", E["n"], "inicio 180 d en índice", E["i0"], flush=True)
+    rng = random.Random(11); idx = sorted(rng.sample(range(E["i0"], E["n"]), min(K, E["n"] - E["i0"])))[SH::NS]
+    OUT = f"{D}/indices_{SH:02d}.jsonl.gz"; hecho = set()
+    if os.path.exists(OUT):
+        try:
+            for l in gzip.open(OUT, "rt"): hecho.add(json.loads(l)["i"])
+        except (EOFError, OSError, ValueError): pass
+    f = gzip.open(OUT, "at"); k = 0
+    for i in idx:
+        if time.time() > FIN: break
+        if i in hecho: continue
+        p = par(i)
+        if not p: continue
+        a, b = tok01(p)
+        if WBNB not in (a, b): f.write(json.dumps({"i": i, "par": p, "wbnb": 0}) + "\n"); f.flush(); continue
+        t = creado(p); f.write(json.dumps({"i": i, "par": p, "wbnb": 1, "tok": b if a == WBNB else a, "t": t}) + "\n"); f.flush(); k += 1
+    f.close(); print("shard", SH, "pares WBNB nuevos", k, "de", len(idx))
+elif FASE == "junta":
+    M = {}; c = collections.Counter()
+    for fx in sorted(glob.glob(f"{D}/indices_*.jsonl.gz")):
+        for l in gzip.open(fx, "rt"):
+            o = json.loads(l); c["sorteados"] += 1
+            if not o["wbnb"]: c["no WBNB"] += 1; continue
+            if not o.get("t"): c["sin GT (nunca operado)"] += 1; continue
+            M[o["tok"]] = {"par": o["par"], "t": o["t"]}
+    json.dump(M, open(f"{D}/muestra.json", "w")); json.dump(c, open(f"{D}/muestra_conteo.json", "w")); print(dict(c), "muestra", len(M))
 elif FASE == "velas":
     SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); OUT = f"{D}/velas_{SH:02d}.jsonl.gz"
     M = json.load(open(f"{D}/muestra.json")); hecho = set()
