@@ -5,16 +5,21 @@ on:
     inputs:
       senales:
         default: "no"
+      lista:
+        default: ""
 permissions:
   contents: write
 jobs:
   revisar:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q solders
       - run: python3 scripts/tokens150k.py
+        if: ${{ inputs.lista == '' }}
+      - run: LISTA=datos/estudios/t150/${{ inputs.lista }}.tsv SALIDA=datos/estudios/t150/resultado_${{ inputs.lista }}.tsv python3 scripts/tokens150k.py
+        if: ${{ inputs.lista != '' }}
       - run: LISTA=datos/estudios/t150/lista_senales.tsv SALIDA=datos/estudios/t150/resultado_senales.tsv python3 scripts/tokens150k.py
         if: ${{ inputs.senales == 'si' }}
       - run: |
