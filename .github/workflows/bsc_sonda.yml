@@ -1,0 +1,26 @@
+name: Sonda RPC BSC getLogs (manual, solo lectura)
+on:
+  workflow_dispatch:
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          cat > s.py <<'PY'
+          import json,urllib.request,time
+          R=["https://bsc-rpc.publicnode.com","https://bsc.publicnode.com","https://bsc.drpc.org","https://bsc.meowrpc.com","https://bsc-mainnet.public.blastapi.io","https://bsc.blockpi.network/v1/rpc/public","https://1rpc.io/bnb","https://bsc-pokt.nodies.app","https://bsc.rpc.blxrbr.com","https://bsc-dataseed1.defibit.io","https://bsc-dataseed1.ninicoin.io","https://bsc-dataseed2.bnbchain.org","https://rpc-bsc.48.club","https://bsc.nodereal.io","https://endpoints.omniatech.io/v1/bsc/mainnet/public","https://binance.llamarpc.com","https://bsc.therpc.io","https://api.zan.top/bsc-mainnet","https://bnb.api.onfinality.io/public","https://public-bsc.nownodes.io","https://bsc.rpc.subquery.network/public","https://bsc-mainnet.gateway.tatum.io","https://bscrpc.com","https://rpc.ankr.com/bsc"]
+          FAB="0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73";T="0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
+          def q(u,m,p):
+              r=urllib.request.Request(u,data=json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),headers={"Content-Type":"application/json","User-Agent":"desk-scan"})
+              return json.load(urllib.request.urlopen(r,timeout=30))
+          for u in R:
+              try:
+                  b=int(q(u,"eth_blockNumber",[])["result"],16)
+                  for back,span in ((2000,1000),(5000000,1000),(30000000,5000)):
+                      fb=b-back; t=time.time()
+                      r=q(u,"eth_getLogs",[{"address":FAB,"topics":[T],"fromBlock":hex(fb),"toBlock":hex(fb+span-1)}])
+                      print(u,"atras",back,"span",span,"->", (len(r["result"]) if "result" in r else str(r.get("error"))[:120]), "%.1fs"%(time.time()-t),flush=True)
+              except Exception as e: print(u,"FALLO",str(e)[:100],flush=True)
+          PY
+          python3 s.py
