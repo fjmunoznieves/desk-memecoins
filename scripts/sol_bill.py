@@ -21,14 +21,16 @@ def leer(d):
         except (EOFError, OSError) as ex: print("archivo roto", f, ex, flush=True)
 def agregar(d):
     A = collections.defaultdict(lambda: [0.0, 0.0, 0.0, 0.0]); O = collections.Counter(); P = collections.defaultdict(dict); vistos = set(); compras = []
-    for sig, m, ts, w, b, s, p in leer(d):
+    X = list(leer(d)); malos = {x[1] for x in X if x[5] > 100}   # granjas / pools con otra moneda de cotización
+    for sig, m, ts, w, b, s, p in X:
+        if m in malos: continue
         k = (sig, w, b)
         if k in vistos: continue
         vistos.add(k); O[w] += 1; a = A[(w, m)]
         if b: a[0] += s; a[1] += s / p; compras.append((ts, m, w, s))
         else: a[2] += s; a[3] += s / p
         P[m][ts // 60] = p
-    return A, O, P, sorted(compras)
+    return A, O, P, sorted(compras), malos
 C = {}
 def dia_(d):
     if d not in C: C[d] = agregar(d); print(d, "pares", len(C[d][0]), flush=True)
@@ -60,6 +62,7 @@ for i, d in enumerate(dias):
                 for mi, p in dia_(dd)[2].get(m, {}).items():
                     if ts // 60 <= mi <= ts // 60 + 1440: cam[mi] = p
         ent.append({"dia": d, "ts": ts, "mint": m, "bill": w, "sol": s, "r_bill": round(R[w], 2), "camino": sorted(cam.items())})
+    print(d, "tokens excluidos (op >100 SOL)", len(dia_(d)[4]), flush=True)
     print(d, "top", len(top), "entradas", len(usados), flush=True)
     for x in list(C):
         if x <= dias[i - VENT]: C.pop(x, None)
