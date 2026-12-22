@@ -1,0 +1,23 @@
+name: Precio on-chain Robinhood v2 - top, azar y peores billeteras (papel, solo estudio)
+# 22-dic: precio del pool principal leído de la cadena para llenar huecos de velas GT. Solo manual y solo lectura.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rh-precio2
+jobs:
+  uno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Precio en tramos de 40 min
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          for tramo in 1 2 3 4 5 6 7; do
+            SEGUNDOS=2400 python3 scripts/rh_precio2.py || true
+            git add datos/estudios/rh_bill/precio2_out.jsonl.gz || true
+            git commit -m "rh_precio2 tramo $tramo" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          done
