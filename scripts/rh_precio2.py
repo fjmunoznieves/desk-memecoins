@@ -28,7 +28,8 @@ POOLS = collections.defaultdict(list)
 for l in gzip.open("datos/estudios/rh180/pares.jsonl.gz", "rt"):
     o = json.loads(l); c0 = o["c0"].lower(); c1 = o["c1"].lower(); p = o["par"].lower()
     POOLS[c0].append((p, o["tipo"], c0)); POOLS[c1].append((p, o["tipo"], c0))
-E = json.load(open(f"{D}/precio2_in.json")); OUT = f"{D}/precio2_out.jsonl.gz"; hecho = set()
+SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); ENT = os.environ.get("ENT", "precio2")
+E = json.load(open(f"{D}/{ENT}_in.json"))[SH::NS]; OUT = f"{D}/{ENT}_out_{SH:02d}.jsonl.gz" if NS > 1 else f"{D}/{ENT}_out.jsonl.gz"; hecho = set()
 if os.path.exists(OUT):
     try:
         for l in gzip.open(OUT, "rt"): o = json.loads(l); hecho.add((o["sel"], o["tok"], o["e0"]))
