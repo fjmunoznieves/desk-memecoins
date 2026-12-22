@@ -1,0 +1,46 @@
+name: Estudio billeteras Robinhood 180 dias - Transfer por token (papel, solo estudio)
+# 22-dic: Fran pidio seguir a las 100 mejores billeteras renovadas. Solo manual; no toca frente W, escaneo ni bot.
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: "transfer | bloques"
+        default: "transfer"
+permissions:
+  contents: write
+concurrency:
+  group: rh-bill-${{ inputs.fase }}
+jobs:
+  uno:
+    if: inputs.fase == 'bloques'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bloques
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          FASE=bloques python3 scripts/rh_bill.py
+          git add datos/estudios/rh_bill/ && git commit -m "rh_bill bloques" || echo "sin cambios"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+  transfer:
+    if: inputs.fase == 'transfer'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transfer en tramos de 40 min
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          for tramo in 1 2 3 4 5 6 7; do
+            git pull --rebase -X theirs -q || true
+            FASE=transfer SHARD=${{ matrix.shard }} NSHARDS=3 SEGUNDOS=2400 python3 scripts/rh_bill.py || true
+            git add datos/estudios/rh_bill/tr_0${{ matrix.shard }}.jsonl.gz || true
+            git commit -m "rh_bill transfer shard ${{ matrix.shard }} tramo $tramo" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          done
