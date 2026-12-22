@@ -3,8 +3,8 @@ El grabador cubre solo unas horas por token; estas velas completan la salida a 2
 Entrada: datos/estudios/t150/rescate_entradas.json {"cadena|token": ts}. Argumento: cadena.
 Salida: datos/estudios/t150/velasR_<cadena>.json.gz (guarda cada 50; retoma)."""
 import json, gzip, os, sys, time, urllib.request
-ch = sys.argv[1]; E = json.load(open("datos/estudios/t150/rescate_entradas.json"))
-out = f"datos/estudios/t150/velasR_{ch}.json.gz"
+ch = sys.argv[1]; E = json.load(open(os.environ.get("ENT", "datos/estudios/t150/rescate_entradas.json")))
+out = os.environ.get("OUT") or f"datos/estudios/t150/velasR_{ch}.json.gz"
 V = json.load(gzip.open(out, "rt")) if os.path.exists(out) else {}
 def get(u):
     for i in range(6):

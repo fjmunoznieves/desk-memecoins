@@ -1,0 +1,27 @@
+name: "Velas pool principal (manual)"
+# 22-dic: velas GT 5 min, 25 h, del pool principal de cada token (estudio billeteras). Solo manual y solo lectura.
+on:
+  workflow_dispatch:
+    inputs:
+      cadena:
+        default: "robinhood"
+      ent:
+        default: "datos/estudios/rh_bill/entradas_velas.json"
+      out:
+        default: "datos/estudios/rh_bill/velas_principal.json.gz"
+permissions:
+  contents: write
+concurrency:
+  group: velas-tok-${{ inputs.out }}
+jobs:
+  velas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: ENT=${{ inputs.ent }} OUT=${{ inputs.out }} timeout 280m python3 scripts/velas_rescate.py ${{ inputs.cadena }} || true
+      - run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add ${{ inputs.out }}
+          git commit -m "Velas pool principal ${{ inputs.cadena }} $(date -u +%FT%H:%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done; exit 1
