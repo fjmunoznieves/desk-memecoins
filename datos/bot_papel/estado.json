@@ -407,7 +407,8 @@
   "0x95f34cabcb97e1a254e8860ca777be82cd28409e",
   "0x613333b1b414a0419bdd35b0fe7e24e354467777",
   "0x5cc58939dfbd0b5845ab5373a5deecbb3f7501ea",
-  "0x93f8833f356e620174162a1a1198a4a67169a5c5"
+  "0x93f8833f356e620174162a1a1198a4a67169a5c5",
+  "0x21e1fb869c4d3020aafc35deee36cad789607777"
  ],
  "abiertas": {
   "0x73F7311Dd7DaC98e5804E691A84fa76082247777": {
@@ -452,38 +453,38 @@
    "p_entrada": 0.0002578,
    "tokens": 74985.28133235715,
    "cobrado": 0.0,
-   "max": 0.0004432,
+   "max": 0.0004775,
    "armado": false,
    "sell_tax": 0.03,
    "sin_precio_desde": 0,
    "gas_compra": 0.1
   },
-  "0x613333B1B414A0419BDD35b0Fe7e24e354467777": {
+  "0x21E1FB869c4d3020aafC35deEe36cad789607777": {
    "real": false,
    "cadena": "bsc",
-   "sym": "LPY",
-   "pool": "0x013e9E9250058f69d15A546f3284def884275cdd",
-   "ts_senal": 1797927893.0,
-   "t_entrada": 1797928138.5360365,
-   "p_entrada": 0.0002024,
-   "tokens": 47748.63188616064,
-   "cobrado": 20.658700107687306,
-   "max": 0.0004497,
-   "armado": true,
-   "sell_tax": 0.03,
+   "sym": "\u6bd4\u7279\u5e01",
+   "pool": "0x5a9EB023f0Fd029f11c90693e769C68170b54686",
+   "ts_senal": 1797936707.0,
+   "t_entrada": 1797936870.165233,
+   "p_entrada": 0.003257,
+   "tokens": 5865.314743088018,
+   "cobrado": 0.0,
+   "max": 0.003327,
+   "armado": false,
+   "sell_tax": 0.0425,
    "sin_precio_desde": 0,
    "gas_compra": 0.1
   }
  },
  "pausado_hasta": 0,
  "pausa_manual": false,
- "perdidas_seguidas": 2,
+ "perdidas_seguidas": 0,
  "dia": "2026-12-22",
- "pnl_dia": 4.5561043531815315,
+ "pnl_dia": 19.502254732859512,
  "tg_offset": 0,
- "ultimo_sha": "0abbb6ce2c34d94477247247563e8ee775cb5e66",
+ "ultimo_sha": "5ee261812db38eb3fda1043c7477379a3462ee25",
  "caja": {
-  "bsc": 1488.2173419761293,
+  "bsc": 1482.60479224812,
   "robinhood": 19.841283224650354
  }
 }
