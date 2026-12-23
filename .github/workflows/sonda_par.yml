@@ -1,0 +1,30 @@
+name: sonda_par
+on:
+  workflow_dispatch:
+    inputs:
+      par: {required: true}
+      desde: {required: true}
+      nombre: {required: true}
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Bajar
+        env: {PAR: "${{ inputs.par }}", DESDE: "${{ inputs.desde }}", SALIDA: "datos/estudios/fran23/${{ inputs.nombre }}.json.gz"}
+        run: python3 scripts/sonda_par.py
+      - name: Guardar
+        run: |
+          cp -r datos/estudios/fran23 /tmp/f23
+          for i in $(seq 14); do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/estudios/fran23 && cp -r /tmp/f23/* datos/estudios/fran23/
+            git add datos/estudios/fran23 && git -c user.name=desk -c user.email=desk@users.noreply.github.com commit -qm "sonda_par ${{ inputs.nombre }}" || true
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 30 + 5))
+          done
+          exit 1
