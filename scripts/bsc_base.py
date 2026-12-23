@@ -5,7 +5,7 @@ desde que nace hasta +24 h: v2 Sync/Mint/Burn o v3 Swap/Mint/Burn (PancakeSwap).
   t0 bloque/tiempo de inicio y fin para pasar bloque -> hora. Salida datos/estudios/bsc180/base_out_XX.jsonl.gz"""
 import json, gzip, os, time, urllib.request
 D = "datos/estudios/bsc180"; FIN = time.time() + int(os.environ.get("SEGUNDOS", 2400))
-URLS = ["https://bsc-rpc.publicnode.com", "https://bsc.drpc.org", "https://1rpc.io/bnb", "https://bsc-dataseed.bnbchain.org"]
+URLS = ["https://bsc-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3"]   # endpoint público gratis (sin cuenta), da historial hasta 10.000 bloques por consulta (sonda 23-dic)
 SYNC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
 MINT2 = "0x4c209b5fc8ad50758f13e2e1088ba56a560dff690a1c6fef26394f4c03821c4f"
 BURN2 = "0xdccd412f0b1252819cb1fd330b93224ca42612892bb3f4f789976e6d81936496"
@@ -33,7 +33,7 @@ def rpc(m, p):
             time.sleep(1 + i)
     return None
 def logs(f, a, b):
-    out = []; pila = [(a, b)]
+    out = []; pila = [(x, min(x + 9999, b)) for x in range(a, b + 1, 10000)][::-1]
     while pila:
         x, y = pila.pop()
         r = rpc("eth_getLogs", [dict(f, fromBlock=hex(x), toBlock=hex(y))])
