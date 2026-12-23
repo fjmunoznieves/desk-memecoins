@@ -191,3 +191,5 @@ hora_utc	evento	cadena	token	sym	precio	usd	pnl_usd	detalle
 2026-12-23 07:40:47 UTC	COMPRA (papel)	bsc	0x4b3cd19d5414Bf4E012aAf7114f2cE1B81A77777	肥嘟嘟	0.0001167	20.00		impacto 0.15% imp 0.01/0.0158 liq 26834 
 2026-12-23 07:44:50 UTC	VENTA (papel) piso -35 %	bsc	0x4b3cd19d5414Bf4E012aAf7114f2cE1B81A77777	肥嘟嘟	6.132e-05	10.06		fracción 1.00 impacto 0.11%
 2026-12-23 07:44:50 UTC	CIERRE (papel)	bsc	0x4b3cd19d5414Bf4E012aAf7114f2cE1B81A77777	肥嘟嘟		10.06	-10.04	piso -35 %
+2026-12-23 09:09:52 UTC	VENTA (papel) trailing 30 %	bsc	0xE546E9E0a1D3267a60f36f2d9494C851ed18ee62	RCAT	2.033e-05	-0.10		fracción 1.00 impacto 3.78%
+2026-12-23 09:09:52 UTC	CIERRE (papel)	bsc	0xE546E9E0a1D3267a60f36f2d9494C851ed18ee62	RCAT		19.62	-0.48	mitad x2 + trailing 30 % (máx x17.67)
