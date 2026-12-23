@@ -433,7 +433,10 @@
   "0x8cd88f9ff9449f12a674bb2e737aefeeb9117777",
   "0xd3ba51d639fb703c95893a19e936c963dc8c29ae",
   "0x2761ee03ed00e2ce0659beef564460062c26a943",
-  "0xaaaa5ccec8fffaec574405571b2b182829e63f01"
+  "0xaaaa5ccec8fffaec574405571b2b182829e63f01",
+  "0x26405ce3e6e88be0a1fe73c92d43c49e9eeb7777",
+  "0xc1e7e3f49afde79572d2c49560131c19a1d72d44",
+  "0xad54cfa4239e1a1051754a104308e8bb3ff46955"
  ],
  "abiertas": {
   "0xd6Ffd7A4b38abFbDfbaDBDaaDd1F8737DF65a574": {
@@ -462,8 +465,40 @@
    "p_entrada": 6.027e-09,
    "tokens": 1652283203.0936007,
    "cobrado": 20.4113802803999,
-   "max": 2.357e-08,
+   "max": 2.79e-08,
    "armado": true,
+   "sell_tax": 0.0,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
+  },
+  "0x26405Ce3E6E88Be0a1fE73C92D43c49E9eEB7777": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "\u7f8a\u5927\u798f",
+   "pool": "0xa74057A9F72F23D85b0e8Cb9d5f6036Fc3462a54",
+   "ts_senal": 1798047602.0,
+   "t_entrada": 1798047888.1254394,
+   "p_entrada": 4.125e-05,
+   "tokens": 467923.8013780195,
+   "cobrado": 0.0,
+   "max": 4.33e-05,
+   "armado": false,
+   "sell_tax": 0.0341,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
+  },
+  "0xc1E7E3F49Afde79572d2c49560131c19A1d72d44": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "NEB",
+   "pool": "0x8440a1a86BAe4F0D1F156195BE60Ff5e12876B2c",
+   "ts_senal": 1798049083.0,
+   "t_entrada": 1798049260.3507016,
+   "p_entrada": 0.01663,
+   "tokens": 1197.2739042222822,
+   "cobrado": 0.0,
+   "max": 0.0191,
+   "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
    "gas_compra": 0.1
@@ -475,9 +510,9 @@
  "dia": "2026-12-23",
  "pnl_dia": 16.850759456960734,
  "tg_offset": 0,
- "ultimo_sha": "305427d943baafb3740de4f1fcbb7591aec36808",
+ "ultimo_sha": "59426ae423645992224dddbb9ca965ce306dd061",
  "caja": {
-  "bsc": 2408.7945793343843,
+  "bsc": 2368.7945793343843,
   "robinhood": 19.841283224650354
  }
 }
