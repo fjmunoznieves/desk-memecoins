@@ -1,0 +1,13 @@
+name: Sonda BSC RPC gratis sin cuenta (estudio, solo lectura)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sonda
+        run: python3 scripts/sonda_bsc3.py
