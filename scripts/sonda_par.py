@@ -20,11 +20,7 @@ while x <= b:
     y = min(x + 9999, b)
     L = rpc("eth_getLogs", [{"address": par, "fromBlock": hex(x), "toBlock": hex(y)}])
     logs += L; print(x, y, len(L), flush=True); x = y + 1
-ts = {}
-bl = sorted({int(l["blockNumber"], 16) for l in logs})
-muestra = sorted(set(bl[::200] + bl[:400] + [bl[-1]] if bl else []))
-for k in muestra:
-    ts[k] = int(rpc("eth_getBlockByNumber", [hex(k), False])["timestamp"], 16)
+ts = {}  # sin timestamps (429 compartido); el tiempo se calibra después con bloques conocidos
 os.makedirs(os.path.dirname(out), exist_ok=True)
 json.dump({"par": par, "desde": a, "hasta": b, "logs": logs, "ts": ts}, gzip.open(out, "wt"))
 print("logs", len(logs), "bloques ts", len(ts))
