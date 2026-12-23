@@ -3,7 +3,7 @@
 set -u
 DIR=/opt/lectores; W=$DIR/rama
 export GIT_SSH_COMMAND="ssh -i $DIR/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$DIR/.ssh/known_hosts"
-REPO=git@github.com:fjmunoznieves/desk-memecoins.git
+REPO=git@github.com:fjmunoznieves/desk-servidor-datos.git
 if [ ! -d "$W/.git" ]; then
   rm -rf "$W"; mkdir -p "$W"; cd "$W"; git init -q; git remote add origin "$REPO"
   git config user.name "servidor-lectores"; git config user.email "servidor@users.noreply.github.com"
