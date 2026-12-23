@@ -1,0 +1,34 @@
+name: Base BSC 180 d en cadena (papel, solo estudio)
+# 23-dic: mismo método que rh_base (Robinhood). Solo manual y solo lectura.
+on:
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: "1 = prueba corta (1 shard, 5 min)"
+        default: "0"
+permissions:
+  contents: write
+concurrency:
+  group: bsc-base
+jobs:
+  precio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Eventos en tramos de 40 min
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          if [ "${{ inputs.prueba }}" = "1" ] && [ "${{ matrix.shard }}" != "0" ]; then exit 0; fi
+          N=7; SEG=2400; if [ "${{ inputs.prueba }}" = "1" ]; then N=1; SEG=300; fi
+          for tramo in $(seq $N); do
+            SHARD=${{ matrix.shard }} NSHARDS=8 SEGUNDOS=$SEG python3 scripts/bsc_base.py || true
+            git add datos/estudios/bsc180/base_out_0${{ matrix.shard }}.jsonl.gz || true
+            git commit -m "bsc_base shard ${{ matrix.shard }} tramo $tramo" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          done
