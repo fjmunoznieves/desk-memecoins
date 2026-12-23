@@ -1,0 +1,36 @@
+name: Regla RH minuto 1 en papel (cadena directa, solo registra)
+# Fran 23-dic: detectar al minuto. Regla medida en 161 días (rh_regla_min1_23dic.md). PAPEL: no compra ni firma.
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: { default: "58" }
+permissions:
+  contents: write
+concurrency:
+  group: rh-min1
+  cancel-in-progress: false
+jobs:
+  papel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Leer cadena y aplicar regla
+        run: MINUTOS="${{ inputs.minutos }}" python scripts/rh_min1_papel.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/rh_min1_estado.json datos/rh_min1_papel.tsv datos/rh_min1_resumen.txt /tmp/ 2>/dev/null || { echo "::error::rh_min1 sin archivos"; exit 1; }
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp /tmp/rh_min1_estado.json /tmp/rh_min1_papel.tsv /tmp/rh_min1_resumen.txt datos/
+            git add datos/rh_min1_estado.json datos/rh_min1_papel.tsv datos/rh_min1_resumen.txt
+            git diff --cached --quiet && exit 0
+            git commit -qm "RH minuto 1 papel $(date -u +%FT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          echo "::error::rh_min1 no pudo guardar"; exit 1

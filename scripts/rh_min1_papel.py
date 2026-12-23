@@ -1,0 +1,147 @@
+"""Regla RH minuto 1 EN PAPEL (Fran 23-dic: detectar al minuto; regla medida en 161 días de cadena, ver
+/mnt/project-files/desk/rh_regla_min1_23dic.md). Lee la cadena de Robinhood directo (PoolManager v4) cada ~2 s.
+SOLO PAPEL: no compra, no firma, no usa llaves.
+
+- Pool v4 nuevo (Initialize) -> se sigue desde su primer swap.
+- A los 60 s del primer swap: honesto (contrato sin trampa, no actualizable, dueño renunciado o sin función,
+  >=1 venta, sin retiro de liquidez) + 10..40 compras + precio >= 1,1 x el primer swap -> ENTRADA en papel al
+  precio del siguiente swap.
+- Salida TP x2 / piso -50 (precio del swap que lo cruza), rug (retiro de liquidez sin TP) = -20, a las 24 h al último precio.
+Estado entre turnos: datos/rh_min1_estado.json. Registro: datos/rh_min1_papel.tsv y resumen.
+"""
+import json, os, re, time, urllib.request, csv
+U = "https://rpc.mainnet.chain.robinhood.com"
+PM = "0x8366a39cc670b4001a1121b8f6a443a643e40951"
+INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438"
+SWAP = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f"
+MODL = "0xf208f4912782fd25c7f114ca3723a2d5dd6f3bcc3ac8db5af63baa85f711d5ec"
+MIN = float(os.environ.get("MINUTOS", "58"))
+EST = "datos/rh_min1_estado.json"; TSV = "datos/rh_min1_papel.tsv"; RES = "datos/rh_min1_resumen.txt"
+QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6cde69e245ddcd3d9c31"}   # ETH nativo y WETH
+MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
+COLS = ["t_senal_utc", "contrato", "pool", "compras_60s", "ventas_60s", "subida_60s", "atraso_deteccion_s", "p_entrada",
+        "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener"]
+
+
+def rpc(m, p):
+    for i in range(5):
+        try:
+            q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(),
+                                       headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
+            r = json.load(urllib.request.urlopen(q, timeout=30))
+            return r.get("result")
+        except Exception: time.sleep(1 + 2 * i)
+    return None
+
+
+def s(h): v = int(h, 16); return v - (1 << 256) if v >> 255 else v
+
+
+def contrato_ok(t):
+    c = rpc("eth_getCode", [t, "latest"])
+    if not c or len(c) <= 2: return False, "sin_codigo"
+    m = re.match(r"0x363d3d373d3d3d363d73([0-9a-fA-F]{40})5af4", c)
+    if m: c = rpc("eth_getCode", ["0x" + m.group(1), "latest"]) or "0x"
+    b = bytes.fromhex(c[2:])
+    if any(x in b for x in MARCAS): return False, "trampa"
+    for slot in ("0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc", "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50"):
+        if int(rpc("eth_getStorageAt", [t, slot, "latest"]) or "0x0", 16): return False, "actualizable"
+    o = rpc("eth_call", [{"to": t, "data": "0x8da5cb5b"}, "latest"])
+    if isinstance(o, str) and len(o) >= 66 and int(o[-40:], 16) not in (0, 0xdead): return False, "dueno_activo"
+    return True, "limpio"
+
+
+est = json.load(open(EST)) if os.path.exists(EST) else {"pools": {}, "pos": {}}
+pools, pos = est["pools"], est["pos"]
+filas = list(csv.DictReader(open(TSV), delimiter="\t")) if os.path.exists(TSV) else []
+lat = int(rpc("eth_blockNumber", []), 16); ult = int(est.get("ult", lat - 5)); ult = max(ult, lat - 3000)
+FIN = time.time() + MIN * 60; n_sw = 0; n_new = 0
+hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
+
+
+def cerrar(pid, p, mult, motivo, t):
+    u = round(-20.0 if motivo == "rug" else mult * 20 * 0.94 - 20, 2)
+    for f in filas:
+        if f["pool"] == pid and f["estado"] == "abierta":
+            f.update(estado="cerrada", mult=round(mult, 3), usd20=u, t_salida_utc=hhmm(t), motivo=motivo)
+    pos.pop(pid, None)
+
+
+while time.time() < FIN:
+    t0 = time.time()
+    lat = int(rpc("eth_blockNumber", []) or hex(ult), 16)
+    if lat > ult:
+        a, b = ult + 1, min(lat, ult + 2000)
+        L = rpc("eth_getLogs", [{"address": PM, "fromBlock": hex(a), "toBlock": hex(b), "topics": [[INIT, SWAP, MODL]]}]) or []
+        ahora = time.time()
+        for x in L:
+            tp, pid = x["topics"][0], x["topics"][1]
+            if tp == INIT:
+                c0 = "0x" + x["topics"][2][-40:]; c1 = "0x" + x["topics"][3][-40:]
+                if c0.lower() in QUOTES: tok = c1
+                elif c1.lower() in QUOTES: tok = c0
+                else: continue
+                pools[pid] = dict(tok=tok, es0=(tok == c0), visto=ahora, ini=int(x["blockNumber"], 16), sw=[], nb=0, ns=0, rem=False, dec=False)
+                n_new += 1; continue
+            p = pools.get(pid)
+            if tp == MODL:
+                if p and s(x["data"][2 + 128:2 + 192]) < 0:
+                    p["rem"] = True
+                    if pid in pos and pos[pid].get("abierta"):
+                        cerrar(pid, p, 0, "rug", ahora)
+                continue
+            if not p: continue
+            d = x["data"][2:]; a0 = s(d[0:64]); sp = int(d[128:192], 16)
+            q = (sp / 2 ** 96) ** 2
+            pr = q if p["es0"] else (1 / q if q else 0)
+            if not pr: continue
+            compra = (a0 > 0) if p["es0"] else (a0 < 0)   # delta del que hace el swap (verificado en 161 días)
+            n_sw += 1
+            if not p["sw"]: p["t0"] = ahora; p["p0"] = pr
+            p["sw"].append(pr); p["sw"] = p["sw"][-3:]
+            if ahora - p["t0"] <= 60:
+                p["nb"] += compra; p["ns"] += (not compra); p["ult"] = pr
+            elif p.get("pend"):     # entrada en el siguiente swap tras decidir
+                pos[pid] = dict(pe=pr, te=ahora, abierta=True); p["pend"] = False
+                for f in filas:
+                    if f["pool"] == pid and f["estado"] == "decidida": f.update(estado="abierta", p_entrada=pr)
+            if pid in pos and pos[pid].get("abierta") and ahora > pos[pid]["te"]:
+                r = pr / pos[pid]["pe"]
+                if r >= 2: cerrar(pid, p, 2.0, "tp", ahora)
+                elif r <= 0.5: cerrar(pid, p, r, "piso", ahora)
+                else: pos[pid]["ultimo"] = r
+        ult = b
+    # decisiones a los 60 s del primer swap
+    ahora = time.time()
+    for pid, p in list(pools.items()):
+        if p.get("t0") and not p["dec"] and ahora - p["t0"] >= 60:
+            p["dec"] = True
+            ret = p.get("ult", p["p0"]) / p["p0"]
+            if 10 <= p["nb"] <= 40 and ret >= 1.1 and p["ns"] >= 1 and not p["rem"]:
+                ok, por = contrato_ok(p["tok"])
+                if ok:
+                    p["pend"] = True
+                    filas.append(dict(t_senal_utc=hhmm(ahora), contrato=p["tok"], pool=pid, compras_60s=p["nb"], ventas_60s=p["ns"],
+                                      subida_60s=round(ret, 3), atraso_deteccion_s=round(p["t0"] - p["visto"], 1), p_entrada="",
+                                      estado="decidida", mult="", usd20="", t_salida_utc="", motivo="",
+                                      dexscreener="https://dexscreener.com/robinhood/" + p["tok"]))
+                    print(hhmm(ahora), "SEÑAL", p["tok"], p["nb"], p["ns"], round(ret, 2), flush=True)
+        if ahora - p["visto"] > 86400 and pid not in pos: pools.pop(pid, None)
+    # cierre a 24 h
+    for pid, q in list(pos.items()):
+        if q.get("abierta") and ahora - q["te"] > 86400: cerrar(pid, pools.get(pid, {}), q.get("ultimo", 1.0), "24h", ahora)
+    time.sleep(max(0, 2 - (time.time() - t0)))
+
+# no guardar pools ya decididos sin señal
+pools = {k: v for k, v in pools.items() if not v["dec"] or k in pos or v.get("pend")}
+json.dump({"pools": pools, "pos": pos, "ult": ult}, open(EST, "w"))
+with open(TSV, "w") as f:
+    w = csv.DictWriter(f, COLS, delimiter="\t", extrasaction="ignore"); w.writeheader(); w.writerows(filas)
+cer = [f for f in filas if f["estado"] == "cerrada"]; u = [float(f["usd20"]) for f in cer]
+g = sum(x for x in u if x > 0); pe = sum(x for x in u if x < 0)
+txt = (f"actualizado {hhmm(time.time())} UTC | regla RH minuto 1 en papel (desde 23-dic)\n"
+       f"señales {len(filas)} | abiertas {sum(f['estado'] in ('abierta','decidida') for f in filas)} | cerradas {len(cer)}"
+       f" | ganan {sum(x > 0 for x in u)} | ganancias +{g:.2f} / pérdidas {pe:.2f} | neto {g + pe:+.2f} USD (20 por entrada, 6 %)\n"
+       f"este turno: swaps leídos {n_sw}, pools nuevos {n_new}\n")
+open(RES, "w").write(txt); print(txt)
+if n_sw == 0: raise SystemExit("rh_min1: 0 swaps leídos")
