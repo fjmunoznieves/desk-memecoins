@@ -9,7 +9,7 @@ id lector >/dev/null 2>&1 || useradd --system --home "$DIR" --shell /usr/sbin/no
 mkdir -p "$DIR/datos" "$DIR/.ssh"
 curl -fsSL "$URL/scripts/rh_min1_papel.py" -o "$DIR/rh_min1_papel.py"
 curl -fsSL "$URL/bot/lectores/subir.sh" -o "$DIR/subir.sh"
-# llave SOLO para subir resultados al repo (rama datos-servidor). No es la llave de la billetera.
+# llave SOLO para subir resultados al repo aparte desk-servidor-datos. No es la llave de la billetera.
 [ -f "$DIR/.ssh/id_ed25519" ] || ssh-keygen -q -t ed25519 -N "" -C "lectores-servidor" -f "$DIR/.ssh/id_ed25519"
 chown -R lector:lector "$DIR"; chmod 700 "$DIR/.ssh"
 cat > /etc/systemd/system/lector-rh-min1.service <<UNIT
@@ -50,6 +50,6 @@ systemctl daemon-reload
 systemctl enable --now lector-rh-min1 lectores-subir.timer
 sleep 5; systemctl --no-pager status lector-rh-min1 | head -4
 echo
-echo "=== Copia esta línea y pégala en GitHub (Settings > Deploy keys > Add deploy key, marca 'Allow write access'):"
+echo "=== Copia esta línea y pégala en el repo APARTE desk-servidor-datos (Settings > Deploy keys > Add deploy key, marca 'Allow write access'). NO en desk-memecoins:"
 cat "$DIR/.ssh/id_ed25519.pub"
 echo "=== Listo. El bot (bot-wr) no se tocó: $(systemctl is-active bot-wr 2>/dev/null || echo 'no instalado')"

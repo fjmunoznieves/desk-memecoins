@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sube datos/ de los lectores a la rama datos-servidor (no toca main). Solo los archivos de resultados.
+# Sube datos/ de los lectores al repo aparte desk-servidor-datos (rama datos-servidor). No toca desk-memecoins. Solo los archivos de resultados.
 set -u
 DIR=/opt/lectores; W=$DIR/rama
 export GIT_SSH_COMMAND="ssh -i $DIR/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$DIR/.ssh/known_hosts"
