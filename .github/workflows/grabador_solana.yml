@@ -27,13 +27,13 @@ jobs:
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           du -sh datos/estudios/solana_min || true
           rm -rf /tmp/sm && cp -r datos/estudios/solana_min /tmp/sm || { echo "::error::Grabador Solana: sin datos"; exit 1; }
-          for i in 1 2 3 4 5 6; do
+          for i in $(seq 14); do
             rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$(cd $GITHUB_WORKSPACE && git remote get-url origin)"
             git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
             git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
             mkdir -p solana_min && cp -r /tmp/sm/* solana_min/ && git add solana_min
             git diff --cached --quiet || git commit -q -m "Grabador Solana turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
             git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" push -q origin datos-solana-min && exit 0
-            cd $GITHUB_WORKSPACE; sleep $((i*5))
+            cd $GITHUB_WORKSPACE; sleep $((RANDOM % 40 + 5))
           done
           echo "::error::Grabador Solana: no pudo guardar"; exit 1

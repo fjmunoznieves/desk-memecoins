@@ -24,13 +24,13 @@ jobs:
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           du -sh datos/estudios/vig_evm || true
           rm -rf /tmp/vv && cp -r datos/estudios/vig_evm /tmp/vv || { echo "::error::Vigilante EVM: sin datos"; exit 1; }
-          for i in 1 2 3 4 5 6; do
+          for i in $(seq 14); do
             rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$(cd $GITHUB_WORKSPACE && git remote get-url origin)"
             git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
             git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
             mkdir -p vig_evm && cp /tmp/vv/*.gz vig_evm/ && cat /tmp/vv/turnos.jsonl >> vig_evm/turnos.jsonl && git add vig_evm
             git diff --cached --quiet || git commit -q -m "Vigilante EVM turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
             git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" push -q origin datos-solana-min && exit 0
-            cd $GITHUB_WORKSPACE; sleep $((i*5))
+            cd $GITHUB_WORKSPACE; sleep $((RANDOM % 40 + 5))
           done
           echo "::error::Vigilante EVM: no pudo guardar"; exit 1
