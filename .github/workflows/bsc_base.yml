@@ -27,7 +27,7 @@ jobs:
           if [ "${{ inputs.prueba }}" = "1" ] && [ "${{ matrix.shard }}" != "0" ]; then exit 0; fi
           N=7; SEG=2400; if [ "${{ inputs.prueba }}" = "1" ]; then N=1; SEG=300; fi
           for tramo in $(seq $N); do
-            SHARD=${{ matrix.shard }} NSHARDS=8 SEGUNDOS=$SEG python3 scripts/bsc_base.py || true
+            DBG=${{ inputs.prueba }} SHARD=${{ matrix.shard }} NSHARDS=8 SEGUNDOS=$SEG python3 scripts/bsc_base.py || true
             git add datos/estudios/bsc180/base_out_0${{ matrix.shard }}.jsonl.gz || true
             git commit -m "bsc_base shard ${{ matrix.shard }} tramo $tramo" || echo "sin cambios"
             for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done

@@ -15,6 +15,7 @@ MINT3 = "0x7a53080ba414158be7ec69b987b5fb7d07dee101fe85488f0853ae16239d0bde"
 BURN3 = "0x0c396cd989a39f4459b5fa1aed6a9a8dcdbc45908acfd67e028cd568da98982c"
 TIPO = {SYNC: "S", MINT2: "M", BURN2: "B", SW3P: "W", SW3U: "W", MINT3: "M", BURN3: "B"}
 ui = 0
+DBG = os.environ.get("DBG") == "1"
 def rpc(m, p):
     global ui
     malos = 0
@@ -25,8 +26,11 @@ def rpc(m, p):
             r = json.load(urllib.request.urlopen(q, timeout=40))
             if "result" in r: ui = (ui + i) % len(URLS); return r["result"]
             if m == "eth_getLogs": malos += 1
+            if DBG: print("rpc", U, m, str(r.get("error"))[:120], flush=True)
             if malos >= 2: return None             # dos servidores dicen error -> partir rango
-        except Exception: time.sleep(1 + i)
+        except Exception as e:
+            if DBG: print("exc", U, m, str(e)[:120], flush=True)
+            time.sleep(1 + i)
     return None
 def logs(f, a, b):
     out = []; pila = [(a, b)]
@@ -73,9 +77,9 @@ for tok, v in E:
     t0 = rpc("eth_call", [{"to": p, "data": "0x0dfe1681"}, "latest"])
     es0 = bool(t0) and ("0x" + t0[-40:]).lower() == tok.lower()
     b0 = bloque(t - 120); b1 = bloque(t + 86400) if t + 86400 < LT else LAST
-    if not b0 or not b1: err += 1; continue
+    if not b0 or not b1: err += 1; print("sin bloque", tok, b0, b1, flush=True); continue
     L = logs({"address": p}, b0, b1)
-    if L is None: err += 1; continue
+    if L is None: err += 1; print("sin logs", tok, b0, b1, flush=True); continue
     ev = []
     for x in L:
         tp = TIPO.get(x["topics"][0] if x["topics"] else "")
