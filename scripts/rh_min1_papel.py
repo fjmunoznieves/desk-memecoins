@@ -55,7 +55,7 @@ est = json.load(open(EST)) if os.path.exists(EST) else {"pools": {}, "pos": {}}
 pools, pos = est["pools"], est["pos"]
 filas = list(csv.DictReader(open(TSV), delimiter="\t")) if os.path.exists(TSV) else []
 lat = int(rpc("eth_blockNumber", []), 16); ult = int(est.get("ult", lat - 5)); ult = max(ult, lat - 3000)
-FIN = time.time() + MIN * 60; n_sw = 0; n_new = 0
+FIN = time.time() + MIN * 60; n_sw = 0; n_new = 0; n_logs = 0; n_err = 0
 hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
 
 
@@ -72,7 +72,9 @@ while time.time() < FIN:
     lat = int(rpc("eth_blockNumber", []) or hex(ult), 16)
     if lat > ult:
         a, b = ult + 1, min(lat, ult + 2000)
-        L = rpc("eth_getLogs", [{"address": PM, "fromBlock": hex(a), "toBlock": hex(b), "topics": [[INIT, SWAP, MODL]]}]) or []
+        L = rpc("eth_getLogs", [{"address": PM, "fromBlock": hex(a), "toBlock": hex(b), "topics": [[INIT, SWAP, MODL]]}])
+        if L is None: n_err += 1; time.sleep(2); continue
+        n_logs += len(L)
         ahora = time.time()
         for x in L:
             tp, pid = x["topics"][0], x["topics"][1]
@@ -142,6 +144,6 @@ g = sum(x for x in u if x > 0); pe = sum(x for x in u if x < 0)
 txt = (f"actualizado {hhmm(time.time())} UTC | regla RH minuto 1 en papel (desde 23-dic)\n"
        f"señales {len(filas)} | abiertas {sum(f['estado'] in ('abierta','decidida') for f in filas)} | cerradas {len(cer)}"
        f" | ganan {sum(x > 0 for x in u)} | ganancias +{g:.2f} / pérdidas {pe:.2f} | neto {g + pe:+.2f} USD (20 por entrada, 6 %)\n"
-       f"este turno: swaps leídos {n_sw}, pools nuevos {n_new}\n")
+       f"este turno: eventos v4 leídos {n_logs}, swaps de pools nuevos {n_sw}, pools nuevos {n_new}, errores RPC {n_err}, último bloque {ult}\n")
 open(RES, "w").write(txt); print(txt)
-if n_sw == 0: raise SystemExit("rh_min1: 0 swaps leídos")
+if n_logs == 0: raise SystemExit("rh_min1: 0 eventos leídos de la cadena")
