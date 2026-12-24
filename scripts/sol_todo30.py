@@ -54,12 +54,17 @@ else:
             o["migra"] = "igrate" in logs
             if ms and o["migra"]:
                 o["mint"] = ms[0]
-                r = gt(f"/networks/solana/tokens/{ms[0]}/pools?page=1")
-                P = (r or {}).get("data") or []
-                P = sorted(P, key=lambda p: (p["relationships"]["dex"]["data"]["id"] != "pumpswap", -float(p["attributes"].get("reserve_in_usd") or 0)))
-                if P:
-                    o["pool"] = P[0]["attributes"]["address"]; o["dex"] = P[0]["relationships"]["dex"]["data"]["id"]
-                    o["v"] = velas_hora("solana", o["pool"], x["t"])
+                # 24-dic 12:20: el pool sale de la misma transacción (dueño de la cuenta con más tokens del mint), sin gastar una consulta a GT
+                bal = [b for b in (t.get("meta", {}).get("postTokenBalances") or []) if b["mint"] == ms[0] and b.get("owner")]
+                bal = sorted(bal, key=lambda b: -float((b.get("uiTokenAmount") or {}).get("uiAmount") or 0))
+                if bal: o["pool"] = bal[0]["owner"]; o["dex"] = "pumpswap(tx)"; o["v"] = velas_hora("solana", o["pool"], x["t"])
+                if not o["v"]:
+                    r = gt(f"/networks/solana/tokens/{ms[0]}/pools?page=1")
+                    P = (r or {}).get("data") or []
+                    P = sorted(P, key=lambda p: (p["relationships"]["dex"]["data"]["id"] != "pumpswap", -float(p["attributes"].get("reserve_in_usd") or 0)))
+                    if P:
+                        o["pool"] = P[0]["attributes"]["address"]; o["dex"] = P[0]["relationships"]["dex"]["data"]["id"]
+                        o["v"] = velas_hora("solana", o["pool"], x["t"])
         f.write(json.dumps(o) + "\n"); n += 1
         if n % 50 == 0: f.flush(); print("hechas", n, flush=True)
     f.close(); print(f"shard {SH}: hechas {n} en esta corrida, total {len(hechas) + n} de {len(F)}")
