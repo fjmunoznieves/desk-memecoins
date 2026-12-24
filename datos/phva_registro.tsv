@@ -1,0 +1,41 @@
+id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
+1	RH minuto 1	abierta	Hacer (papel vivo + sombras quieto15 y temperatura)	ganancia concentrada en granja reloj	semáforo día previo + margen de compra de la granja	2026-12-25
+2	BSC minuto 1 honestos	abierta	Hacer (sombra filtro ventas>=1 liq<30 + salida 6 min)	rugs que el historial DexScreener no veía	verificar con datos nuevos + lista completa 30 d	2026-12-25
+3	BSC vol15 >=45k TP x5	reabrir	Planear	nunca activada	medir sobre lista completa BSC 30 d con filtro de contrato	2026-12-26
+4	Perfil grandes RH	reabrir	Planear	un día explosivo (52/85 entradas)	validar por bloques de 5 días sobre rh_todo	2026-12-26
+5	Papel compradores Solana	reabrir	Planear	atraso real 1-6 min	filtro de contrato y granjas; lector en servidor	2026-12-27
+6	Minuto 1 Solana	reabrir	Planear	grabador pierde tokens tras migrar	lector PumpSwap completo + filtros	2026-12-28
+7	1.ª subida a zona 500k Solana	reabrir	Planear	nunca medida fuera de muestra	medir desde 20-dic	2026-12-29
+8	Lanzamiento sano (v5>=150k)	reabrir	Planear	nunca medida completa	medir con velas de la escucha	2026-12-30
+9	Liquidez sana 100-250k liq/MC 5-15 %	reabrir	Planear	medición se gastaba en filas viejas	remedir con velas guardadas	2026-12-30
+10	Copiar billeteras	reabrir	Planear	elegidas en la misma ventana; llegan tarde	elegir con 60 d previos, probar 30 d siguientes en cadena	2026-12-31
+11	Temperatura del mercado	abierta	Hacer (sombra en RH)	nunca probada en plata	semáforo sobre RH minuto 1 (hist sin granja caliente +393/+861, frío +19/-137)	2026-12-25
+12	Revertir tras +50 % en 5 min	reabrir	Planear	solo filtro, nunca en USD	medir como filtro sobre RH minuto 1	2026-12-31
+13	Narrativas GDELT/Wikipedia/Trends	cerrada	Actuar: filtro fijo latencia	atención llega después del pico	sin arreglo	
+14	Telegram / atención	cerrada	Actuar: filtro fijo latencia	menciona 48 min-65 h después del x2	sin arreglo	
+15	Catalizador en X	cerrada	Actuar: filtro fijo latencia	aviso 52 min tarde	sin arreglo	
+16	Entrada tardía RH (tras x2/x3)	cerrada	Actuar: filtro fijo latencia	-490 / -3.719	sin arreglo	
+17	Copiar 1.ª compra RH	cerrada	Actuar: filtro fijo latencia	llega tarde (-1.699)	sigue anotando en papel	
+18	Puntaje integral / escalones / sacudidas	cerrada	Actuar: llevó al minuto 1	se veían tarde (MC>=50k)	sin arreglo	
+19	Consensos a precio real	cerrada	Actuar: arreglado 40646dd	decodificador de precio	sin arreglo	
+20	Maduros con 2+ A	cerrada	Actuar: billeteras fuera de ventana (ver 10)	sesgo de selección + dato futuro	incluida en 10	
+21	Consenso maduro A	cerrada	Actuar: incluida en 10	n chico	incluida en 10	
+22	Copiar A escalonada/híbrida	cerrada	Actuar: incluida en 10	sesgo de selección	incluida en 10	
+23	Élite en token maduro	cerrada	Actuar: incluida en 10	igual que copiar A	incluida en 10	
+24	Primera A en pool nuevo	cerrada	Actuar: filtro de granjas/equipo	A = equipo del lanzamiento	sin arreglo	
+25	Cruce billeteras B×A	cerrada	Actuar: control de frescura	bots + proceso caído	sin arreglo	
+26	Vigilancia C en vivo	cerrada	Actuar: grupos = 1 operador	ruido de bots	sin arreglo	
+27	Compra coordinada de grupo	cerrada	Actuar: grupo = creador	nunca en USD	sin arreglo	
+28	Pools contra acciones tokenizadas	cerrada	Actuar: cerrado	moda = lotería (-47 %)	sin arreglo	
+29	Regla W (jóvenes)	cerrada	Actuar: filtro de contrato desde el día 1	ganancia de trampas/modificables	filtro fijo 3 redes	
+30	W-R BSC/RH	cerrada	Actuar: filtro de contrato	trampas (+4.645 de 42)	filtro fijo 3 redes	
+31	Bot real BSC	cerrada	Actuar: filtro antitrampa ebb2916f	tokens congelados (-107 USD)	venta simulada antes de comprar	
+32	Rescate Solana 53.745 combos	cerrada	Actuar: filtro de granjas siempre	granjas inflaban m1	sin arreglo	
+33	Embudo / patrón A / liq>MC Solana	cerrada	Actuar: universo completo	sesgo de supervivencia	sin arreglo	
+34	Vigilante 50k/100k Solana	cerrada	Actuar: universo completo	subconjunto (+127 -> -547)	sin arreglo	
+35	MIG-V Solana	cerrada	Actuar: auditoría 10 casos	error de cálculo (+614 -> -90)	sin arreglo	
+36	Fib + A	cerrada	Actuar: auditoría 10 casos	precio de la propia A	sin arreglo	
+37	Rechazo por top10	cerrada	Actuar: corregido 16-nov	top10 contaba el pool	sin arreglo	
+38	Técnicos EMA/MACD/ADX/squeeze	cerrada	Actuar: comparar contra azar	azar	solo si pasa 1.000 sorteos	
+39	Segunda ola / élite sola / meta tema	cerrada	Actuar: comparar contra azar	azar (depende de 3 casos)	solo si pasa 1.000 sorteos	
+40	Billeteras top 100 / quién compra / mig180	cerrada	Actuar: comparar contra azar	top ≈ azar ≈ peores	sin arreglo	
