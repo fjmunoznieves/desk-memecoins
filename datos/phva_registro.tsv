@@ -1,13 +1,13 @@
 id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
 1	RH minuto 1	abierta	Hacer (papel vivo + sombras quieto15 y temperatura)	ganancia concentrada en granja reloj	semáforo día previo + margen de compra de la granja	2026-12-25
 2	BSC minuto 1 honestos	abierta	Hacer (sombra filtro ventas>=1 liq<30 + salida 6 min)	rugs que el historial DexScreener no veía	verificar con datos nuevos + lista completa 30 d	2026-12-25
-3	BSC vol15 >=45k TP x5	reabrir	Planear	nunca activada	medir sobre lista completa BSC 30 d con filtro de contrato	2026-12-26
+3	BSC vol15 >=45k TP x5	abierta	Planear: bloqueada por datos	Etherscan gratis no cubre BSC; sin lista completa	proveedor gratis de logs BSC (Chainstack/QuickNode) con cuenta de Fran	2026-12-26
 4	Perfil grandes RH	cerrada	Actuar: cerrada 24-dic	vivo 15 d n1233 -3.457, acierto 52->37->26 % por bloques; señal del escaneo llega tarde	solo reabrir con detección en cadena minuto 1	
 5	Papel compradores Solana	abierta	Verificar: igual al azar desde 16-dic	16-24 dic n34 -16,5 s3 -42,9 p=0,48 vs azar (8-15 dic +136 p=0,002); pisos con mismos rasgos; atraso 3,2 min	piso al cierre de vela 1 min + entrada 60/120/180 s; si 5 días más = azar, cerrar	2026-12-29
 6	Minuto 1 Solana	abierta	Planear: arreglo de grabador	grabador sigue solo creates del mismo turno; 40 % migrados con trades PumpSwap	seguir creates del turno anterior + pool por evento migrate + escala precio	2026-12-27
 7	1.ª subida a zona 500k Solana	abierta	Actuar: corrección de medición	OOS 19-24 dic n39 -66,6 s3 -88,3; entra tarde (10/29 TP ya en 500-690k); 1.139/1.202 precios PumpSwap en otra escala	entrar solo <420k + arreglar escala precio PumpSwap	2026-12-27
-8	Lanzamiento sano (v5>=150k)	reabrir	Planear	nunca medida completa	medir con velas de la escucha	2026-12-30
-9	Liquidez sana 100-250k liq/MC 5-15 %	reabrir	Planear	medición se gastaba en filas viejas	remedir con velas guardadas	2026-12-30
+8	Lanzamiento sano (v5>=150k)	abierta	Actuar: sombra tramo liq/MC 50-100 %	n153 +242 s3 +190 pero m1 -122,7; ganancia de pools liq>=MC (granja); no granja -89	sombra en vivo liq/MC 50-100 % (in-sample n10 +138)	2026-12-31
+9	Liquidez sana 100-250k liq/MC 5-15 %	cerrada	Actuar: cerrada 24-dic	n271 -597,9 s3 -650,7 ambas mitades -, 3 redes; maduros que bajan despacio	sin arreglo	
 10	Copiar billeteras	abierta	Hacer: sombra vivo mejores vs 1.000 sorteos		60 d elige / 30 d prueba, TP x5: mejores n89 +736 s3 +514 m +216/+520; azar n45 +193 s3 -29	2026-12-26
 11	Temperatura del mercado	abierta	Hacer (sombra en RH)	nunca probada en plata	semáforo sobre RH minuto 1 (hist sin granja caliente +393/+861, frío +19/-137)	2026-12-25
 12	Revertir tras +50 % en 5 min	cerrada	Actuar: solo registro	en RH la subida min 1 continúa: subida>=1,5 sin granja n366 +1.090 vs resto -18	columna registrada, no filtro	
