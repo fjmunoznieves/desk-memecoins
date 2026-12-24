@@ -1,16 +1,18 @@
-"""RH 180 d COMPLETO (24-dic, pedido Fran: datos reales, no muestra). Solo lectura.
+"""RH 180 d COMPLETO por tramos de 30 días (24-dic, pedido Fran: datos reales, no muestra). Solo lectura.
 Recorre TODOS los swaps v4 (PoolManager) y todos los Sync v2 de la cadena en un tramo de bloques
 y guarda por pool: n swaps, primer/último bloque, los 2 precios q más altos y más bajos (q = precio de c0 en c1).
-Salida datos/estudios/rh_todo/sh_XX.json.gz + estado sh_XX.est (reanuda)."""
+Salida datos/estudios/rh_todo30/sh_XX.json.gz + estado sh_XX.est (reanuda)."""
 import json, gzip, os, time, urllib.request
 U = "https://rpc.mainnet.chain.robinhood.com"; FIN = time.time() + int(os.environ.get("SEGUNDOS", 2400))
 PM = "0x8366a39cc670b4001a1121b8f6a443a643e40951"
 SWAP4 = "0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f"
 SYNC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
 B0, B1 = 231348, 143373257
-SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 8))
-a_sh = B0 + (B1 - B0) * SH // NS; b_sh = B0 + (B1 - B0) * (SH + 1) // NS - 1
-D = "datos/estudios/rh_todo"; os.makedirs(D, exist_ok=True)
+# 24-dic 10:45 (idea Fran): tramos de 30 días, tramo 0 = los 30 días más recientes (cortes por bloque desde fechas exactas de rh180).
+CORTES = [B1 + 1, 119922664, 95161992, 69706759, 44056540, 18200961, B0]
+SH = int(os.environ.get("SHARD", 0))
+a_sh = CORTES[SH + 1]; b_sh = CORTES[SH] - 1
+D = "datos/estudios/rh_todo30"; os.makedirs(D, exist_ok=True)
 OUT = f"{D}/sh_{SH:02d}.json.gz"; EST = f"{D}/sh_{SH:02d}.est"
 def rpc(m, p):
     for i in range(5):
