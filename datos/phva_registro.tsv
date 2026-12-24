@@ -2,15 +2,15 @@ id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
 1	RH minuto 1	abierta	Hacer (papel vivo + sombras quieto15 y temperatura)	ganancia concentrada en granja reloj	semáforo día previo + margen de compra de la granja	2026-12-25
 2	BSC minuto 1 honestos	abierta	Hacer (sombra filtro ventas>=1 liq<30 + salida 6 min)	rugs que el historial DexScreener no veía	verificar con datos nuevos + lista completa 30 d	2026-12-25
 3	BSC vol15 >=45k TP x5	reabrir	Planear	nunca activada	medir sobre lista completa BSC 30 d con filtro de contrato	2026-12-26
-4	Perfil grandes RH	reabrir	Planear	un día explosivo (52/85 entradas)	validar por bloques de 5 días sobre rh_todo	2026-12-26
+4	Perfil grandes RH	cerrada	Actuar: cerrada 24-dic	vivo 15 d n1233 -3.457, acierto 52->37->26 % por bloques; señal del escaneo llega tarde	solo reabrir con detección en cadena minuto 1	
 5	Papel compradores Solana	reabrir	Planear	atraso real 1-6 min	filtro de contrato y granjas; lector en servidor	2026-12-27
 6	Minuto 1 Solana	reabrir	Planear	grabador pierde tokens tras migrar	lector PumpSwap completo + filtros	2026-12-28
 7	1.ª subida a zona 500k Solana	reabrir	Planear	nunca medida fuera de muestra	medir desde 20-dic	2026-12-29
 8	Lanzamiento sano (v5>=150k)	reabrir	Planear	nunca medida completa	medir con velas de la escucha	2026-12-30
 9	Liquidez sana 100-250k liq/MC 5-15 %	reabrir	Planear	medición se gastaba en filas viejas	remedir con velas guardadas	2026-12-30
-10	Copiar billeteras	reabrir	Planear	elegidas en la misma ventana; llegan tarde	elegir con 60 d previos, probar 30 d siguientes en cadena	2026-12-31
+10	Copiar billeteras	abierta	Hacer: sombra vivo mejores vs 1.000 sorteos		60 d elige / 30 d prueba, TP x5: mejores n89 +736 s3 +514 m +216/+520; azar n45 +193 s3 -29	2026-12-26
 11	Temperatura del mercado	abierta	Hacer (sombra en RH)	nunca probada en plata	semáforo sobre RH minuto 1 (hist sin granja caliente +393/+861, frío +19/-137)	2026-12-25
-12	Revertir tras +50 % en 5 min	reabrir	Planear	solo filtro, nunca en USD	medir como filtro sobre RH minuto 1	2026-12-31
+12	Revertir tras +50 % en 5 min	cerrada	Actuar: solo registro	en RH la subida min 1 continúa: subida>=1,5 sin granja n366 +1.090 vs resto -18	columna registrada, no filtro	
 13	Narrativas GDELT/Wikipedia/Trends	cerrada	Actuar: filtro fijo latencia	atención llega después del pico	sin arreglo	
 14	Telegram / atención	cerrada	Actuar: filtro fijo latencia	menciona 48 min-65 h después del x2	sin arreglo	
 15	Catalizador en X	cerrada	Actuar: filtro fijo latencia	aviso 52 min tarde	sin arreglo	
