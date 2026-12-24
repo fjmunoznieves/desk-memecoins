@@ -22,6 +22,8 @@ def rpc(m, params, tries=8):
             malos[u] += 1
             if malos[u] <= 3: print("rpc error", u, m, str(r.get("error"))[:200], flush=True)
         except Exception as e:
+            if "429" in str(e) and "nodereal" in u:
+                time.sleep(min(90, 10 * (i + 1))); continue   # gratis sin cuenta: esperar, no castigar
             malos[u] += 1
             if malos[u] <= 3: print("rpc fallo", u, m, str(e)[:150], flush=True)
         time.sleep(1 + i)
@@ -45,7 +47,7 @@ if FASE == "lista":
     out = gzip.open(f"{D}/pares.jsonl.gz", "at"); n = 0
     while E["b"] <= E["b1"] and time.time() < FIN:
         y = min(E["b1"], E["b"] + E["paso"] - 1)
-        r = rpc("eth_getLogs", [{"address": FAB, "topics": [TOPIC], "fromBlock": hex(E["b"]), "toBlock": hex(y)}], tries=4)
+        r = rpc("eth_getLogs", [{"address": FAB, "topics": [TOPIC], "fromBlock": hex(E["b"]), "toBlock": hex(y)}], tries=10); time.sleep(2)
         if r is None:
             fallas = E.get("fallas", 0) + 1; E["fallas"] = fallas
             if fallas > 40: print("getLogs no responde, corto", flush=True); break
