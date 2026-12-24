@@ -26,6 +26,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Lista completa del tramo
+        env:
+          ETHERSCAN_KEY: ${{ secrets.ETHERSCAN_KEY }}
         run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           D=datos/estudios/${{ inputs.red }}_todo30/${{ inputs.tramo }}

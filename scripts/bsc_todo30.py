@@ -28,6 +28,25 @@ def rpc(m, params, tries=8):
             if malos[u] <= 3: print("rpc fallo", u, m, str(e)[:150], flush=True)
         time.sleep(1 + i)
     return None
+ESK = os.environ.get("ETHERSCAN_KEY", "")
+def es_logs(a, b):
+    """Etherscan v2 (chainid 56) getLogs, paginado de a 1000; None si falla."""
+    out = []
+    for page in range(1, 11):
+        u = (f"https://api.etherscan.io/v2/api?chainid=56&module=logs&action=getLogs&address={FAB}&topic0={TOPIC}"
+             f"&fromBlock={a}&toBlock={b}&page={page}&offset=1000&apikey={ESK}")
+        for i in range(5):
+            try:
+                j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-estudio"}), timeout=40)); break
+            except Exception as e: j = None; time.sleep(2 + 2 * i)
+        time.sleep(0.25)
+        if j is None: return None
+        if j.get("status") != "1":
+            if "No records" in str(j.get("message")): return out
+            print("etherscan", str(j.get("message"))[:80], str(j.get("result"))[:160], flush=True); return None
+        out += j["result"]
+        if len(j["result"]) < 1000: return out
+    return out if len(out) < 10000 else None   # demasiados: que parta el rango
 def ts(b): r = rpc("eth_getBlockByNumber", [hex(b), False]); return int(r["timestamp"], 16) if r else None
 def bloque_de(t, lo, hi):
     while hi - lo > 200:
@@ -47,7 +66,8 @@ if FASE == "lista":
     out = gzip.open(f"{D}/pares.jsonl.gz", "at"); n = 0
     while E["b"] <= E["b1"] and time.time() < FIN:
         y = min(E["b1"], E["b"] + E["paso"] - 1)
-        r = rpc("eth_getLogs", [{"address": FAB, "topics": [TOPIC], "fromBlock": hex(E["b"]), "toBlock": hex(y)}], tries=10); time.sleep(2)
+        r = es_logs(E["b"], y) if ESK else rpc("eth_getLogs", [{"address": FAB, "topics": [TOPIC], "fromBlock": hex(E["b"]), "toBlock": hex(y)}], tries=10)
+        if not ESK: time.sleep(2)
         if r is None:
             fallas = E.get("fallas", 0) + 1; E["fallas"] = fallas
             if fallas > 40: print("getLogs no responde, corto", flush=True); break
