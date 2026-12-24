@@ -20,7 +20,7 @@ EST = "datos/rh_min1_estado.json"; TSV = "datos/rh_min1_papel.tsv"; RES = "datos
 QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6cde69e245ddcd3d9c31"}   # ETH nativo y WETH
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "pool", "compras_60s", "ventas_60s", "subida_60s", "atraso_deteccion_s", "p_entrada",
-        "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener"]
+        "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "hooks", "sim_venta", "sim_salida"]
 
 
 def rpc(m, p):
@@ -32,6 +32,59 @@ def rpc(m, p):
             return r.get("result")
         except Exception: time.sleep(1 + 2 * i)
     return None
+
+
+# --- 24-dic (Fran OK 03:26 UTC): simulación de venta SOLO LECTURA (eth_call con saldo simulado, no firma ni gasta) ---
+RC=[0x1,0x8082,0x800000000000808a,0x8000000080008000,0x808b,0x80000001,0x8000000080008081,0x8000000000008009,0x8a,0x88,0x80008009,0x8000000a,0x8000808b,0x800000000000008b,0x8000000000008089,0x8000000000008003,0x8000000000008002,0x8000000000000080,0x800a,0x800000008000000a,0x8000000080008081,0x8000000000008080,0x80000001,0x8000000080008008]
+ROT=[[0,36,3,41,18],[1,44,10,45,2],[62,6,43,15,61],[28,55,25,21,56],[27,20,39,8,14]]
+M=(1<<64)-1
+def _f(A):
+    for rc in RC:
+        C=[A[x][0]^A[x][1]^A[x][2]^A[x][3]^A[x][4] for x in range(5)]
+        D=[C[(x-1)%5]^(((C[(x+1)%5]<<1)|(C[(x+1)%5]>>63))&M) for x in range(5)]
+        A=[[A[x][y]^D[x] for y in range(5)] for x in range(5)]
+        B=[[0]*5 for _ in range(5)]
+        for x in range(5):
+            for y in range(5):
+                r=ROT[x][y]; B[y][(2*x+3*y)%5]=((A[x][y]<<r)|(A[x][y]>>(64-r)))&M if r else A[x][y]
+        A=[[B[x][y]^((~B[(x+1)%5][y])&B[(x+2)%5][y]) for y in range(5)] for x in range(5)]
+        A[0][0]^=rc
+    return A
+def keccak256(b):
+    r=136; b=bytearray(b)+b"\x01"; b+=b"\x00"*((-len(b))%r); b[-1]|=0x80
+    A=[[0]*5 for _ in range(5)]
+    for i in range(0,len(b),r):
+        for j in range(r//8):
+            A[j%5][j//5]^=int.from_bytes(b[i+8*j:i+8*j+8],"little")
+        A=_f(A)
+    return b"".join(A[j%5][j//5].to_bytes(8,"little") for j in range(4))
+
+FALSO = "0x000000000000000000000000000000000d35c0de"
+def _rpc_err(m, p):
+    try:
+        q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(),
+                                   headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
+        r = json.load(urllib.request.urlopen(q, timeout=30)); return r.get("result"), r.get("error")
+    except Exception as e: return None, {"red": str(e)[:80]}
+def sim_venta(tok):
+    """ok = un tenedor (simulado) puede transferir el 0,1 % del supply al PoolManager; falla = el token lo bloquea."""
+    try:
+        ts = rpc("eth_call", [{"to": tok, "data": "0x18160ddd"}, "latest"])
+        amt = max(int(ts, 16) // 1000, 1) if ts and len(ts) > 2 else 10 ** 21
+        fal = FALSO[2:].rjust(64, "0")
+        slots = list(range(12)) + [0x52c63247e1f47db19d5ce0460030c497f067ca4cebf71ba98eeadabe20bace00]
+        for sl in slots:
+            k = "0x" + keccak256(bytes.fromhex(fal + hex(sl)[2:].rjust(64, "0"))).hex()
+            ov = {tok: {"stateDiff": {k: "0x" + hex(amt)[2:].rjust(64, "0")}}}
+            b, e = _rpc_err("eth_call", [{"to": tok, "data": "0x70a08231" + fal}, "latest", ov])
+            if e and "red" not in e: return "sin_override"
+            if b and len(b) > 2 and int(b, 16) == amt:
+                d = "0xa9059cbb" + PM[2:].rjust(64, "0") + hex(amt)[2:].rjust(64, "0")
+                r, e = _rpc_err("eth_call", [{"from": FALSO, "to": tok, "data": d}, "latest", ov])
+                if e: return "falla:" + str(e.get("message", e))[:40].replace("\t", " ")
+                return "ok" if (not r or r == "0x" or int(r, 16) == 1) else "falla:devuelve_false"
+        return "sin_slot"
+    except Exception as e: return "error:" + str(e)[:30]
 
 
 def s(h): v = int(h, 16); return v - (1 << 256) if v >> 255 else v
@@ -63,7 +116,8 @@ def cerrar(pid, p, mult, motivo, t):
     u = round(-20.0 if motivo == "rug" else mult * 20 * 0.94 - 20, 2)
     for f in filas:
         if f["pool"] == pid and f["estado"] == "abierta":
-            f.update(estado="cerrada", mult=round(mult, 3), usd20=u, t_salida_utc=hhmm(t), motivo=motivo)
+            f.update(estado="cerrada", mult=round(mult, 3), usd20=u, t_salida_utc=hhmm(t), motivo=motivo,
+                     sim_salida=sim_venta(f["contrato"]) if motivo in ("tp", "piso", "24h") else "")
     pos.pop(pid, None)
 
 
@@ -83,7 +137,7 @@ while time.time() < FIN:
                 if c0.lower() in QUOTES: tok = c1
                 elif c1.lower() in QUOTES: tok = c0
                 else: continue
-                pools[pid] = dict(tok=tok, es0=(tok == c0), visto=ahora, ini=int(x["blockNumber"], 16), sw=[], nb=0, ns=0, rem=False, dec=False)
+                pools[pid] = dict(tok=tok, es0=(tok == c0), hooks="0x" + x["data"][2 + 128 + 24:2 + 192], visto=ahora, ini=int(x["blockNumber"], 16), sw=[], nb=0, ns=0, rem=False, dec=False)
                 n_new += 1; continue
             p = pools.get(pid)
             if tp == MODL:
@@ -126,7 +180,8 @@ while time.time() < FIN:
                     filas.append(dict(t_senal_utc=hhmm(ahora), contrato=p["tok"], pool=pid, compras_60s=p["nb"], ventas_60s=p["ns"],
                                       subida_60s=round(ret, 3), atraso_deteccion_s=round(p["t0"] - p["visto"], 1), p_entrada="",
                                       estado="decidida", mult="", usd20="", t_salida_utc="", motivo="",
-                                      dexscreener="https://dexscreener.com/robinhood/" + p["tok"]))
+                                      dexscreener="https://dexscreener.com/robinhood/" + p["tok"],
+                                      hooks=p.get("hooks", ""), sim_venta=sim_venta(p["tok"])))
                     print(hhmm(ahora), "SEÑAL", p["tok"], p["nb"], p["ns"], round(ret, 2), flush=True)
         if ahora - p["visto"] > 86400 and pid not in pos: pools.pop(pid, None)
     # cierre a 24 h
