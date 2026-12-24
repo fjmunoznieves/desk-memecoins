@@ -10,7 +10,7 @@ D = f"datos/estudios/bsc_todo30/{TR}"; os.makedirs(D, exist_ok=True)
 FASE = os.environ.get("FASE", "lista"); FIN = time.time() + int(os.environ.get("SEGUNDOS", 2400))
 FAB = "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73"; TOPIC = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
 WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
-RPCS = ["https://bsc-rpc.publicnode.com", "https://bsc.drpc.org", "https://binance.llamarpc.com", "https://rpc.ankr.com/bsc", "https://bsc-dataseed.bnbchain.org"]
+RPCS = ["https://bsc-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3", "https://bsc-rpc.publicnode.com", "https://bsc.drpc.org", "https://binance.llamarpc.com", "https://rpc.ankr.com/bsc", "https://bsc-dataseed.bnbchain.org"]
 malos = collections.Counter()
 def rpc(m, params, tries=8):
     for i in range(tries):
@@ -40,7 +40,8 @@ if FASE == "lista":
         ult = int(rpc("eth_blockNumber", []), 16); tu = ts(ult)
         b1 = bloque_de(T1, ult - int((tu - T1) / 0.4) - 500000, ult) if T1 < tu else ult
         b0 = bloque_de(T0, b1 - int((T1 - T0) / 0.3), b1)
-        E = {"b": b0, "b0": b0, "b1": b1, "paso": 5000}; print("bloques", b0, b1, flush=True)
+        E = {"b": b0, "b0": b0, "b1": b1, "paso": 5000}
+    E["paso"] = min(E["paso"], 10000); print("bloques", b0, b1, flush=True)
     out = gzip.open(f"{D}/pares.jsonl.gz", "at"); n = 0
     while E["b"] <= E["b1"] and time.time() < FIN:
         y = min(E["b1"], E["b"] + E["paso"] - 1)
@@ -55,7 +56,7 @@ if FASE == "lista":
             if WBNB not in (a.lower(), c.lower()): continue
             out.write(json.dumps({"tok": c if a.lower() == WBNB else a, "par": par, "bloque": int(x["blockNumber"], 16)}) + "\n"); n += 1
         E["b"] = y + 1
-        if len(r) < 2000 and E["paso"] < 20000: E["paso"] = int(E["paso"] * 1.3)
+        if len(r) < 2000 and E["paso"] < 10000: E["paso"] = min(10000, int(E["paso"] * 1.3))
         json.dump(E, open(est, "w"))
     out.close(); print("pares nuevos", n, "bloque", E["b"], "de", E["b1"])
     if E["b"] > E["b1"]: open(f"{D}/lista_fin", "w").write("1")
