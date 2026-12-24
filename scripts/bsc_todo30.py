@@ -47,22 +47,36 @@ def es_logs(a, b):
         out += j["result"]
         if len(j["result"]) < 1000: return out
     return out if len(out) < 10000 else None   # demasiados: que parta el rango
+def es_bloque(t, cual):
+    """Etherscan v2: bloque por fecha (sin RPC). None si falla."""
+    u = f"https://api.etherscan.io/v2/api?chainid=56&module=block&action=getblocknobytime&timestamp={t}&closest={cual}&apikey={ESK}"
+    for i in range(5):
+        try:
+            j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-estudio"}), timeout=40))
+            if j.get("status") == "1": return int(j["result"])
+            print("etherscan bloque", str(j.get("message"))[:80], str(j.get("result"))[:120], flush=True)
+        except Exception as e: print("etherscan bloque fallo", str(e)[:120], flush=True)
+        time.sleep(2 + 2 * i)
+    return None
 def ts(b): r = rpc("eth_getBlockByNumber", [hex(b), False]); return int(r["timestamp"], 16) if r else None
 def bloque_de(t, lo, hi):
     while hi - lo > 200:
         mid = (lo + hi) // 2; x = ts(mid)
-        if x is None: continue
+        if x is None: time.sleep(5); continue
         lo, hi = (mid, hi) if x < t else (lo, mid)
     return hi
 if FASE == "lista":
     est = f"{D}/lista_estado.json"
     if os.path.exists(est): E = json.load(open(est))
+    elif ESK and es_bloque(T0, "after"):          # 24-dic: el RPC público (429) dejaba bloque_de en bucle sin fin
+        E = {"b": es_bloque(T0, "after"), "b0": es_bloque(T0, "after"), "b1": es_bloque(min(T1, int(time.time()) - 60), "before"), "paso": 5000}
+        json.dump(E, open(est, "w"))
     else:
         ult = int(rpc("eth_blockNumber", []), 16); tu = ts(ult)
         b1 = bloque_de(T1, ult - int((tu - T1) / 0.4) - 500000, ult) if T1 < tu else ult
         b0 = bloque_de(T0, b1 - int((T1 - T0) / 0.3), b1)
         E = {"b": b0, "b0": b0, "b1": b1, "paso": 5000}
-    E["paso"] = min(E["paso"], 10000); print("bloques", b0, b1, flush=True)
+    E["paso"] = min(E["paso"], 10000); print("bloques", E["b0"], E["b1"], "etherscan" if ESK else "rpc", flush=True)
     out = gzip.open(f"{D}/pares.jsonl.gz", "at"); n = 0
     while E["b"] <= E["b1"] and time.time() < FIN:
         y = min(E["b1"], E["b"] + E["paso"] - 1)
