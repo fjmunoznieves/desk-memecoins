@@ -20,7 +20,10 @@ def rpc(m, params, tries=8):
             r = json.load(urllib.request.urlopen(q, timeout=40))
             if "result" in r: return r["result"]
             malos[u] += 1
-        except Exception: malos[u] += 1
+            if malos[u] <= 3: print("rpc error", u, m, str(r.get("error"))[:200], flush=True)
+        except Exception as e:
+            malos[u] += 1
+            if malos[u] <= 3: print("rpc fallo", u, m, str(e)[:150], flush=True)
         time.sleep(1 + i)
     return None
 def ts(b): r = rpc("eth_getBlockByNumber", [hex(b), False]); return int(r["timestamp"], 16) if r else None
@@ -42,7 +45,11 @@ if FASE == "lista":
     while E["b"] <= E["b1"] and time.time() < FIN:
         y = min(E["b1"], E["b"] + E["paso"] - 1)
         r = rpc("eth_getLogs", [{"address": FAB, "topics": [TOPIC], "fromBlock": hex(E["b"]), "toBlock": hex(y)}], tries=4)
-        if r is None: E["paso"] = max(200, E["paso"] // 2); continue
+        if r is None:
+            fallas = E.get("fallas", 0) + 1; E["fallas"] = fallas
+            if fallas > 40: print("getLogs no responde, corto", flush=True); break
+            E["paso"] = max(200, E["paso"] // 2); continue
+        E["fallas"] = 0
         for x in r:
             a = "0x" + x["topics"][1][-40:]; c = "0x" + x["topics"][2][-40:]; par = "0x" + x["data"][26:66]
             if WBNB not in (a.lower(), c.lower()): continue
