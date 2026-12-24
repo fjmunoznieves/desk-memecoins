@@ -7,6 +7,8 @@ SOLO PAPEL: no compra, no firma, no usa llaves.
   >=1 venta, sin retiro de liquidez) + 10..40 compras + precio >= 1,1 x el primer swap -> ENTRADA en papel al
   precio del siguiente swap.
 - Salida TP x2 / piso -50 (precio del swap que lo cruza), rug (retiro de liquidez sin TP) = -20, a las 24 h al último precio.
+- 24-dic (Fran OK 12:49 UTC): SOMBRA "salida por pool quieto": columnas q15_*; si pasan 15 min sin swaps en el pool de una
+  posición abierta, se anota cierre al último precio (supuesto: se consigue ese precio). No cambia la regla ni sus columnas.
 Estado entre turnos: datos/rh_min1_estado.json. Registro: datos/rh_min1_papel.tsv y resumen.
 """
 import json, os, re, time, urllib.request, csv
@@ -20,7 +22,8 @@ EST = "datos/rh_min1_estado.json"; TSV = "datos/rh_min1_papel.tsv"; RES = "datos
 QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6cde69e245ddcd3d9c31"}   # ETH nativo y WETH
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "pool", "compras_60s", "ventas_60s", "subida_60s", "atraso_deteccion_s", "p_entrada",
-        "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "hooks", "sim_venta", "sim_salida"]
+        "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "hooks", "sim_venta", "sim_salida",
+        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo"]
 
 
 def rpc(m, p):
@@ -112,8 +115,16 @@ FIN = time.time() + MIN * 60; n_sw = 0; n_new = 0; n_logs = 0; n_err = 0
 hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
 
 
+def cerrar_q(pid, mult, motivo, t):
+    u = round(-20.0 if motivo == "rug" else mult * 20 * 0.94 - 20, 2)
+    for f in filas:
+        if f["pool"] == pid and f["estado"] == "abierta" and not f.get("q15_motivo"):
+            f.update(q15_mult=round(mult, 3), q15_usd20=u, q15_t_salida_utc=hhmm(t), q15_motivo=motivo)
+
+
 def cerrar(pid, p, mult, motivo, t):
     u = round(-20.0 if motivo == "rug" else mult * 20 * 0.94 - 20, 2)
+    cerrar_q(pid, mult, motivo, t)
     for f in filas:
         if f["pool"] == pid and f["estado"] == "abierta":
             f.update(estado="cerrada", mult=round(mult, 3), usd20=u, t_salida_utc=hhmm(t), motivo=motivo,
@@ -162,6 +173,8 @@ while time.time() < FIN:
                 for f in filas:
                     if f["pool"] == pid and f["estado"] == "decidida": f.update(estado="abierta", p_entrada=pr)
             if pid in pos and pos[pid].get("abierta") and ahora > pos[pid]["te"]:
+                if ahora - pos[pid].get("tl", pos[pid]["te"]) > 900: cerrar_q(pid, pos[pid].get("ultimo", 1.0), "quieto", ahora)
+                pos[pid]["tl"] = ahora
                 r = pr / pos[pid]["pe"]
                 if r >= 2: cerrar(pid, p, 2.0, "tp", ahora)
                 elif r <= 0.5: cerrar(pid, p, r, "piso", ahora)
@@ -184,6 +197,9 @@ while time.time() < FIN:
                                       hooks=p.get("hooks", ""), sim_venta=sim_venta(p["tok"])))
                     print(hhmm(ahora), "SEÑAL", p["tok"], p["nb"], p["ns"], round(ret, 2), flush=True)
         if ahora - p["visto"] > 86400 and pid not in pos: pools.pop(pid, None)
+    # sombra: pool quieto 15 min
+    for pid, q in list(pos.items()):
+        if q.get("abierta") and ahora - q.get("tl", q["te"]) > 900: cerrar_q(pid, q.get("ultimo", 1.0), "quieto", ahora)
     # cierre a 24 h
     for pid, q in list(pos.items()):
         if q.get("abierta") and ahora - q["te"] > 86400: cerrar(pid, pools.get(pid, {}), q.get("ultimo", 1.0), "24h", ahora)
@@ -200,5 +216,9 @@ txt = (f"actualizado {hhmm(time.time())} UTC | regla RH minuto 1 en papel (desde
        f"señales {len(filas)} | abiertas {sum(f['estado'] in ('abierta','decidida') for f in filas)} | cerradas {len(cer)}"
        f" | ganan {sum(x > 0 for x in u)} | ganancias +{g:.2f} / pérdidas {pe:.2f} | neto {g + pe:+.2f} USD (20 por entrada, 6 %)\n"
        f"este turno: eventos v4 leídos {n_logs}, swaps de pools nuevos {n_sw}, pools nuevos {n_new}, errores RPC {n_err}, último bloque {ult}\n")
+q = [float(f["q15_usd20"]) for f in filas if f.get("q15_motivo")]
+gq = sum(x for x in q if x > 0); pq = sum(x for x in q if x < 0)
+txt += (f"sombra pool quieto 15 min (desde 24-dic): cerradas {len(q)} | quieto {sum(1 for f in filas if f.get('q15_motivo') == 'quieto')}"
+        f" | ganancias +{gq:.2f} / pérdidas {pq:.2f} | neto {gq + pq:+.2f} USD\n")
 open(RES, "w").write(txt); print(txt)
 if n_logs == 0: raise SystemExit("rh_min1: 0 eventos leídos de la cadena")
