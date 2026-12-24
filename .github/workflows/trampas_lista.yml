@@ -1,0 +1,22 @@
+name: "Trampas BSC historico (manual)"
+# 24-dic: revisión de contrato de los tokens del histórico BSC (bsc180). Solo manual y solo lectura.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trampas-lista
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          for tramo in 1 2; do
+            SEGUNDOS=2400 python3 scripts/trampas_lista.py || true
+            git add datos/estudios/trampas_bsc180.tsv
+            git commit -m "Trampas BSC historico tramo $tramo" || echo "sin cambios"
+            for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && break; sleep 7; done
+          done
