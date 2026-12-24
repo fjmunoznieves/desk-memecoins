@@ -1,0 +1,61 @@
+name: Completo por tramos de 30 dias (Solana o BSC, solo lectura)
+# 24-dic: Fran "datos reales, nada de estimacion", de a 30 dias. Solo manual y solo lectura.
+on:
+  workflow_dispatch:
+    inputs:
+      red:
+        description: "sol | bsc"
+        default: "sol"
+      tramo:
+        description: "nombre del tramo (d000_030 = ultimos 30 dias)"
+        default: "d000_030"
+      t0:
+        description: "inicio (unix)"
+        default: "1795514400"
+      t1:
+        description: "fin (unix)"
+        default: "1798106400"
+permissions:
+  contents: write
+concurrency:
+  group: todo30-${{ inputs.red }}-${{ inputs.tramo }}
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lista completa del tramo
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          D=datos/estudios/${{ inputs.red }}_todo30/${{ inputs.tramo }}
+          for tramo in 1 2 3 4 5 6 7; do
+            [ -f $D/lista_fin ] || [ -f $D/firmas.json.gz ] && break
+            FASE=lista TRAMO=${{ inputs.tramo }} T0=${{ inputs.t0 }} T1=${{ inputs.t1 }} SEGUNDOS=2400 python3 scripts/${{ inputs.red }}_todo30.py || true
+            git add datos/estudios/${{ inputs.red }}_todo30/ || true
+            git commit -m "todo30 ${{ inputs.red }} ${{ inputs.tramo }} lista $tramo" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          done
+  precio:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Precio por token en tramos de 40 min
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          D=datos/estudios/${{ inputs.red }}_todo30/${{ inputs.tramo }}
+          git pull --rebase -X theirs || true
+          for tramo in 1 2 3 4 5 6 7; do
+            [ -f $D/precio_0${{ matrix.shard }}.fin ] && break
+            FASE=precio SHARD=${{ matrix.shard }} NSHARDS=3 TRAMO=${{ inputs.tramo }} T0=${{ inputs.t0 }} T1=${{ inputs.t1 }} SEGUNDOS=2400 python3 scripts/${{ inputs.red }}_todo30.py || true
+            git add $D/precio_0${{ matrix.shard }}.* || true
+            git commit -m "todo30 ${{ inputs.red }} ${{ inputs.tramo }} precio shard ${{ matrix.shard }} tramo $tramo" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          done

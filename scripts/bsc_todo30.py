@@ -1,0 +1,79 @@
+"""BSC COMPLETO por tramos de 30 días (24-dic, Fran: "datos reales, nada de estimación"; idea Fran de a 30 días).
+TODOS los pares PancakeSwap V2 contra WBNB creados en [T0, T1) (no muestra). Fases:
+  lista  = eventos PairCreated de la fábrica en el tramo (RPC públicos).
+  precio = por par (shard i % NS): supply real (totalSupply/decimals, eth_call) + velas de 1 h del MISMO par en GeckoTerminal, 7 días.
+MC = precio USD × supply real. Solo lectura, sin claves."""
+import json, gzip, os, time, urllib.request, collections, sys
+sys.path.insert(0, os.path.dirname(__file__)); from gt_comun import velas_hora
+T1 = int(os.environ.get("T1", 1798106400)); T0 = int(os.environ.get("T0", 1795514400)); TR = os.environ.get("TRAMO", "d000_030")
+D = f"datos/estudios/bsc_todo30/{TR}"; os.makedirs(D, exist_ok=True)
+FASE = os.environ.get("FASE", "lista"); FIN = time.time() + int(os.environ.get("SEGUNDOS", 2400))
+FAB = "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73"; TOPIC = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
+WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
+RPCS = ["https://bsc-rpc.publicnode.com", "https://bsc.drpc.org", "https://binance.llamarpc.com", "https://rpc.ankr.com/bsc", "https://bsc-dataseed.bnbchain.org"]
+malos = collections.Counter()
+def rpc(m, params, tries=8):
+    for i in range(tries):
+        u = sorted(RPCS, key=lambda u: malos[u])[i % len(RPCS)]
+        try:
+            q = urllib.request.Request(u, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": params}).encode(), headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
+            r = json.load(urllib.request.urlopen(q, timeout=40))
+            if "result" in r: return r["result"]
+            malos[u] += 1
+        except Exception: malos[u] += 1
+        time.sleep(1 + i)
+    return None
+def ts(b): r = rpc("eth_getBlockByNumber", [hex(b), False]); return int(r["timestamp"], 16) if r else None
+def bloque_de(t, lo, hi):
+    while hi - lo > 200:
+        mid = (lo + hi) // 2; x = ts(mid)
+        if x is None: continue
+        lo, hi = (mid, hi) if x < t else (lo, mid)
+    return hi
+if FASE == "lista":
+    est = f"{D}/lista_estado.json"
+    if os.path.exists(est): E = json.load(open(est))
+    else:
+        ult = int(rpc("eth_blockNumber", []), 16); tu = ts(ult)
+        b1 = bloque_de(T1, ult - int((tu - T1) / 0.4) - 500000, ult) if T1 < tu else ult
+        b0 = bloque_de(T0, b1 - int((T1 - T0) / 0.3), b1)
+        E = {"b": b0, "b0": b0, "b1": b1, "paso": 5000}; print("bloques", b0, b1, flush=True)
+    out = gzip.open(f"{D}/pares.jsonl.gz", "at"); n = 0
+    while E["b"] <= E["b1"] and time.time() < FIN:
+        y = min(E["b1"], E["b"] + E["paso"] - 1)
+        r = rpc("eth_getLogs", [{"address": FAB, "topics": [TOPIC], "fromBlock": hex(E["b"]), "toBlock": hex(y)}], tries=4)
+        if r is None: E["paso"] = max(200, E["paso"] // 2); continue
+        for x in r:
+            a = "0x" + x["topics"][1][-40:]; c = "0x" + x["topics"][2][-40:]; par = "0x" + x["data"][26:66]
+            if WBNB not in (a.lower(), c.lower()): continue
+            out.write(json.dumps({"tok": c if a.lower() == WBNB else a, "par": par, "bloque": int(x["blockNumber"], 16)}) + "\n"); n += 1
+        E["b"] = y + 1
+        if len(r) < 2000 and E["paso"] < 20000: E["paso"] = int(E["paso"] * 1.3)
+        json.dump(E, open(est, "w"))
+    out.close(); print("pares nuevos", n, "bloque", E["b"], "de", E["b1"])
+    if E["b"] > E["b1"]: open(f"{D}/lista_fin", "w").write("1")
+else:
+    SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 3))
+    L = [json.loads(l) for l in gzip.open(f"{D}/pares.jsonl.gz", "rt")]
+    L = sorted({p["par"]: p for p in L}.values(), key=lambda p: -p["bloque"])[SH::NS]   # más reciente primero
+    E = json.load(open(f"{D}/lista_estado.json")); tb0, tb1 = ts(E["b0"]), ts(E["b1"])
+    OUT = f"{D}/precio_{SH:02d}.jsonl.gz"; hechas = set()
+    if os.path.exists(OUT):
+        try:
+            for l in gzip.open(OUT, "rt"): hechas.add(json.loads(l)["par"])
+        except (EOFError, OSError): pass
+    f = gzip.open(OUT, "at"); n = 0
+    for p in L:
+        if time.time() > FIN: break
+        if p["par"] in hechas: continue
+        t0 = int(tb0 + (p["bloque"] - E["b0"]) * (tb1 - tb0) / max(1, E["b1"] - E["b0"]))
+        sup = rpc("eth_call", [{"to": p["tok"], "data": "0x18160ddd"}, "latest"], tries=3)
+        dec = rpc("eth_call", [{"to": p["tok"], "data": "0x313ce567"}, "latest"], tries=3)
+        o = dict(p, t=t0, supply=None, v=None)
+        try: o["supply"] = int(sup, 16) / 10 ** int(dec, 16)
+        except Exception: pass
+        o["v"] = velas_hora("bsc", p["par"], t0 - 3600, 169)
+        f.write(json.dumps(o) + "\n"); n += 1
+        if n % 50 == 0: f.flush(); print("hechas", n, flush=True)
+    f.close(); print(f"shard {SH}: hechas {n}, total {len(hechas) + n} de {len(L)}")
+    if len(hechas) + n >= len(L): open(f"{D}/precio_{SH:02d}.fin", "w").write("1")
