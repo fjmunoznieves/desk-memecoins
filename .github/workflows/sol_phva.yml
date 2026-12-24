@@ -1,0 +1,27 @@
+name: PHVA Solana (análisis manual, papel)
+# 24-dic: solo análisis (papel compradores base/azar, 1.ª subida 500k fuera de muestra, cobertura del grabador). Sin schedule.
+on:
+  workflow_dispatch: {}
+concurrency: { group: sol-phva, cancel-in-progress: false }
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            datos/estudios/compradores
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy
+      - run: git fetch -q --depth 1 origin datos-solana-min && git count-objects -vH
+      - run: df -h . && python scripts/sol_phva.py && ls -la datos/estudios/phva_sol
+      - name: Guardar
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp -r datos/estudios/phva_sol /tmp/ps
+          for i in 1 2 3 4 5 6; do git fetch -q --depth 1 origin main && git reset -q --hard origin/main; mkdir -p datos/estudios; rm -rf datos/estudios/phva_sol; cp -r /tmp/ps datos/estudios/phva_sol; git add datos/estudios/phva_sol; git commit -qm "PHVA Solana datos" && git push -q origin HEAD:main && break; sleep 5; done
