@@ -216,3 +216,8 @@ hora_utc	evento	cadena	token	sym	precio	usd	pnl_usd	detalle
 2026-12-23 23:30:04 UTC	SALTADA	robinhood	0x5C6Ad901A9E9e6eAF5EB5BEbA5C95e518C879DA8	Shoggoth				caja robinhood insuficiente (19.84 USD; cupos = caja / 20)
 2026-12-24 03:03:53 UTC	SALTADA	robinhood	0x429f97604E7a23B8d1Bc23e8fe1493193CF41e18	LEAR				caja robinhood insuficiente (19.84 USD; cupos = caja / 20)
 2026-12-24 03:38:06 UTC	SALTADA	robinhood	0xb7aA9545BC68725e01200E86A32691Ec0c5F6bee	RUDOLPH				caja robinhood insuficiente (19.84 USD; cupos = caja / 20)
+2026-12-24 05:06:52 UTC	COMPRA (papel)	bsc	0x9f76E3c66c6c266a6e530880cd5c51345aDd84e7	HOTDOG	1.244e-05	20.00		impacto 0.26% imp 0.0/0.0 liq 15276 
+2026-12-24 05:07:23 UTC	VENTA (papel) piso -35 %	bsc	0x9f76E3c66c6c266a6e530880cd5c51345aDd84e7	HOTDOG	3.781e-17	-0.10		fracción 1.00 impacto 0.00%
+2026-12-24 05:07:23 UTC	CIERRE (papel)	bsc	0x9f76E3c66c6c266a6e530880cd5c51345aDd84e7	HOTDOG		-0.10	-20.20	piso -35 %
+2026-12-24 05:16:05 UTC	SALTADA	robinhood	0xa6F1a4844f1887A05b98018e236a72eDdE0Bd25f	LEAR				caja robinhood insuficiente (19.84 USD; cupos = caja / 20)
+2026-12-24 05:57:06 UTC	VENTA (papel) mitad en x2	bsc	0x9E79168Ba714A3ADB5874057CCB617E699777777	责任	0.0008346	20.04		fracción 0.50 impacto 0.02%
