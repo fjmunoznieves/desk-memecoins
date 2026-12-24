@@ -220,5 +220,19 @@ q = [float(f["q15_usd20"]) for f in filas if f.get("q15_motivo")]
 gq = sum(x for x in q if x > 0); pq = sum(x for x in q if x < 0)
 txt += (f"sombra pool quieto 15 min (desde 24-dic): cerradas {len(q)} | quieto {sum(1 for f in filas if f.get('q15_motivo') == 'quieto')}"
         f" | ganancias +{gq:.2f} / pérdidas {pq:.2f} | neto {gq + pq:+.2f} USD\n")
+# SOMBRA temperatura (24-dic, solo registro): neto de las cerradas del día UTC anterior > +14,5 = día previo caliente.
+# Corte fijado en la 1.ª mitad del historial 8-jul→21-dic (sin granja: caliente m1 +393 / m2 +861; frío +19 / −137).
+import datetime as _dt
+_dia = {}
+for f in cer: _dia[f["t_senal_utc"][:10]] = _dia.get(f["t_senal_utc"][:10], 0) + float(f["usd20"])
+def _caliente(d):
+    p = (_dt.date.fromisoformat(d) - _dt.timedelta(1)).isoformat()
+    return None if p not in _dia else _dia[p] > 14.5
+for nom, cond in (("granja min x9", lambda f: f["t_senal_utc"][15] == "9"), ("sin granja", lambda f: f["t_senal_utc"][15] != "9")):
+    for lado in (True, False):
+        v = [float(f["usd20"]) for f in cer if cond(f) and _caliente(f["t_senal_utc"][:10]) is lado]
+        gg = sum(x for x in v if x > 0); pp = sum(x for x in v if x < 0)
+        txt += (f"sombra temperatura | {nom} | día previo {'caliente' if lado else 'frío'}: cerradas {len(v)}"
+                f" | ganancias +{gg:.2f} / pérdidas {pp:.2f} | neto {gg + pp:+.2f}\n")
 open(RES, "w").write(txt); print(txt)
 if n_logs == 0: raise SystemExit("rh_min1: 0 eventos leídos de la cadena")
