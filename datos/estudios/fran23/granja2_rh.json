@@ -1,0 +1,915 @@
+{
+ "n_granja": 163,
+ "granja_top": [
+  [
+   "0x7ae81404e32aef363eb63bc4befba78fb5b636de",
+   38
+  ],
+  [
+   "0x254c90f6f19584c5af37b6e0fd2821b39ed51c30",
+   31
+  ],
+  [
+   "0xb818be0290c376fb0d3e22402797459c01dee549",
+   20
+  ],
+  [
+   "0x1b1dd294ef723901934554f8597fce92804aee39",
+   19
+  ],
+  [
+   "0xe9f1a9999d2fc160fae9528b3feb8552de9f8ace",
+   19
+  ],
+  [
+   "0x5f06ea0ea211f03b2c816ecc9aeebc34aabda16a",
+   19
+  ],
+  [
+   "0x23db5c35ac738bab6619e60690e0f3dca3fdd683",
+   19
+  ],
+  [
+   "0xe3b40ac2c0996fcf7112d8bca570e7aa05b524d1",
+   19
+  ],
+  [
+   "0xb730dc721a575bbb17a58f8019a40c59af8e1afc",
+   18
+  ],
+  [
+   "0x992fa058ee0285461c262491626ec9f2d897436e",
+   18
+  ],
+  [
+   "0x9f587dd8c89c633f120d992d2e0c413a082912fd",
+   18
+  ],
+  [
+   "0xf30298307d95764171778dc7bae1b04eaae98e6d",
+   18
+  ],
+  [
+   "0x039e0db018e5e4225b15b14ee7d99781b92ab698",
+   18
+  ],
+  [
+   "0x35e989759ce74277e57119af0f0320f7fcda91b3",
+   18
+  ],
+  [
+   "0x30b57d216045adefe9fbcb9b5b1602b5b30d53f8",
+   18
+  ]
+ ],
+ "reloj": {
+  "antes_compra_externo_eth": 1.6274,
+  "antes_compra_externo_n": 30,
+  "antes_compra_granja_eth": 82.499,
+  "antes_compra_granja_n": 871,
+  "antes_venta_externo_eth": 0.0715,
+  "antes_venta_externo_n": 6,
+  "antes_venta_granja_eth": 45.1392,
+  "antes_venta_granja_n": 707,
+  "despues_compra_externo_eth": 0.719,
+  "despues_compra_externo_n": 30,
+  "despues_compra_granja_eth": 407.429,
+  "despues_compra_granja_n": 3469,
+  "despues_venta_externo_eth": 2.2718,
+  "despues_venta_externo_n": 47,
+  "despues_venta_granja_eth": 277.006,
+  "despues_venta_granja_n": 2964
+ },
+ "otro": {
+  "antes_compra_externo_eth": 42.1974,
+  "antes_compra_externo_n": 335,
+  "antes_compra_granja_eth": 67.5355,
+  "antes_compra_granja_n": 648,
+  "antes_venta_externo_eth": 17.6748,
+  "antes_venta_externo_n": 141,
+  "antes_venta_granja_eth": 35.5987,
+  "antes_venta_granja_n": 520,
+  "despues_compra_externo_eth": 139.5315,
+  "despues_compra_externo_n": 1103,
+  "despues_compra_granja_eth": 231.0141,
+  "despues_compra_granja_n": 1760,
+  "despues_venta_externo_eth": 131.3716,
+  "despues_venta_externo_n": 988,
+  "despues_venta_granja_eth": 159.384,
+  "despues_venta_granja_n": 1550
+ },
+ "reloj_tp": {
+  "antes_compra_granja_eth": 75.2243,
+  "antes_compra_granja_n": 800,
+  "antes_venta_granja_eth": 41.2513,
+  "antes_venta_granja_n": 652,
+  "despues_compra_externo_eth": 0.002,
+  "despues_compra_externo_n": 3,
+  "despues_compra_granja_eth": 403.7709,
+  "despues_compra_granja_n": 3438,
+  "despues_venta_granja_eth": 274.224,
+  "despues_venta_granja_n": 2931
+ },
+ "tokens": [
+  {
+   "grupo": "reloj",
+   "contrato": "0xa36ac713f8a4d31383ca86d4e0d869baa241d835",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.5375,
+   "billeteras": 60,
+   "swaps": 228
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x49db98e122d921ff9c11a4b5fe343f5082977777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.0824,
+   "billeteras": 88,
+   "swaps": 230
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xf349c20cf6adc72710101689ac07cbbc1ffcaab4",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.4944,
+   "billeteras": 61,
+   "swaps": 235
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xf303054ba84f92245a4e5b65579c83c4bafa7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.1484,
+   "billeteras": 80,
+   "swaps": 226
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xda6e87a84bfbbf5a5e845e4aed64ad2667b48799",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.4915,
+   "billeteras": 61,
+   "swaps": 234
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x14855bf0de267cb7344aa9588befcf45e4a97777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.8496,
+   "billeteras": 83,
+   "swaps": 233
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x6964f0861019c3952a96d6b15d041e93ec78a65e",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 15.9059,
+   "billeteras": 62,
+   "swaps": 235
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xd308fee7db47b58f1e66b047a9b2481f98ab7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.025,
+   "billeteras": 81,
+   "swaps": 231
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x67b6ba4c30184929efe8075c5407be79a6aba17c",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.1384,
+   "billeteras": 61,
+   "swaps": 232
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x821b8f5a1d6b7608dbc5930c82c1c9e1917cdd24",
+   "motivo": "piso",
+   "usd20": "-11.31",
+   "ext_compra_eth_despues": 0.5563,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 33,
+   "swaps": 58
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x32e2ae84d7e2e76636abfbae357796cad5067777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.0881,
+   "billeteras": 81,
+   "swaps": 231
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x00bbc229604464356eea0f245cef8632783f7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.1391,
+   "billeteras": 82,
+   "swaps": 228
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x4f7cb7c09a97b15daf23621aa297059145407777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.5537,
+   "billeteras": 86,
+   "swaps": 230
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xaad1ef6ec6074111e53965bca03a2f72585cc2e9",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 13.7239,
+   "billeteras": 62,
+   "swaps": 229
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xc94b2052691bdf15cf902b43e938b14da7f47777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.7177,
+   "billeteras": 80,
+   "swaps": 226
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x1fd15208743c3ebca586c4ce2005fb2f8bc2a6e4",
+   "motivo": "piso",
+   "usd20": "-10.74",
+   "ext_compra_eth_despues": 0.1602,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 27,
+   "swaps": 49
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xcf3950e82a909e50130ad0f4b88da25aca1cb948",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.4918,
+   "billeteras": 61,
+   "swaps": 231
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x7125214efdb24a75de8b1b7da573d50081d67777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.7691,
+   "billeteras": 88,
+   "swaps": 227
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x0bc2a98775627f4982a659bef88249650e383dfb",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0.0005,
+   "granja_compra_eth_despues": 2.1737,
+   "billeteras": 35,
+   "swaps": 74
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x06a6b57b4b80010bb4af57a795e4f149a49f7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.6169,
+   "billeteras": 83,
+   "swaps": 231
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x079c3dc2fa1721360215a578e9e745530033e89a",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.7729,
+   "billeteras": 62,
+   "swaps": 230
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x97eec2d6ebc7ae4aee04d4f7495802f1c3927777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.826,
+   "billeteras": 81,
+   "swaps": 227
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x4e9a0c2ef4a996c7369f289355449325f0ac664a",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 15.4502,
+   "billeteras": 61,
+   "swaps": 235
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xcb0c9196149023d925d0a4b2974abf0b66817777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.0364,
+   "billeteras": 84,
+   "swaps": 224
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x5fabf2a492c88b006ae06a2d73a84b3f6e5aadab",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0.0007,
+   "granja_compra_eth_despues": 6.9802,
+   "billeteras": 56,
+   "swaps": 150
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xc60e95b02e5a73509254abe7c6b8f3ff8f647777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.6086,
+   "billeteras": 87,
+   "swaps": 232
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x7337cc203db27213907d4ffe50064976965db414",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0.0001,
+   "granja_compra_eth_despues": 1.1382,
+   "billeteras": 31,
+   "swaps": 67
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xb38d5c701a775a7d4021b496573d045149a87777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.7587,
+   "billeteras": 85,
+   "swaps": 232
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x94398a7bd377e91b4db54ca664029def1ae1fb6f",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 16.6517,
+   "billeteras": 62,
+   "swaps": 235
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xfa80fdb1bc922f5e35fc220d74908677ac277777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.7893,
+   "billeteras": 86,
+   "swaps": 231
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x782e68217b9e23b23bb4a7e3696ccde6c12fec40",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 15.2483,
+   "billeteras": 61,
+   "swaps": 234
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xba712387d35e3ef9c0d5228ffe978aa4d98b7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.6355,
+   "billeteras": 80,
+   "swaps": 227
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xda9779d5ec7d6369ff9f101302bc2b798796aa22",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0.0007,
+   "granja_compra_eth_despues": 7.0567,
+   "billeteras": 55,
+   "swaps": 156
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xcda9475e48bc6ff23f8d91ce9a0926c53e0a7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.8248,
+   "billeteras": 87,
+   "swaps": 232
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xe63d0945e3fa80fe01c3686d6050cf8875dea9cc",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 15.9245,
+   "billeteras": 56,
+   "swaps": 225
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x6c48b411b03e22de938f0b054f68409702637777",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0.0,
+   "granja_compra_eth_despues": 0.3462,
+   "billeteras": 28,
+   "swaps": 52
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xb1c624c97930d58fd6208044c24c7c7eba72c91a",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0.0007,
+   "granja_compra_eth_despues": 7.136,
+   "billeteras": 55,
+   "swaps": 152
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xbacbf4b6c52a9013055d54e58d79cb722dd17777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.1591,
+   "billeteras": 85,
+   "swaps": 231
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0xfe1de0ab34127714be40d5fcd2c9f72ef5d8b70f",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.678,
+   "billeteras": 58,
+   "swaps": 223
+  },
+  {
+   "grupo": "reloj",
+   "contrato": "0x8c657e601f9156806a523a7852c05656c5ee7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 9.4604,
+   "billeteras": 91,
+   "swaps": 231
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xb65fb214f6e641b500a676d2457668b421b27777",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0.0006,
+   "granja_compra_eth_despues": 3.1321,
+   "billeteras": 48,
+   "swaps": 103
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xffde977f879266b0f32925452addf3e1aeda7777",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 5.7482,
+   "billeteras": 60,
+   "swaps": 137
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xb1a48fbcac4830203e7c2937472175a7be1a7c69",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 4.1998,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 51,
+   "swaps": 153
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xa3c015e83c75d7f3bb5cbc7abfea4dde936c0bc1",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 1.5524,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 6,
+   "swaps": 45
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xf97940cb6665aaa028b3d2f2c21e3531108a11ae",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 4.755,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 15,
+   "swaps": 67
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xe069dd0f8cfc2a3fbe0e954ae772473ca2867777",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 6.7465,
+   "billeteras": 67,
+   "swaps": 167
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xfc1ce0fe86fca963ee1ca0891248b309902b3d56",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0.0001,
+   "granja_compra_eth_despues": 2.2269,
+   "billeteras": 36,
+   "swaps": 83
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x8dd76fc93515ff1d5a8a75cbf8d65ea0c0adb73c",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 13.541,
+   "billeteras": 53,
+   "swaps": 202
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x5781570d415901ae7681901aa6f04dc5c4eb7777",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 2.9313,
+   "billeteras": 48,
+   "swaps": 99
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x7b0026ccbaf014b81bfe2d00b884a0b0e5157777",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 8.4493,
+   "billeteras": 80,
+   "swaps": 227
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x26ed756db09843f8c6222a560eaf24f0e2c55be8",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0.0006,
+   "granja_compra_eth_despues": 3.6185,
+   "billeteras": 47,
+   "swaps": 109
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xeb29712b06df7a53b875f2824d75bf586da47514",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 7.3801,
+   "billeteras": 54,
+   "swaps": 156
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x1838c8e47f1e20b6f6e95adcc079457ee5617777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 8.9468,
+   "billeteras": 76,
+   "swaps": 215
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xe3e7632d075c0f878f3ca400c3875d86a901e309",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.0681,
+   "billeteras": 58,
+   "swaps": 188
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x4067f96f25c90f04e4cbb06ca9a57a6018eaa427",
+   "motivo": "piso",
+   "usd20": "-10.82",
+   "ext_compra_eth_despues": 0.62,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 50,
+   "swaps": 141
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xf2a9ab4ad4c220c5ba9db9eb18d997b06c889a94",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 14.1068,
+   "billeteras": 52,
+   "swaps": 197
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xd0558b349d92e908ba8b9b9f0c4413f7c9a637ba",
+   "motivo": "piso",
+   "usd20": "-16.48",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 39,
+   "swaps": 100
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xe90bd87e80bb80d2bc20e013e11e93c9e28aa883",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 4.6218,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 140,
+   "swaps": 268
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x6c51e03fd9566783162dc0a4654663f8c2c958dc",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 11.8037,
+   "billeteras": 55,
+   "swaps": 192
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x18c86e4137a0d617d1975d0e9a4e140e9bab3cdb",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 11.8246,
+   "billeteras": 56,
+   "swaps": 193
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x38e44bb779acc21e236f3cc02520013c07fd7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 8.9513,
+   "billeteras": 70,
+   "swaps": 198
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xd85241e57123209822c86abca4121fac02234317",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 6.1232,
+   "billeteras": 48,
+   "swaps": 139
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x333f8ed77704208feed394406dfedaf7549e7777",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 8.6704,
+   "billeteras": 75,
+   "swaps": 198
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xebf779824f3c651c77bccad4c8d288c7a7f02ba2",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 7.6384,
+   "billeteras": 55,
+   "swaps": 156
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xc4cf7d0ad99de832725ee33fbdd1f19705ffbe91",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 15.0598,
+   "billeteras": 58,
+   "swaps": 232
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x88e9604acf4277dad8ffbe530c2796f67292dc88",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 16.15,
+   "billeteras": 53,
+   "swaps": 211
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xdbe3c24f07c808150ea9953367034bdb2fcafcb4",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 52.4776,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 171,
+   "swaps": 387
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x6ffa10b745d3d9722f90030aee8370702a072c7a",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 13.7474,
+   "billeteras": 57,
+   "swaps": 214
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x57c63efd09f5fbbbb3eab8645d899d15bc72e68b",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 2.6054,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 92,
+   "swaps": 201
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x2e7b8b41bb3bd33896db5de1dafb2daa92654779",
+   "motivo": "piso",
+   "usd20": "-10.89",
+   "ext_compra_eth_despues": 12.0419,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 67,
+   "swaps": 168
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x3ebeb76481c62cd0e270a378e77a858375840912",
+   "motivo": "piso",
+   "usd20": "-10.63",
+   "ext_compra_eth_despues": 2.3545,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 97,
+   "swaps": 169
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xdcb786ffc8915730a6b90fe34b248c289ffad744",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 47.3749,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 221,
+   "swaps": 400
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xd56e5e55aa1cd307b140d63e3957567f01a92440",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 10.5447,
+   "billeteras": 54,
+   "swaps": 183
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x72b869b179426cb45e2ca987bcf489813443c0cf",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 3.0874,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 114,
+   "swaps": 201
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xda930529724396ea7444cf1b64b4d2f3c3a979be",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 15.0748,
+   "billeteras": 56,
+   "swaps": 218
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xa6969464574bb9898eb6383dfc6d056ba0ee9595",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 3.9909,
+   "billeteras": 39,
+   "swaps": 97
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x69faf4bd3b8744c5e158d1154fa630f1a4f97777",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 6.774,
+   "billeteras": 61,
+   "swaps": 162
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x7cf361ce825b19b7d226f9e604c01489118e4b35",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 3.8389,
+   "granja_compra_eth_despues": 0,
+   "billeteras": 150,
+   "swaps": 263
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0xb5376abf489439bdf04244cbc3286bd4a73d72f6",
+   "motivo": "tp",
+   "usd20": "17.6",
+   "ext_compra_eth_despues": 0.0006,
+   "granja_compra_eth_despues": 4.9011,
+   "billeteras": 47,
+   "swaps": 114
+  },
+  {
+   "grupo": "otro",
+   "contrato": "0x84625fe1ad1112f8c088e79c3ce9b34f3add9825",
+   "motivo": "rug",
+   "usd20": "-20.0",
+   "ext_compra_eth_despues": 0,
+   "granja_compra_eth_despues": 2.8643,
+   "billeteras": 37,
+   "swaps": 92
+  }
+ ]
+}
