@@ -1,0 +1,11 @@
+name: Sonda QuickNode BSC
+on: workflow_dispatch
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/sonda_quicknode.py
+        env:
+          BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
