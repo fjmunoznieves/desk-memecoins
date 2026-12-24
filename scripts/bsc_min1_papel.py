@@ -9,10 +9,10 @@ Estado entre turnos: datos/bsc_min1_estado.json. Registro: datos/bsc_min1_papel.
 import json, os, re, time, urllib.request, csv
 FAB = "0xca143ce32fe78f1f7019d7d551a6402fc5350c73"
 PCRE = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
-SYNC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbad1"
+SYNC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
 BURN = "0xdccd412f0b1252819cb1fd330b93224ca42612892bb3f4f789976e6d81936496"
 WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
-LOGS = [("https://rpc-bsc.48.club", 40), ("https://bsc.blockrazor.xyz", 20), ("https://1rpc.io/bnb", 40)]
+LOGS = [("https://rpc-bsc.48.club", 40), ("https://bsc.blockrazor.xyz", 20)]
 CALL = ["https://bsc-dataseed.bnbchain.org", "https://bsc-dataseed1.binance.org", "https://bsc-dataseed2.defibit.io"]
 MIN = float(os.environ.get("MINUTOS", "58")); COSTO = 0.12
 EST = "datos/bsc_min1_estado.json"; TSV = "datos/bsc_min1_papel.tsv"; RES = "datos/bsc_min1_resumen.txt"
