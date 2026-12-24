@@ -18,7 +18,8 @@ MIN = float(os.environ.get("MINUTOS", "58")); COSTO = 0.12
 EST = "datos/bsc_min1_estado.json"; TSV = "datos/bsc_min1_papel.tsv"; RES = "datos/bsc_min1_resumen.txt"
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "par", "compras_60s", "ventas_60s", "subida_60s", "liq_bnb", "p_entrada", "estado",
-        "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "sim_venta"]
+        "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "sim_venta",
+        "sombra_filtro", "s6_mult", "s6_usd20", "s6_motivo", "camino_min"]   # sombra 24-dic: filtro ventas>=1 y liq<30 BNB; salida a 6 min; precio por minuto
 malos = {}
 
 
@@ -92,11 +93,19 @@ FIN = time.time() + MIN * 60; n_ev = 0; n_new = 0; n_err = 0; n_sync = 0
 hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
 
 
+def usd(mult, motivo): return round(-20.0 if motivo == "rug" else mult * 20 * (1 - COSTO) - 20, 2)
+
+
+def camino(q): return ",".join(f"{k}:{v}" for k, v in sorted(q.get("cam", {}).items(), key=lambda kv: int(kv[0])))
+
+
 def cerrar(par, mult, motivo, t):
-    u = round(-20.0 if motivo == "rug" else mult * 20 * (1 - COSTO) - 20, 2)
+    u = usd(mult, motivo); q = pos.get(par, {})
+    s6m, s6r = q.get("s6") or (mult, motivo)          # sombra: si cerró antes de 6 min, igual que la regla
     for f in filas:
         if f["par"] == par and f["estado"] == "abierta":
-            f.update(estado="cerrada", mult=round(mult, 3), usd20=u, t_salida_utc=hhmm(t), motivo=motivo)
+            f.update(estado="cerrada", mult=round(mult, 3), usd20=u, t_salida_utc=hhmm(t), motivo=motivo,
+                     s6_mult=round(s6m, 3), s6_usd20=usd(s6m, s6r), s6_motivo=s6r, camino_min=camino(q))
     pos.pop(par, None)
 
 
@@ -138,10 +147,15 @@ while time.time() < FIN:
             if ahora - p["t0"] > 60 and p.get("pend"):      # entrada en el swap siguiente a la decisión
                 pos[par] = dict(pe=pr, te=ahora, abierta=True, liq_e=liq, liq_ult=liq); p["pend"] = False
                 for f in filas:
-                    if f["par"] == par and f["estado"] == "decidida": f.update(estado="abierta", p_entrada=pr, liq_bnb=round(liq, 3))
+                    if f["par"] == par and f["estado"] == "decidida":
+                        f.update(estado="abierta", p_entrada=pr, liq_bnb=round(liq, 3),
+                                 sombra_filtro="si" if int(f["ventas_60s"]) >= 1 and liq < 30 else "no")
                 continue
             if par in pos and pos[par].get("abierta"):
                 q = pos[par]; q["liq_ult"] = liq; r = pr / q["pe"]
+                el = ahora - q["te"]; mi = str(int(el // 60))
+                if int(mi) <= 15: q.setdefault("cam", {})[mi] = round(r, 3)      # último precio visto en cada minuto
+                if "s6" not in q and el >= 360: q["s6"] = (r, "t6")              # sombra: vende al 1.er swap tras 6 min
                 if p.get("burn_t", 0) > q["te"] and liq < 0.2 * q["liq_e"]: cerrar(par, 0, "rug", ahora)
                 elif r >= 2: cerrar(par, 2.0, "tp", ahora)
                 elif r <= 0.5: cerrar(par, r, "piso", ahora)
@@ -166,6 +180,8 @@ while time.time() < FIN:
         if q.get("abierta") and ahora - q["te"] > 86400: cerrar(par, q.get("ultimo", 1.0), "24h", ahora)
     time.sleep(max(0, 3 - (time.time() - t0)))
 
+for f in filas:
+    if f["estado"] == "abierta" and f["par"] in pos: f["camino_min"] = camino(pos[f["par"]])
 json.dump({"pares": pares, "pos": pos, "ult": ult}, open(EST, "w"))
 with open(TSV, "w") as f:
     w = csv.DictWriter(f, COLS, delimiter="\t", extrasaction="ignore"); w.writeheader(); w.writerows(filas)
@@ -175,5 +191,15 @@ txt = (f"actualizado {hhmm(time.time())} UTC | regla BSC minuto 1 honestos en pa
        f"señales {len(filas)} | abiertas {sum(f['estado'] in ('abierta','decidida') for f in filas)} | cerradas {len(cer)}"
        f" | ganan {sum(x > 0 for x in u)} | ganancias +{g:.2f} / pérdidas {pe:.2f} | neto {g + pe:+.2f} USD (20 por entrada, costo 12 %)\n"
        f"este turno: pares WBNB nuevos {n_new}, Sync de pares seguidos {n_sync}, errores RPC {n_err}, bloques saltados {saltados}, último bloque {ult}\n")
+def linea(nom, xs):
+    if not xs: return f"{nom}: 0 cerradas\n"
+    gg = sum(x for x in xs if x > 0); pp = sum(x for x in xs if x < 0); s3 = sum(sorted(xs)[:-3]) if len(xs) > 3 else 0
+    return f"{nom}: cerradas {len(xs)} | ganan {sum(x > 0 for x in xs)} | +{gg:.2f} / {pp:.2f} | neto {gg + pp:+.2f} | sin top3 {s3:+.2f}\n"
+nuevas = [f for f in cer if f.get("sombra_filtro") in ("si", "no")]       # solo las abiertas desde que existe la sombra
+txt += "SOMBRA (no cambia la regla; desde 24-dic ~21 UTC):\n"
+txt += linea(" regla tal cual (mismas filas)", [float(f["usd20"]) for f in nuevas])
+txt += linea(" filtro ventas>=1 y liq<30 BNB", [float(f["usd20"]) for f in nuevas if f.get("sombra_filtro") == "si"])
+txt += linea(" salida a 6 min", [float(f["s6_usd20"]) for f in nuevas])
+txt += linea(" filtro + salida a 6 min", [float(f["s6_usd20"]) for f in nuevas if f.get("sombra_filtro") == "si"])
 open(RES, "w").write(txt); print(txt)
 if n_new == 0: raise SystemExit("bsc_min1: 0 pares nuevos leídos")
