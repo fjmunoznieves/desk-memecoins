@@ -1,6 +1,11 @@
 import os,json,time,urllib.request
 U=os.environ.get("BSC_RPC_URL","").strip()
 if not U: print("SIN SECRETO BSC_RPC_URL"); raise SystemExit(1)
+import re
+esq=U.split("://")[0] if "://" in U else "(sin esquema)"
+print("formato: esquema",esq,"| largo",len(U),"| termina en quiknode.pro/..." if "quiknode.pro" in U else "| no contiene quiknode.pro","| espacios",bool(re.search(r"\s",U)))
+if U.startswith("wss://"): U="https://"+U[6:]
+elif "://" not in U: U="https://"+U
 F="0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73"
 T="0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
 def rpc(m,p):
