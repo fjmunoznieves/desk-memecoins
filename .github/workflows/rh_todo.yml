@@ -1,0 +1,29 @@
+name: RH 180 d completo (todos los swaps, solo lectura)
+# 24-dic: pedido Fran "datos reales": todos los tokens RH que pasaron 175k, no muestra. Solo manual y solo lectura.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rh-todo
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swaps en tramos de 40 min
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          for tramo in 1 2 3 4 5 6 7; do
+            [ -f datos/estudios/rh_todo/sh_0${{ matrix.shard }}.fin ] && break
+            SHARD=${{ matrix.shard }} NSHARDS=8 SEGUNDOS=2400 python3 scripts/rh_todo.py || true
+            git add datos/estudios/rh_todo/sh_0${{ matrix.shard }}.* || true
+            git commit -m "rh_todo shard ${{ matrix.shard }} tramo $tramo" || echo "sin cambios"
+            for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs && git push && break; sleep $((RANDOM % 30 + 5)); done
+          done
