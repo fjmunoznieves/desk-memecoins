@@ -26,11 +26,11 @@ jobs:
           for tramo in 1 2 3 4 5 6 7; do
             [ -f $D/min_fin ] && break
             TRAMO=${{ inputs.tramo }} SEGUNDOS=2400 python3 scripts/bsc_min30.py || true
-            cp $D/min.jsonl.gz $D/min_estado.json /tmp/ 2>/dev/null; cp $D/min_fin /tmp/ 2>/dev/null || true
+            mkdir -p /tmp/mm; cp $D/min_g*.jsonl.gz $D/min_estado.json /tmp/mm/ 2>/dev/null; cp $D/min_fin /tmp/mm/ 2>/dev/null || true
             ok=0
             for i in 1 2 3 4 5 6 7 8; do
               git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
-              cp /tmp/min.jsonl.gz /tmp/min_estado.json $D/; [ -f /tmp/min_fin ] && cp /tmp/min_fin $D/
+              cp /tmp/mm/* $D/
               git add $D && git commit -qm "bsc_min30 ${{ inputs.tramo }} tramo $tramo" || true
               git push -q origin HEAD:main && ok=1 && break
               sleep $((RANDOM % 30 + 5))

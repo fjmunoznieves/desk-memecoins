@@ -29,7 +29,7 @@ for p in P: por[p["bloque"] // 1000].append(p)
 claves = sorted(por); est = f"{D}/min_estado.json"
 hecho = json.load(open(est))["hecho"] if os.path.exists(est) else -1
 print("pares", len(P), "tramos", len(claves), "desde", hecho, flush=True)
-out = gzip.open(f"{D}/min.jsonl.gz", "at"); n = 0
+out = None; grupo = None; n = 0   # 25-dic: archivos por grupo de 500 tramos (límite 100 MB de GitHub)
 def pedir(ps, a, b):
     r = rpc("eth_getLogs", [{"address": [p["par"] for p in ps], "fromBlock": hex(a), "toBlock": hex(b), "topics": [[SYNC, SWAP, BURN]]}])
     if r == "PARTIR" and len(ps) > 1:
@@ -57,10 +57,14 @@ for c in claves:
         if pa not in b0 or bl > b0[pa] + VENT: continue
         d = x["data"][2:]; v = [int(d[i:i + 64], 16) for i in range(0, len(d), 64)]
         ev[pa].append([bl - b0[pa], int(x["logIndex"], 16), K[x["topics"][0]]] + [float(z) for z in v])
+    if c // 500 != grupo:
+        if out: out.close()
+        grupo = c // 500; out = gzip.open(f"{D}/min_g{grupo}.jsonl.gz", "at")
     for p in ps:
         out.write(json.dumps({"par": p["par"], "tok": p["tok"], "bloque": p["bloque"], "ev": ev.get(p["par"].lower(), [])}) + "\n")
     n += len(ps); hecho = c
     json.dump({"hecho": hecho}, open(est, "w"))
     if n % 2000 < len(ps): out.flush(); print("pares", n, "tramo", c, flush=True)
-out.close(); print("pares hechos", n, "último tramo", hecho, "de", claves[-1])
+if out: out.close()
+print("pares hechos", n, "último tramo", hecho, "de", claves[-1])
 if hecho >= claves[-1]: open(f"{D}/min_fin", "w").write("1")
