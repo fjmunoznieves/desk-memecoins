@@ -63,7 +63,7 @@ for a in archs:
                 w = d.get("trader") or d.get("traderPublicKey"); s = d.get("sol") or d.get("solAmount") or 0
             elif ty in (5, 6):
                 p = d.get("precio"); w = d.get("trader"); s = d.get("sol") or 0
-                if d.get("pool"): POOLC.append((len(A_H), m, d["pool"]))
+                if d.get("pool") and m not in POOL: POOL[m] = d["pool"]   # 25-dic MEMORIA 3: antes lista POOLC de decenas de millones de tuplas (~9 GB); un duplicado trae el mismo mint/pool, así que el primero gana igual
             else:
                 p = None; w = None; s = 0
             A_H.append(hash(sig)); A_TY.append(ty); A_M.append(_mid(m)); A_T.append(t if t is not None else nan)
@@ -73,20 +73,21 @@ for a in archs:
 H = np.frombuffer(A_H, dtype=np.int64); del A_H
 _, keep = np.unique(H, return_index=True); del H
 OK = np.zeros(len(A_TY), bool); OK[keep] = True; del keep
-TY = np.frombuffer(A_TY, dtype=np.int8)[OK]; MM = np.frombuffer(A_M, dtype=np.int32)[OK]; TT = np.frombuffer(A_T, dtype=np.float64)[OK]
-WW = np.frombuffer(A_W, dtype=np.int64)[OK]; SS = np.frombuffer(A_S, dtype=np.float64)[OK]; PP = np.frombuffer(A_P, dtype=np.float64)[OK]
-del A_TY, A_M, A_T, A_W, A_S, A_P
-for i, m, pool in POOLC:
-    if OK[i]: POOL.setdefault(m, pool)
-del POOLC
+# 25-dic MEMORIA 2: filtrar columna por columna y soltar cada array original enseguida (antes había 2 copias completas a la vez)
+TY = np.frombuffer(A_TY, dtype=np.int8)[OK]; del A_TY
+MM = np.frombuffer(A_M, dtype=np.int32)[OK]; del A_M
+TT = np.frombuffer(A_T, dtype=np.float64)[OK]; del A_T
+WW = np.frombuffer(A_W, dtype=np.int64)[OK]; del A_W
+SS = np.frombuffer(A_S, dtype=np.float64)[OK]; del A_S
+PP = np.frombuffer(A_P, dtype=np.float64)[OK]; del A_P
 _idx = np.flatnonzero(OK); del OK
 for k in np.flatnonzero(TY == 1): CRE[MNAME[MM[k]]] = TT[k]
 for k in np.flatnonzero(TY == 2): MIG.setdefault(MNAME[MM[k]], TT[k])
 del _idx
 TRD = TY >= 3
-TY, MM, TT, WW, SS, PP = TY[TRD], MM[TRD], TT[TRD], WW[TRD], SS[TRD], PP[TRD]
+TY = TY[TRD]; MM = MM[TRD]; TT = TT[TRD]; WW = WW[TRD]; SS = SS[TRD]; PP = PP[TRD]; del TRD
 _o = np.lexsort((TT, MM))  # estable: empates en t conservan el orden de archivo (igual que L.sort)
-TY, MM, TT, WW, SS, PP = TY[_o], MM[_o], TT[_o], WW[_o], SS[_o], PP[_o]; del _o
+TY = TY[_o]; MM = MM[_o]; TT = TT[_o]; WW = WW[_o]; SS = SS[_o]; PP = PP[_o]; del _o
 WHASH, WW = np.unique(WW, return_inverse=True); WW = WW.astype(np.int32)
 NW = len(WHASH)
 _ini = np.searchsorted(MM, np.arange(len(MNAME))); _fin = np.searchsorted(MM, np.arange(len(MNAME)), side="right")
@@ -116,14 +117,16 @@ if TS_ALL - _ts_prev >= 6 * 3600:
     with gzip.open(SERF, "wt") as _f:
         _sel = {int(WHASH[i]): int(_n[i]) for i in np.flatnonzero(_n >= 10)}; _nom = {}
         for a in archs:   # 2.ª pasada solo para nombres de las billeteras seriales
-            try: txt = gzip.decompress(subprocess.run(["git", "show", f"FETCH_HEAD:{a}"], capture_output=True).stdout).decode()
-            except Exception: continue
-            for l in txt.splitlines():
-                try: d = json.loads(l)
-                except Exception: continue
-                w = d.get("trader") or d.get("traderPublicKey")
-                if w and hash(w) in _sel: _nom[w] = _sel[hash(w)]
-            del txt
+            # 25-dic MEMORIA 2: esta 2.ª pasada (cada 6 h) descomprimía cada archivo entero + splitlines -> Killed a las 05 y 10 UTC
+            raw = subprocess.run(["git", "show", f"FETCH_HEAD:{a}"], capture_output=True).stdout
+            try:
+                for l in gzip.GzipFile(fileobj=io.BytesIO(raw)):
+                    try: d = json.loads(l)
+                    except Exception: continue
+                    w = d.get("trader") or d.get("traderPublicKey")
+                    if w and hash(w) in _sel: _nom[w] = _sel[hash(w)]
+            except (OSError, EOFError): pass
+            del raw
         json.dump({"ts": TS_ALL, "c": _nom}, _f)
 ant = {}
 if os.path.exists("datos/papel_compradores.tsv"):
