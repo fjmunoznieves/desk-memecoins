@@ -477,7 +477,9 @@
   "0xad63491038a58259b99fa5e0b9cae3c4aa722d70",
   "0xe7cbe0b8084bba6b79a4d1f220cfef6bd33c4624",
   "0xe9b44e393ba67362fd490d73a25c77d1e5a17777",
-  "0x53d71926acba66d4f27d2ffa806b88217906d3ad"
+  "0x53d71926acba66d4f27d2ffa806b88217906d3ad",
+  "0x5c80a6634ff9ae1c582e2dc245fc18d6c8a1762e",
+  "0x30b459baa373f2987accf9bd075dcaaabf4ed4cf"
  ],
  "abiertas": {
   "0x94D0d8C7Cdc5Ba89C0e843F883c3C4a579543264": {
@@ -506,7 +508,7 @@
    "p_entrada": 0.0001484,
    "tokens": 130227.63606315151,
    "cobrado": 0.0,
-   "max": 0.0001996,
+   "max": 0.0002406,
    "armado": false,
    "sell_tax": 0.03,
    "sin_precio_desde": 0,
@@ -522,7 +524,39 @@
    "p_entrada": 5.839e-08,
    "tokens": 341421659.7309326,
    "cobrado": 0.0,
-   "max": 7.314e-08,
+   "max": 1.133e-07,
+   "armado": false,
+   "sell_tax": 0.0,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
+  },
+  "0x5c80A6634FF9AE1c582E2dc245FC18d6c8A1762E": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "MMOG",
+   "pool": "0xa373a1F117AEFA6DDc365c8083978e4490689109",
+   "ts_senal": 1798208613.0,
+   "t_entrada": 1798208829.579572,
+   "p_entrada": 0.07915,
+   "tokens": 251.48830165595547,
+   "cobrado": 0.0,
+   "max": 0.07915,
+   "armado": false,
+   "sell_tax": 0.0,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
+  },
+  "0x30B459bAa373F2987AccF9BD075DcaAaBF4ed4cF": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "YCM",
+   "pool": "0x53EEa396231A99D1C6E4b5E8204b802701515C3b",
+   "ts_senal": 1798210939.0,
+   "t_entrada": 1798211067.1808903,
+   "p_entrada": 0.08903,
+   "tokens": 223.64482606376876,
+   "cobrado": 0.0,
+   "max": 0.08903,
    "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
@@ -535,9 +569,9 @@
  "dia": "2026-12-25",
  "pnl_dia": -9.719285526393898,
  "tg_offset": 0,
- "ultimo_sha": "aeda6fc488194f4b5cb94649e979172d1715e024",
+ "ultimo_sha": "dfda8058c764f8e89b16a7273ce0683f69bbc7a3",
  "caja": {
-  "bsc": 2732.395479464704,
+  "bsc": 2692.395479464704,
   "robinhood": 19.841283224650354
  }
 }
