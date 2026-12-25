@@ -467,7 +467,8 @@
   "0xf1510bc1a830a9f04594acb36dc959051c917001",
   "0xa546a56d7bb17942b59e075f2102827ccfb41e68",
   "0x0dc7c94a5e0d912613682c10bb7183aecb137777",
-  "0x36b7126d8aac503d4292794d0859393fb6de865a"
+  "0x36b7126d8aac503d4292794d0859393fb6de865a",
+  "0xe0923dd27b795995c87b781b3e9b2a3cedea7777"
  ],
  "abiertas": {
   "0xe839E6E14C4bCF177b45C58f8774182E52Da7777": {
@@ -496,7 +497,7 @@
    "p_entrada": 0.0002146,
    "tokens": 91008.29765507998,
    "cobrado": 0.0,
-   "max": 0.0003554,
+   "max": 0.0003688,
    "armado": false,
    "sell_tax": 0.027,
    "sin_precio_desde": 0,
@@ -544,8 +545,24 @@
    "p_entrada": 0.09565,
    "tokens": 104.08202409791883,
    "cobrado": 19.733709934949427,
-   "max": 0.4367,
+   "max": 0.4915,
    "armado": true,
+   "sell_tax": 0.0,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
+  },
+  "0xe0923dd27b795995C87B781b3E9b2A3cEdEa7777": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "GALAXYCOIN",
+   "pool": "0x308B4dF6aAdE192B90A955e145bE61915D04102f",
+   "ts_senal": 1798152821.0,
+   "t_entrada": 1798153643.1863778,
+   "p_entrada": 2.023e-05,
+   "tokens": 983315.1550914431,
+   "cobrado": 0.0,
+   "max": 3.297e-05,
+   "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
    "gas_compra": 0.1
@@ -554,12 +571,12 @@
  "pausado_hasta": 0,
  "pausa_manual": false,
  "perdidas_seguidas": 0,
- "dia": "2026-12-24",
- "pnl_dia": 352.29785600216377,
+ "dia": "2026-12-25",
+ "pnl_dia": 0.0,
  "tg_offset": 0,
- "ultimo_sha": "2ade5700057e6f5abc3470135fea265c62a43d1e",
+ "ultimo_sha": "12562031def7792b615e1c660b47d36adfeb9a7d",
  "caja": {
-  "bsc": 2701.6147649910977,
+  "bsc": 2681.6147649910977,
   "robinhood": 19.841283224650354
  }
 }
