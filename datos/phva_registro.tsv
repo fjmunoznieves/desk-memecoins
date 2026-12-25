@@ -1,6 +1,6 @@
 id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
-1	RH minuto 1	abierta	Hacer (papel vivo + sombras quieto15 y temperatura)	ganancia concentrada en granja reloj	semáforo día previo + margen de compra de la granja	2026-12-25
-2	BSC minuto 1 honestos	abierta	Hacer (sombra filtro ventas>=1 liq<30 + salida 6 min)	rugs que el historial DexScreener no veía	verificar con datos nuevos + lista completa 30 d	2026-12-25
+1	RH minuto 1	abierta	Verificar (2 de 3 días vivos)	resto sin granja n154 +47 s3 -5,5: la ganancia la paga la granja reloj	día 3 vivo 25-dic + semáforo temperatura en resto	2026-12-26
+2	BSC minuto 1 honestos	abierta	Actuar (sombra salida 6 min, n22)	vivo n92 rugs 51 (55 %) vs hist ~0: sesgo de supervivencia en la muestra DexScreener	sombra salida 6 min +116 s3 +70 (n22); verificar con n>=30	2026-12-26
 3	BSC vol15 >=45k TP x5	abierta	Planear: bloqueada por datos	Etherscan gratis no cubre BSC; sin lista completa	proveedor gratis de logs BSC (Chainstack/QuickNode) con cuenta de Fran	2026-12-26
 4	Perfil grandes RH	cerrada	Actuar: cerrada 24-dic	vivo 15 d n1233 -3.457, acierto 52->37->26 % por bloques; señal del escaneo llega tarde	solo reabrir con detección en cadena minuto 1	
 5	Papel compradores Solana	abierta	Verificar: igual al azar desde 16-dic	16-24 dic n34 -16,5 s3 -42,9 p=0,48 vs azar (8-15 dic +136 p=0,002); pisos con mismos rasgos; atraso 3,2 min	piso al cierre de vela 1 min + entrada 60/120/180 s; si 5 días más = azar, cerrar	2026-12-29
@@ -9,7 +9,7 @@ id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
 8	Lanzamiento sano (v5>=150k)	abierta	Actuar: sombra tramo liq/MC 50-100 %	n153 +242 s3 +190 pero m1 -122,7; ganancia de pools liq>=MC (granja); no granja -89	sombra en vivo liq/MC 50-100 % (in-sample n10 +138)	2026-12-31
 9	Liquidez sana 100-250k liq/MC 5-15 %	cerrada	Actuar: cerrada 24-dic	n271 -597,9 s3 -650,7 ambas mitades -, 3 redes; maduros que bajan despacio	sin arreglo	
 10	Copiar billeteras	abierta	Hacer: sombra vivo mejores vs 1.000 sorteos		60 d elige / 30 d prueba, TP x5: mejores n89 +736 s3 +514 m +216/+520; azar n45 +193 s3 -29	2026-12-26
-11	Temperatura del mercado	abierta	Hacer (sombra en RH)	nunca probada en plata	semáforo sobre RH minuto 1 (hist sin granja caliente +393/+861, frío +19/-137)	2026-12-25
+11	Temperatura del mercado	abierta	Hacer (1 día caliente, 0 fríos)	sin día frío en vivo para comparar	sin granja caliente 24-dic n90 +280 s3 +227; seguir midiendo hasta tener días fríos	2026-12-26
 12	Revertir tras +50 % en 5 min	cerrada	Actuar: solo registro	en RH la subida min 1 continúa: subida>=1,5 sin granja n366 +1.090 vs resto -18	columna registrada, no filtro	
 13	Narrativas GDELT/Wikipedia/Trends	cerrada	Actuar: filtro fijo latencia	atención llega después del pico	sin arreglo	
 14	Telegram / atención	cerrada	Actuar: filtro fijo latencia	menciona 48 min-65 h después del x2	sin arreglo	
