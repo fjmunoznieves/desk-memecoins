@@ -7,7 +7,7 @@ Entrada: 1.er trade >= 60 s después del cruce (latencia). Salida: TP x1,5 / pis
 si no toca en 6 h: último trade. 20 USD, costos 2 %. Auditoría GT: precio de entrada vs rango (low..high) de la vela 1 min de GT del pool.
 Cuenta oficial = solo migraciones DESPUÉS de CONGELADO. Lo anterior se muestra como referencia (dentro de muestra, sesgado).
 Salida: datos/papel_compradores.tsv y datos/papel_compradores_resumen.txt"""
-import gzip, json, subprocess, collections, time, os, urllib.request, numpy as np
+import gzip, io, json, subprocess, collections, time, os, urllib.request, numpy as np
 CONGELADO = 1796745600  # 2026-12-08 16:00 UTC
 NIV = [0.05, 0.1, 0.2]; SER_MAX, NUEVOS_MIN, TPM_MIN = 10, 100, 150
 SOLF = "datos/estudios/compradores/sol_usd_hora.json"
@@ -38,44 +38,43 @@ def _mid(m):
     i = MID.get(m)
     if i is None: i = MID[m] = len(MNAME); MNAME.append(m)
     return i
-def _wid(w):
-    i = WID.get(w)
-    if i is None: i = WID[w] = len(WNAME); WNAME.append(w)
-    return i
-A_H = array("q"); A_TY = array("b"); A_M = array("i"); A_T = array("d"); A_W = array("i"); A_S = array("d"); A_P = array("d"); A_PS = array("b")
+def _wid(w):   # 25-dic MEMORIA: billetera = hash int64 (sin dict de textos); nombres solo para el archivo de seriales
+    return hash(w)
+A_H = array("q"); A_TY = array("b"); A_M = array("i"); A_T = array("d"); A_W = array("q"); A_S = array("d"); A_P = array("d"); A_PS = array("b")
 POOLC = []  # (fila, mint, pool) candidatos; se aplica setdefault solo a filas que sobreviven al dedupe
 TYC = {"create": 1, "migrate": 2, "buy": 3, "sell": 4, "ps_buy": 5, "ps_sell": 6}
 nan = float("nan")
 for a in archs:
     raw = subprocess.run(["git", "show", f"FETCH_HEAD:{a}"], capture_output=True).stdout
-    try: txt = gzip.decompress(raw).decode()
+    try: txt = gzip.GzipFile(fileobj=io.BytesIO(raw))   # 25-dic MEMORIA: leer por líneas, sin descomprimir todo
     except Exception: continue
-    del raw
-    for l in txt.splitlines():
-        try: d = json.loads(l)
-        except Exception: continue
-        m = d.get("mint")
-        if not m: continue
-        ty = TYC.get(d.get("txType"), 0)
-        sig = d.get("sig") or d.get("signature")
-        t = d.get("t") or d.get("ts")
-        if ty in (3, 4):
-            vs, vt = d.get("vSolInBondingCurve"), d.get("vTokensInBondingCurve")
-            p = d.get("precio") or (vs / vt if vs and vt else None)
-            w = d.get("trader") or d.get("traderPublicKey"); s = d.get("sol") or d.get("solAmount") or 0
-        elif ty in (5, 6):
-            p = d.get("precio"); w = d.get("trader"); s = d.get("sol") or 0
-            if d.get("pool"): POOLC.append((len(A_H), m, d["pool"]))
-        else:
-            p = None; w = None; s = 0
-        A_H.append(hash(sig)); A_TY.append(ty); A_M.append(_mid(m)); A_T.append(t if t is not None else nan)
-        A_W.append(_wid(w)); A_S.append(s); A_P.append(p if p else nan)
-    del txt
+    try:
+        for l in txt:
+            try: d = json.loads(l)
+            except Exception: continue
+            m = d.get("mint")
+            if not m: continue
+            ty = TYC.get(d.get("txType"), 0)
+            sig = d.get("sig") or d.get("signature")
+            t = d.get("t") or d.get("ts")
+            if ty in (3, 4):
+                vs, vt = d.get("vSolInBondingCurve"), d.get("vTokensInBondingCurve")
+                p = d.get("precio") or (vs / vt if vs and vt else None)
+                w = d.get("trader") or d.get("traderPublicKey"); s = d.get("sol") or d.get("solAmount") or 0
+            elif ty in (5, 6):
+                p = d.get("precio"); w = d.get("trader"); s = d.get("sol") or 0
+                if d.get("pool"): POOLC.append((len(A_H), m, d["pool"]))
+            else:
+                p = None; w = None; s = 0
+            A_H.append(hash(sig)); A_TY.append(ty); A_M.append(_mid(m)); A_T.append(t if t is not None else nan)
+            A_W.append(_wid(w)); A_S.append(s); A_P.append(p if p else nan)
+    except (OSError, EOFError): pass
+    del txt, raw
 H = np.frombuffer(A_H, dtype=np.int64); del A_H
 _, keep = np.unique(H, return_index=True); del H
 OK = np.zeros(len(A_TY), bool); OK[keep] = True; del keep
 TY = np.frombuffer(A_TY, dtype=np.int8)[OK]; MM = np.frombuffer(A_M, dtype=np.int32)[OK]; TT = np.frombuffer(A_T, dtype=np.float64)[OK]
-WW = np.frombuffer(A_W, dtype=np.int32)[OK]; SS = np.frombuffer(A_S, dtype=np.float64)[OK]; PP = np.frombuffer(A_P, dtype=np.float64)[OK]
+WW = np.frombuffer(A_W, dtype=np.int64)[OK]; SS = np.frombuffer(A_S, dtype=np.float64)[OK]; PP = np.frombuffer(A_P, dtype=np.float64)[OK]
 del A_TY, A_M, A_T, A_W, A_S, A_P
 for i, m, pool in POOLC:
     if OK[i]: POOL.setdefault(m, pool)
@@ -88,12 +87,14 @@ TRD = TY >= 3
 TY, MM, TT, WW, SS, PP = TY[TRD], MM[TRD], TT[TRD], WW[TRD], SS[TRD], PP[TRD]
 _o = np.lexsort((TT, MM))  # estable: empates en t conservan el orden de archivo (igual que L.sort)
 TY, MM, TT, WW, SS, PP = TY[_o], MM[_o], TT[_o], WW[_o], SS[_o], PP[_o]; del _o
+WHASH, WW = np.unique(WW, return_inverse=True); WW = WW.astype(np.int32)
+NW = len(WHASH)
 _ini = np.searchsorted(MM, np.arange(len(MNAME))); _fin = np.searchsorted(MM, np.arange(len(MNAME)), side="right")
 def trades(m):
     i = MID.get(m)
     if i is None: return []
     a, b = _ini[i], _fin[i]
-    return [(float(TT[k]), bool(TY[k] in (3, 5)), WNAME[WW[k]], float(SS[k]), (None if PP[k] != PP[k] else float(PP[k])), int(TY[k] >= 5)) for k in range(a, b)]
+    return [(float(TT[k]), bool(TY[k] in (3, 5)), int(WW[k]), float(SS[k]), (None if PP[k] != PP[k] else float(PP[k])), int(TY[k] >= 5)) for k in range(a, b)]
 # 15-dic: serial = ya había comprado >=20 tokens distintos ANTES del cruce. Primera compra por (mint, billetera), agrupada por billetera.
 _b = np.flatnonzero((TY == 3) | (TY == 5))
 _o = np.lexsort((TT[_b], WW[_b], MM[_b])); _b = _b[_o]
@@ -101,10 +102,9 @@ _bm, _bw, _bt = MM[_b], WW[_b], TT[_b]; del _b, _o
 _pri = np.ones(len(_bm), bool); _pri[1:] = (_bm[1:] != _bm[:-1]) | (_bw[1:] != _bw[:-1])
 _pw, _pt = _bw[_pri], _bt[_pri]; del _bm, _bw, _bt, _pri
 _o = np.lexsort((_pt, _pw)); PW, PT = _pw[_o], _pt[_o]; del _o, _pw, _pt
-_pi = np.searchsorted(PW, np.arange(len(WNAME))); _pf = np.searchsorted(PW, np.arange(len(WNAME)), side="right")
+_pi = np.searchsorted(PW, np.arange(NW)); _pf = np.searchsorted(PW, np.arange(NW), side="right")
 def nser(w, t):
-    i = WID.get(w)
-    if i is None: return 0
+    i = w
     return int(np.searchsorted(PT[_pi[i]:_pf[i]], t, side="right"))
 SERF = "datos/estudios/compradores/seriales_cuenta.json.gz"
 try: _ts_prev = json.load(gzip.open(SERF, "rt"))["ts"]
@@ -114,7 +114,17 @@ TS_ALL = float(_tv.max()) if len(_tv) else 0; del _tv
 if TS_ALL - _ts_prev >= 6 * 3600:
     _n = _pf - _pi
     with gzip.open(SERF, "wt") as _f:
-        json.dump({"ts": TS_ALL, "c": {WNAME[i]: int(_n[i]) for i in np.flatnonzero(_n >= 10)}}, _f)
+        _sel = {int(WHASH[i]): int(_n[i]) for i in np.flatnonzero(_n >= 10)}; _nom = {}
+        for a in archs:   # 2.ª pasada solo para nombres de las billeteras seriales
+            try: txt = gzip.decompress(subprocess.run(["git", "show", f"FETCH_HEAD:{a}"], capture_output=True).stdout).decode()
+            except Exception: continue
+            for l in txt.splitlines():
+                try: d = json.loads(l)
+                except Exception: continue
+                w = d.get("trader") or d.get("traderPublicKey")
+                if w and hash(w) in _sel: _nom[w] = _sel[hash(w)]
+            del txt
+        json.dump({"ts": TS_ALL, "c": _nom}, _f)
 ant = {}
 if os.path.exists("datos/papel_compradores.tsv"):
     for l in open("datos/papel_compradores.tsv").read().splitlines()[1:]:
