@@ -36,10 +36,12 @@ print("señales", len(F), flush=True)
 out = open(OUT, "w"); n = 0
 for r in F:
     t0 = calendar.timegm(time.strptime(r["t_senal_utc"], "%Y-%m-%d %H:%M:%S"))
-    b0 = bloque(t0 - 5); b1 = min(b0 + int(120 / bt), lat)
+    try: b0 = bloque(t0 - 5)
+    except Exception as e: print("salto", r["pool"][:12], str(e)[:60], flush=True); continue
+    b1 = min(b0 + int(120 / bt), lat)
     x = rpc("eth_getLogs", [{"address": PM, "fromBlock": hex(b0), "toBlock": hex(b1), "topics": [SWAP, r["pool"]]}])
     if not x: continue
     d = x[0]["data"][2:]; sp = int(d[128:192], 16); L = int(d[192:256], 16)
     r0 = L * 2 ** 96 / sp / 1e18 if sp else None; r1 = L * sp / 2 ** 96 / 1e18
-    out.write(json.dumps({"pool": r["pool"], "t": r["t_senal_utc"], "hooks": r.get("hooks", ""), "L": L, "sp": sp, "r0": r0, "r1": r1}) + "\n"); n += 1
+    out.write(json.dumps({"pool": r["pool"], "t": r["t_senal_utc"], "hooks": r.get("hooks", ""), "L": L, "sp": sp, "r0": r0, "r1": r1}) + "\n"); n += 1; out.flush()
 out.close(); print("hechas", n)
