@@ -37,7 +37,7 @@ for k, s in enumerate(M):
         a0i, a1i, a0o, a1o = v
         win, wout = (a1i, a1o) if t0 else (a0i, a0o)
         h = l["transactionHash"]; TX[h]["w"].append((win, wout)); TX[h]["b"] = int(l["blockNumber"], 16)
-    tb, ts = [], []; W = collections.defaultdict(lambda: [None, 0, 0, 0])  # primera compra bloque, bnb_in, bnb_out, ventas
+    tb, ts = [], []; W = collections.defaultdict(lambda: [None, 0, 0, 0, 0, 0])  # + tokens comprados, tokens vendidos  # primera compra bloque, bnb_in, bnb_out, ventas
     for h, x in TX.items():
         if not x["w"]: continue
         win = sum(w[0] for w in x["w"]); wout = sum(w[1] for w in x["w"])
@@ -49,19 +49,20 @@ for k, s in enumerate(M):
                 if x["b"] >= a and x["b"] <= a + VENT:
                     q = W[w]
                     if q[0] is None: q[0] = x["b"]
-                    q[1] += win / 1e18
+                    q[1] += win / 1e18; q[4] += r[2]
         elif wout > 0 and win == 0:   # venta
             al = [t for t in x["t"] if t[1] == par and t[0] not in (tok, par)]
             if al:
                 A = max(al, key=lambda t: t[2])[0]; net = sum(t[2] for t in al if t[0] == A)
                 fee = sum(t[2] for t in x["t"] if t[0] == A and t[1] != par)
                 if net + fee: ts.append(fee / (net + fee))
-                if A in W and x["b"] <= a + VENT: W[A][2] += wout / 1e18; W[A][3] += 1
+                if A in W and x["b"] <= a + VENT: W[A][2] += wout / 1e18; W[A][3] += 1; W[A][5] += net + fee
     tem = [q for q in W.values() if q[0] is not None and q[0] <= a + 20]
     ven = [q for q in tem if q[3] > 0]
     out.append(dict(s, nbuy=len(tb), nsell=len(ts), tb=st.median(tb) if tb else None, ts=st.median(ts) if ts else None,
                     temp=len(tem), temp_vend=len(ven), bnb_in=sum(q[1] for q in ven), bnb_out=sum(q[2] for q in ven),
-                    rat=[round(q[2] / q[1], 3) for q in ven if q[1] > 0]))
+                    rat=[round(q[2] / q[1], 3) for q in ven if q[1] > 0],
+                    bil=[[round(q[1], 4), round(q[2], 4), round(q[5] / q[4], 3) if q[4] else None] for q in tem]))
     if k % 20 == 0: print(k, out[-1], flush=True)
-json.dump(out, open("datos/estudios/bsc_todo30/imp_resultado.json", "w"))
+json.dump(out, open("datos/estudios/bsc_todo30/imp_resultado2.json", "w"))
 print("hecho", len(out))
