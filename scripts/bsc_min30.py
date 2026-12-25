@@ -35,7 +35,11 @@ def pedir(ps, a, b):
     if r == "PARTIR" and len(ps) > 1:
         h = len(ps) // 2; x, y = pedir(ps[:h], a, b), pedir(ps[h:], a, b)
         return None if x is None or y is None else x + y
-    return None if r in (None, "PARTIR") else r
+    if r == "PARTIR" and b - a > 20:   # un solo par con >10.000 eventos: partir el rango de bloques
+        m = (a + b) // 2; x, y = pedir(ps, a, m), pedir(ps, m + 1, b)
+        return None if x is None or y is None else x + y
+    if r == "PARTIR": return []
+    return r
 for c in claves:
     if c <= hecho: continue
     if time.time() > FIN: break
