@@ -1,7 +1,7 @@
-FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-25 13:50 UTC | desde 09-dic 14:15 UTC
-Ciclo: candidatos 988 (bsc 759, robinhood 229) | con datos DS 988 | en población 6 | señales nuevas 0 | total señales 477 | medidas 409 | esperando 24 h 22
-  bsc: n 142 | acierto 37 % | ganancias +6634.3 / pérdidas -735.8 | neto +5898.5 USD (regla W en los mismos +372.0) | sin top3 +3891.1 | mitades +2998.5 / +2900.0
-  robinhood: n 267 | acierto 35 % | ganancias +2164.0 / pérdidas -1268.0 | neto +896.0 USD (regla W en los mismos +859.8) | sin top3 +801.1 | mitades +533.9 / +362.1
+FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-25 13:55 UTC | desde 09-dic 14:15 UTC
+Ciclo: candidatos 975 (bsc 749, robinhood 226) | con datos DS 975 | en población 5 | señales nuevas 0 | total señales 477 | medidas 411 | esperando 24 h 20
+  bsc: n 143 | acierto 36 % | ganancias +6634.3 / pérdidas -755.8 | neto +5878.5 USD (regla W en los mismos +352.0) | sin top3 +3871.1 | mitades +2998.5 / +2880.0
+  robinhood: n 268 | acierto 35 % | ganancias +2181.9 / pérdidas -1268.0 | neto +913.9 USD (regla W en los mismos +877.6) | sin top3 +819.0 | mitades +556.1 / +357.8
 Señales W-R (más recientes primero):
   2026-12-25 13:38 UTC | BE | bsc | 0x53d71926AcBA66D4F27d2FFa806b88217906D3AD | MC 59k | puntaje 0.32 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0x53d71926AcBA66D4F27d2FFa806b88217906D3AD
   2026-12-25 12:44 UTC | 喜羊羊浪一浪 | bsc | 0xE9b44e393ba67362Fd490d73A25c77d1e5A17777 | MC 153k | puntaje 0.35 | 1.ª vista: bajo corte (0.3064) | pendiente | https://dexscreener.com/bsc/0xE9b44e393ba67362Fd490d73A25c77d1e5A17777
@@ -23,8 +23,8 @@ Señales W-R (más recientes primero):
   2026-12-24 15:17 UTC | VARIATIONAL | bsc | 0x01e096bA21236b121Dd4661e7696F0f2FD4e560D | MC 135k | puntaje 0.38 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0x01e096bA21236b121Dd4661e7696F0f2FD4e560D
   2026-12-24 15:12 UTC | 67 | robinhood | 0x3064Cc2aF6027bc5375e15dbd517E40bfe853738 | MC 54k | puntaje 0.32 | 1.ª vista: bajo corte (0.3092) | pendiente | https://dexscreener.com/robinhood/0x3064Cc2aF6027bc5375e15dbd517E40bfe853738
   2026-12-24 13:59 UTC | 巴拿马计划 | bsc | 0xB855fBcE24665C0b82627Cb02839574b20617777 | MC 85k | puntaje 0.36 | 1.ª vista: bajo corte (0.2925) | pendiente | https://dexscreener.com/bsc/0xB855fBcE24665C0b82627Cb02839574b20617777
-  2026-12-24 13:39 UTC | PEP | bsc | 0xB42f187c7F013e899ee74c352caB0d17D5Aaa799 | MC 24k | puntaje 0.33 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xB42f187c7F013e899ee74c352caB0d17D5Aaa799
-  2026-12-24 13:39 UTC | SOLC | robinhood | 0x84f290949b99B39a4F6D2508EFb9cB5ddE2e9D43 | MC 45k | puntaje 0.32 | 1.ª vista: bajo corte (0.3198) | pendiente | https://dexscreener.com/robinhood/0x84f290949b99B39a4F6D2508EFb9cB5ddE2e9D43
+  2026-12-24 13:39 UTC | PEP | bsc | 0xB42f187c7F013e899ee74c352caB0d17D5Aaa799 | MC 24k | puntaje 0.33 | 1.ª vista: fuera de población | piso -35 % x0.00 -20.0 USD (pico x1.02) | https://dexscreener.com/bsc/0xB42f187c7F013e899ee74c352caB0d17D5Aaa799
+  2026-12-24 13:39 UTC | SOLC | robinhood | 0x84f290949b99B39a4F6D2508EFb9cB5ddE2e9D43 | MC 45k | puntaje 0.32 | 1.ª vista: bajo corte (0.3198) | TP x2 x2.01 +17.9 USD (pico x3.37) | https://dexscreener.com/robinhood/0x84f290949b99B39a4F6D2508EFb9cB5ddE2e9D43
   2026-12-24 13:14 UTC | QRNG | robinhood | 0x96346b40dc1372d71B14926243463B1F50e44201 | MC 22k | puntaje 0.39 | 1.ª vista: fuera de población | piso -50 % x0.18 -16.6 USD (pico x1.10) | https://dexscreener.com/robinhood/0x96346b40dc1372d71B14926243463B1F50e44201
   2026-12-24 12:59 UTC | 三“羊”开泰 | bsc | 0xB444Da0bf0576550504F723741e89B6593517777 | MC 218k | puntaje 0.34 | 1.ª vista: bajo corte (0.3076) | fin 24 h x0.87 -3.6 USD (pico x1.07) | https://dexscreener.com/bsc/0xB444Da0bf0576550504F723741e89B6593517777
   2026-12-24 12:54 UTC | XMF | bsc | 0xcdd9326dcDd8e0b8401436ce50CeB84beDC3FFFF | MC 53k | puntaje 0.32 | 1.ª vista: bajo corte (0.2668) | piso -35 % x0.00 -20.0 USD (pico x1.02) | https://dexscreener.com/bsc/0xcdd9326dcDd8e0b8401436ce50CeB84beDC3FFFF
