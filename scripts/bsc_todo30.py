@@ -11,6 +11,9 @@ FASE = os.environ.get("FASE", "lista"); FIN = time.time() + int(os.environ.get("
 FAB = "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73"; TOPIC = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
 WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
 RPCS = ["https://bsc-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3", "https://bsc-rpc.publicnode.com", "https://bsc.drpc.org", "https://binance.llamarpc.com", "https://rpc.ankr.com/bsc", "https://bsc-dataseed.bnbchain.org"]
+RPCU = os.environ.get("BSC_RPC_URL", "").strip()   # 25-dic: Infura gratis (Fran), getLogs hasta 5000 bloques, 30 d atrás OK
+if RPCU and not RPCU.startswith("http"): RPCU = "https://" + RPCU
+if RPCU: RPCS.insert(0, RPCU)
 malos = collections.Counter()
 def rpc(m, params, tries=8):
     for i in range(tries):
@@ -28,7 +31,7 @@ def rpc(m, params, tries=8):
             if malos[u] <= 3: print("rpc fallo", u, m, str(e)[:150], flush=True)
         time.sleep(1 + i)
     return None
-ESK = os.environ.get("ETHERSCAN_KEY", "")
+ESK = "" if RPCU else os.environ.get("ETHERSCAN_KEY", "")   # Etherscan gratis no cubre BSC
 def es_logs(a, b):
     """Etherscan v2 (chainid 56) getLogs, paginado de a 1000; None si falla."""
     out = []
@@ -76,12 +79,12 @@ if FASE == "lista":
         b1 = bloque_de(T1, ult - int((tu - T1) / 0.4) - 500000, ult) if T1 < tu else ult
         b0 = bloque_de(T0, b1 - int((T1 - T0) / 0.3), b1)
         E = {"b": b0, "b0": b0, "b1": b1, "paso": 5000}
-    E["paso"] = min(E["paso"], 10000); print("bloques", E["b0"], E["b1"], "etherscan" if ESK else "rpc", flush=True)
+    PMAX = 5000 if RPCU else 10000; E["paso"] = min(E["paso"], PMAX); print("bloques", E["b0"], E["b1"], "etherscan" if ESK else ("infura" if RPCU else "rpc"), flush=True)
     out = gzip.open(f"{D}/pares.jsonl.gz", "at"); n = 0
     while E["b"] <= E["b1"] and time.time() < FIN:
         y = min(E["b1"], E["b"] + E["paso"] - 1)
         r = es_logs(E["b"], y) if ESK else rpc("eth_getLogs", [{"address": FAB, "topics": [TOPIC], "fromBlock": hex(E["b"]), "toBlock": hex(y)}], tries=10)
-        if not ESK: time.sleep(2)
+        if not ESK: time.sleep(0.3 if RPCU else 2)
         if r is None:
             fallas = E.get("fallas", 0) + 1; E["fallas"] = fallas
             if fallas > 40: print("getLogs no responde, corto", flush=True); break
@@ -92,7 +95,7 @@ if FASE == "lista":
             if WBNB not in (a.lower(), c.lower()): continue
             out.write(json.dumps({"tok": c if a.lower() == WBNB else a, "par": par, "bloque": int(x["blockNumber"], 16)}) + "\n"); n += 1
         E["b"] = y + 1
-        if len(r) < 2000 and E["paso"] < 10000: E["paso"] = min(10000, int(E["paso"] * 1.3))
+        if len(r) < 2000 and E["paso"] < PMAX: E["paso"] = min(PMAX, int(E["paso"] * 1.3))
         json.dump(E, open(est, "w"))
     out.close(); print("pares nuevos", n, "bloque", E["b"], "de", E["b1"])
     if E["b"] > E["b1"]: open(f"{D}/lista_fin", "w").write("1")
