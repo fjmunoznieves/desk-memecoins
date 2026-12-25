@@ -12,15 +12,17 @@ BURN = "0xdccd412f0b1252819cb1fd330b93224ca42612892bb3f4f789976e6d81936496"
 K = {SYNC: "S", SWAP: "W", BURN: "B"}
 VENT = 2400   # bloques tras la creación (~18 min a 0,45 s)
 def rpc(m, p):
-    for i in range(6):
+    for i in range(10):
         try:
             q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(), headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
             r = json.load(urllib.request.urlopen(q, timeout=60))
             if "result" in r: return r["result"]
             e = str(r.get("error")); print("err", e[:160], flush=True)
             if "more than" in e or "too many" in e.lower() or "limit" in e.lower(): return "PARTIR"
-        except Exception as e: print("fallo", str(e)[:120], flush=True)
-        time.sleep(2 + 3 * i)
+        except Exception as e:
+            print("fallo", str(e)[:200], flush=True)
+            if "413" in str(e): return "PARTIR"
+        time.sleep(min(60, 3 * (i + 1) ** 2))
 P = [json.loads(l) for l in gzip.open(f"{D}/pares.jsonl.gz", "rt")]
 por = collections.defaultdict(list)
 for p in P: por[p["bloque"] // 1000].append(p)
@@ -38,8 +40,13 @@ for c in claves:
     if c <= hecho: continue
     if time.time() > FIN: break
     ps = por[c]; a = c * 1000; b = a + 999 + VENT
-    L = pedir(ps, a, b)
-    if L is None: print("tramo sin datos", c, flush=True); break
+    L = pedir(ps, a, b); time.sleep(0.6)
+    if L is None:
+        malos = globals().get("malos", 0) + 1; globals()["malos"] = malos
+        print("tramo sin datos", c, "reintento", malos, flush=True)
+        if malos > 5: break
+        time.sleep(90); L = pedir(ps, a, b)
+        if L is None: continue_ok = False; break
     ev = collections.defaultdict(list); b0 = {p["par"].lower(): p["bloque"] for p in ps}
     for x in L:
         pa = x["address"].lower(); bl = int(x["blockNumber"], 16)
