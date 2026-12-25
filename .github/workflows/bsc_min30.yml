@@ -1,0 +1,39 @@
+name: bsc_min30
+# 25-dic: primeros 18 min de todos los pares BSC WBNB de 30 dias via Infura (BSC_RPC_URL). Manual, solo lectura.
+on:
+  workflow_dispatch:
+    inputs:
+      tramo:
+        description: "tramo de bsc_todo30"
+        default: "d000_030"
+permissions:
+  contents: write
+concurrency:
+  group: bsc-min30
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Eventos por tramos de 40 min
+        env:
+          BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          D=datos/estudios/bsc_todo30/${{ inputs.tramo }}
+          for tramo in 1 2 3 4 5 6 7; do
+            [ -f $D/min_fin ] && break
+            TRAMO=${{ inputs.tramo }} SEGUNDOS=2400 python3 scripts/bsc_min30.py || true
+            cp $D/min.jsonl.gz $D/min_estado.json /tmp/ 2>/dev/null; cp $D/min_fin /tmp/ 2>/dev/null || true
+            ok=0
+            for i in 1 2 3 4 5 6 7 8; do
+              git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+              cp /tmp/min.jsonl.gz /tmp/min_estado.json $D/; [ -f /tmp/min_fin ] && cp /tmp/min_fin $D/
+              git add $D && git commit -qm "bsc_min30 ${{ inputs.tramo }} tramo $tramo" || true
+              git push -q origin HEAD:main && ok=1 && break
+              sleep $((RANDOM % 30 + 5))
+            done
+            [ $ok = 1 ] || exit 1
+          done
