@@ -1,0 +1,24 @@
+name: rh_vivo_caminos
+# 25-dic: caminos de precio de señales RH en vivo para probar salidas (solo lectura, manual).
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Simular
+        run: python3 scripts/rh_vivo_caminos.py
+      - name: Guardar
+        run: |
+          cp datos/estudios/fran23/rh_vivo_caminos.jsonl.gz /tmp/
+          for i in $(seq 14); do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/estudios/fran23 && cp /tmp/rh_vivo_caminos.jsonl.gz datos/estudios/fran23/
+            git add datos/estudios/fran23 && git -c user.name=desk -c user.email=desk@users.noreply.github.com commit -qm "rh_vivo_caminos" || true
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 30 + 5))
+          done
+          exit 1
