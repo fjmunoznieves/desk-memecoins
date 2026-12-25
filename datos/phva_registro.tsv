@@ -2,12 +2,12 @@ id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
 1	RH minuto 1	abierta	Verificar (3 días vivos, 25-dic no visto)	sin granja con regla TP2 se traba (pools quietos): 3 d −236	sin granja salida 2 min: 25-dic n49 +153 s3 +100 (23 −147, 24 +350); granja TP3/−30/6 min 25-dic n118 +2.639; alarma compras granja	2026-12-27
 2	BSC minuto 1 honestos	abierta	Verificar: control de realidad (impuestos + cobro real billeteras, 400 tokens)	30 d cadena completa demasiado alto (81 % ganan, +166.469): posible impuesto de venta o precio no cobrable	sombra 6 min vivo n138 +763 s3 +717; regla 5-40 compras, subida>=1, liq>=1 BNB, TP3/−50/6 min; 7777 aparte	2026-12-27
 3	BSC vol15 >=45k TP x5	abierta	Planear: bloqueada por datos	Etherscan gratis no cubre BSC; sin lista completa	proveedor gratis de logs BSC (Chainstack/QuickNode) con cuenta de Fran	2026-12-26
-4	Perfil grandes RH	cerrada	Actuar: cerrada 24-dic	vivo 15 d n1233 -3.457, acierto 52->37->26 % por bloques; señal del escaneo llega tarde	solo reabrir con detección en cadena minuto 1	
+4	Perfil grandes RH	reabierta	Planear: volver a medir minuto a minuto	vivo 15 d n1233 -3.457, acierto 52->37->26 % por bloques; señal del escaneo llega tarde | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
 5	Papel compradores Solana	abierta	Verificar: igual al azar desde 16-dic	16-24 dic n34 -16,5 s3 -42,9 p=0,48 vs azar (8-15 dic +136 p=0,002); pisos con mismos rasgos; atraso 3,2 min	piso al cierre de vela 1 min + entrada 60/120/180 s; si 5 días más = azar, cerrar	2026-12-29
 6	Minuto 1 Solana	abierta	Planear: punto de migración PumpSwap	curva pump.fun tras min 1 media x0,97-x1,00 sin costos (136.339 señales, 72 salidas, mejor −25): sin ventaja	grabador sigue pool tras migrar; medir entrada en migración	2026-12-29
-7	1.ª subida a zona 500k Solana	abierta	Actuar: corrección de medición	OOS 19-24 dic n39 -66,6 s3 -88,3; entra tarde (10/29 TP ya en 500-690k); 1.139/1.202 precios PumpSwap en otra escala	entrar solo <420k + arreglar escala precio PumpSwap	2026-12-27
-8	Lanzamiento sano (v5>=150k)	abierta	Actuar: sombra tramo liq/MC 50-100 %	n153 +242 s3 +190 pero m1 -122,7; ganancia de pools liq>=MC (granja); no granja -89	sombra en vivo liq/MC 50-100 % (in-sample n10 +138)	2026-12-31
-9	Liquidez sana 100-250k liq/MC 5-15 %	cerrada	Actuar: cerrada 24-dic	n271 -597,9 s3 -650,7 ambas mitades -, 3 redes; maduros que bajan despacio	sin arreglo	
+7	1.ª subida a zona 500k Solana	reabierta	Planear: volver a medir minuto a minuto	OOS 19-24 dic n39 -66,6 s3 -88,3; entra tarde (10/29 TP ya en 500-690k); 1.139/1.202 precios PumpSwap en otra escala | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
+8	Lanzamiento sano (v5>=150k)	reabierta	Planear: volver a medir minuto a minuto	n153 +242 s3 +190 pero m1 -122,7; ganancia de pools liq>=MC (granja); no granja -89 | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
+9	Liquidez sana 100-250k liq/MC 5-15 %	reabierta	Planear: volver a medir minuto a minuto	n271 -597,9 s3 -650,7 ambas mitades -, 3 redes; maduros que bajan despacio | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
 10	Copiar billeteras	abierta	Hacer: sombra vivo mejores vs 1.000 sorteos		60 d elige / 30 d prueba, TP x5: mejores n89 +736 s3 +514 m +216/+520; azar n45 +193 s3 -29	2026-12-26
 11	Temperatura del mercado	abierta	Hacer (1 día caliente, 0 fríos)	sin día frío en vivo para comparar	sin granja caliente 24-dic n90 +280 s3 +227; seguir midiendo hasta tener días fríos	2026-12-26
 12	Revertir tras +50 % en 5 min	cerrada	Actuar: solo registro	en RH la subida min 1 continúa: subida>=1,5 sin granja n366 +1.090 vs resto -18	columna registrada, no filtro	
@@ -16,7 +16,7 @@ id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
 15	Catalizador en X	cerrada	Actuar: filtro fijo latencia	aviso 52 min tarde	sin arreglo	
 16	Entrada tardía RH (tras x2/x3)	cerrada	Actuar: filtro fijo latencia	-490 / -3.719	sin arreglo	
 17	Copiar 1.ª compra RH	cerrada	Actuar: filtro fijo latencia	llega tarde (-1.699)	sigue anotando en papel	
-18	Puntaje integral / escalones / sacudidas	cerrada	Actuar: llevó al minuto 1	se veían tarde (MC>=50k)	sin arreglo	
+18	Puntaje integral / escalones / sacudidas	reabierta	Planear: volver a medir minuto a minuto	se veían tarde (MC>=50k) | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
 19	Consensos a precio real	cerrada	Actuar: arreglado 40646dd	decodificador de precio	sin arreglo	
 20	Maduros con 2+ A	cerrada	Actuar: billeteras fuera de ventana (ver 10)	sesgo de selección + dato futuro	incluida en 10	
 21	Consenso maduro A	cerrada	Actuar: incluida en 10	n chico	incluida en 10	
@@ -27,12 +27,12 @@ id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
 26	Vigilancia C en vivo	cerrada	Actuar: grupos = 1 operador	ruido de bots	sin arreglo	
 27	Compra coordinada de grupo	cerrada	Actuar: grupo = creador	nunca en USD	sin arreglo	
 28	Pools contra acciones tokenizadas	cerrada	Actuar: cerrado	moda = lotería (-47 %)	sin arreglo	
-29	Regla W (jóvenes)	cerrada	Actuar: filtro de contrato desde el día 1	ganancia de trampas/modificables	filtro fijo 3 redes	
-30	W-R BSC/RH	cerrada	Actuar: filtro de contrato	trampas (+4.645 de 42)	filtro fijo 3 redes	
+29	Regla W (jóvenes)	reabierta	Planear: volver a medir minuto a minuto	ganancia de trampas/modificables | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
+30	W-R BSC/RH	reabierta	Planear: volver a medir minuto a minuto	trampas (+4.645 de 42) | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
 31	Bot real BSC	cerrada	Actuar: filtro antitrampa ebb2916f	tokens congelados (-107 USD)	venta simulada antes de comprar	
 32	Rescate Solana 53.745 combos	cerrada	Actuar: filtro de granjas siempre	granjas inflaban m1	sin arreglo	
 33	Embudo / patrón A / liq>MC Solana	cerrada	Actuar: universo completo	sesgo de supervivencia	sin arreglo	
-34	Vigilante 50k/100k Solana	cerrada	Actuar: universo completo	subconjunto (+127 -> -547)	sin arreglo	
+34	Vigilante 50k/100k Solana	reabierta	Planear: volver a medir minuto a minuto	subconjunto (+127 -> -547) | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
 35	MIG-V Solana	cerrada	Actuar: auditoría 10 casos	error de cálculo (+614 -> -90)	sin arreglo	
 36	Fib + A	cerrada	Actuar: auditoría 10 casos	precio de la propia A	sin arreglo	
 37	Rechazo por top10	cerrada	Actuar: corregido 16-nov	top10 contaba el pool	sin arreglo	
