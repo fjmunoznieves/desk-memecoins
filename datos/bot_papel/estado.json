@@ -502,41 +502,10 @@
   "0x717d38587504b79e2e888c860bd1569c0d5984af",
   "0x369b16b93d51e9c7bfe0d9910769391d0cd57777",
   "0x5a2621c6368af77c0348024a7cf64654053ab23d",
-  "0xeb07f1fed2573b590b0509d15d77760c8c010979"
+  "0xeb07f1fed2573b590b0509d15d77760c8c010979",
+  "0x3759283d321367af504b5127a7cf9dc0fd6a7777"
  ],
  "abiertas": {
-  "0x30B459bAa373F2987AccF9BD075DcaAaBF4ed4cF": {
-   "real": false,
-   "cadena": "bsc",
-   "sym": "YCM",
-   "pool": "0x53EEa396231A99D1C6E4b5E8204b802701515C3b",
-   "ts_senal": 1798210939.0,
-   "t_entrada": 1798211067.1808903,
-   "p_entrada": 0.08903,
-   "tokens": 111.82241303188438,
-   "cobrado": 20.65127095775412,
-   "max": 2.93,
-   "armado": true,
-   "sell_tax": 0.0,
-   "sin_precio_desde": 0,
-   "gas_compra": 0.1
-  },
-  "0x7Bb235f7aa7C6de4695a40C24f5f5c87Eb3a7777": {
-   "real": false,
-   "cadena": "bsc",
-   "sym": "\u9886\u5934\u7f8a",
-   "pool": "0xE350C13A4131aD578759a5678A22cA6eBe4b1Ef7",
-   "ts_senal": 1798212144.0,
-   "t_entrada": 1798212356.6249437,
-   "p_entrada": 2.834e-05,
-   "tokens": 681085.4409486077,
-   "cobrado": 0.0,
-   "max": 3.105e-05,
-   "armado": false,
-   "sell_tax": 0.0297,
-   "sin_precio_desde": 0,
-   "gas_compra": 0.1
-  },
   "0xCdC017ab67008A72315956DfB2ae4b172f938E08": {
    "real": false,
    "cadena": "bsc",
@@ -600,17 +569,33 @@
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
    "gas_compra": 0.1
+  },
+  "0x3759283D321367AF504b5127A7cf9Dc0Fd6a7777": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "\u7f8e\u7ef5\u7ef5",
+   "pool": "0x48e293BDFc5ee2f82088b99AfBFCc3dB7768574F",
+   "ts_senal": 1798295618.0,
+   "t_entrada": 1798295737.343603,
+   "p_entrada": 6.258e-05,
+   "tokens": 308596.0996111224,
+   "cobrado": 0.0,
+   "max": 7.371e-05,
+   "armado": false,
+   "sell_tax": 0.035,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
   }
  },
  "pausado_hasta": 0,
  "pausa_manual": false,
  "perdidas_seguidas": 1,
  "dia": "2026-12-26",
- "pnl_dia": 193.9358810108931,
+ "pnl_dia": 507.93850875534093,
  "tg_offset": 0,
- "ultimo_sha": "13d0154d231dc15533a3d88db379d95c0fac8f55",
+ "ultimo_sha": "6fcaaeb019f320602495175463f749fb5fd49170",
  "caja": {
-  "bsc": 3297.107415318152,
+  "bsc": 3610.658772104846,
   "robinhood": 19.841283224650354
  }
 }
