@@ -1,0 +1,39 @@
+name: Velas W-R para mejora (manual, paper)
+# Fran 15-dic 10:29 UTC ("ok" a la propuesta 2): la velas W-R por cadena pasa a GitHub porque en el equipo de Claude
+# se cortaba por el tope de 2 h. Manual (sin horario): la lanza la tarea diaria de Claude. No cambia ninguna regla congelada.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wr-velas
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Velas W-R para mejora (manual, paper)
+        run: |
+          set -u
+          timeout 16500 python scripts/wr_velas.py && echo "MEDICION OK" || { echo "::error::velas W-R no terminó (código $?)"; touch /tmp/fallo; }
+      - name: Velas W-R para mejora (manual, paper)
+        if: always()
+        run: |
+          # 26-dic: el 20-dic el push falló tras el rebase y se perdió la caché de 4,5 h. Ahora: copia aparte, se para sobre main nuevo y vuelve a copiar.
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          rm -rf /tmp/mw && cp -r datos/estudios/wr_mejora /tmp/mw
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p datos/estudios/wr_mejora && cp -r /tmp/mw/. datos/estudios/wr_mejora/
+            git add datos/estudios/wr_mejora/
+            git commit -qm "Velas W-R mejora $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nada que guardar"; break; }
+            git push -q origin HEAD:main && echo "subido" && break
+            sleep $((RANDOM % 10 + 3))
+            [ $i -eq 6 ] && { echo "::error::no se pudo guardar la velas W-R"; exit 1; }
+          done
+          [ ! -f /tmp/fallo ] || exit 1
