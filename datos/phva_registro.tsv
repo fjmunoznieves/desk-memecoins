@@ -10,32 +10,32 @@ id	hipotesis	estado	paso_phva	causa_fallo	mejora	fecha_proxima
 9	Liquidez sana 100-250k liq/MC 5-15 %	reabierta	Planear: volver a medir minuto a minuto	n271 -597,9 s3 -650,7 ambas mitades -, 3 redes; maduros que bajan despacio | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
 10	Copiar billeteras	abierta	Hacer: sombra vivo mejores vs 1.000 sorteos		60 d elige / 30 d prueba, TP x5: mejores n89 +736 s3 +514 m +216/+520; azar n45 +193 s3 -29	2026-12-26
 11	Temperatura del mercado	abierta	Hacer (1 día caliente, 0 fríos)	sin día frío en vivo para comparar	sin granja caliente 24-dic n90 +280 s3 +227; seguir midiendo hasta tener días fríos	2026-12-26
-12	Revertir tras +50 % en 5 min	cerrada	Actuar: solo registro	en RH la subida min 1 continúa: subida>=1,5 sin granja n366 +1.090 vs resto -18	columna registrada, no filtro	
-13	Narrativas GDELT/Wikipedia/Trends	cerrada	Actuar: filtro fijo latencia	atención llega después del pico	sin arreglo	
-14	Telegram / atención	cerrada	Actuar: filtro fijo latencia	menciona 48 min-65 h después del x2	sin arreglo	
-15	Catalizador en X	cerrada	Actuar: filtro fijo latencia	aviso 52 min tarde	sin arreglo	
-16	Entrada tardía RH (tras x2/x3)	cerrada	Actuar: filtro fijo latencia	-490 / -3.719	sin arreglo	
-17	Copiar 1.ª compra RH	cerrada	Actuar: filtro fijo latencia	llega tarde (-1.699)	sigue anotando en papel	
+12	Revertir tras +50 % en 5 min	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	en RH la subida min 1 continúa: subida>=1,5 sin granja n366 +1.090 vs resto -18	columna registrada, no filtro	2026-12-30
+13	Narrativas GDELT/Wikipedia/Trends	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	atención llega después del pico	sin arreglo	2026-12-30
+14	Telegram / atención	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	menciona 48 min-65 h después del x2	sin arreglo	2026-12-30
+15	Catalizador en X	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	aviso 52 min tarde	sin arreglo	2026-12-30
+16	Entrada tardía RH (tras x2/x3)	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	-490 / -3.719	sin arreglo	2026-12-30
+17	Copiar 1.ª compra RH	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	llega tarde (-1.699)	sigue anotando en papel	2026-12-28
 18	Puntaje integral / escalones / sacudidas	reabierta	Planear: volver a medir minuto a minuto	se veían tarde (MC>=50k) | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
-19	Consensos a precio real	cerrada	Actuar: arreglado 40646dd	decodificador de precio	sin arreglo	
-20	Maduros con 2+ A	cerrada	Actuar: billeteras fuera de ventana (ver 10)	sesgo de selección + dato futuro	incluida en 10	
-21	Consenso maduro A	cerrada	Actuar: incluida en 10	n chico	incluida en 10	
-22	Copiar A escalonada/híbrida	cerrada	Actuar: incluida en 10	sesgo de selección	incluida en 10	
-23	Élite en token maduro	cerrada	Actuar: incluida en 10	igual que copiar A	incluida en 10	
-24	Primera A en pool nuevo	cerrada	Actuar: filtro de granjas/equipo	A = equipo del lanzamiento	sin arreglo	
-25	Cruce billeteras B×A	cerrada	Actuar: control de frescura	bots + proceso caído	sin arreglo	
-26	Vigilancia C en vivo	cerrada	Actuar: grupos = 1 operador	ruido de bots	sin arreglo	
-27	Compra coordinada de grupo	cerrada	Actuar: grupo = creador	nunca en USD	sin arreglo	
-28	Pools contra acciones tokenizadas	cerrada	Actuar: cerrado	moda = lotería (-47 %)	sin arreglo	
+19	Consensos a precio real	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	decodificador de precio	sin arreglo	2026-12-28
+20	Maduros con 2+ A	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	sesgo de selección + dato futuro	incluida en 10	2026-12-28
+21	Consenso maduro A	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	n chico	incluida en 10	2026-12-28
+22	Copiar A escalonada/híbrida	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	sesgo de selección	incluida en 10	2026-12-28
+23	Élite en token maduro	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	igual que copiar A	incluida en 10	2026-12-28
+24	Primera A en pool nuevo	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	A = equipo del lanzamiento	sin arreglo	2026-12-28
+25	Cruce billeteras B×A	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	bots + proceso caído	sin arreglo	2026-12-28
+26	Vigilancia C en vivo	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	ruido de bots	sin arreglo	2026-12-28
+27	Compra coordinada de grupo	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	nunca en USD	sin arreglo	2026-12-28
+28	Pools contra acciones tokenizadas	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	moda = lotería (-47 %)	sin arreglo	2026-12-29
 29	Regla W (jóvenes)	reabierta	Planear: volver a medir minuto a minuto	ganancia de trampas/modificables | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
 30	W-R BSC/RH	reabierta	Planear: volver a medir minuto a minuto	trampas (+4.645 de 42) | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
-31	Bot real BSC	cerrada	Actuar: filtro antitrampa ebb2916f	tokens congelados (-107 USD)	venta simulada antes de comprar	
-32	Rescate Solana 53.745 combos	cerrada	Actuar: filtro de granjas siempre	granjas inflaban m1	sin arreglo	
-33	Embudo / patrón A / liq>MC Solana	cerrada	Actuar: universo completo	sesgo de supervivencia	sin arreglo	
+31	Bot real BSC	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	tokens congelados (-107 USD)	venta simulada antes de comprar	2026-12-30
+32	Rescate Solana 53.745 combos	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	granjas inflaban m1	sin arreglo	2026-12-29
+33	Embudo / patrón A / liq>MC Solana	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	sesgo de supervivencia	sin arreglo	2026-12-27
 34	Vigilante 50k/100k Solana	reabierta	Planear: volver a medir minuto a minuto	subconjunto (+127 -> -547) | 25-dic: causa real = medición a la hora (escaneo/5 min), no la idea	re-medir con cadena minuto a minuto (RH/BSC 30 d, grabador Sol): ventanas por día + tabla de salidas + cobro real	2026-12-27
-35	MIG-V Solana	cerrada	Actuar: auditoría 10 casos	error de cálculo (+614 -> -90)	sin arreglo	
-36	Fib + A	cerrada	Actuar: auditoría 10 casos	precio de la propia A	sin arreglo	
-37	Rechazo por top10	cerrada	Actuar: corregido 16-nov	top10 contaba el pool	sin arreglo	
-38	Técnicos EMA/MACD/ADX/squeeze	cerrada	Actuar: comparar contra azar	azar	solo si pasa 1.000 sorteos	
-39	Segunda ola / élite sola / meta tema	cerrada	Actuar: comparar contra azar	azar (depende de 3 casos)	solo si pasa 1.000 sorteos	
-40	Billeteras top 100 / quién compra / mig180	cerrada	Actuar: comparar contra azar	top ≈ azar ≈ peores	sin arreglo	
+35	MIG-V Solana	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	error de cálculo (+614 -> -90)	sin arreglo	2026-12-29
+36	Fib + A	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	precio de la propia A	sin arreglo	2026-12-30
+37	Rechazo por top10	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	top10 contaba el pool	sin arreglo	2026-12-30
+38	Técnicos EMA/MACD/ADX/squeeze	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	azar	solo si pasa 1.000 sorteos	2026-12-30
+39	Segunda ola / élite sola / meta tema	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	azar (depende de 3 casos)	solo si pasa 1.000 sorteos	2026-12-30
+40	Billeteras top 100 / quién compra / mig180	en mejora	Planear: receta de rescate (red, limpios+venta, filtro aprendido, salidas, minuto, realidad)	top ≈ azar ≈ peores	sin arreglo	2026-12-30
