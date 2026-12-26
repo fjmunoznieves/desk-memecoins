@@ -13,40 +13,65 @@ SOLT = np.array([x[0] for x in SOLV]); SOLP = np.array([x[4] for x in SOLV])
 def solusd(t): return float(SOLP[max(0, min(len(SOLP) - 1, np.searchsorted(SOLT, t) - 1))])
 subprocess.run(["git", "fetch", "-q", "origin", "datos-solana-min"], check=True)
 archs = [l for l in subprocess.run(["git", "ls-tree", "-r", "--name-only", "FETCH_HEAD"], capture_output=True, text=True).stdout.split() if l.startswith("solana_min/2026") and l.endswith(".jsonl.gz")]
-TR = collections.defaultdict(list); CRE = {}; MIG = {}; vistos = set()
-for a in archs:
+# 26-dic: antes guardaba todos los trades como tuplas + todas las firmas en un set -> Killed por memoria.
+# Ahora: columnas compactas (array), billeteras y mints como enteros, y la deduplicación de turnos
+# solapados solo contra el archivo anterior (el solape es de 2 min entre turnos consecutivos).
+import array, bisect
+CRE = {}; MIG = {}; WID = {}; MID = {}; MINTS = []
+cT = array.array("d"); cB = array.array("b"); cW = array.array("i"); cS = array.array("f"); cP = array.array("d"); cX = array.array("b"); cM = array.array("i")
+prev_sigs = set()
+for a in sorted(archs):
     raw = subprocess.run(["git", "show", f"FETCH_HEAD:{a}"], capture_output=True).stdout
     try: txt = gzip.decompress(raw).decode()
     except Exception: continue
+    del raw
+    cur_sigs = set()
     for l in txt.splitlines():
         try: d = json.loads(l)
         except Exception: continue
         ty = d.get("txType"); m = d.get("mint")
         if not m: continue
         sig = d.get("sig") or d.get("signature")
-        if sig in vistos: continue  # turnos solapados 2 min
-        vistos.add(sig)
+        if sig in prev_sigs or sig in cur_sigs: continue  # turnos solapados 2 min
+        cur_sigs.add(sig)
         t = d.get("t") or d.get("ts")
         if ty == "create": CRE[m] = (t, d.get("traderPublicKey"), d.get("solAmount") or d.get("initialBuy") or 0); continue
         if ty == "migrate": MIG.setdefault(m, t); continue
         if ty in ("buy", "sell"):
             vs, vt = d.get("vSolInBondingCurve"), d.get("vTokensInBondingCurve")
             p = d.get("precio") or (vs / vt if vs and vt else None)
-            TR[m].append((t, ty == "buy", d.get("trader") or d.get("traderPublicKey"), d.get("sol") or d.get("solAmount") or 0, p, 0))
+            fila = (t, ty == "buy", d.get("trader") or d.get("traderPublicKey"), d.get("sol") or d.get("solAmount") or 0, p, 0)
         elif ty in ("ps_buy", "ps_sell"):
-            TR[m].append((t, ty == "ps_buy", d.get("trader"), d.get("sol") or 0, d.get("precio"), 1))
-q(f"QUIÉN COMPRA (trades del grabador) | archivos {len(archs)} | tokens con trades {len(TR)} | create {len(CRE)} | migraron {len(MIG)}")
+            fila = (t, ty == "ps_buy", d.get("trader"), d.get("sol") or 0, d.get("precio"), 1)
+        else: continue
+        if t is None: continue
+        mi = MID.get(m)
+        if mi is None: mi = MID[m] = len(MINTS); MINTS.append(m)
+        w = WID.get(fila[2])
+        if w is None: w = WID[fila[2]] = len(WID)
+        cT.append(float(t)); cB.append(1 if fila[1] else 0); cW.append(w); cS.append(float(fila[3] or 0)); cP.append(float(fila[4]) if fila[4] else 0.0); cX.append(fila[5]); cM.append(mi)
+    prev_sigs = cur_sigs; del txt
+del prev_sigs, cur_sigs
+T = np.frombuffer(cT, dtype=np.float64); Bv = np.frombuffer(cB, dtype=np.int8); Wv = np.frombuffer(cW, dtype=np.int32)
+Sv = np.frombuffer(cS, dtype=np.float32); Pv = np.frombuffer(cP, dtype=np.float64); Xv = np.frombuffer(cX, dtype=np.int8); Mv = np.frombuffer(cM, dtype=np.int32)
+q(f"QUIÉN COMPRA (trades del grabador) | archivos {len(archs)} | tokens con trades {len(MINTS)} | trades {len(T)} | create {len(CRE)} | migraron {len(MIG)}")
 # billeteras seriales: compran en muchos tokens distintos (bots / cazadores)
 # 15-dic: sin mirar el futuro. Serial = ya había comprado >=20 tokens distintos ANTES del cruce (1.ª compra por token, bisect).
-import bisect
-PRIM = collections.defaultdict(list)
-for m, L in TR.items():
-    pb = {}
-    for x in L:
-        if x[1] and (x[2] not in pb or x[0] < pb[x[2]]): pb[x[2]] = x[0]
-    for w, t1 in pb.items(): PRIM[w].append(t1)
-for w in PRIM: PRIM[w].sort()
-def nser(w, t): return bisect.bisect_right(PRIM.get(w, []), t)
+ib = np.nonzero(Bv == 1)[0]
+o = np.lexsort((T[ib], Mv[ib], Wv[ib])); ib = ib[o]
+k = np.ones(len(ib), bool); k[1:] = (Wv[ib][1:] != Wv[ib][:-1]) | (Mv[ib][1:] != Mv[ib][:-1])
+ib = ib[k]  # 1.ª compra de cada billetera en cada token
+o = np.lexsort((T[ib], Wv[ib])); ib = ib[o]
+PW = Wv[ib]; PT = T[ib]
+ini = np.searchsorted(PW, np.arange(len(WID))); fin = np.searchsorted(PW, np.arange(len(WID)), side="right")
+del ib, o, k
+# trades solo de los tokens que migraron, en tuplas (t, compra, billetera, sol, precio, pumpswap)
+migm = np.array([MID[m] for m in MIG if m in MID], dtype=np.int32)
+sel = np.nonzero(np.isin(Mv, migm))[0]
+TR = collections.defaultdict(list)
+for i in sel: TR[MINTS[Mv[i]]].append((float(T[i]), bool(Bv[i]), int(Wv[i]), float(Sv[i]), (float(Pv[i]) or None), int(Xv[i])))
+del sel
+def nser(w, t): return int(np.searchsorted(PT[ini[w]:fin[w]], t, side="right"))
 NIV = [0.05, 0.1, 0.2, 0.3, 0.5]; E = []; RECH = collections.Counter()
 for m, L in TR.items():
     if m not in MIG: continue
@@ -59,7 +84,7 @@ for m, L in TR.items():
     if cur and not (0.5 <= p0 / cur[-1][4] <= 2): RECH["empalme"] += 1; continue
     if not cur and not (1e-7 <= p0 <= 2e-6): RECH["rango"] += 1; continue
     if not cur: RECH["sin curva"] += 1
-    t0 = CRE[m][0] if m in CRE else L[0][0]; cre = CRE[m][1] if m in CRE else None
+    t0 = CRE[m][0] if m in CRE else L[0][0]; cre = WID.get(CRE[m][1]) if m in CRE else None
     su = solusd(ps[0][0]); mc = np.array([x[4] * 1e9 * su / 1e6 for x in ps]); tt = np.array([x[0] for x in ps])
     for N in NIV:
         x = np.flatnonzero((mc[1:] >= N) & (mc[:-1] < N))
@@ -87,13 +112,13 @@ for m, L in TR.items():
         ult5 = [y for y in H if y[0] > tk - 300]; nb5 = {y[2] for y in ult5 if y[1]}
         prev = {y[2] for y in H if y[0] <= tk - 300}
         ser = {w for w in compras_w if nser(w, tk) >= 20}
-        cre_neto = (compras_w.get(cre, 0) - sum(y[3] for y in S if y[2] == cre)) if cre else np.nan
+        cre_neto = (compras_w.get(cre, 0) - sum(y[3] for y in S if y[2] == cre)) if cre is not None else np.nan
         r = {"min desde creación": (tk - t0) / 60, "min desde migración": (tk - MIG[m]) / 60, "compradores únicos": len(compras_w),
              "vendedores únicos": len({y[2] for y in S}), "SOL compra / venta": bsol / max(ssol, 1e-9),
              "top1 % de compras": tops[0] / bsol * 100 if bsol else np.nan, "top10 % de compras": sum(tops[:10]) / bsol * 100 if bsol else np.nan,
              "francotiradores 10 s": len(snip), "% francotiradores que ya vendieron": snip_vend / len(snip) * 100 if snip else np.nan,
              "compradores nuevos últimos 5 min": len(nb5 - prev), "% compras de seriales (>=20 tokens)": sum(compras_w[w] for w in ser) / bsol * 100 if bsol else np.nan,
-             "compra mediana SOL": float(np.median([y[3] for y in B])) if B else np.nan, "creador vendió (%)": (100 - max(0, cre_neto) / max(1e-9, CRE[m][2] or 1e-9) * 100) if cre and m in CRE and CRE[m][2] else np.nan,
+             "compra mediana SOL": float(np.median([y[3] for y in B])) if B else np.nan, "creador vendió (%)": (100 - max(0, cre_neto) / max(1e-9, CRE[m][2] or 1e-9) * 100) if cre is not None and m in CRE and CRE[m][2] else np.nan,
              "trades por min (últimos 5)": len(ult5) / 5}
         E.append(dict(tok=m, t=MIG[m], niv=N, r=r, sigue=bool(mc[je:].max() >= 2 * mc[k]), u15=res(1.5, .25), u2=res(2.0, .5), cob=(tt[-1] - tt[je]) / 3600))
 q(f"migrados descartados por precio de PumpSwap que no empalma (quote no SOL): {dict(RECH)}")

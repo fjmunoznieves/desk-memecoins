@@ -20,16 +20,19 @@ jobs:
       - name: Medir (velas GT, caché guardada cada 20 tokens)
         run: |
           set -u
-          timeout 16200 python scripts/medicion_frente_w.py && echo "MEDICION OK" || { echo "::error::medición W no terminó (código $?)"; touch /tmp/fallo; }
+          timeout 15000 python scripts/medicion_frente_w.py && echo "MEDICION OK" || { echo "::error::medición W no terminó (código $?)"; touch /tmp/fallo; }
       - name: Guardar (aunque no termine, para no perder la caché)
         if: always()
         run: |
+          # 26-dic: el 20-dic el push falló tras el rebase y se perdió la caché de 4,5 h. Ahora: copia aparte, se para sobre main nuevo y vuelve a copiar.
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
-          git add datos/estudios/medicion_w/ 2>/dev/null || true
-          git commit -qm "Medición frente W $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nada que guardar"; exit 0; }
+          rm -rf /tmp/mw && cp -r datos/estudios/medicion_w /tmp/mw
           for i in 1 2 3 4 5 6; do
-            git push -q && echo "subido" && break
-            git pull -q --rebase origin main || { git rebase --abort || true; git pull -q --no-rebase -X ours origin main || true; }
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p datos/estudios/medicion_w && cp -r /tmp/mw/. datos/estudios/medicion_w/
+            git add datos/estudios/medicion_w/
+            git commit -qm "Medición frente W $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "nada que guardar"; break; }
+            git push -q origin HEAD:main && echo "subido" && break
             sleep $((RANDOM % 10 + 3))
             [ $i -eq 6 ] && { echo "::error::no se pudo guardar la medición W"; exit 1; }
           done

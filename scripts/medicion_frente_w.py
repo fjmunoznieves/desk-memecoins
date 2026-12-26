@@ -28,7 +28,12 @@ cache = json.load(gzip.open(CACHE)) if os.path.exists(CACHE) else {}
 # DexScreener: pool y estado actual de todos los evaluados (30 por llamada)
 ds = {}
 by = collections.defaultdict(list)
-for r in E: by[r["cadena"]].append(r["token"])
+# 26-dic: antes pedía DexScreener para los 195k evaluados (más de 1 h). Ahora solo: población sin pool conocido y sin caché cerrada,
+# y fuera de población de los últimos 7 días (sección 2).
+for r in E:
+    if r["poblacion"] == "1": nec = not (SEN.get(r["token"]) or {}).get("pool") and not (cache.get(r["token"]) or {}).get("cerrado")
+    else: nec = (r.get("ts") or "").isdigit() and int(r["ts"]) >= ahora - 7 * 86400
+    if nec: by[r["cadena"]].append(r["token"])
 for cad, toks in by.items():
     for i in range(0, len(toks), 30):
         for p in get(f"https://api.dexscreener.com/tokens/v1/{cad}/" + ",".join(toks[i:i + 30])) or []:
@@ -66,10 +71,11 @@ def medir(r):
     mb = salida_b(post, p)[0] if r["cadena"] == "bsc" and (res is not None) else None
     return dict(pico=pico, motivo=res[0] if res else "abierta", mult=res[1] if res else post[-1][4] / p, cerrado=res is not None, mb=mb)
 P = [r for r in E if r["poblacion"] == "1" and r["cadena"] in CAD]
-M = {}; t0 = time.time(); FALLOS = []
+M = {}; t0 = time.time(); FALLOS = []; PARCIAL = []
 for i, r in enumerate(P):
     m = medir(r)
     if m: M[r["token"]] = m
+    if time.time() - t0 > 3.5 * 3600: PARCIAL.append(len(P) - i - 1); print("[tope 3,5 h] quedan", len(P) - i - 1, flush=True); break   # 26-dic: la caché queda guardada y la próxima corrida sigue
     if i % 20 == 0:
         print(f"[progreso] {i}/{len(P)} {time.time() - t0:.0f} s", flush=True); json.dump(cache, gzip.open(CACHE, "wt"))
 json.dump(cache, gzip.open(CACHE, "wt"))
@@ -78,6 +84,7 @@ out = []; o = out.append
 o(f"MEDICIÓN FRENTE W POR CADENA (paper) | {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC | desde 03-dic 16:10 UTC | regla congelada, solo se mide")
 o(f"Evaluados {len(E)} | población {len(P)} | con velas GT 1 min {len(M)} | cerradas (TP, piso o 24 h) {sum(m['cerrado'] for m in M.values())}")
 o(f"Fallas de API (no medidos esta vez, se reintentan): {len(FALLOS)}")
+if PARCIAL: o(f"PARCIAL: tope de 3,5 h, quedaron {PARCIAL[0]} tokens sin medir en esta corrida (siguen en la próxima; la caché avanza)")
 o("Regla a TODA la población: TP x2 / piso -35 %, llenado realista, 20 USD c/u, costos 6 %. 'W' = tocó x2 antes de -35 %.")
 TR = [(0, .15), (.15, .2), (.2, .25), (.25, .32), (.32, 9)]
 for cad in CAD + ("TODAS",):
@@ -116,9 +123,9 @@ def motivo(t):
     if liq / mc * 100 > 138: return "liq/MC > 138 %"
     if c1 is not None and c1 > 1e5: return "c1 absurdo"
     return "otro"
-o("\nFUERA DE LA POBLACIÓN: hoy en x2+ de MC (DexScreener, liq >= 10k y liq/MC >= 1 %, sin x200 = dato basura; cota baja, sin velas)")
+o("\nFUERA DE LA POBLACIÓN (últimos 7 días): hoy en x2+ de MC (DexScreener, liq >= 10k y liq/MC >= 1 %, sin x200 = dato basura; cota baja, sin velas)")
 for cad in CAD:
-    F = [r for r in E if r["poblacion"] != "1" and r["cadena"] == cad]
+    F = [r for r in E if r["poblacion"] != "1" and r["cadena"] == cad and (r.get("ts") or "").isdigit() and int(r["ts"]) >= ahora - 7 * 86400]
     cnt = collections.Counter(motivo(r["token"]) for r in F)
     sube = []
     for r in F:
