@@ -1,0 +1,28 @@
+name: wr_bsc_cadena
+# 26-dic: rasgos de cadena antes de cada entrada W-R BSC (Infura). Manual, solo lectura.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Medir
+        env:
+          BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+        run: python3 scripts/wr_bsc_cadena.py
+      - name: Guardar
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/estudios/wr_mejora/bsc_cadena.json /tmp/
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/estudios/wr_mejora && cp /tmp/bsc_cadena.json datos/estudios/wr_mejora/
+            git add datos/estudios/wr_mejora/bsc_cadena.json && git commit -qm "wr_bsc_cadena resultado" || true
+            git push -q origin HEAD:main && break
+            sleep 10
+          done
