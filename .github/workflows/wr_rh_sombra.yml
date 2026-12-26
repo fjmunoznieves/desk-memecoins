@@ -1,0 +1,33 @@
+name: Sombra W-R RH limpia (paper)
+# Fran OK 26-dic 19:28 UTC. Manual: la lanza la tarea horaria de Claude. Clasifica contrato + venta simulada de entradas W-R RH nuevas.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: wr-rh-sombra
+  cancel-in-progress: false
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - run: pip install -q solders
+      - name: Medir
+        run: timeout 2700 python3 scripts/wr_rh_sombra.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/wr_rh_sombra.tsv datos/wr_rh_sombra_resumen.txt /tmp/ 2>/dev/null || exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            cp /tmp/wr_rh_sombra.tsv /tmp/wr_rh_sombra_resumen.txt datos/
+            git add datos/wr_rh_sombra.tsv datos/wr_rh_sombra_resumen.txt
+            git commit -qm "Sombra W-R RH limpia $(date -u +%FT%H:%MZ)" || exit 0
+            git push -q origin HEAD:main && echo subido && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          exit 1
