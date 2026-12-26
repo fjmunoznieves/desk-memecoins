@@ -1,10 +1,10 @@
-EJECUCIÓN SIMULADA BSC frente W-R (paper, sin firmar) | 2026-12-26 15:15 UTC
+EJECUCIÓN SIMULADA BSC frente W-R (paper, sin firmar) | 2026-12-26 15:18 UTC
 real = 20*mult*(1-imp. compra)(1-imp. venta)(1-0,25 % comisión pool)^2(1-impacto)^2 - 20 - 0,10 gas | papel = 20*mult*0,94 - 20 | rug = -20
 impacto de la venta = el de la compra (criterio: la liquidez al salir no se conoce)
-Todas (con rugs): n166 | papel +6225.3 (gana +7292.1 / pierde -1066.8, sin top3 +4217.9, mitades +3010.9/+3214.4) | REAL ESTIMADO +6671.5 (gana +7719.4 / pierde -1047.8, sin top3 +4550.4, mitades +3230.7/+3440.8) | diferencia +446.2
+Todas (con rugs): n167 | papel +6205.3 (gana +7292.1 / pierde -1086.8, sin top3 +4197.9, mitades +3010.9/+3194.4) | REAL ESTIMADO +6651.4 (gana +7719.4 / pierde -1067.9, sin top3 +4530.3, mitades +3230.7/+3420.7) | diferencia +446.1
 Solo medidas (sin rugs): n152 | papel +6505.3 (gana +7292.1 / pierde -786.8, sin top3 +4497.9, mitades +3150.9/+3354.4) | REAL ESTIMADO +6952.9 (gana +7719.4 / pierde -766.4, sin top3 +4831.8, mitades +3371.4/+3581.5) | diferencia +447.6
-Con impuestos GoPlus medidos: n151 | papel +6358.5 (gana +7283.9 / pierde -925.5, sin top3 +4351.1, mitades +3445.2/+2913.3) | REAL ESTIMADO +6797.0 (gana +7708.5 / pierde -911.5, sin top3 +4675.8, mitades +3676.6/+3120.4) | diferencia +438.5
-sin impuestos GoPlus: 15 (se asumió 0 %) | honeypot GoPlus: 0 | impacto por foto en vivo: 59, por liq de la señal: 107
+Con impuestos GoPlus medidos: n152 | papel +6338.5 (gana +7283.9 / pierde -945.5, sin top3 +4331.1, mitades +3436.7/+2901.8) | REAL ESTIMADO +6776.9 (gana +7708.5 / pierde -931.6, sin top3 +4655.7, mitades +3667.7/+3109.1) | diferencia +438.4
+sin impuestos GoPlus: 15 (se asumió 0 %) | honeypot GoPlus: 0 | impacto por foto en vivo: 60, por liq de la señal: 107
 
 hora_senal	token	sym	estado	papel	real_est	buy_tax	sell_tax	impacto20_pct	fuente_impacto
 2026-12-09 14:17	0x98D40C1095AA5eCe5C632398920165dbeD057777	STRN	medido	-8.53	-7.96			0.003	liq señal
@@ -173,3 +173,4 @@ hora_senal	token	sym	estado	papel	real_est	buy_tax	sell_tax	impacto20_pct	fuente
 2026-12-25 12:44	0xE9b44e393ba67362Fd490d73A25c77d1e5A17777	喜羊羊浪一浪	medido	+0.04	-0.19	0.03	0.03	0.132	vivo
 2026-12-25 13:38	0x53d71926AcBA66D4F27d2FFa806b88217906D3AD	BE	medido	+187.19	+198.90	0.0	0.0	0.072	vivo
 2026-12-25 14:23	0x5c80A6634FF9AE1c582E2dc245FC18d6c8A1762E	MMOG	medido	-0.27	+0.70	0.0	0.0	0.224	vivo
+2026-12-25 15:02	0x30B459bAa373F2987AccF9BD075DcaAaBF4ed4cF	YCM	rug	-20.00	-20.10	0.0		0.195	vivo
