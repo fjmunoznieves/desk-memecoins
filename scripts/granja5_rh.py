@@ -50,12 +50,16 @@ def mov(tok, b0, b1):
             out.append(("c", "0x" + x["topics"][2][-40:]))
         a = z + 1
     return out
-F = [f for f in csv.DictReader(open("datos/rh_min1_papel.tsv"), delimiter="\t") if f["estado"] == "cerrada" and f["t_senal_utc"][15] == "9"][-100:]
-cnt = collections.Counter()
-for f in F:
-    ts = calendar.timegm(time.strptime(f["t_senal_utc"], "%Y-%m-%d %H:%M:%S"))
-    for w in {w for _, w in mov(f["contrato"], bloque(ts - 240), bloque(ts + 1800))}: cnt[w] += 1
-nucleo = {w for w, n in cnt.items() if n >= 10}
+# v2: núcleo ya medido en la corrida anterior; W-R usa pools v2/v3 (no PoolManager) -> TODOS los Transfer del token
+nucleo = set(json.load(open("datos/estudios/fran23/granja5_rh.json"))["nucleo"])
+def mov(tok, b0, b1):
+    out = []; a = b0
+    while a <= b1:
+        z = min(a + 200000, b1)
+        for x in rpc("eth_getLogs", [{"address": tok, "fromBlock": hex(a), "toBlock": hex(z), "topics": [TR]}]) or []:
+            out.append(("v", "0x" + x["topics"][1][-40:])); out.append(("c", "0x" + x["topics"][2][-40:]))
+        a = z + 1
+    return out
 print("núcleo", len(nucleo), flush=True)
 W = [r for r in csv.DictReader(open("datos/wr_rh_sombra.tsv"), delimiter="\t")
      if r["clase"].startswith("limpio") and r["venta"] == "ok" and r["liq"] and float(r["liq"]) <= 50000 and r["usd20"]]
@@ -68,7 +72,7 @@ for r in W:
     print(r["sym"], n, g, flush=True)
 def f(X): return f"n {len(X)} neto {sum(x['usd20'] for x in X):+.1f}"
 con = [x for x in res if x["pct"] is not None]
-L = [f"Granja RH parte 5: núcleo granja {len(nucleo)} billeteras (>=10 de 100 señales). Sombra W-R RH limpia: {f(res)}",
+L = [f"Granja RH parte 5 (v2, todos los Transfer): núcleo granja {len(nucleo)} billeteras (>=10 de 100 señales). Sombra W-R RH limpia: {f(res)}",
      f"tokens W-R con algún movimiento del núcleo: {sum(1 for x in con if x['movs_nucleo'])}/{len(res)}",
      f"W-R sin núcleo (0 %): {f([x for x in con if x['movs_nucleo'] == 0])}",
      f"W-R núcleo < 20 %: {f([x for x in con if x['pct'] < 0.2])}",
