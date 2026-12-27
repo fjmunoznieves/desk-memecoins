@@ -1,0 +1,24 @@
+name: sonda_rh_vivo
+# 27-dic: sonda solo lectura de router/selector de swaps v4 en Robinhood (manual).
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Sonda
+        run: pip install -q eth-abi && mkdir -p datos/estudios/rh_bot && python3 scripts/sonda_rh_vivo.py
+      - name: Guardar
+        run: |
+          cp datos/estudios/rh_bot/sonda_vivo.json /tmp/
+          for i in $(seq 14); do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/estudios/rh_bot && cp /tmp/sonda_vivo.json datos/estudios/rh_bot/
+            git add datos/estudios/rh_bot && git -c user.name=desk -c user.email=desk@users.noreply.github.com commit -qm "sonda_rh_vivo" || true
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 30 + 5))
+          done
+          exit 1
