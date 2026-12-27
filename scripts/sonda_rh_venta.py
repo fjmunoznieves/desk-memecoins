@@ -5,7 +5,12 @@ sys.path.insert(0, "scripts"); import rh_swap as RS
 F = [f for f in csv.DictReader(open("datos/rh_min1_papel.tsv"), delimiter="\t") if f.get("bot_sim")]
 out = []
 for f in F[-25:]:
-    k = RS.poolkey(f["pool"])
+    lat = int(RS.rpc("eth_blockNumber", [])[0], 16)
+    k = None
+    for back in (20000, 100000, 400000, 1500000):
+        try: k = RS.poolkey(f["pool"], max(0, lat - back))
+        except Exception: k = None
+        if k: break
     if not k: out.append(dict(t=f["t_senal_utc"], tok=f["contrato"], bot_sim=f["bot_sim"], err="sin_key")); continue
     for eth in (6 * 10 ** 15, 10 ** 15, 10 ** 14):
         r = RS.simular_ida_vuelta(k, eth)
