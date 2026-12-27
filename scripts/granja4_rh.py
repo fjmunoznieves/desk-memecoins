@@ -38,7 +38,7 @@ def s(h): v = int(h, 16); return v - (1 << 256) if v >> 255 else v
 
 
 import os
-N = int(os.environ.get("N", "100"))
+N = int(os.environ.get("N", "2000"))
 TR = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 def pad(a): return "0x" + "0" * 24 + a.lower()[2:]
 F = [f for f in csv.DictReader(open("datos/rh_min1_papel.tsv"), delimiter="\t") if f["estado"] == "cerrada" and f["t_senal_utc"][15] == "9"][-N:]
@@ -76,6 +76,12 @@ for K in (3, 10, 25):
     out[K] = tk
     n_tp = sum(1 for r in res if r["motivo"] == "tp"); n_rug = sum(1 for r in res if r["motivo"] == "rug")
     L.append(f"K={K}: repetidoras {len(rep)} | tokens con venta real de no repetidora tras la señal: {sv}/{len(res)} (tp {sv_tp}/{n_tp}, rug {sv_rug}/{n_rug}) | con compra de no repetidora: {sum(1 for t in tk if t['ext_compradores'])}")
+rep = {w for w, n in cnt.items() if n >= 10}
+for dia in sorted({r["t"][:10] for r in res}):
+    D = [r for r in res if r["t"][:10] == dia]
+    sv = [r for r in D if any(w not in rep and b > r["be"] for w, b in r["V"])]
+    sc = [r for r in D if any(w not in rep for w, b in r["C"])]
+    L.append(f"día {dia} (K=10): tokens {len(D)} | con compra externa {len(sc)} | con venta externa real tras la señal {len(sv)} | tp {sum(1 for r in sv if r['motivo']=='tp')}/{sum(1 for r in D if r['motivo']=='tp')} rug {sum(1 for r in sv if r['motivo']=='rug')}/{sum(1 for r in D if r['motivo']=='rug')}")
 L.append("repetición de billeteras (en cuántos tokens aparece): " + str(sorted(collections.Counter(min(n, 30) for n in cnt.values()).items())))
 json.dump(dict(resumen=L, por_k=out), open("datos/estudios/fran23/granja4_rh.json", "w"), indent=1)
 open("datos/estudios/fran23/granja4_rh_resumen.txt", "w").write("\n".join(L) + "\n")

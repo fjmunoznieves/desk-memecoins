@@ -6,7 +6,7 @@ permissions:
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - run: git fetch -q origin main && git reset -q --hard FETCH_HEAD
