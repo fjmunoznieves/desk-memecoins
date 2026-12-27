@@ -39,24 +39,29 @@ def uno(x):
     if not pc: return dict(x, cadena=None, cmotivo="sin pool")
     pool = pc.most_common(1)[0][0]
     if len(pool) != 66: return dict(x, cadena=None, cmotivo="no v4")
-    te = x["t"] + 60; b0 = bloque(te - 120); b1 = bloque(te + 86400 + 600)
-    L = []; a = b0
-    while a <= b1: L += logs(a, min(a + 100000, b1), [SWAP, pool]); a += 100001
-    pr = []
-    for g in L:
-        d = g["data"][2:]; sq = int(d[128:192], 16)
-        if sq: pr.append((int(g["blockNumber"], 16), (2 ** 192) / (sq * sq)))   # ETH por token (currency0 = ETH)
-    pr.sort(); be = bloque(te); pr2 = [p for p in pr if p[0] >= be]
-    if not pr2: return dict(x, cadena=-20.0, cmotivo="sin swaps tras entrada (-20)", nsw=len(pr))
-    p0 = pr2[0][1]; bfin = bloque(te + 86400)
-    for b, p in pr2[1:]:
-        if b > bfin: return dict(x, cadena=20 * p / p0 * 0.98 - 20, cmotivo="24h", nsw=len(pr2))
-        if p >= 2 * p0: return dict(x, cadena=19.2, cmotivo="tp", nsw=len(pr2))
-        if p <= 0.5 * p0: return dict(x, cadena=-10.2, cmotivo="piso", nsw=len(pr2))
+    te = x["t"] + 60; b0 = bloque(te - 120); b1 = bloque(te + 86400 + 600); be = bloque(te); bfin = bloque(te + 86400)
+    pr2 = []; p0 = None; a = b0; n = 0
+    while a <= b1:   # v2: por tramos con salida temprana (TP/piso) para no leer 24 h enteras
+        for g in logs(a, min(a + 100000, b1), [SWAP, pool]):
+            d = g["data"][2:]; sq = int(d[128:192], 16); b = int(g["blockNumber"], 16)
+            if not sq or b < be: continue
+            p = (2 ** 192) / (sq * sq); n += 1
+            if p0 is None: p0 = p; continue
+            if b > bfin: return dict(x, cadena=20 * p / p0 * 0.98 - 20, cmotivo="24h", nsw=n)
+            if p >= 2 * p0: return dict(x, cadena=19.2, cmotivo="tp", nsw=n)
+            if p <= 0.5 * p0: return dict(x, cadena=-10.2, cmotivo="piso", nsw=n)
+            pr2.append((b, p))
+        a += 100001
+    if p0 is None: return dict(x, cadena=-20.0, cmotivo="sin swaps tras entrada (-20)", nsw=0)
+    if not pr2: return dict(x, cadena=-20.0, cmotivo="muerto (-20)", nsw=n)
     pf = pr2[-1][1]
-    if pr2[-1][0] < bloque(te + 23 * 3600) and pf < 0.1 * p0: return dict(x, cadena=-20.0, cmotivo="muerto (-20)", nsw=len(pr2))
-    return dict(x, cadena=20 * pf / p0 * 0.98 - 20, cmotivo="último swap", nsw=len(pr2))
-with cf.ThreadPoolExecutor(8) as ex: R = list(ex.map(uno, S))
+    if pr2[-1][0] < bloque(te + 23 * 3600) and pf < 0.1 * p0: return dict(x, cadena=-20.0, cmotivo="muerto (-20)", nsw=n)
+    return dict(x, cadena=20 * pf / p0 * 0.98 - 20, cmotivo="último swap", nsw=n)
+def uno_g(x):   # v2: solo se verifican en cadena las que el grabador cerró con 'ultimo' o 'sin datos'; el resto queda con su cierre del grabador
+    if x.get("motivo") not in ("ultimo", "sin datos"): return dict(x, cadena=x["usd"], cmotivo="grabador " + str(x.get("motivo")))
+    try: return uno(x)
+    except Exception as e: return dict(x, cadena=None, cmotivo="error " + repr(e)[:60])
+with cf.ThreadPoolExecutor(8) as ex: R = list(ex.map(uno_g, S))
 L = []
 def p(s): L.append(s); print(s)
 def rep(nom, X, k):
