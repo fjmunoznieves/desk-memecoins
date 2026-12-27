@@ -23,7 +23,7 @@ QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "pool", "compras_60s", "ventas_60s", "subida_60s", "atraso_deteccion_s", "p_entrada",
         "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "hooks", "sim_venta", "sim_salida",
-        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo", "bot_sim", "bot_ida_vuelta", "bot_seg"]
+        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo", "bot_sim", "bot_ida_vuelta", "bot_seg", "bot_demora"]
 SIN_HOOK = "0x" + "0" * 40
 
 
@@ -36,6 +36,7 @@ def bot_papel(pid, p):
         k = RS.poolkey(pid, p.get("ini", 0))
         if not k or k[0] != RS.ETH: return {"bot_sim": "sin_key_eth"}
         r = RS.simular_ida_vuelta(k, 6 * 10 ** 15)
+        if r.get("tokens"): p["bot_k"] = list(k); p["bot_tok"] = r["tokens"]; p["bot_dem"] = {}
         return {"bot_sim": r.get("estado"), "bot_ida_vuelta": round(r["ida_vuelta"], 4) if r.get("ida_vuelta") else "",
                 "bot_seg": round(time.time() - p["t0"], 1)}
     except Exception as e:
@@ -213,6 +214,20 @@ while time.time() < FIN:
                                       hooks=p.get("hooks", ""), sim_venta=sim_venta(p["tok"]), **bot_papel(pid, p)))
                     print(hhmm(ahora), "SEÑAL", p["tok"], p["nb"], p["ns"], round(ret, 2), flush=True)
         if ahora - p["visto"] > 86400 and pid not in pos: pools.pop(pid, None)
+    # 27-dic bot papel: demora. Re-simula la compra a 65/70/80/90 s del 1.er swap; bot_demora = tokens recibidos / tokens a los ~60 s
+    for pid, p in pools.items():
+        if not p.get("bot_k") or len(p.get("bot_dem", {})) >= 4: continue
+        for off in (65, 70, 80, 90):
+            if str(off) in p["bot_dem"] or ahora - p["t0"] < off: continue
+            try:
+                import rh_swap as RS
+                r = RS.simular_ida_vuelta(tuple(p["bot_k"]), 6 * 10 ** 15)
+                p["bot_dem"][str(off)] = round(r["tokens"] / p["bot_tok"], 4) if r.get("tokens") else r.get("estado", "?")
+            except Exception as e:
+                p["bot_dem"][str(off)] = "err"
+            for f in filas:
+                if f["pool"] == pid: f["bot_demora"] = ";".join(f"{a}:{b}" for a, b in sorted(p["bot_dem"].items()))
+            break
     # sombra: pool quieto 15 min
     for pid, q in list(pos.items()):
         if q.get("abierta") and ahora - q.get("tl", q["te"]) > 900: cerrar_q(pid, q.get("ultimo", 1.0), "quieto", ahora)
