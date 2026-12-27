@@ -10,7 +10,7 @@ QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6
 
 
 def rpc(m, p):
-    for i in range(12):
+    for i in range(4):
         try:
             q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(),
                                        headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
@@ -24,7 +24,7 @@ def bts(b):
     if b not in BT: BT[b] = int(rpc("eth_getBlockByNumber", [hex(b), False])["timestamp"], 16)
     return BT[b]
 def bloque(ts):
-    lo, hi = lat - 3_000_000, lat
+    lo, hi = 1, lat
     while hi - lo > 1:
         mid = (lo + hi) // 2
         if bts(mid) < ts: lo = mid
@@ -50,17 +50,23 @@ def mov(tok, b0, b1):
             out.append(("c", "0x" + x["topics"][2][-40:]))
         a = z + 1
     return out
-# v2: núcleo ya medido en la corrida anterior; W-R usa pools v2/v3 (no PoolManager) -> TODOS los Transfer del token
+# v3: núcleo ya medido; W-R usa pools v2/v3 -> TODOS los Transfer del token, tramos adaptativos (un None = rango con demasiados logs)
 nucleo = set(json.load(open("datos/estudios/fran23/granja5_rh.json"))["nucleo"])
+ERR = [0]
+def logs(tok, a, z):
+    L = rpc("eth_getLogs", [{"address": tok, "fromBlock": hex(a), "toBlock": hex(z), "topics": [TR]}])
+    if L is not None: return L
+    if z - a < 200: ERR[0] += 1; return []
+    m = (a + z) // 2
+    return logs(tok, a, m) + logs(tok, m + 1, z)
 def mov(tok, b0, b1):
     out = []; a = b0
     while a <= b1:
-        z = min(a + 200000, b1)
-        for x in rpc("eth_getLogs", [{"address": tok, "fromBlock": hex(a), "toBlock": hex(z), "topics": [TR]}]) or []:
+        z = min(a + 20000, b1)
+        for x in logs(tok, a, z):
             out.append(("v", "0x" + x["topics"][1][-40:])); out.append(("c", "0x" + x["topics"][2][-40:]))
         a = z + 1
     return out
-print("núcleo", len(nucleo), flush=True)
 W = [r for r in csv.DictReader(open("datos/wr_rh_sombra.tsv"), delimiter="\t")
      if r["clase"].startswith("limpio") and r["venta"] == "ok" and r["liq"] and float(r["liq"]) <= 50000 and r["usd20"]]
 res = []
@@ -72,12 +78,12 @@ for r in W:
     print(r["sym"], n, g, flush=True)
 def f(X): return f"n {len(X)} neto {sum(x['usd20'] for x in X):+.1f}"
 con = [x for x in res if x["pct"] is not None]
-L = [f"Granja RH parte 5 (v2, todos los Transfer): núcleo granja {len(nucleo)} billeteras (>=10 de 100 señales). Sombra W-R RH limpia: {f(res)}",
+L = [f"Granja RH parte 5 (v3, todos los Transfer, tramos adaptativos): núcleo granja {len(nucleo)} billeteras (>=10 de 100 señales). Sombra W-R RH limpia: {f(res)}",
      f"tokens W-R con algún movimiento del núcleo: {sum(1 for x in con if x['movs_nucleo'])}/{len(res)}",
      f"W-R sin núcleo (0 %): {f([x for x in con if x['movs_nucleo'] == 0])}",
      f"W-R núcleo < 20 %: {f([x for x in con if x['pct'] < 0.2])}",
      f"W-R núcleo >= 20 %: {f([x for x in con if x['pct'] >= 0.2])}",
-     f"W-R sin movimientos medidos: {f([x for x in res if x['pct'] is None])}"]
+     f"W-R sin movimientos medidos: {f([x for x in res if x['pct'] is None])} | tramos fallidos {ERR[0]}"]
 json.dump(dict(resumen=L, tokens=res, nucleo=sorted(nucleo)), open("datos/estudios/fran23/granja5_rh.json", "w"), indent=1)
 open("datos/estudios/fran23/granja5_rh_resumen.txt", "w").write("\n".join(L) + "\n")
 print("\n".join(L))
