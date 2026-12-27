@@ -38,11 +38,21 @@ hist = collections.defaultdict(list)
 for (w, tok), t in primera.items():
     r, m = res(tok, t)
     if r is not None: hist[w].append((t + 86400, r > 0))
+GRADO = collections.defaultdict(list)  # billetera -> tiempos de 1.ª compra por token
+for (w, tok), t in primera.items(): GRADO[w].append(t)
+for w in GRADO: GRADO[w].sort()
+def granja(w, t):  # v2 (27-dic 21:40 UTC, fijado antes de medir v2): billetera en >=30 tokens distintos en los 14 días previos = granja (definición granja4)
+    L = GRADO[w]; return bisect.bisect_left(L, t) - bisect.bisect_left(L, t - 14 * 86400) >= 30
+TOKG = collections.defaultdict(set)
+for (w, tok), t in primera.items():
+    if granja(w, t): TOKG[tok].add(w)
 def buena(w, t):
+    if granja(w, t): return False
     h = [g for tr, g in hist[w] if tr < t]; return len(h) >= 3 and sum(h) >= 0.5 * len(h)
 vis = collections.defaultdict(list); sen = []; hecho = set()
 for (w, tok), t in sorted(primera.items(), key=lambda x: x[1]):
     if tok in hecho or not buena(w, t): continue
+    if os.environ.get("SIN_TOK_GRANJA", "1") == "1" and TOKG.get(tok): continue   # token donde compró alguna billetera granja: fuera
     if any(w2 != w and t - t2 <= 600 for t2, w2 in vis[tok]):
         hecho.add(tok); r, m = res(tok, t + 60); sen.append(dict(t=t, tok=tok, w=w, usd=r, motivo=m))
     vis[tok].append((t, w))
@@ -56,7 +66,8 @@ def rep(nom, X):
     p(f"{nom}: n {len(u)} (+{sd} sin datos) | ganan {sum(1 for x in u if x>0)} | ganancias {sum(x for x in u if x>0):+.1f} / pérdidas {sum(x for x in u if x<=0):+.1f} | neto {sum(u):+.1f} | sin top3 {sum(sorted(u)[:-3]):+.1f}")
     p("   por día: " + " | ".join(f"{k} {v:+.0f}" for k, v in sorted(D.items())))
     return sum(u), sum(sorted(u)[:-3]), len(u)
-p("Ráfaga RH sobre grabador en vivo (evm_min) | regla fijada 27-dic 21:00 UTC | 20 USD, costo 2 %")
+p("Ráfaga RH sobre grabador en vivo (evm_min) | v2 SIN GRANJA: fuera billeteras con >=30 tokens en 14 d y tokens donde compraron | 20 USD, costo 2 %")
+p("v1 (con granja) dio 22-27 dic n1.567 89 % +22.106: era la granja (billetera 0x7ae8 en 2.578 señales)")
 corte = dt.datetime(2026, 12, 22, tzinfo=dt.timezone.utc).timestamp()
 rep("8-21 dic (solapa con 180 d)", [x for x in sen if x["t"] < corte])
 n, s3, k = rep("22-27 dic (nunca vistos)", [x for x in sen if x["t"] >= corte])
