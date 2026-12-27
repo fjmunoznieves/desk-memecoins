@@ -23,7 +23,23 @@ QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "pool", "compras_60s", "ventas_60s", "subida_60s", "atraso_deteccion_s", "p_entrada",
         "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "hooks", "sim_venta", "sim_salida",
-        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo"]
+        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo", "bot_sim", "bot_ida_vuelta", "bot_seg"]
+SIN_HOOK = "0x" + "0" * 40
+
+
+def bot_papel(pid, p):
+    """27-dic, bot RH en papel: solo granja (señal min x9) y sin hook. Arma la orden real del Universal Router y la SIMULA
+    (compra + venta en el mismo bloque, dirección falsa). No firma ni gasta. bot_seg = segundos desde el 1.er swap."""
+    if time.gmtime().tm_min % 10 != 9 or p.get("hooks", "") != SIN_HOOK: return {}
+    try:
+        import sys; sys.path.insert(0, "scripts"); import rh_swap as RS
+        k = RS.poolkey(pid, p.get("ini", 0))
+        if not k or k[0] != RS.ETH: return {"bot_sim": "sin_key_eth"}
+        r = RS.simular_ida_vuelta(k, 6 * 10 ** 15)
+        return {"bot_sim": r.get("estado"), "bot_ida_vuelta": round(r["ida_vuelta"], 4) if r.get("ida_vuelta") else "",
+                "bot_seg": round(time.time() - p["t0"], 1)}
+    except Exception as e:
+        return {"bot_sim": "error " + str(e)[:40]}
 
 
 def rpc(m, p):
@@ -194,7 +210,7 @@ while time.time() < FIN:
                                       subida_60s=round(ret, 3), atraso_deteccion_s=round(p["t0"] - p["visto"], 1), p_entrada="",
                                       estado="decidida", mult="", usd20="", t_salida_utc="", motivo="",
                                       dexscreener="https://dexscreener.com/robinhood/" + p["tok"],
-                                      hooks=p.get("hooks", ""), sim_venta=sim_venta(p["tok"])))
+                                      hooks=p.get("hooks", ""), sim_venta=sim_venta(p["tok"]), **bot_papel(pid, p)))
                     print(hhmm(ahora), "SEÑAL", p["tok"], p["nb"], p["ns"], round(ret, 2), flush=True)
         if ahora - p["visto"] > 86400 and pid not in pos: pools.pop(pid, None)
     # sombra: pool quieto 15 min
@@ -234,5 +250,11 @@ for nom, cond in (("granja min x9", lambda f: f["t_senal_utc"][15] == "9"), ("si
         gg = sum(x for x in v if x > 0); pp = sum(x for x in v if x < 0)
         txt += (f"sombra temperatura | {nom} | día previo {'caliente' if lado else 'frío'}: cerradas {len(v)}"
                 f" | ganancias +{gg:.2f} / pérdidas {pp:.2f} | neto {gg + pp:+.2f}\n")
+_b = [f for f in cer if f.get("bot_sim")]
+_bo = [f for f in _b if f["bot_sim"] == "ok"]; _v = [float(f["usd20"]) for f in _bo]
+_s = sorted(float(f["bot_seg"]) for f in _bo if f.get("bot_seg"))
+txt += (f"bot papel (granja sin hook, desde 27-dic) | simuladas {len(_b)} | compra+venta OK {len(_bo)}"
+        f" | ida y vuelta mediana {sorted(float(f['bot_ida_vuelta']) for f in _bo)[len(_bo)//2] if _bo else '-'}"
+        f" | seg desde 1.er swap mediana {_s[len(_s)//2] if _s else '-'} | neto OK {sum(_v):+.2f}\n")
 open(RES, "w").write(txt); print(txt)
 if n_logs == 0: raise SystemExit("rh_min1: 0 eventos leídos de la cadena")

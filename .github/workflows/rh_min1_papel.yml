@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Leer cadena y aplicar regla
-        run: MINUTOS="${{ inputs.minutos }}" python scripts/rh_min1_papel.py
+        run: pip install -q eth-abi && MINUTOS="${{ inputs.minutos }}" python scripts/rh_min1_papel.py
       - name: Guardar
         if: always()
         run: |
