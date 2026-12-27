@@ -49,7 +49,10 @@ def medir(maxn):
         if not r["pool"]:
             d = get(f"https://api.geckoterminal.com/api/v2/networks/bsc/tokens/{r['token'].lower()}/pools?page=1"); time.sleep(2.1)
             if d and d.get("data"): r["pool"] = (d["data"][0].get("attributes") or {}).get("address") or d["data"][0]["id"].split("_", 1)[-1]
-            else: continue
+            else:
+                # 27-dic: sin pool en GT tras 24 h = no evaluable (antes quedaba "abierta" para siempre y trababa la cola)
+                if ahora > ts + 86400 + 600: r.update(estado="sin datos", motivo="sin pool en GT (no evaluable)")
+                continue
         v = []
         for bt in (ts + 1000 * 60, ts + 1450 * 60):
             if bt - 1000 * 60 > ahora: break
@@ -77,6 +80,7 @@ def medir(maxn):
             for c in post:
                 if c[4] >= tp * p: res = ((float(tp) if c[5] >= 20 * tp else 1.0), f"TP x{tp}" if c[5] >= 20 * tp else "TP sin volumen = empate"); break
             if res is None and fin and post: res = (min(post[-1][4] / p, tp), "fin 24 h")
+            if res is None and fin and not post: res = (0.0, "sin velas tras entrar = peor caso -20")   # 27-dic: antes trababa la cola
             if res: r.update({"mult" + suf: f"{res[0]:.4f}", "usd20" + suf: f"{20 * (res[0] * 0.94 - 1):.2f}", "motivo" + suf: res[1]})
         if r.get("usd20") and r.get("usd20_b"): r["estado"] = "medida"
         elif r.get("usd20"): r["estado"] = "abierta"
