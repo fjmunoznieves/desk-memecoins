@@ -6,12 +6,30 @@ Salida: datos/wr_rh_sombra.tsv y datos/wr_rh_sombra_resumen.txt"""
 import csv, json, os, subprocess, time, collections
 os.environ["MINUTOS"] = "0"
 INICIO_VIVO = 1798313340   # 2026-12-26 19:29 UTC (OK de Fran)
-F = "datos/wr_rh_sombra.tsv"; CAMPOS = ["token", "sym", "t_entrada", "liq", "clase", "venta", "clasificado_ts", "estado", "usd20", "t_salida", "motivo"]
+F = "datos/wr_rh_sombra.tsv"; CAMPOS = ["token", "sym", "t_entrada", "liq", "clase", "venta", "clasificado_ts", "estado", "usd20", "t_salida", "motivo", "bot_sim", "bot_ida_vuelta", "bot_retraso_s"]
 S = {r["token"].lower(): r for r in csv.DictReader(open(F), delimiter="\t")} if os.path.exists(F) else {}
 # 1) historial ya clasificado el 26-dic (para no reclasificar 202 tokens)
 if not S and os.path.exists("datos/estudios/wr_mejora/sim_rh_wr.json"):
     sim = {o["token"].lower(): o for o in json.load(open("datos/estudios/wr_mejora/sim_rh_wr.json"))}
     for o in sim.values(): S[o["token"].lower()] = dict(token=o["token"], clase=o["clase"], venta=o["sim"].split(":")[0], clasificado_ts="26-dic estudio")
+def bot_wr(tok, te):
+    """27-dic, Fran: '¿si el bot hubiese estado activo las habría reconocido, entrado y vendido?'. Busca el pool v4 con ETH del
+    token, arma la orden real del Universal Router y simula compra+venta (dirección falsa, no firma). bot_retraso_s = segundos
+    entre la entrada W-R y esta simulación (corre en la tarea horaria, no en el segundo de la señal)."""
+    try:
+        import sys; sys.path.insert(0, "scripts"); import rh_swap as RS
+        lat = int(RS.rpc("eth_blockNumber", [])[0], 16)
+        pad = "0x" + "0" * 24 + tok.lower()[2:]
+        L = None
+        for back in (300000, 1500000, 6000000):
+            L, e = RS.rpc("eth_getLogs", [{"address": RS.PM, "topics": [RS.INIT, None, "0x" + "0" * 64, pad], "fromBlock": hex(max(0, lat - back)), "toBlock": "latest"}])
+            if L: break
+        if not L: return {"bot_sim": "sin_pool_v4_eth", "bot_retraso_s": round(time.time() - float(te))}
+        k = RS.poolkey(L[0]["topics"][1], int(L[0]["blockNumber"], 16))
+        r = RS.simular_ida_vuelta(k, 6 * 10 ** 15)
+        return {"bot_sim": r.get("estado"), "bot_ida_vuelta": round(r["ida_vuelta"], 4) if r.get("ida_vuelta") else "", "bot_retraso_s": round(time.time() - float(te))}
+    except Exception as ex:
+        return {"bot_sim": "error " + str(ex)[:40], "bot_retraso_s": round(time.time() - float(te))}
 W = {}
 for r in csv.DictReader(open("datos/frente_wr.tsv"), delimiter="\t"):
     if r["cadena"].lower() == "robinhood" and r["t_entrada"] and r["token"].lower() not in W: W[r["token"].lower()] = r
@@ -27,6 +45,7 @@ if nuevos:
     for k in nuevos:
         cl = (R.get(k) or {}).get("clase", "")
         S.setdefault(k, {}).update(token=W[k]["token"], clase=cl, venta=sim_venta(W[k]["token"]).split(":")[0] if cl else "", clasificado_ts=str(int(time.time())))
+        if int(float(W[k]["t_entrada"])) >= INICIO_VIVO: S[k].update(**bot_wr(W[k]["token"], W[k]["t_entrada"]))
 for k, r in W.items():
     s = S.setdefault(k, {"token": r["token"]})
     s.update(sym=r["sym"], t_entrada=r["t_entrada"], liq=r["liq"], estado="cerrada" if r["usd20"] else "abierta", usd20=r["usd20"], t_salida=r.get("t_salida", ""), motivo=r.get("motivo", ""))
@@ -55,5 +74,6 @@ V = [s for s in S.values() if s.get("t_entrada") and ok(s)]
 out = [f"SOMBRA W-R RH LIMPIA (limpio + venta ok + liq <= 50k) | actualizado {time.strftime('%Y-%m-%d %H:%M', time.gmtime())} UTC | paper, no cambia la regla",
        bloque("EN VIVO desde 26-dic 19:29 UTC", [s for s in V if int(s["t_entrada"]) >= INICIO_VIVO]),
        bloque("Historial 9-26 dic (antes del OK)", [s for s in V if int(s["t_entrada"]) < INICIO_VIVO]),
+       f"bot en papel (desde 27-dic, simulación compra+venta con la orden real): simuladas {sum(1 for s in V if s.get('bot_sim'))} | OK {sum(1 for s in V if s.get('bot_sim') == 'ok')} | sin pool v4 ETH {sum(1 for s in V if s.get('bot_sim') == 'sin_pool_v4_eth')}",
        f"Sin clasificar aún: {sum(1 for k in W if not S.get(k, {}).get('clase'))} | fuera de la sombra (trampa/modificable/venta falla/liq>50k): {sum(1 for s in S.values() if s.get('t_entrada') and not ok(s))}"]
 open("datos/wr_rh_sombra_resumen.txt", "w").write("\n".join(out) + "\n"); print("\n".join(out))
