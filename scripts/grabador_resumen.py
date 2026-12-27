@@ -3,7 +3,9 @@ Lee el último turno guardado en la rama datos-solana-min (git fetch) y resume: 
 cuántos tokens hicieron x2 desde su PRIMER trade grabado (precio de trades, no de velas). No es señal: es control de que el grabador funciona."""
 import subprocess, json, gzip, glob, os, sys, collections
 D = "/tmp/rama_solana"
-subprocess.run(f"rm -rf {D} && git clone -q --depth 1 --branch datos-solana-min $(git remote get-url origin) {D}", shell=True, check=True)
+import datetime as _dt   # 27-dic: clon PARCIAL (antes clonaba toda la rama, ~20 GB por hora y llenaba el disco): solo turnos + hoy + ayer
+_hoy = _dt.datetime.utcnow(); _dias = " ".join(f"solana_min/{(_hoy - _dt.timedelta(days=k)).strftime('%Y-%m-%d')}" for k in (0, 1))
+subprocess.run(f"rm -rf {D} && git clone -q --depth 1 --filter=blob:none --sparse --branch datos-solana-min $(git remote get-url origin) {D} && git -C {D} sparse-checkout set solana_min/turnos {_dias}", shell=True, check=True)
 T = sorted(glob.glob(f"{D}/solana_min/turnos/*.json"))
 if not T: print("Grabador: sin turnos guardados todavía"); sys.exit()
 t = json.load(open(T[-1])); turno = os.path.basename(T[-1])[:-5]
