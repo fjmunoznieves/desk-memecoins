@@ -33,7 +33,7 @@ def get(u):
     return None
 def clases():
     c = {r["token"]: r["clase"] for r in leer(CLASES)}
-    for r in leer(RESULT):
+    for r in [x for fr in [RESULT] + sorted(glob.glob("datos/estudios/t150/resultado_lista_copia*.tsv")) for x in leer(fr)]:
         if r.get("clase") and r["clase"] != "sin_datos_red": c[r["token"].lower()] = r["clase"]
     escribir(CLASES, [dict(token=t, clase=v) for t, v in sorted(c.items())], ["token", "clase"])
     return c
@@ -127,6 +127,8 @@ def resumen():
     txt = [f"COPIA DE COMPRAS ROBINHOOD (papel) | actualizado {dt.datetime.utcnow():%Y-%m-%d %H:%M} UTC | desde {dt.datetime.utcfromtimestamp(DESDE):%Y-%m-%d %H:%M} UTC",
            f"Entradas {len(filas)} | cerradas {len(cer)} | abiertas {len(filas) - len(cer)} | sin clase de contrato {sum(1 for r in filas if not r.get('clase'))}",
            linea(lim, "OFICIAL contratos limpios (TP x2 / piso -50, rugs -20)"),
+           linea([r for r in lim if (num(r.get("usd_billetera")) or 0) >= 50],
+                 "SOMBRA PHVA 27-dic limpios + compra copiada >= 50 USD (papel, no cambia la regla)"),
            linea(cer, "todas (incluye trampa/modificable, solo referencia)"),
            "Criterio 20-dic: >= 30 medidas, acierto >= 33 %, sin top3 +, ambas mitades +."]
     open(RES, "w").write("\n".join(txt) + "\n"); print("\n".join(txt))
