@@ -10,12 +10,12 @@ QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6
 
 
 def rpc(m, p):
-    for i in range(6):
+    for i in range(12):
         try:
             q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(),
                                        headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
             return json.load(urllib.request.urlopen(q, timeout=30)).get("result")
-        except Exception: time.sleep(1 + 2 * i)
+        except Exception: time.sleep(min(30, 2 + 3 * i))
 
 
 lat = int(rpc("eth_blockNumber", []), 16)
