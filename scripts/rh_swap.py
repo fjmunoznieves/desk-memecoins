@@ -62,9 +62,9 @@ def orden_venta(key, tokens, min_eth=0, deadline=None):
     return ROUTER, 0, _execute(key, False, tokens, min_eth, deadline or int(time.time()) + 120)
 
 
-def _sim(calls, saldo_eth=10 ** 20):
+def _sim(calls, saldo_eth=10 ** 20, bloque="latest"):
     blk = {"stateOverrides": {FALSO: {"balance": hex(saldo_eth)}}, "calls": calls}
-    return rpc("eth_simulateV1", [{"blockStateCalls": [blk], "traceTransfers": True, "validation": False}, "latest"])
+    return rpc("eth_simulateV1", [{"blockStateCalls": [blk], "traceTransfers": True, "validation": False}, bloque])
 
 
 def _recibido(logs, token, a=FALSO):
@@ -75,11 +75,11 @@ def _recibido(logs, token, a=FALSO):
     return t
 
 
-def simular_ida_vuelta(key, eth_wei):
+def simular_ida_vuelta(key, eth_wei, bloque="latest"):
     """Compra eth_wei y vende todo lo comprado en el mismo bloque simulado. Devuelve dict con tokens, eth de vuelta y estado."""
     tok = key[1]
     to, val, data = orden_compra(key, eth_wei)
-    r, e = _sim([{"from": FALSO, "to": to, "value": hex(val), "data": data}])
+    r, e = _sim([{"from": FALSO, "to": to, "value": hex(val), "data": data}], bloque=bloque)
     if e or not r: return {"estado": "sim_error", "detalle": str(e)[:120]}
     c = r[0]["calls"][0]
     if c.get("status") != "0x1": return {"estado": "compra_falla", "detalle": str(c.get("error"))[:120]}
@@ -91,7 +91,7 @@ def simular_ida_vuelta(key, eth_wei):
     r, e = _sim([{"from": FALSO, "to": to, "value": hex(val), "data": data},
                  {"from": FALSO, "to": tok, "data": ap},
                  {"from": FALSO, "to": PERMIT2, "data": p2},
-                 {"from": FALSO, "to": to2, "data": data2}])
+                 {"from": FALSO, "to": to2, "data": data2}], bloque=bloque)
     if e or not r: return {"estado": "sim_error", "tokens": tokens, "detalle": str(e)[:120]}
     cs = r[0]["calls"]
     if any(x.get("status") != "0x1" for x in cs):
