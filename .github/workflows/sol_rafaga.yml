@@ -1,0 +1,29 @@
+name: Solana ráfaga de buenos traders sobre grabador (papel, solo mide)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sol_rafaga
+  cancel-in-progress: false
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q orjson
+      - name: Grabador (día a día dentro del script)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse -b datos-solana-min "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" /tmp/rama_solana
+      - run: python3 scripts/sol_rafaga.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          git add datos/estudios/fran23/sol_rafaga* 2>/dev/null || true
+          git commit -qm "Solana ráfaga $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q && break; sleep 5; done

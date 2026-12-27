@@ -1,10 +1,13 @@
 name: RH ráfaga de buenos traders sobre grabador en vivo (papel, solo mide)
 on:
   workflow_dispatch:
+    inputs:
+      cadena:
+        default: robinhood
 permissions:
   contents: write
 concurrency:
-  group: rh_rafaga_evm
+  group: rh_rafaga_evm_${{ inputs.cadena }}
   cancel-in-progress: false
 jobs:
   medir:
@@ -21,6 +24,8 @@ jobs:
           git -C /tmp/rama_evm sparse-checkout set evm_min
           du -sh /tmp/rama_evm/evm_min
       - run: python3 scripts/rh_rafaga_evm.py
+        env:
+          CADENA: ${{ inputs.cadena }}
       - name: Guardar
         if: always()
         run: |
