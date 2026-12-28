@@ -1,0 +1,29 @@
+name: Solana curva lenta en 180 dias (solo mide)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q solders
+      - run: python3 scripts/sol_curva180.py
+        timeout-minutes: 275
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/estudios/mig180/curva180* /tmp/ 2>/dev/null || exit 0
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            cp /tmp/curva180* datos/estudios/mig180/
+            git add datos/estudios/mig180/curva180* && git commit -qm "curva lenta 180 d" || true
+            git push -q origin HEAD:main && break
+            sleep 10
+          done
