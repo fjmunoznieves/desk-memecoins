@@ -530,7 +530,8 @@
   "0x1bb95d91e688f9ba7b2d6735afb6fb179c42c32c",
   "0xa6560218463268357568ecd131fdfb33b1f8ed3c",
   "0xdc78547e6ac9e85747ed3c43e4a910e3b8fe832e",
-  "0x40f4c1e7b9cd08e96d5a5d1667eb008a1d257777"
+  "0x40f4c1e7b9cd08e96d5a5d1667eb008a1d257777",
+  "0xc6a47f3fcf5df8d2a93d398f37a1a83fefc27777"
  ],
  "abiertas": {
   "0x76B31ad9E441faF58bD6A304798bd98ebA3e7777": {
@@ -543,7 +544,7 @@
    "p_entrada": 0.0001488,
    "tokens": 129878.5118372663,
    "cobrado": 0.0,
-   "max": 0.000278,
+   "max": 0.0002838,
    "armado": false,
    "sell_tax": 0.03,
    "sin_precio_desde": 0,
@@ -580,6 +581,22 @@
    "sell_tax": 0.03,
    "sin_precio_desde": 0,
    "gas_compra": 0.1
+  },
+  "0xc6a47F3FcF5df8D2A93D398F37A1A83FeFC27777": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "SA",
+   "pool": "0xAf088259583387201dD39A1037ef98aC31c01093",
+   "ts_senal": 1798471416.0,
+   "t_entrada": 1798471624.69853,
+   "p_entrada": 0.0001112,
+   "tokens": 177375.32490768877,
+   "cobrado": 0.0,
+   "max": 0.0001122,
+   "armado": false,
+   "sell_tax": 0.01,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
   }
  },
  "pausado_hasta": 0,
@@ -588,9 +605,9 @@
  "dia": "2026-12-28",
  "pnl_dia": -8.831486605567259,
  "tg_offset": 0,
- "ultimo_sha": "8c4379901da70188ae6c51938e57d5ae49d7fa16",
+ "ultimo_sha": "6a566046bde107bdfce1bfcf94b68c674a29694a",
  "caja": {
-  "bsc": 3596.601466018783,
+  "bsc": 3576.601466018783,
   "robinhood": 19.841283224650354
  }
 }
