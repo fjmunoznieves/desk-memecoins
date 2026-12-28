@@ -1,0 +1,28 @@
+name: anillo_bscmin1
+# 28-dic: anillo de rug sobre BSC minuto 1 (solo mide). Manual.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Medir
+        env:
+          BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+        run: python3 scripts/anillo_bscmin1.py
+      - name: Guardar
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/estudios/bsc_todo30/anillo_bscmin1* /tmp/ || exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            cp /tmp/anillo_bscmin1* datos/estudios/bsc_todo30/
+            git add datos/estudios/bsc_todo30/anillo_bscmin1* && git commit -qm "anillo_bscmin1" || true
+            git push -q origin HEAD:main && break
+            sleep 10
+          done
