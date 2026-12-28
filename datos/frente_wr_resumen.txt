@@ -1,8 +1,9 @@
-FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-28 03:35 UTC | desde 09-dic 14:15 UTC
-Ciclo: candidatos 835 (bsc 701, robinhood 134) | con datos DS 835 | en población 20 | señales nuevas 0 | total señales 526 | medidas 454 | esperando 24 h 20
+FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2026-12-28 03:40 UTC | desde 09-dic 14:15 UTC
+Ciclo: candidatos 826 (bsc 694, robinhood 132) | con datos DS 826 | en población 20 | señales nuevas 1 | total señales 527 | medidas 455 | esperando 24 h 20
   bsc: n 162 | acierto 35 % | ganancias +7312.1 / pérdidas -872.4 | neto +6439.7 USD (regla W en los mismos +308.5) | sin top3 +4432.3 | mitades +3492.1 / +2947.6
-  robinhood: n 292 | acierto 36 % | ganancias +2387.0 / pérdidas -1372.0 | neto +1015.1 USD (regla W en los mismos +966.9) | sin top3 +920.2 | mitades +641.4 / +373.6
+  robinhood: n 293 | acierto 35 % | ganancias +2387.0 / pérdidas -1382.7 | neto +1004.4 USD (regla W en los mismos +958.9) | sin top3 +909.5 | mitades +641.4 / +362.9
 Señales W-R (más recientes primero):
+  2026-12-28 03:38 UTC | CUBA | robinhood | 0x1Bb95D91E688f9Ba7B2d6735afb6fB179c42C32c | MC 177k | puntaje 0.32 | 1.ª vista: bajo corte (0.3174) | pendiente | https://dexscreener.com/robinhood/0x1Bb95D91E688f9Ba7B2d6735afb6fB179c42C32c
   2026-12-28 02:23 UTC | SI | robinhood | 0x863Ac6387A1d95b971eD532DD01AACa38216dBE8 | MC 132k | puntaje 0.32 | 1.ª vista: bajo corte (0.2962) | pendiente | https://dexscreener.com/robinhood/0x863Ac6387A1d95b971eD532DD01AACa38216dBE8
   2026-12-28 01:29 UTC | IRA | robinhood | 0x4009E470Be0b7627cC4D790fFaB0f4787b4FA19F | MC 97k | puntaje 0.34 | 1.ª vista: bajo corte (0.2873) | pendiente | https://dexscreener.com/robinhood/0x4009E470Be0b7627cC4D790fFaB0f4787b4FA19F
   2026-12-28 01:24 UTC | QTSwap | bsc | 0xbDAF8fe4A84A13780d4750A0b2eab94245687777 | MC 62k | puntaje 0.40 | 1.ª vista: bajo corte (0.3017) | pendiente | https://dexscreener.com/bsc/0xbDAF8fe4A84A13780d4750A0b2eab94245687777
@@ -22,7 +23,7 @@ Señales W-R (más recientes primero):
   2026-12-27 08:17 UTC | TPC | bsc | 0xf92F88D2200Fcea33a2f8De6db079bA2d4E37777 | MC 41k | puntaje 0.32 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xf92F88D2200Fcea33a2f8De6db079bA2d4E37777
   2026-12-27 07:37 UTC | 量子狗 | bsc | 0x19Fe6ad4389eC7053fCE35D12Cd2573148b07777 | MC 704k | puntaje 0.34 | 1.ª vista: bajo corte (0.2842) | pendiente | https://dexscreener.com/bsc/0x19Fe6ad4389eC7053fCE35D12Cd2573148b07777
   2026-12-27 03:35 UTC | Takin | robinhood | 0x04EA0bFBa7831D2000CC9E59A2DDb97A5DBf8738 | MC 156k | puntaje 0.36 | 1.ª vista: bajo corte (0.3041) | pendiente | https://dexscreener.com/robinhood/0x04EA0bFBa7831D2000CC9E59A2DDb97A5DBf8738
-  2026-12-27 03:25 UTC | CatCursor | robinhood | 0xD8d81502a8542B22F5fd115E9915D273121ea9E3 | MC 298k | puntaje 0.34 | 1.ª vista: bajo corte (0.3102) | pendiente | https://dexscreener.com/robinhood/0xD8d81502a8542B22F5fd115E9915D273121ea9E3
+  2026-12-27 03:25 UTC | CatCursor | robinhood | 0xD8d81502a8542B22F5fd115E9915D273121ea9E3 | MC 298k | puntaje 0.34 | 1.ª vista: bajo corte (0.3102) | piso -50 % x0.50 -10.7 USD (pico x1.68) | https://dexscreener.com/robinhood/0xD8d81502a8542B22F5fd115E9915D273121ea9E3
   2026-12-27 01:05 UTC | AC | bsc | 0x5dcC35a73D4B33257FF43A594b89A281e2b48E7c | MC 130k | puntaje 0.34 | 1.ª vista: fuera de población | piso -35 % x0.41 -12.3 USD (pico x1.19) | https://dexscreener.com/bsc/0x5dcC35a73D4B33257FF43A594b89A281e2b48E7c
   2026-12-26 17:02 UTC | FOX | bsc | 0xBA93d4eDB16c703be08Ad85b80FD4Bb583407777 | MC 205k | puntaje 0.32 | 1.ª vista: bajo corte (0.2705) | fin 24 h x0.81 -4.8 USD (pico x1.01) | https://dexscreener.com/bsc/0xBA93d4eDB16c703be08Ad85b80FD4Bb583407777
   2026-12-26 16:21 UTC | SKYAI | bsc | 0xcb851EF97A9c192BFb65A00203F3aeAf6dd87777 | MC 1483k | puntaje 0.35 | 1.ª vista: bajo corte (0.2391) | piso -35 % x0.59 -8.9 USD (pico x4.81) | https://dexscreener.com/bsc/0xcb851EF97A9c192BFb65A00203F3aeAf6dd87777
@@ -32,4 +33,3 @@ Señales W-R (más recientes primero):
   2026-12-26 12:27 UTC | AIUNI | bsc | 0x369B16b93D51E9c7Bfe0d9910769391D0CD57777 | MC 1014k | puntaje 0.33 | 1.ª vista: bajo corte (0.2878) | fin 24 h x1.08 +0.3 USD (pico x1.23) | https://dexscreener.com/bsc/0x369B16b93D51E9c7Bfe0d9910769391D0CD57777
   2026-12-26 08:22 UTC | CHONK | robinhood | 0x717D38587504b79E2e888c860bD1569C0D5984af | MC 913k | puntaje 0.58 | 1.ª vista: fuera de población | TP x2 x2.22 +21.7 USD (pico x25.89) | https://dexscreener.com/robinhood/0x717D38587504b79E2e888c860bD1569C0D5984af
   2026-12-26 04:31 UTC | POKE | robinhood | 0x2E094161f5e81Cf89B8F7A17aa7F09bd9866E67C | MC 95k | puntaje 0.32 | 1.ª vista: bajo corte (0.3025) | fin 24 h x1.89 +15.6 USD (pico x1.89) | https://dexscreener.com/robinhood/0x2E094161f5e81Cf89B8F7A17aa7F09bd9866E67C
-  2026-12-26 03:37 UTC | 九羊启泰 | bsc | 0xB206024238854bF10CD9a45415Ce14f48fF77777 | MC 58k | puntaje 0.32 | 1.ª vista: bajo corte (0.2674) | fin 24 h x0.84 -4.2 USD (pico x0.98) | https://dexscreener.com/bsc/0xB206024238854bF10CD9a45415Ce14f48fF77777
