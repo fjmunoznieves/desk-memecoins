@@ -21,6 +21,7 @@ jobs:
           git -C /tmp/rama_evm sparse-checkout set evm_min
           du -sh /tmp/rama_evm/evm_min
       - run: python3 scripts/rh_rafaga_cadena.py
+        timeout-minutes: 270
       - name: Guardar
         if: always()
         run: |

@@ -32,8 +32,9 @@ lat = int(rpc("eth_blockNumber", []), 16)
 def logs(a, z, topics):
     L = rpc("eth_getLogs", [{"address": PM, "fromBlock": hex(a), "toBlock": hex(min(z, lat)), "topics": topics}])
     if L is not None: return L
-    if z - a < 500: return []
-    m = (a + z) // 2; return logs(a, m, topics) + logs(m + 1, z, topics)
+    if z - a < 4000: return None
+    m = (a + z) // 2; A = logs(a, m, topics); B = logs(m + 1, z, topics)
+    return None if A is None or B is None else A + B
 def uno(x):
     tok = x["tok"]; pc = POOL.get(tok)
     if not pc: return dict(x, cadena=None, cmotivo="sin pool")
@@ -42,7 +43,9 @@ def uno(x):
     te = x["t"] + 60; b0 = bloque(te - 120); b1 = bloque(te + 86400 + 600); be = bloque(te); bfin = bloque(te + 86400)
     pr2 = []; p0 = None; a = b0; n = 0
     while a <= b1:   # v2: por tramos con salida temprana (TP/piso) para no leer 24 h enteras
-        for g in logs(a, min(a + 100000, b1), [SWAP, pool]):
+        G = logs(a, min(a + 30000, b1), [SWAP, pool])
+        if G is None: return dict(x, cadena=None, cmotivo="rpc no responde", nsw=n)
+        for g in G:
             d = g["data"][2:]; sq = int(d[128:192], 16); b = int(g["blockNumber"], 16)
             if not sq or b < be: continue
             p = (2 ** 192) / (sq * sq); n += 1
@@ -51,13 +54,17 @@ def uno(x):
             if p >= 2 * p0: return dict(x, cadena=19.2, cmotivo="tp", nsw=n)
             if p <= 0.5 * p0: return dict(x, cadena=-10.2, cmotivo="piso", nsw=n)
             pr2.append((b, p))
-        a += 100001
+        a += 30001
     if p0 is None: return dict(x, cadena=-20.0, cmotivo="sin swaps tras entrada (-20)", nsw=0)
     if not pr2: return dict(x, cadena=-20.0, cmotivo="muerto (-20)", nsw=n)
     pf = pr2[-1][1]
     if pr2[-1][0] < bloque(te + 23 * 3600) and pf < 0.1 * p0: return dict(x, cadena=-20.0, cmotivo="muerto (-20)", nsw=n)
     return dict(x, cadena=20 * pf / p0 * 0.98 - 20, cmotivo="último swap", nsw=n)
-def uno_g(x):   # v2: solo se verifican en cadena las que el grabador cerró con 'ultimo' o 'sin datos'; el resto queda con su cierre del grabador
+T0 = time.time(); HECHAS = [0]
+def uno_g(x):
+    HECHAS[0] += 1
+    if HECHAS[0] % 10 == 0: print("progreso", HECHAS[0], "de", len(S), f"{(time.time()-T0)/60:.0f} min", flush=True)
+    if time.time() - T0 > 200 * 60 and x.get("motivo") in ("ultimo", "sin datos"): return dict(x, cadena=None, cmotivo="sin tiempo")   # v2: solo se verifican en cadena las que el grabador cerró con 'ultimo' o 'sin datos'; el resto queda con su cierre del grabador
     if x.get("motivo") not in ("ultimo", "sin datos"): return dict(x, cadena=x["usd"], cmotivo="grabador " + str(x.get("motivo")))
     try: return uno(x)
     except Exception as e: return dict(x, cadena=None, cmotivo="error " + repr(e)[:60])
