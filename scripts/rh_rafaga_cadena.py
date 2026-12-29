@@ -50,9 +50,9 @@ def uno(x):
             if not sq or b < be: continue
             p = (2 ** 192) / (sq * sq); n += 1
             if p0 is None: p0 = p; continue
-            if b > bfin: return dict(x, cadena=20 * p / p0 * 0.98 - 20, cmotivo="24h", nsw=n)
-            if p >= 2 * p0: return dict(x, cadena=19.2, cmotivo="tp", nsw=n)
-            if p <= 0.5 * p0: return dict(x, cadena=-10.2, cmotivo="piso", nsw=n)
+            if b > bfin: return dict(x, cadena=20 * p / p0 * 0.98 - 20, cmotivo="24h", nsw=n, bsal=b)
+            if p >= 2 * p0: return dict(x, cadena=19.2, cmotivo="tp", nsw=n, bsal=b)
+            if p <= 0.5 * p0: return dict(x, cadena=-10.2, cmotivo="piso", nsw=n, bsal=b)
             pr2.append((b, p))
         a += 30001
     if p0 is None: return dict(x, cadena=-20.0, cmotivo="sin swaps tras entrada (-20)", nsw=0)
