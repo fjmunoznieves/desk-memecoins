@@ -1,5 +1,5 @@
 {
- "hora_utc": "2026-12-29 00:17",
+ "hora_utc": "2026-12-29 10:04",
  "fuentes_ok": [
   "bluesky",
   "coingecko",
@@ -10,13 +10,166 @@
  ],
  "narrativas": [
   {
-   "tema": "Beau Greaves",
+   "tema": "Impossible Cloud Network Token",
+   "fuentes": [
+    "coingecko",
+    "coinmarketcap"
+   ],
+   "calor": 80,
+   "porque": [
+    "entre lo más buscado en CoinGecko (ICNT, puesto de capitalización 224)",
+    "entre lo más buscado en CoinMarketCap (ICNT, puesto 146)"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Magma Finance",
+   "fuentes": [
+    "coingecko",
+    "coinmarketcap"
+   ],
+   "calor": 80,
+   "porque": [
+    "entre lo más buscado en CoinGecko (MAGMA, puesto de capitalización 138)",
+    "entre lo más buscado en CoinMarketCap (MAGMA, puesto 218)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "HgkGmjw3XdbtTANhbQohh1bo6AbFPHHu9HQhjDCeLa9Q",
+    "sym": "MAGMA",
+    "liq": 1158858535,
+    "vol24": 20653,
+    "c24": 0,
+    "edad_h": 12.7
+   }
+  },
+  {
+   "tema": "SkyAI",
+   "fuentes": [
+    "coingecko",
+    "coinmarketcap"
+   ],
+   "calor": 80,
+   "porque": [
+    "entre lo más buscado en CoinGecko (SKYAI, puesto de capitalización 402)",
+    "entre lo más buscado en CoinMarketCap (SKYAI, puesto 332)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "9ZXBcoaw7fg8HqHUjXrRD9myUEKpTPSHh6uhZQBz2VRf",
+    "sym": "SKYAI",
+    "liq": 1639963921,
+    "vol24": 84444,
+    "c24": 0,
+    "edad_h": 451.3
+   }
+  },
+  {
+   "tema": "Cuba",
    "fuentes": [
     "wikipedia"
    ],
    "calor": 100,
    "porque": [
-    "125,964 visitas ayer en Wikipedia, nuevo en el top"
+    "288,592 visitas ayer en Wikipedia, 6.5× anteayer"
+   ],
+   "token": {
+    "cadena": "robinhood",
+    "token": "0xf8CF3b750AaFF264C585575aB6Bb81A9c7e4d1D0",
+    "sym": "CUBA",
+    "liq": 93552,
+    "vol24": 0,
+    "c24": 0,
+    "edad_h": 20.4
+   }
+  },
+  {
+   "tema": "Jarman Impey",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 100,
+   "porque": [
+    "146,666 visitas ayer en Wikipedia, nuevo en el top"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Marco Rubio",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 100,
+   "porque": [
+    "116,300 visitas ayer en Wikipedia, 7.6× anteayer"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "DgXjupqUXCMRzyR98WxKPdhxyLC72MdtMJULu4C3pump",
+    "sym": "Rubio",
+    "liq": 48287,
+    "vol24": 3616,
+    "c24": 12.47,
+    "edad_h": 7426.8
+   }
+  },
+  {
+   "tema": "Paul Anka",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 100,
+   "porque": [
+    "101,907 visitas ayer en Wikipedia, nuevo en el top"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Miguel Díaz-Canel",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 99,
+   "porque": [
+    "136,104 visitas ayer en Wikipedia, 5.9× anteayer"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "DYi6ng3Cp5coVcJBQoBRZPHWUYrvjBUCf4U3PJ1Upump",
+    "sym": "Miguel",
+    "liq": 4207,
+    "vol24": 36507,
+    "c24": -45.93,
+    "edad_h": 25.2
+   }
+  },
+  {
+   "tema": "Fidel Castro",
+   "fuentes": [
+    "wikipedia"
+   ],
+   "calor": 98,
+   "porque": [
+    "121,038 visitas ayer en Wikipedia, 5.8× anteayer"
+   ],
+   "token": {
+    "cadena": "robinhood",
+    "token": "0xb4121a3197464c27c98e50a796D68d9D72B1bb4d",
+    "sym": "FIDEL",
+    "liq": 76331,
+    "vol24": 235019,
+    "c24": 759,
+    "edad_h": 5.7
+   }
+  },
+  {
+   "tema": "NFL Players Statistical Milestones",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 90,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 1): The Detroit Lions defeated the New York Giants in a Monday Night Football matchup, with Jahmyr Gibbs recording his 20th rushing touchdown of the season. The gam…"
    ],
    "token": null
   },
@@ -25,42 +178,31 @@
    "fuentes": [
     "x_chainbase"
    ],
-   "calor": 90,
-   "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 1): BYD Executive Vice President Stella Li urged American automakers to compete globally rather than rely on tariff protection, suggesting Chinese EV manufacturers …"
-   ],
-   "token": null
-  },
-  {
-   "tema": "US Oil Reserve Hits Low",
-   "fuentes": [
-    "x_chainbase"
-   ],
    "calor": 88,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 2): Stocks of crude oil in the US Strategic Petroleum Reserve fell to 255.7 million barrels last week, marking the lowest level on record. The reserve has dropped s…"
+    "tema caliente en X según Chainbase Tops (puesto 2): Tesla has begun rolling out its Supervised Full Self-Driving feature in Sweden following regulatory approval, marking an expansion of its autonomous driving ope…"
    ],
    "token": null
   },
   {
-   "tema": "Kana Shindo Lingerie Campaign",
+   "tema": "Bank of Japan Defends Yen",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 86,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 3): Kana Shindo, a 33-year-old member of Tokyo's Minato Ward assembly and former livestreamer known as Princess Yuzuka, participated in a magazine modeling shoot fe…"
+    "tema caliente en X según Chainbase Tops (puesto 3): The Japanese yen has weakened to approximately 162 per dollar, approaching levels that previously triggered joint US-Japan intervention. Despite the Bank of Jap…"
    ],
    "token": null
   },
   {
-   "tema": "IRS Sets 2027 401k Limits",
+   "tema": "Putin Admits Missile Malfunction",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 84,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 4): The IRS has announced increased contribution limits for 401(k) plans effective in 2027, with the standard limit rising to $25,500. Catch-up contributions vary b…"
+    "tema caliente en X según Chainbase Tops (puesto 4): Russian President Vladimir Putin acknowledged that a cruise missile recently shot down in Finland belonged to Russia and entered Nordic airspace due to a techni…"
    ],
    "token": null
   },
@@ -71,112 +213,150 @@
    ],
    "calor": 82,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 5): Recent discussions highlight medical research regarding the physiological effects of exercise and external factors on human health. One study outlines how disti…"
+    "tema caliente en X según Chainbase Tops (puesto 5): Recent discussions highlight independent research challenging established health narratives. A study published in Medicine & Science in Sports & Exercise found …"
    ],
    "token": null
   },
   {
-   "tema": "US Farm Bill Halal Grants",
+   "tema": "HBO Potter Casting Debate",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 80,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 6): The US Congress passed the Farm, Food, and National Security Act of 2026, which authorizes $25 million per year from 2027 through 2031 for USDA grants supportin…"
+    "tema caliente en X según Chainbase Tops (puesto 6): The upcoming HBO Harry Potter series has generated significant online discussion regarding casting choices, particularly the portrayal of Severus Snape by Paapa…"
    ],
    "token": null
   },
   {
-   "tema": "2027 PDC World Darts Championship",
-   "fuentes": [
-    "wikipedia"
-   ],
-   "calor": 80,
-   "porque": [
-    "102,214 visitas ayer en Wikipedia, 4.0× anteayer"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Sheikh Hasina Returns Bangladesh",
+   "tema": "IMF Links Monetary Policy Inflation Control Debt",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 78,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 7): Former Prime Minister Sheikh Hasina has arrived at the India-Bangladesh border, attempting to return to Bangladesh despite facing a death sentence handed down i…"
+    "tema caliente en X según Chainbase Tops (puesto 7): New IMF research indicates that monetary policy can effectively reduce inflation in sub-Saharan Africa, particularly in regions with lower fiscal pressures and …"
    ],
    "token": null
   },
   {
-   "tema": "China Cuts Degrees For AI",
+   "tema": "Jensen Huang Gifts Nvidia Shares",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 76,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 8): China has reportedly eliminated more than 12,000 university degree programs over the past five years, with arts and humanities sectors facing the most significa…"
+    "tema caliente en X según Chainbase Tops (puesto 8): Nvidia CEO Jensen Huang transferred 933,000 NVDA shares on December 22 through his family trust. The distribution included 622,000 shares to The Jen-Hsun & Lori…"
    ],
    "token": null
   },
   {
-   "tema": "Yamal Named LaLiga Best Player",
+   "tema": "Pudgy Penguins Charity Drive",
    "fuentes": [
     "x_chainbase"
    ],
    "calor": 74,
    "porque": [
-    "tema caliente en X según Chainbase Tops (puesto 9): Lamine Yamal has been named LaLiga's Best Player for the 2025/26 season. Additionally, Hansi Flick received the Best Coach award and Joan Garcia won Best Save, …"
+    "tema caliente en X según Chainbase Tops (puesto 9): Members of the Pudgy Penguins NFT community engaged in various charitable activities during the holiday season. Participants donated to provide warm dinners for…"
    ],
    "token": null
   },
   {
-   "tema": "Magma Finance",
+   "tema": "Bangladesh Military Deployment Tension",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 72,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 10): Political developments in South Asia have centered on the potential return of ousted leaders and cabinet reshuffles. In Bangladesh, protests erupted in Dhaka re…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "Prediction Markets Track NFL",
+   "fuentes": [
+    "x_chainbase"
+   ],
+   "calor": 70,
+   "porque": [
+    "tema caliente en X según Chainbase Tops (puesto 11): Users on prediction platforms Probly and Dicey are analyzing the upcoming football match between Hull City and Leeds United. Market data indicates varying proba…"
+   ],
+   "token": null
+  },
+  {
+   "tema": "LayerZero",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (MAGMA, puesto de capitalización 139)"
+    "entre lo más buscado en CoinGecko (ZRO, puesto de capitalización 106)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "HgkGmjw3XdbtTANhbQohh1bo6AbFPHHu9HQhjDCeLa9Q",
-    "sym": "MAGMA",
-    "liq": 1158858535,
-    "vol24": 20411,
+    "token": "FK8rddNbxkfs8vBf5p18QMhEGgwJdVLkX7ByriNBDxhN",
+    "sym": "ZRO",
+    "liq": 1889856597,
+    "vol24": 90248,
     "c24": 0,
-    "edad_h": 2.9
+    "edad_h": 1693.7
    }
   },
   {
-   "tema": "Artificial Superintelligence Alliance",
+   "tema": "Monad",
    "fuentes": [
     "coingecko"
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinGecko (FET, puesto de capitalización 156)"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Collector Crypt",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (CARDS, puesto 286)"
+    "entre lo más buscado en CoinGecko (MON, puesto de capitalización 130)"
    ],
    "token": {
     "cadena": "solana",
-    "token": "98ZqwGWzZpWmPYYoEjGRuhjRaVz38dA4Xa5CmLpu3cLX",
-    "sym": "CARDS",
-    "liq": 643898280,
-    "vol24": 123,
-    "c24": -0.02,
-    "edad_h": 5196.8
+    "token": "FWyU3X2eBZm7uvgUxBQkxwKEfERMJD76L4FwbrJND1k8",
+    "sym": "MON",
+    "liq": 48804245,
+    "vol24": 203669,
+    "c24": 0,
+    "edad_h": 359.2
+   }
+  },
+  {
+   "tema": "Pendle",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (PENDLE, puesto de capitalización 155)"
+   ],
+   "token": {
+    "cadena": "solana",
+    "token": "2cWnZTGudu8EZ6J7D95YC2CUxunG7Mcu1mLsfsDR9Jam",
+    "sym": "PENDLE",
+    "liq": 2119755877,
+    "vol24": 90248,
+    "c24": 0,
+    "edad_h": 1770.9
+   }
+  },
+  {
+   "tema": "Clovis Network",
+   "fuentes": [
+    "coingecko"
+   ],
+   "calor": 70,
+   "porque": [
+    "entre lo más buscado en CoinGecko (CLO, puesto de capitalización 569)"
+   ],
+   "token": {
+    "cadena": "bsc",
+    "token": "0x81D3A238b02827F62B9f390f947D36d4A5bf89D2",
+    "sym": "CLO",
+    "liq": 1412,
+    "vol24": 0,
+    "c24": 0,
+    "edad_h": 0.1
    }
   },
   {
@@ -186,301 +366,107 @@
    ],
    "calor": 70,
    "porque": [
-    "entre lo más buscado en CoinMarketCap (HOME, puesto 183)"
+    "entre lo más buscado en CoinMarketCap (HOME, puesto 192)"
    ],
    "token": {
     "cadena": "solana",
     "token": "E9dXLdDmGv3ja5Sc55y8RnXmsBPNCC1X3Zca1aM3k7WT",
     "sym": "HOME",
-    "liq": 8237019,
-    "vol24": 96406,
+    "liq": 8237022,
+    "vol24": 90206,
     "c24": 0,
-    "edad_h": 3560.3
-   }
-  },
-  {
-   "tema": "SKYAI",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (SKYAI, puesto 199)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "9ZXBcoaw7fg8HqHUjXrRD9myUEKpTPSHh6uhZQBz2VRf",
-    "sym": "SKYAI",
-    "liq": 1639963921,
-    "vol24": 297338,
-    "c24": 0,
-    "edad_h": 441.5
-   }
-  },
-  {
-   "tema": "NVIDIA Tokenized bStocks",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (NVDAB, puesto 231)"
-   ],
-   "token": null
-  },
-  {
-   "tema": "Hyperlane",
-   "fuentes": [
-    "coinmarketcap"
-   ],
-   "calor": 70,
-   "porque": [
-    "entre lo más buscado en CoinMarketCap (HYPER, puesto 632)"
-   ],
-   "token": null
-  },
-  {
-   "tema": "The Onion Holiday Bowl",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 70,
-   "porque": [
-    "tendencia en Bluesky: Duke faces Arizona in San Diego in the satirical site's first bowl sponsorship, with AEW at halftime."
-   ],
-   "token": null
-  },
-  {
-   "tema": "elizabeth holmes",
-   "fuentes": [
-    "trends"
-   ],
-   "calor": 70,
-   "porque": [
-    "búsqueda en tendencia en Google (5000+)"
-   ],
-   "token": {
-    "cadena": "solana",
-    "token": "DiiTPZdpd9t3XorHiuZUu4E1FoSaQ7uGN4q9YkQupump",
-    "sym": "ELIZABETH",
-    "liq": 17412,
-    "vol24": 49,
-    "c24": -1.18,
-    "edad_h": 11356.5
-   }
-  },
-  {
-   "tema": "Jake Tapper's Cuba drone report",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 68,
-   "porque": [
-    "tendencia en Bluesky: The CNN anchor cited an administration source tying US action on Cuba to Houthi drone threats."
-   ],
-   "token": null
-  },
-  {
-   "tema": "Dream video game remakes",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 66,
-   "porque": [
-    "tendencia en Bluesky: Users pick a game at least 15 years old to remake with a billionaire's blank check."
-   ],
-   "token": null
-  },
-  {
-   "tema": "ICE detention and deportations",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 64,
-   "porque": [
-    "tendencia en Bluesky: Users discuss record deaths in custody, children held over Christmas, and a UN role in removals."
-   ],
-   "token": null
-  },
-  {
-   "tema": "Rubio family's Cuba exile story",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 62,
-   "porque": [
-    "tendencia en Bluesky: Users point out that Marco Rubio's parents left Cuba in 1956, years before Castro took power."
-   ],
-   "token": null
-  },
-  {
-   "tema": "Avengers: Doomsday",
-   "fuentes": [
-    "bluesky"
-   ],
-   "calor": 60,
-   "porque": [
-    "tendencia en Bluesky: Users discuss the latest Marvel film, including Joe Russo's comments about Doctor Doom."
-   ],
-   "token": {
-    "cadena": "robinhood",
-    "token": "0x864fDdD2309752cDFcc8CFD66b9017BEB3E71e18",
-    "sym": "DOOMSDAY",
-    "liq": 14370,
-    "vol24": 144,
-    "c24": 0,
-    "edad_h": 1585.3
+    "edad_h": 3570.1
    }
   }
  ],
  "cruces_h18": [
   {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "IRS Sets 2027 401k Limits",
-   "fuentes": "x_chainbase,trending 1h",
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "Fidel Castro",
+   "fuentes": "wikipedia,trending 5m",
    "cadena": "solana",
-   "token": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-   "sym": "2027",
-   "liq": 66130,
-   "mc": 701992,
-   "c1": 17.88,
+   "token": "4DQuaTikwvKPQVm6rnsAz6WuccXS6tLgdhsyNguupump",
+   "sym": "FIDEL",
+   "liq": 33370,
+   "mc": 192736,
+   "c1": -16.06,
    "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "US Farm Bill Halal Grants",
-   "fuentes": "x_chainbase,trending 1h",
-   "cadena": "solana",
-   "token": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-   "sym": "2027",
-   "liq": 66130,
-   "mc": 701992,
-   "c1": 17.88,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "2027 PDC World Darts Championship",
-   "fuentes": "wikipedia,trending 1h",
-   "cadena": "solana",
-   "token": "8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump",
-   "sym": "2027",
-   "liq": 66130,
-   "mc": 701992,
-   "c1": 17.88,
-   "seguridad": "",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "Jake Tapper's Cuba drone report",
-   "fuentes": "bluesky,trending 24h",
-   "cadena": "solana",
-   "token": "27T4BetBEXjxfqeUb7WWcCz8rKPUJuxNu2CGzApPpump",
-   "sym": "CUBA",
-   "liq": 62187,
-   "mc": 147882,
-   "c1": 2.27,
-   "seguridad": "top10",
-   "aviso": "no",
-   "nuestras": "A0 B0 C0"
-  },
-  {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "Rubio family's Cuba exile story",
-   "fuentes": "bluesky,trending 24h",
-   "cadena": "solana",
-   "token": "27T4BetBEXjxfqeUb7WWcCz8rKPUJuxNu2CGzApPpump",
-   "sym": "CUBA",
-   "liq": 62187,
-   "mc": 147882,
-   "c1": 2.27,
-   "seguridad": "top10",
    "aviso": "no",
    "nuestras": "A0 B0 C0"
   }
  ],
  "huecos_h19": [
   {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "Beau Greaves",
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "Impossible Cloud Network Token",
+   "fuentes": "coingecko,coinmarketcap",
+   "calor": 80,
+   "porque": "entre lo más buscado en CoinGecko (ICNT, puesto de capitalización 224) | entre lo más buscado en CoinMarketCap (ICNT, puesto 146)",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "Jarman Impey",
    "fuentes": "wikipedia",
    "calor": 100,
-   "porque": "125,964 visitas ayer en Wikipedia, nuevo en el top",
+   "porque": "146,666 visitas ayer en Wikipedia, nuevo en el top",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "BYD Urges US Entry",
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "Paul Anka",
+   "fuentes": "wikipedia",
+   "calor": 100,
+   "porque": "101,907 visitas ayer en Wikipedia, nuevo en el top",
+   "idea": "idea paper (no se crea nada)"
+  },
+  {
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "NFL Players Statistical Milestones",
    "fuentes": "x_chainbase",
    "calor": 90,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 1): BYD Executive Vice President Stella Li urged American automakers to compete globally rather than rely on tariff protection, suggesting Chinese EV manufacturers …",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 1): The Detroit Lions defeated the New York Giants in a Monday Night Football matchup, with Jahmyr Gibbs recording his 20th rushing touchdown of the season. The gam…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "US Oil Reserve Hits Low",
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "BYD Urges US Entry",
    "fuentes": "x_chainbase",
    "calor": 88,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 2): Stocks of crude oil in the US Strategic Petroleum Reserve fell to 255.7 million barrels last week, marking the lowest level on record. The reserve has dropped s…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 2): Tesla has begun rolling out its Supervised Full Self-Driving feature in Sweden following regulatory approval, marking an expansion of its autonomous driving ope…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "Kana Shindo Lingerie Campaign",
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "Bank of Japan Defends Yen",
    "fuentes": "x_chainbase",
    "calor": 86,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 3): Kana Shindo, a 33-year-old member of Tokyo's Minato Ward assembly and former livestreamer known as Princess Yuzuka, participated in a magazine modeling shoot fe…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 3): The Japanese yen has weakened to approximately 162 per dollar, approaching levels that previously triggered joint US-Japan intervention. Despite the Bank of Jap…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "IRS Sets 2027 401k Limits",
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
+   "tema": "Putin Admits Missile Malfunction",
    "fuentes": "x_chainbase",
    "calor": 84,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 4): The IRS has announced increased contribution limits for 401(k) plans effective in 2027, with the standard limit rising to $25,500. Catch-up contributions vary b…",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 4): Russian President Vladimir Putin acknowledged that a cruise missile recently shot down in Finland belonged to Russia and entered Nordic airspace due to a techni…",
    "idea": "idea paper (no se crea nada)"
   },
   {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
+   "ts": 1798538652,
+   "hora_utc": "2026-12-29 10:04",
    "tema": "Exercise Impacts PCOS Aging",
    "fuentes": "x_chainbase",
    "calor": 82,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 5): Recent discussions highlight medical research regarding the physiological effects of exercise and external factors on human health. One study outlines how disti…",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "US Farm Bill Halal Grants",
-   "fuentes": "x_chainbase",
-   "calor": 80,
-   "porque": "tema caliente en X según Chainbase Tops (puesto 6): The US Congress passed the Farm, Food, and National Security Act of 2026, which authorizes $25 million per year from 2027 through 2031 for USDA grants supportin…",
-   "idea": "idea paper (no se crea nada)"
-  },
-  {
-   "ts": 1798503422,
-   "hora_utc": "2026-12-29 00:17",
-   "tema": "2027 PDC World Darts Championship",
-   "fuentes": "wikipedia",
-   "calor": 80,
-   "porque": "102,214 visitas ayer en Wikipedia, 4.0× anteayer",
+   "porque": "tema caliente en X según Chainbase Tops (puesto 5): Recent discussions highlight independent research challenging established health narratives. A study published in Medicine & Science in Sports & Exercise found …",
    "idea": "idea paper (no se crea nada)"
   }
  ]
