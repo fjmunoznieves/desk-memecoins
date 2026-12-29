@@ -554,7 +554,8 @@
   "0xc56d8cd0b827d9805bc4c438e2538b6c13a124c6",
   "0x2444688daf3ab61010a4cd330773cedf33117777",
   "0xca5200000000000000000072d6bfed53c0c07777",
-  "0xc93cb7f77e46d827a28e7e9a3feb6b1d8a5ee972"
+  "0xc93cb7f77e46d827a28e7e9a3feb6b1d8a5ee972",
+  "0xd3675761249463eecd666990a064e253f125916a"
  ],
  "abiertas": {
   "0x2705472014f6e348B5a87ADbE14FEf134F637777": {
@@ -583,7 +584,7 @@
    "p_entrada": 0.05383,
    "tokens": 369.9037329041922,
    "cobrado": 0.0,
-   "max": 0.05949,
+   "max": 0.07605,
    "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
@@ -599,25 +600,9 @@
    "p_entrada": 0.0007485,
    "tokens": 25842.950353350832,
    "cobrado": 0.0,
-   "max": 0.0007997,
+   "max": 0.000851,
    "armado": false,
    "sell_tax": 0.0299,
-   "sin_precio_desde": 0,
-   "gas_compra": 0.1
-  },
-  "0xCA5200000000000000000072d6bfEd53c0C07777": {
-   "real": false,
-   "cadena": "bsc",
-   "sym": "\u9020\u6d6a",
-   "pool": "0x9D318fae83273F0160B4bd7DcaD54189566fC40d",
-   "ts_senal": 1798557514.0,
-   "t_entrada": 1798557563.4119756,
-   "p_entrada": 0.0007922,
-   "tokens": 25146.78520542789,
-   "cobrado": 0.0,
-   "max": 0.0008738,
-   "armado": false,
-   "sell_tax": 0.0,
    "sin_precio_desde": 0,
    "gas_compra": 0.1
   },
@@ -631,7 +616,23 @@
    "p_entrada": 0.09027,
    "tokens": 220.5302537939971,
    "cobrado": 0.0,
-   "max": 0.1366,
+   "max": 0.1692,
+   "armado": false,
+   "sell_tax": 0.0,
+   "sin_precio_desde": 0,
+   "gas_compra": 0.1
+  },
+  "0xD3675761249463eecD666990A064e253F125916A": {
+   "real": false,
+   "cadena": "bsc",
+   "sym": "\u5584\u7ef5\u7ef5",
+   "pool": "0xd86426bb0f93f06c5c9e64d0343cdc49704A7b68",
+   "ts_senal": 1798565353.0,
+   "t_entrada": 1798565500.7344308,
+   "p_entrada": 0.0001025,
+   "tokens": 194251.73882208567,
+   "cobrado": 0.0,
+   "max": 0.0001384,
    "armado": false,
    "sell_tax": 0.0,
    "sin_precio_desde": 0,
@@ -640,13 +641,13 @@
  },
  "pausado_hasta": 0,
  "pausa_manual": false,
- "perdidas_seguidas": 1,
+ "perdidas_seguidas": 2,
  "dia": "2026-12-29",
- "pnl_dia": 298.3121568913788,
+ "pnl_dia": 290.9509976844001,
  "tg_offset": 0,
- "ultimo_sha": "49fff02f0a95fa5ece757616a56807912f42ee22",
+ "ultimo_sha": "7695c16b9b7f6603acd0bfe65815cef70471dfeb",
  "caja": {
-  "bsc": 3850.518579209694,
+  "bsc": 3843.257420002715,
   "robinhood": 19.841283224650354
  }
 }
