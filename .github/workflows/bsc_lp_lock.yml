@@ -1,0 +1,28 @@
+name: bsc_lp_lock
+# 30-dic: ¿quién tenía las fichas de liquidez al entrar? (quemada / contrato / billetera) vs rug, BSC minuto 1 filtro. Manual, solo lectura.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Medir
+        env:
+          BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+        run: python3 scripts/bsc_lp_lock.py
+      - name: Guardar
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/estudios/bsc_todo30/lp_lock* /tmp/ || exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            cp /tmp/lp_lock* datos/estudios/bsc_todo30/
+            git add datos/estudios/bsc_todo30/lp_lock* && git commit -qm "bsc_lp_lock" || true
+            git push -q origin HEAD:main && break
+            sleep 10
+          done
