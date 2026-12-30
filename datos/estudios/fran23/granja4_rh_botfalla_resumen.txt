@@ -1,0 +1,26 @@
+Granja RH parte 4: ventas reales en 24 h por token (Transfer hacia el PoolManager), 166 señales 2026-12-27 14:39:17 a 2026-12-29 08:19:49
+ojo: si se compra por un router, el que recibe el token puede ser el router; la venta sí sale de la billetera
+K=3: repetidoras 66 | tokens con venta real de no repetidora tras la señal: 5/166 (tp 3/156, rug 1/9) | con compra de no repetidora: 20
+K=10: repetidoras 65 | tokens con venta real de no repetidora tras la señal: 8/166 (tp 6/156, rug 1/9) | con compra de no repetidora: 23
+K=25: repetidoras 65 | tokens con venta real de no repetidora tras la señal: 8/166 (tp 6/156, rug 1/9) | con compra de no repetidora: 23
+día 2026-12-27 (K=10): tokens 22 | con compra externa 5 | con venta externa real tras la señal 1 | tp 1/20 rug 0/2
+día 2026-12-28 (K=10): tokens 48 | con compra externa 11 | con venta externa real tras la señal 4 | tp 3/42 rug 1/6
+día 2026-12-29 (K=10): tokens 96 | con compra externa 7 | con venta externa real tras la señal 3 | tp 2/94 rug 0/1
+repetición de billeteras (en cuántos tokens aparece): [(1, 357), (2, 5), (3, 1), (30, 65)]
+BOT ok (K=3): tokens 153 | con venta real de billetera externa tras la señal 4 | tp 3/144
+BOT venta_falla (K=3): tokens 13 | con venta real de billetera externa tras la señal 1 | tp 0/12
+BOT ok (K=10): tokens 153 | con venta real de billetera externa tras la señal 7 | tp 6/144
+BOT venta_falla (K=10): tokens 13 | con venta real de billetera externa tras la señal 1 | tp 0/12
+  falla 2026-12-27 17:09:24 0x1d288950505cdc622e90de3b09016d7c4349575e tp vendedores externos tras señal 0 | vendedores totales 48
+  falla 2026-12-27 17:19:19 0x62e8ca9de3cd535a825766a1e456f1428140b64d tp vendedores externos tras señal 0 | vendedores totales 47
+  falla 2026-12-27 18:29:20 0xdc680975e97f66e1cfe507514cac58748bd1a749 tp vendedores externos tras señal 0 | vendedores totales 51
+  falla 2026-12-28 19:09:26 0xd22650eef91b560cbcf5bc8a96a11419ff8e3e97 tp vendedores externos tras señal 0 | vendedores totales 32
+  falla 2026-12-28 19:39:23 0x97a57145685c67e567a3ce8f0d6943a7db9a35fa tp vendedores externos tras señal 0 | vendedores totales 43
+  falla 2026-12-28 21:29:39 0x5997b610da874535cdfa9f31ba8eec8731da7777 tp vendedores externos tras señal 0 | vendedores totales 4
+  falla 2026-12-28 22:09:36 0x778bd2cd769c4b49757e45d7bacfeff2dea6130c rug vendedores externos tras señal 5 | vendedores totales 7
+  falla 2026-12-29 00:29:25 0xe6b7ce6dd0aae2823bd0be3cde9ceb40aa2b3256 tp vendedores externos tras señal 0 | vendedores totales 48
+  falla 2026-12-29 00:59:19 0x8fb8e7a8fd07e4713e4527bba431815addb870c0 tp vendedores externos tras señal 0 | vendedores totales 49
+  falla 2026-12-29 03:09:25 0x24fbd0080c2baae868d4d2594a82d04444227777 tp vendedores externos tras señal 0 | vendedores totales 4
+  falla 2026-12-29 04:09:28 0x2a6d695f5c72fd54b3ac46cd889e6a08cf677777 tp vendedores externos tras señal 0 | vendedores totales 4
+  falla 2026-12-29 04:39:34 0x84f903c31c13a3fc072d141ece38146ecced7777 tp vendedores externos tras señal 0 | vendedores totales 4
+  falla 2026-12-29 07:49:27 0x63780ad81a5cf332d2a7d51eaa2d84501eb17777 tp vendedores externos tras señal 0 | vendedores totales 4

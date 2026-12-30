@@ -1,0 +1,3524 @@
+{
+ "resumen": [
+  "Granja RH parte 4: ventas reales en 24 h por token (Transfer hacia el PoolManager), 166 se\u00f1ales 2026-12-27 14:39:17 a 2026-12-29 08:19:49",
+  "ojo: si se compra por un router, el que recibe el token puede ser el router; la venta s\u00ed sale de la billetera",
+  "K=3: repetidoras 66 | tokens con venta real de no repetidora tras la se\u00f1al: 5/166 (tp 3/156, rug 1/9) | con compra de no repetidora: 20",
+  "K=10: repetidoras 65 | tokens con venta real de no repetidora tras la se\u00f1al: 8/166 (tp 6/156, rug 1/9) | con compra de no repetidora: 23",
+  "K=25: repetidoras 65 | tokens con venta real de no repetidora tras la se\u00f1al: 8/166 (tp 6/156, rug 1/9) | con compra de no repetidora: 23",
+  "d\u00eda 2026-12-27 (K=10): tokens 22 | con compra externa 5 | con venta externa real tras la se\u00f1al 1 | tp 1/20 rug 0/2",
+  "d\u00eda 2026-12-28 (K=10): tokens 48 | con compra externa 11 | con venta externa real tras la se\u00f1al 4 | tp 3/42 rug 1/6",
+  "d\u00eda 2026-12-29 (K=10): tokens 96 | con compra externa 7 | con venta externa real tras la se\u00f1al 3 | tp 2/94 rug 0/1",
+  "repetici\u00f3n de billeteras (en cu\u00e1ntos tokens aparece): [(1, 357), (2, 5), (3, 1), (30, 65)]",
+  "BOT ok (K=3): tokens 153 | con venta real de billetera externa tras la se\u00f1al 4 | tp 3/144",
+  "BOT venta_falla (K=3): tokens 13 | con venta real de billetera externa tras la se\u00f1al 1 | tp 0/12",
+  "BOT ok (K=10): tokens 153 | con venta real de billetera externa tras la se\u00f1al 7 | tp 6/144",
+  "BOT venta_falla (K=10): tokens 13 | con venta real de billetera externa tras la se\u00f1al 1 | tp 0/12",
+  "  falla 2026-12-27 17:09:24 0x1d288950505cdc622e90de3b09016d7c4349575e tp vendedores externos tras se\u00f1al 0 | vendedores totales 48",
+  "  falla 2026-12-27 17:19:19 0x62e8ca9de3cd535a825766a1e456f1428140b64d tp vendedores externos tras se\u00f1al 0 | vendedores totales 47",
+  "  falla 2026-12-27 18:29:20 0xdc680975e97f66e1cfe507514cac58748bd1a749 tp vendedores externos tras se\u00f1al 0 | vendedores totales 51",
+  "  falla 2026-12-28 19:09:26 0xd22650eef91b560cbcf5bc8a96a11419ff8e3e97 tp vendedores externos tras se\u00f1al 0 | vendedores totales 32",
+  "  falla 2026-12-28 19:39:23 0x97a57145685c67e567a3ce8f0d6943a7db9a35fa tp vendedores externos tras se\u00f1al 0 | vendedores totales 43",
+  "  falla 2026-12-28 21:29:39 0x5997b610da874535cdfa9f31ba8eec8731da7777 tp vendedores externos tras se\u00f1al 0 | vendedores totales 4",
+  "  falla 2026-12-28 22:09:36 0x778bd2cd769c4b49757e45d7bacfeff2dea6130c rug vendedores externos tras se\u00f1al 5 | vendedores totales 7",
+  "  falla 2026-12-29 00:29:25 0xe6b7ce6dd0aae2823bd0be3cde9ceb40aa2b3256 tp vendedores externos tras se\u00f1al 0 | vendedores totales 48",
+  "  falla 2026-12-29 00:59:19 0x8fb8e7a8fd07e4713e4527bba431815addb870c0 tp vendedores externos tras se\u00f1al 0 | vendedores totales 49",
+  "  falla 2026-12-29 03:09:25 0x24fbd0080c2baae868d4d2594a82d04444227777 tp vendedores externos tras se\u00f1al 0 | vendedores totales 4",
+  "  falla 2026-12-29 04:09:28 0x2a6d695f5c72fd54b3ac46cd889e6a08cf677777 tp vendedores externos tras se\u00f1al 0 | vendedores totales 4",
+  "  falla 2026-12-29 04:39:34 0x84f903c31c13a3fc072d141ece38146ecced7777 tp vendedores externos tras se\u00f1al 0 | vendedores totales 4",
+  "  falla 2026-12-29 07:49:27 0x63780ad81a5cf332d2a7d51eaa2d84501eb17777 tp vendedores externos tras se\u00f1al 0 | vendedores totales 4"
+ ],
+ "por_k": {
+  "3": [
+   {
+    "contrato": "0x439282218b30ccedf6b838e6e14dbf16165716ee",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x270ba285d65c04e0f231dae7b42f98ce1288ddf3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2c241121adc4370de20405ec3ddca31b2c5a9c25",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x72ac5b8705947da319a7e136e33e409cb07804b0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xdf05c55903fa2e357f0a33037b251d8146ed5af6",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x932cb0c751fc77b9ea664d35f372fdc51549e7da",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf3d7f0ebeb8b75288e903ed2224989c91f11e4d9",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xd96959aed3d390aedfc6685c75ad39e6bb488b68",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd8852ee844cfd0fb4259135c612bda6d45d335d0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9d909003db04c3607f531243c3af6c4954968bc8",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5753e3f5cf84ef344cf13405b4eceac77b530d39",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7282f162762dc708d0b5d0e77754e640e8d50ab4",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1d288950505cdc622e90de3b09016d7c4349575e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62e8ca9de3cd535a825766a1e456f1428140b64d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2fce7f9f67242b45c3c5e8bff3947f3d1599fdaf",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9f5afbea3428cdf1c5e9272b5a3250bc41c6915c",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7d512f77937afd5e80e3773c04476a4502579235",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa1e38f33d1b417cfa2c0b2efaa5b6ced79021d78",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd3d9237d0889f9bd1951a6bd81bc0af003d4cf63",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xdc680975e97f66e1cfe507514cac58748bd1a749",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9cbe5123d8e41aa2974cf6a2beb567c52276e9da",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x350a19f9514a924e97d850898fbb7dbaf7134672",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9901046819e7d4bf37ada28e792c1f5cede53008",
+    "motivo": "rug",
+    "ext_compradores": 12,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x203d52a8e4b947bda54d9e33e5c3595f76314aa9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd22650eef91b560cbcf5bc8a96a11419ff8e3e97",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4c269c7226b6aaea75b4ca0bfe40864a764c98c5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xcbfae1bc168004bdccc2db1795c9d61004057cdb",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x97a57145685c67e567a3ce8f0d6943a7db9a35fa",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x41b707329efc0fa42f8ec40f7a745ec8ad91212d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc2abed11ad316ea35cb74127e843c9c2df3d7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xe16b5f396979e9e99deda281c076974e644c4ccb",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xbe846322e033b3715051b38d39d76771973e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7fbf3a32a252175fb743d301c5b614533b967777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x08c60a9c3749eb60f72cb70626356bde296e0c81",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa11274c5db5ec4f45b6e356d49b462adfd1a7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa2d7d47cba92a94d80da8396aa3c6c75873d34a4",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x712a556133582dbe88fe3269fac88a1aa61f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8ed5d0733ba0682ee5aa14f565ac6f1e3d56d9ef",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe1dda52b947829b3843e40d094c308c8d5b97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xda3d885adb5bfbbe814134eab7c51fc42ecf2617",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5f6e8a98c69c1a36ed289f0ce7f185ace4e37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x946c6e262f3e9f68c72861b9f506723882966dfc",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfd706cbc7a2a92abe92c8e12f34f6a157b1f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x58a718cf764f291bb531b38b0d63188ca3d527a2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5997b610da874535cdfa9f31ba8eec8731da7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x131eb45c7f7d33262ce673a1175013ff402ae997",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7e0ca2ecf581c7152ca5b7de14b0d2b6da967777",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xeaee89c6c2d8580cd8a803df843914659e6518d1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe1db7b6a8582c5f8c868d0182abe00c1f2a1d6b2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x07baa26ca3e487bf8c9a3a9dc22b771d0f057777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8a5acad7a0be6489bfe3780fa5f93744b97520f7",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb7f16ff183cfff52527325eaa7b01ec26bc47777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x778bd2cd769c4b49757e45d7bacfeff2dea6130c",
+    "motivo": "rug",
+    "ext_compradores": 129,
+    "ext_vendedores": 7,
+    "ext_vendedores_tras_senal": 5
+   },
+   {
+    "contrato": "0x9f29be57883de144f2fb519c78cbf5ea4e1ce7c3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb95862894a96d6a63815c8de83975a7eaf547777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6e8d1e710b0d0b0048bc4fd3de8df4591b7b5370",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x81259d48ef7f6cf273d16f4493a5f41cb0667777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6e635fa8fb0b1048a6bc2e0bf78b5af1ba3c035b",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x344932d6935581f0ef46e08b8c5a978010a47777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1934bde2d5b66d0afbbd7e51dd4678b4c22cefe9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62cc91479cc4a612ef622d99c05f5c004d627777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb162bfa3db737df3fd5def137a3a4c92882a0c99",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xabdc630321c1566726712aa8ef86a1a5e3ff5bac",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb4ac40de7d133638ae2796dd8729a616eb747777",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9142fad4faca989229409e400bbba2b40c2e75b7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2f29413b032df438225abe9f4e99d283dcde7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x27c262ed18cbf5ba8729d986722fe00efefa82bd",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xe1b7787936289f6ebace4c29aa32e795660b7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfa26996c9b9f33caba94cae62cb54dba81cd620d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb3e75e6144a6a5d383aa53a83daf06f761be7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa20201f0e851be50c194809ef8339e73ce2234a1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x495d05746b833663cbf42d70f488371440ae7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6a708c5b95d242df555c5858fcb465c54371e3d5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x31e422eec31696275954acbc3b2ebd584ff97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe6b7ce6dd0aae2823bd0be3cde9ceb40aa2b3256",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc0d11e6325fc984b4cdb8a3dd2cd43037a0c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6681812fb3597279a04052fb7c3250635e46bebf",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf354080048fb828cc21c8c927b4f33faf1b07777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x35162a5a7d3e4426a637d95f375e163ed4081d62",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4f624747bc4dc9948a9365d8b45dd00911b27777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8fb8e7a8fd07e4713e4527bba431815addb870c0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8491019361ee85cbd1cf87e0be5ff0bbe1247777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x92b22aa6ac89647b62ed4a0732ba01e522fe169e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xeb80a7227efe9de39d4cf45ecdfc95371ee57777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x34cc4a8b1b0b1260c604d3aa8d72415ece4f476d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf930b913ebe2c0515fa87b638969dca354377777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x479616de7458ffada87cdf4f1bb4b321e2b3e8ce",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x142a8a3e1003f9ce93ad680347bfc1d838177777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8cc48369a1f3ef7fc0ab6aec82e62e6d83a9b0e1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6620eb96c32c8b5959131f0b0e99d3ac34c87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62a9302a9190bf2fbdcfa9d972a6e0268a558d64",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x919b1d9376d0a5f083618ffa475073e4cf1e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9c02b39fa8c3d3e711483392f3d7e773b0e89002",
+    "motivo": "piso",
+    "ext_compradores": 43,
+    "ext_vendedores": 41,
+    "ext_vendedores_tras_senal": 31
+   },
+   {
+    "contrato": "0xdf7e583513adb65fa1c4b4308eb69ff92e9e49a6",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfaf8aa8c9900c870b38ae0e46b740418a32d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa1061ee960f210f1b6920af604abe969a4c1e551",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfea9f8709ee0096d69ca5d2fc3fe148d43d37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa984126c6775f9bcd4cc75c136ed5d4862787be2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb99c76e3781a5e21310fecb45e0699b1c0337777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5ab661af1d50160913e2442ba19cdbd8cc4f7bad",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd067216b8e8a6158be1f8045e0bf9c6474527777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x20066a825717e859a79d024c5e9a1d83e4e4743b",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa4e299b05fb730f2f413ad44a0b62591e6647777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf326e1eafad3f45893ef4970119749de193f142a",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8251a63130f72fb7e040860e80a336285b7f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa848a21268dbe0b70971f60fd3feecfedec077e5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x42a15d41e02b444df5ddd6444caa05ec6c3d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2890d19554e9036856b24e29beacdde67da1411c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x24fbd0080c2baae868d4d2594a82d04444227777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf4a0882f13bb17241d35cefcdd039576333a59b9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x3c06ee0f97455f4c75b59cb3b7754566bb667777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf081a3a0852bfa80e5320c12cc47dfc9b2de605d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x93c8be6d741c3d4083851930daec0a20f5227777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb27d3d631474c6f7360a3880aa05cc210a632cb5",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfd85d03cbe49b7f905fc7f652757cb01409d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x45caad6aca3b3d49e60580ffb7b92b9890494a32",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x35303d619c2077388a41e73469912fc05a847777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa56ab8e53ba6994173ff3497b650ac5754332436",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8f71b068054aea79f10f51270b091bb139a87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa35f79cb3d6517100658b8a76698bb41305efa6e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2a6d695f5c72fd54b3ac46cd889e6a08cf677777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5c25c33e0f45e5f728b29aae505a82aaa35eb274",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x43e0ab9ec42d19ed27b4aac06a485f26a5a925b0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5beb76d0d6ea507ec3fecca1afde2d49d5127777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xba8016320eeca8240c50ee17b970c849c72b5109",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x84f903c31c13a3fc072d141ece38146ecced7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5877e478fcf519529ee3b20f12ec5d86b92de14e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x0813a8268762468c9fab4672e3fbe954b2147777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x68bd8252e6ebcc7223de632a3bc982ca84466388",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x80fabe1b8e7447b5f957ef25125da596057f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x022d6c0db35a29f620221a0cfc7bf4f2f46622b7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x0ede8117654b50cf3b9d22bf790bf3d703ea7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xdd51482dea2c44806191b422f153d3bdc9c3220d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2e278a3ef019bec17c054488f328a939f04c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x91d015c9a9c227c167c7571ce6acf65856fc345e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xaddf31f4c3ebd675791b16ec97cfc8c95f247777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x44ae4e6a7fb80cfb9ea5d85502b3d0f0f1019dd0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x185f767043bb4ca0d0d14f37228d30fab5d37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x08d36a966c55c9fa917ba37ce153d6b3133648e5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfc5623d19d115e60e1ea803c098a0ac25e667777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1c6edd0ec665636b897a48988083c4829ef7abdc",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x82baa5f511c3525bccd14f1e99f686b667a97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf2f0e18e568bba3aa4ad45e7ceae2f561b34ecd3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5c202169df0f84cc3cd5a9fd721e88bc7b097777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xba40d8abfa63bca8dcda4e370cce07a14ab1af95",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4e540aa5cbfe014eb6505450e65bd2df0ddc7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8924789054b3233230611cc2dc28c264e86723ba",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x842a8c01d6a24ff387088ad1081d3eac12e87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x782df54b766766da877d9edbf2a00b248cd7820c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe66fc5275e13dfa6fd54ff647d46a3fd1f8e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x890d950a795382c10d1ff0e5cc6159c144f9c9ed",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd81a975c5bdaa2af46ef10fcbbde7aa1590c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7322929d4dd5ec01839dde4e039d98a45ea17777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x13120b187f2f90d2e8c8e529db19d50d7e3baa47",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfe9f93928cab2f179321d14eb0c34276a73e8c33",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2fab654dc9857a5dc5cbaead1369cf9612697777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7c54f03d5311bf4309fbaa539eee058b2763b76c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x52e1eb1db71203b2d4d0a325eca5aa8ada497777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xae2d82d320d822f1a727e6a39f0e46c4e83c0ead",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa0bae0691c2cfc9132f6e51738bfee8c59587777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xff7af1d4b6f3e5ef120b9b4b3361cc9fdf6f62c7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x63780ad81a5cf332d2a7d51eaa2d84501eb17777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x42c49af05c9ecf5700a186bce618ff497155c571",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x33aa0294e9314ac34d60473bb5c0bb13ea327777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4c2a30f8b2b5eb6212c9414e9ad14ec83be501b6",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc5f36aa6fc1dff0fb6fdd417a9874242fded7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   }
+  ],
+  "10": [
+   {
+    "contrato": "0x439282218b30ccedf6b838e6e14dbf16165716ee",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x270ba285d65c04e0f231dae7b42f98ce1288ddf3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2c241121adc4370de20405ec3ddca31b2c5a9c25",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x72ac5b8705947da319a7e136e33e409cb07804b0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xdf05c55903fa2e357f0a33037b251d8146ed5af6",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x932cb0c751fc77b9ea664d35f372fdc51549e7da",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf3d7f0ebeb8b75288e903ed2224989c91f11e4d9",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xd96959aed3d390aedfc6685c75ad39e6bb488b68",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd8852ee844cfd0fb4259135c612bda6d45d335d0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9d909003db04c3607f531243c3af6c4954968bc8",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5753e3f5cf84ef344cf13405b4eceac77b530d39",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7282f162762dc708d0b5d0e77754e640e8d50ab4",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1d288950505cdc622e90de3b09016d7c4349575e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62e8ca9de3cd535a825766a1e456f1428140b64d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2fce7f9f67242b45c3c5e8bff3947f3d1599fdaf",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9f5afbea3428cdf1c5e9272b5a3250bc41c6915c",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7d512f77937afd5e80e3773c04476a4502579235",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa1e38f33d1b417cfa2c0b2efaa5b6ced79021d78",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd3d9237d0889f9bd1951a6bd81bc0af003d4cf63",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xdc680975e97f66e1cfe507514cac58748bd1a749",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9cbe5123d8e41aa2974cf6a2beb567c52276e9da",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x350a19f9514a924e97d850898fbb7dbaf7134672",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9901046819e7d4bf37ada28e792c1f5cede53008",
+    "motivo": "rug",
+    "ext_compradores": 12,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x203d52a8e4b947bda54d9e33e5c3595f76314aa9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd22650eef91b560cbcf5bc8a96a11419ff8e3e97",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4c269c7226b6aaea75b4ca0bfe40864a764c98c5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xcbfae1bc168004bdccc2db1795c9d61004057cdb",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x97a57145685c67e567a3ce8f0d6943a7db9a35fa",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x41b707329efc0fa42f8ec40f7a745ec8ad91212d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc2abed11ad316ea35cb74127e843c9c2df3d7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xe16b5f396979e9e99deda281c076974e644c4ccb",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xbe846322e033b3715051b38d39d76771973e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7fbf3a32a252175fb743d301c5b614533b967777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x08c60a9c3749eb60f72cb70626356bde296e0c81",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa11274c5db5ec4f45b6e356d49b462adfd1a7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa2d7d47cba92a94d80da8396aa3c6c75873d34a4",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x712a556133582dbe88fe3269fac88a1aa61f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8ed5d0733ba0682ee5aa14f565ac6f1e3d56d9ef",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe1dda52b947829b3843e40d094c308c8d5b97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xda3d885adb5bfbbe814134eab7c51fc42ecf2617",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5f6e8a98c69c1a36ed289f0ce7f185ace4e37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x946c6e262f3e9f68c72861b9f506723882966dfc",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfd706cbc7a2a92abe92c8e12f34f6a157b1f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x58a718cf764f291bb531b38b0d63188ca3d527a2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5997b610da874535cdfa9f31ba8eec8731da7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x131eb45c7f7d33262ce673a1175013ff402ae997",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7e0ca2ecf581c7152ca5b7de14b0d2b6da967777",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xeaee89c6c2d8580cd8a803df843914659e6518d1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe1db7b6a8582c5f8c868d0182abe00c1f2a1d6b2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x07baa26ca3e487bf8c9a3a9dc22b771d0f057777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8a5acad7a0be6489bfe3780fa5f93744b97520f7",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb7f16ff183cfff52527325eaa7b01ec26bc47777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x778bd2cd769c4b49757e45d7bacfeff2dea6130c",
+    "motivo": "rug",
+    "ext_compradores": 129,
+    "ext_vendedores": 7,
+    "ext_vendedores_tras_senal": 5
+   },
+   {
+    "contrato": "0x9f29be57883de144f2fb519c78cbf5ea4e1ce7c3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb95862894a96d6a63815c8de83975a7eaf547777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6e8d1e710b0d0b0048bc4fd3de8df4591b7b5370",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x81259d48ef7f6cf273d16f4493a5f41cb0667777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0x6e635fa8fb0b1048a6bc2e0bf78b5af1ba3c035b",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x344932d6935581f0ef46e08b8c5a978010a47777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1934bde2d5b66d0afbbd7e51dd4678b4c22cefe9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62cc91479cc4a612ef622d99c05f5c004d627777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb162bfa3db737df3fd5def137a3a4c92882a0c99",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xabdc630321c1566726712aa8ef86a1a5e3ff5bac",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb4ac40de7d133638ae2796dd8729a616eb747777",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9142fad4faca989229409e400bbba2b40c2e75b7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2f29413b032df438225abe9f4e99d283dcde7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x27c262ed18cbf5ba8729d986722fe00efefa82bd",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xe1b7787936289f6ebace4c29aa32e795660b7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfa26996c9b9f33caba94cae62cb54dba81cd620d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb3e75e6144a6a5d383aa53a83daf06f761be7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa20201f0e851be50c194809ef8339e73ce2234a1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x495d05746b833663cbf42d70f488371440ae7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6a708c5b95d242df555c5858fcb465c54371e3d5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x31e422eec31696275954acbc3b2ebd584ff97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe6b7ce6dd0aae2823bd0be3cde9ceb40aa2b3256",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc0d11e6325fc984b4cdb8a3dd2cd43037a0c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6681812fb3597279a04052fb7c3250635e46bebf",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf354080048fb828cc21c8c927b4f33faf1b07777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x35162a5a7d3e4426a637d95f375e163ed4081d62",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4f624747bc4dc9948a9365d8b45dd00911b27777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8fb8e7a8fd07e4713e4527bba431815addb870c0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8491019361ee85cbd1cf87e0be5ff0bbe1247777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x92b22aa6ac89647b62ed4a0732ba01e522fe169e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xeb80a7227efe9de39d4cf45ecdfc95371ee57777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x34cc4a8b1b0b1260c604d3aa8d72415ece4f476d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf930b913ebe2c0515fa87b638969dca354377777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x479616de7458ffada87cdf4f1bb4b321e2b3e8ce",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x142a8a3e1003f9ce93ad680347bfc1d838177777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8cc48369a1f3ef7fc0ab6aec82e62e6d83a9b0e1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6620eb96c32c8b5959131f0b0e99d3ac34c87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62a9302a9190bf2fbdcfa9d972a6e0268a558d64",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x919b1d9376d0a5f083618ffa475073e4cf1e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9c02b39fa8c3d3e711483392f3d7e773b0e89002",
+    "motivo": "piso",
+    "ext_compradores": 43,
+    "ext_vendedores": 41,
+    "ext_vendedores_tras_senal": 31
+   },
+   {
+    "contrato": "0xdf7e583513adb65fa1c4b4308eb69ff92e9e49a6",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfaf8aa8c9900c870b38ae0e46b740418a32d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa1061ee960f210f1b6920af604abe969a4c1e551",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfea9f8709ee0096d69ca5d2fc3fe148d43d37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa984126c6775f9bcd4cc75c136ed5d4862787be2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb99c76e3781a5e21310fecb45e0699b1c0337777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5ab661af1d50160913e2442ba19cdbd8cc4f7bad",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd067216b8e8a6158be1f8045e0bf9c6474527777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x20066a825717e859a79d024c5e9a1d83e4e4743b",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa4e299b05fb730f2f413ad44a0b62591e6647777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf326e1eafad3f45893ef4970119749de193f142a",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8251a63130f72fb7e040860e80a336285b7f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa848a21268dbe0b70971f60fd3feecfedec077e5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x42a15d41e02b444df5ddd6444caa05ec6c3d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2890d19554e9036856b24e29beacdde67da1411c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x24fbd0080c2baae868d4d2594a82d04444227777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf4a0882f13bb17241d35cefcdd039576333a59b9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x3c06ee0f97455f4c75b59cb3b7754566bb667777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf081a3a0852bfa80e5320c12cc47dfc9b2de605d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x93c8be6d741c3d4083851930daec0a20f5227777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb27d3d631474c6f7360a3880aa05cc210a632cb5",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfd85d03cbe49b7f905fc7f652757cb01409d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x45caad6aca3b3d49e60580ffb7b92b9890494a32",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x35303d619c2077388a41e73469912fc05a847777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa56ab8e53ba6994173ff3497b650ac5754332436",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8f71b068054aea79f10f51270b091bb139a87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa35f79cb3d6517100658b8a76698bb41305efa6e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2a6d695f5c72fd54b3ac46cd889e6a08cf677777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5c25c33e0f45e5f728b29aae505a82aaa35eb274",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x43e0ab9ec42d19ed27b4aac06a485f26a5a925b0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5beb76d0d6ea507ec3fecca1afde2d49d5127777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xba8016320eeca8240c50ee17b970c849c72b5109",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x84f903c31c13a3fc072d141ece38146ecced7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5877e478fcf519529ee3b20f12ec5d86b92de14e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x0813a8268762468c9fab4672e3fbe954b2147777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x68bd8252e6ebcc7223de632a3bc982ca84466388",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x80fabe1b8e7447b5f957ef25125da596057f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x022d6c0db35a29f620221a0cfc7bf4f2f46622b7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x0ede8117654b50cf3b9d22bf790bf3d703ea7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xdd51482dea2c44806191b422f153d3bdc9c3220d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2e278a3ef019bec17c054488f328a939f04c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x91d015c9a9c227c167c7571ce6acf65856fc345e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xaddf31f4c3ebd675791b16ec97cfc8c95f247777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0x44ae4e6a7fb80cfb9ea5d85502b3d0f0f1019dd0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x185f767043bb4ca0d0d14f37228d30fab5d37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x08d36a966c55c9fa917ba37ce153d6b3133648e5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfc5623d19d115e60e1ea803c098a0ac25e667777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1c6edd0ec665636b897a48988083c4829ef7abdc",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x82baa5f511c3525bccd14f1e99f686b667a97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf2f0e18e568bba3aa4ad45e7ceae2f561b34ecd3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5c202169df0f84cc3cd5a9fd721e88bc7b097777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xba40d8abfa63bca8dcda4e370cce07a14ab1af95",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4e540aa5cbfe014eb6505450e65bd2df0ddc7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8924789054b3233230611cc2dc28c264e86723ba",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x842a8c01d6a24ff387088ad1081d3eac12e87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x782df54b766766da877d9edbf2a00b248cd7820c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe66fc5275e13dfa6fd54ff647d46a3fd1f8e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x890d950a795382c10d1ff0e5cc6159c144f9c9ed",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd81a975c5bdaa2af46ef10fcbbde7aa1590c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7322929d4dd5ec01839dde4e039d98a45ea17777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x13120b187f2f90d2e8c8e529db19d50d7e3baa47",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfe9f93928cab2f179321d14eb0c34276a73e8c33",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2fab654dc9857a5dc5cbaead1369cf9612697777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7c54f03d5311bf4309fbaa539eee058b2763b76c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x52e1eb1db71203b2d4d0a325eca5aa8ada497777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xae2d82d320d822f1a727e6a39f0e46c4e83c0ead",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa0bae0691c2cfc9132f6e51738bfee8c59587777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xff7af1d4b6f3e5ef120b9b4b3361cc9fdf6f62c7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x63780ad81a5cf332d2a7d51eaa2d84501eb17777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x42c49af05c9ecf5700a186bce618ff497155c571",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x33aa0294e9314ac34d60473bb5c0bb13ea327777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4c2a30f8b2b5eb6212c9414e9ad14ec83be501b6",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc5f36aa6fc1dff0fb6fdd417a9874242fded7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   }
+  ],
+  "25": [
+   {
+    "contrato": "0x439282218b30ccedf6b838e6e14dbf16165716ee",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x270ba285d65c04e0f231dae7b42f98ce1288ddf3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2c241121adc4370de20405ec3ddca31b2c5a9c25",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x72ac5b8705947da319a7e136e33e409cb07804b0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xdf05c55903fa2e357f0a33037b251d8146ed5af6",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x932cb0c751fc77b9ea664d35f372fdc51549e7da",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf3d7f0ebeb8b75288e903ed2224989c91f11e4d9",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xd96959aed3d390aedfc6685c75ad39e6bb488b68",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd8852ee844cfd0fb4259135c612bda6d45d335d0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9d909003db04c3607f531243c3af6c4954968bc8",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5753e3f5cf84ef344cf13405b4eceac77b530d39",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7282f162762dc708d0b5d0e77754e640e8d50ab4",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1d288950505cdc622e90de3b09016d7c4349575e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62e8ca9de3cd535a825766a1e456f1428140b64d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2fce7f9f67242b45c3c5e8bff3947f3d1599fdaf",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9f5afbea3428cdf1c5e9272b5a3250bc41c6915c",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7d512f77937afd5e80e3773c04476a4502579235",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa1e38f33d1b417cfa2c0b2efaa5b6ced79021d78",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd3d9237d0889f9bd1951a6bd81bc0af003d4cf63",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xdc680975e97f66e1cfe507514cac58748bd1a749",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9cbe5123d8e41aa2974cf6a2beb567c52276e9da",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x350a19f9514a924e97d850898fbb7dbaf7134672",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9901046819e7d4bf37ada28e792c1f5cede53008",
+    "motivo": "rug",
+    "ext_compradores": 12,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x203d52a8e4b947bda54d9e33e5c3595f76314aa9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd22650eef91b560cbcf5bc8a96a11419ff8e3e97",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4c269c7226b6aaea75b4ca0bfe40864a764c98c5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xcbfae1bc168004bdccc2db1795c9d61004057cdb",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x97a57145685c67e567a3ce8f0d6943a7db9a35fa",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x41b707329efc0fa42f8ec40f7a745ec8ad91212d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc2abed11ad316ea35cb74127e843c9c2df3d7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xe16b5f396979e9e99deda281c076974e644c4ccb",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xbe846322e033b3715051b38d39d76771973e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7fbf3a32a252175fb743d301c5b614533b967777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x08c60a9c3749eb60f72cb70626356bde296e0c81",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa11274c5db5ec4f45b6e356d49b462adfd1a7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa2d7d47cba92a94d80da8396aa3c6c75873d34a4",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x712a556133582dbe88fe3269fac88a1aa61f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8ed5d0733ba0682ee5aa14f565ac6f1e3d56d9ef",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe1dda52b947829b3843e40d094c308c8d5b97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xda3d885adb5bfbbe814134eab7c51fc42ecf2617",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5f6e8a98c69c1a36ed289f0ce7f185ace4e37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x946c6e262f3e9f68c72861b9f506723882966dfc",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfd706cbc7a2a92abe92c8e12f34f6a157b1f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x58a718cf764f291bb531b38b0d63188ca3d527a2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5997b610da874535cdfa9f31ba8eec8731da7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x131eb45c7f7d33262ce673a1175013ff402ae997",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7e0ca2ecf581c7152ca5b7de14b0d2b6da967777",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xeaee89c6c2d8580cd8a803df843914659e6518d1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe1db7b6a8582c5f8c868d0182abe00c1f2a1d6b2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x07baa26ca3e487bf8c9a3a9dc22b771d0f057777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8a5acad7a0be6489bfe3780fa5f93744b97520f7",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb7f16ff183cfff52527325eaa7b01ec26bc47777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x778bd2cd769c4b49757e45d7bacfeff2dea6130c",
+    "motivo": "rug",
+    "ext_compradores": 129,
+    "ext_vendedores": 7,
+    "ext_vendedores_tras_senal": 5
+   },
+   {
+    "contrato": "0x9f29be57883de144f2fb519c78cbf5ea4e1ce7c3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb95862894a96d6a63815c8de83975a7eaf547777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6e8d1e710b0d0b0048bc4fd3de8df4591b7b5370",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x81259d48ef7f6cf273d16f4493a5f41cb0667777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0x6e635fa8fb0b1048a6bc2e0bf78b5af1ba3c035b",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x344932d6935581f0ef46e08b8c5a978010a47777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1934bde2d5b66d0afbbd7e51dd4678b4c22cefe9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62cc91479cc4a612ef622d99c05f5c004d627777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb162bfa3db737df3fd5def137a3a4c92882a0c99",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xabdc630321c1566726712aa8ef86a1a5e3ff5bac",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb4ac40de7d133638ae2796dd8729a616eb747777",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9142fad4faca989229409e400bbba2b40c2e75b7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2f29413b032df438225abe9f4e99d283dcde7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x27c262ed18cbf5ba8729d986722fe00efefa82bd",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xe1b7787936289f6ebace4c29aa32e795660b7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfa26996c9b9f33caba94cae62cb54dba81cd620d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb3e75e6144a6a5d383aa53a83daf06f761be7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa20201f0e851be50c194809ef8339e73ce2234a1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x495d05746b833663cbf42d70f488371440ae7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6a708c5b95d242df555c5858fcb465c54371e3d5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x31e422eec31696275954acbc3b2ebd584ff97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe6b7ce6dd0aae2823bd0be3cde9ceb40aa2b3256",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc0d11e6325fc984b4cdb8a3dd2cd43037a0c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6681812fb3597279a04052fb7c3250635e46bebf",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf354080048fb828cc21c8c927b4f33faf1b07777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x35162a5a7d3e4426a637d95f375e163ed4081d62",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4f624747bc4dc9948a9365d8b45dd00911b27777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8fb8e7a8fd07e4713e4527bba431815addb870c0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8491019361ee85cbd1cf87e0be5ff0bbe1247777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x92b22aa6ac89647b62ed4a0732ba01e522fe169e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xeb80a7227efe9de39d4cf45ecdfc95371ee57777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x34cc4a8b1b0b1260c604d3aa8d72415ece4f476d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf930b913ebe2c0515fa87b638969dca354377777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x479616de7458ffada87cdf4f1bb4b321e2b3e8ce",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x142a8a3e1003f9ce93ad680347bfc1d838177777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8cc48369a1f3ef7fc0ab6aec82e62e6d83a9b0e1",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x6620eb96c32c8b5959131f0b0e99d3ac34c87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x62a9302a9190bf2fbdcfa9d972a6e0268a558d64",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x919b1d9376d0a5f083618ffa475073e4cf1e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x9c02b39fa8c3d3e711483392f3d7e773b0e89002",
+    "motivo": "piso",
+    "ext_compradores": 43,
+    "ext_vendedores": 41,
+    "ext_vendedores_tras_senal": 31
+   },
+   {
+    "contrato": "0xdf7e583513adb65fa1c4b4308eb69ff92e9e49a6",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfaf8aa8c9900c870b38ae0e46b740418a32d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa1061ee960f210f1b6920af604abe969a4c1e551",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfea9f8709ee0096d69ca5d2fc3fe148d43d37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa984126c6775f9bcd4cc75c136ed5d4862787be2",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb99c76e3781a5e21310fecb45e0699b1c0337777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5ab661af1d50160913e2442ba19cdbd8cc4f7bad",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd067216b8e8a6158be1f8045e0bf9c6474527777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x20066a825717e859a79d024c5e9a1d83e4e4743b",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa4e299b05fb730f2f413ad44a0b62591e6647777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf326e1eafad3f45893ef4970119749de193f142a",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8251a63130f72fb7e040860e80a336285b7f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa848a21268dbe0b70971f60fd3feecfedec077e5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x42a15d41e02b444df5ddd6444caa05ec6c3d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2890d19554e9036856b24e29beacdde67da1411c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x24fbd0080c2baae868d4d2594a82d04444227777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf4a0882f13bb17241d35cefcdd039576333a59b9",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x3c06ee0f97455f4c75b59cb3b7754566bb667777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf081a3a0852bfa80e5320c12cc47dfc9b2de605d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x93c8be6d741c3d4083851930daec0a20f5227777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xb27d3d631474c6f7360a3880aa05cc210a632cb5",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfd85d03cbe49b7f905fc7f652757cb01409d7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x45caad6aca3b3d49e60580ffb7b92b9890494a32",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x35303d619c2077388a41e73469912fc05a847777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa56ab8e53ba6994173ff3497b650ac5754332436",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8f71b068054aea79f10f51270b091bb139a87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa35f79cb3d6517100658b8a76698bb41305efa6e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2a6d695f5c72fd54b3ac46cd889e6a08cf677777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5c25c33e0f45e5f728b29aae505a82aaa35eb274",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x43e0ab9ec42d19ed27b4aac06a485f26a5a925b0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5beb76d0d6ea507ec3fecca1afde2d49d5127777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xba8016320eeca8240c50ee17b970c849c72b5109",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x84f903c31c13a3fc072d141ece38146ecced7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5877e478fcf519529ee3b20f12ec5d86b92de14e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x0813a8268762468c9fab4672e3fbe954b2147777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x68bd8252e6ebcc7223de632a3bc982ca84466388",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x80fabe1b8e7447b5f957ef25125da596057f7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x022d6c0db35a29f620221a0cfc7bf4f2f46622b7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x0ede8117654b50cf3b9d22bf790bf3d703ea7777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0xdd51482dea2c44806191b422f153d3bdc9c3220d",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2e278a3ef019bec17c054488f328a939f04c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x91d015c9a9c227c167c7571ce6acf65856fc345e",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xaddf31f4c3ebd675791b16ec97cfc8c95f247777",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 2,
+    "ext_vendedores_tras_senal": 1
+   },
+   {
+    "contrato": "0x44ae4e6a7fb80cfb9ea5d85502b3d0f0f1019dd0",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x185f767043bb4ca0d0d14f37228d30fab5d37777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x08d36a966c55c9fa917ba37ce153d6b3133648e5",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfc5623d19d115e60e1ea803c098a0ac25e667777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x1c6edd0ec665636b897a48988083c4829ef7abdc",
+    "motivo": "rug",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x82baa5f511c3525bccd14f1e99f686b667a97777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xf2f0e18e568bba3aa4ad45e7ceae2f561b34ecd3",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x5c202169df0f84cc3cd5a9fd721e88bc7b097777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xba40d8abfa63bca8dcda4e370cce07a14ab1af95",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4e540aa5cbfe014eb6505450e65bd2df0ddc7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x8924789054b3233230611cc2dc28c264e86723ba",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x842a8c01d6a24ff387088ad1081d3eac12e87777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x782df54b766766da877d9edbf2a00b248cd7820c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xe66fc5275e13dfa6fd54ff647d46a3fd1f8e7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x890d950a795382c10d1ff0e5cc6159c144f9c9ed",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xd81a975c5bdaa2af46ef10fcbbde7aa1590c7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7322929d4dd5ec01839dde4e039d98a45ea17777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x13120b187f2f90d2e8c8e529db19d50d7e3baa47",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xfe9f93928cab2f179321d14eb0c34276a73e8c33",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x2fab654dc9857a5dc5cbaead1369cf9612697777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x7c54f03d5311bf4309fbaa539eee058b2763b76c",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x52e1eb1db71203b2d4d0a325eca5aa8ada497777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xae2d82d320d822f1a727e6a39f0e46c4e83c0ead",
+    "motivo": "tp",
+    "ext_compradores": 1,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xa0bae0691c2cfc9132f6e51738bfee8c59587777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xff7af1d4b6f3e5ef120b9b4b3361cc9fdf6f62c7",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x63780ad81a5cf332d2a7d51eaa2d84501eb17777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x42c49af05c9ecf5700a186bce618ff497155c571",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x33aa0294e9314ac34d60473bb5c0bb13ea327777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0x4c2a30f8b2b5eb6212c9414e9ad14ec83be501b6",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   },
+   {
+    "contrato": "0xc5f36aa6fc1dff0fb6fdd417a9874242fded7777",
+    "motivo": "tp",
+    "ext_compradores": 0,
+    "ext_vendedores": 1,
+    "ext_vendedores_tras_senal": 0
+   }
+  ]
+ }
+}
