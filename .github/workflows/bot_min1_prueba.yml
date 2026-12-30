@@ -1,17 +1,20 @@
 name: bot min1 prueba (simulacion, sin llave)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      minutos: {default: '170'}
 jobs:
   prueba:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 200
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q "web3==8.0.0"
-      - name: Correr 40 min en simulacion
+      - name: Correr en simulacion
         run: |
           cd bot && cp min1.ini.ejemplo min1.ini
-          timeout 2400 python3 bot_min1.py > prueba_min1.log 2>&1 || true
+          timeout $(( ${{ inputs.minutos }} * 60 )) python3 bot_min1.py > prueba_min1.log 2>&1 || true
           tail -40 prueba_min1.log
       - name: Guardar
         if: always()

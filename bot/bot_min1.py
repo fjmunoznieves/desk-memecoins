@@ -19,6 +19,8 @@ MODO = c("modo", "simulacion"); MONTO = c("monto_usd", 5, float); MAXA = c("max_
 FRENO = c("freno_perdida_usd", 50, float); LIQ_MAX = c("liq_max_bnb", 30, float)
 if MODO not in ("simulacion", "real"): sys.exit("modo debe ser simulacion o real")
 import real_bsc
+sys.path.insert(0, os.path.join(DIR, "..", "scripts"))
+import bsc_cotiza   # simulación de compra/venta con impuestos reales (eth_simulateV1, sin llave)
 DIR_BOT = "0x814421E32Df6A8eDC8deA9c23746c887cC7DF6b1"
 if MODO == "real":   # triple seguro, igual que el bot W-R
     if c("confirmo_real", "no") != "si": sys.exit("modo real exige confirmo_real = si en min1.ini")
@@ -115,7 +117,11 @@ def comprar(e, par, p, liq, ahora):
     except Exception as ex: r = {"error": "excepción " + str(ex)[:100]}
     if r.get("error"):
         log("NO COMPRA", p["tok"], r["error"]); return fila(**base, estado="no_compra", detalle=r["error"])
-    tok_n = r.get("tokens") or r.get("esperado")
+    tok_n = r.get("tokens")
+    if MODO != "real":   # tokens que de verdad llegarían (con impuesto de compra), no la cotización del router
+        try: tok_n, err = bsc_cotiza.cot_compra(p["tok"], int(r["bnb"] * 1e18))
+        except Exception as ex: tok_n, err = None, str(ex)[:60]
+        if not tok_n: tok_n = r.get("esperado"); r["det"] = "tokens sin impuesto: " + str(err)
     e["pos"][par] = dict(tok=p["tok"], te=ahora, pe=p["ult"], liq_e=liq, liq_ult=liq, tokens=tok_n, ruta=r.get("ruta"),
                          usd_in=MONTO, tx=r.get("tx", "simulada"), base=base)
     log("COMPRA", MODO, p["tok"], r.get("tx", "simulada"))
@@ -129,8 +135,11 @@ def vender(e, par, motivo, ahora):
         if r.get("error"):   # no se pudo vender: queda abierta y se reintenta al siguiente swap
             q["fallos"] = q.get("fallos", 0) + 1; e["pos"][par] = q; log("VENTA FALLA", q["tok"], r["error"]); return
         out = r["usd"]; tx = r["tx"]
-    else:   # simulación: lo que pagaría el router hoy por los tokens que habría recibido
-        try: out = EX.router.functions.getAmountsOut(int(q["tokens"]), list(reversed(q["ruta"]))).call()[-1] / 1e18 * EX.bnb_usd()
+    else:   # simulación: venta real simulada (aprobación + venta con impuesto, saldo puesto en la billetera ficticia)
+        try:
+            w, err = bsc_cotiza.cot_venta(q["tok"], int(q["tokens"]))
+            if w is None: out = 0.0; det = err
+            else: out = w / 1e18 * EX.bnb_usd()
         except Exception as ex: out = 0.0; det = "sin cotización de venta: " + str(ex)[:60]
         tx = "simulada"
     neto = out - q["usd_in"]; e["realizado"] += neto
