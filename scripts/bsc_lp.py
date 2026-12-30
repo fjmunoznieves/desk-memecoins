@@ -6,26 +6,27 @@ Versión liviana (reemplaza bsc_lp_lock y bsc_lp_retiro, que se quedaron sin tie
 bloque por interpolación de una tabla tiempo->bloque y UNA consulta de logs por señal. Guarda avance cada 50.
 Solo lectura. Salida: datos/estudios/bsc_todo30/lp.json + lp_resumen.txt"""
 import json, os, time, urllib.request, csv, calendar, collections, bisect
-U = os.environ.get("BSC_RPC_URL", "").strip()
-if U and not U.startswith("http"): U = "https://" + U
+U = "https://bsc-dataseed.bnbchain.org"   # 30-dic 23 UTC: Infura agotó su cupo (429); se usan nodos públicos
+LOGU = [("https://rpc-bsc.48.club", 40), ("https://bsc.blockrazor.xyz", 20)]
+DESPUES = os.environ.get("DESPUES") == "1"
 TRF = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 MINT = "0x4c209b5fc8ad50758f13e2e1088ba56a560dff690a1c6fef26394f4c03821c4f"
 BURN = "0xdccd412f0b1252819cb1fd330b93224ca42612892bb3f4f789976e6d81936496"
 WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
 CERO = "0x" + "0" * 40; DEAD = {CERO, "0x000000000000000000000000000000000000dead"}
 N = 0
-def rpc(m, p):
+def rpc(m, p, url=None):
     global N
-    for i in range(10):
-        N += 1; time.sleep(0.15)
+    for i in range(4):
+        N += 1; time.sleep(0.05)
         try:
-            q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(), headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
+            q = urllib.request.Request(url or U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(), headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
             r = json.load(urllib.request.urlopen(q, timeout=60))
             if "result" in r: return r["result"]
             print("err", str(r.get("error"))[:120], flush=True)
             if r.get("error", {}).get("code") == -32602: return None  # error de parámetros: reintentar no sirve
         except Exception as e: print("fallo", str(e)[:120], flush=True)
-        time.sleep(min(90, 5 * (i + 1) ** 2))
+        time.sleep(1 + 2 * i)
     return None
 F = [f for f in csv.DictReader(open("datos/bsc_min1_papel.tsv"), delimiter="\t") if f.get("sombra_filtro") == "si" and f.get("s6_usd20")]
 T = [calendar.timegm(time.strptime(f["t_senal_utc"], "%Y-%m-%d %H:%M:%S")) for f in F]
@@ -53,9 +54,16 @@ for k, (f, ts) in enumerate(zip(F, T)):
     try:
         be = bloque(ts); bs = bloque(ts + 420); bf = bloque(ts + 3600)
         t0r = rpc("eth_call", [{"to": f["par"], "data": "0x0dfe1681"}, "latest"]); w0 = bool(t0r) and ("0x" + t0r[-40:]).lower() == WBNB
-        L = []  # el nodo acepta como máximo 10.000 bloques por consulta: se parte en tramos de 5.000
-        for a in range(be - 2500, bf + 1, 5000):
-            x = rpc("eth_getLogs", [{"address": f["par"], "fromBlock": hex(a), "toBlock": hex(min(a + 4999, bf)), "topics": [[TRF, MINT, BURN]]}])
+        L = []  # nodos públicos: tramos de 40 bloques (48.club) o 20 (blockrazor); par creado ~1 min antes de entrar
+        fin = bf if DESPUES else bs
+        for a in range(be - 300, fin + 1, 40):
+            x = rpc("eth_getLogs", [{"address": f["par"], "fromBlock": hex(a), "toBlock": hex(min(a + 39, fin)), "topics": [[TRF, MINT, BURN]]}], LOGU[0][0])
+            if x is None:
+                x = []
+                for a2 in range(a, min(a + 39, fin) + 1, 20):
+                    y = rpc("eth_getLogs", [{"address": f["par"], "fromBlock": hex(a2), "toBlock": hex(min(a2 + 19, fin)), "topics": [[TRF, MINT, BURN]]}], LOGU[1][0])
+                    if y is None: x = None; break
+                    x += y
             if x is None: L = None; break
             L += x
         if L is None: out.append(dict(par=f["par"], err="logs")); continue
@@ -77,7 +85,7 @@ for k, (f, ts) in enumerate(zip(F, T)):
         o = dict(par=f["par"], tok=f["contrato"], dia=f["t_senal_utc"][:10], t=f["t_senal_utc"], motivo=f["motivo"], s6=float(f["s6_usd20"]),
                  cot=f.get("cot_usd5", ""), lp_q=round(q / tot, 3) if tot else None, lp_c=round(c / tot, 3) if tot else None,
                  lp_e=round(e / tot, 3) if tot else None, lp_top=top, aporte_bnb=round(ap / 1e18, 3),
-                 ret_durante=round(rd / ap, 3) if ap else None, ret_despues=round(rs / ap, 3) if ap else None)
+                 ret_durante=round(rd / ap, 3) if ap else None, ret_despues=(round(rs / ap, 3) if ap else None) if DESPUES else None)
     except Exception as ex:
         o = dict(par=f["par"], err=str(ex)[:80])
     out.append(o)
