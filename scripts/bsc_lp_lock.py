@@ -21,10 +21,13 @@ def rpc(m, p):
     return None
 lat = int(rpc("eth_blockNumber", []), 16); BT = {}
 def bts(b):
-    if b not in BT: BT[b] = int(rpc("eth_getBlockByNumber", [hex(b), False])["timestamp"], 16)
+    while b not in BT:
+        r = rpc("eth_getBlockByNumber", [hex(b), False])
+        if r: BT[b] = int(r["timestamp"], 16)
+        else: time.sleep(60)
     return BT[b]
-def bloque(ts):
-    lo, hi = lat - 2_500_000, lat
+def bloque(ts, lo=None):
+    lo, hi = (lo or lat - 2_500_000), lat
     while hi - lo > 1:
         mid = (lo + hi) // 2
         if bts(mid) < ts: lo = mid
@@ -36,9 +39,9 @@ def es_contrato(a):
     return CODE[a]
 F = [f for f in csv.DictReader(open("datos/bsc_min1_papel.tsv"), delimiter="\t") if f.get("sombra_filtro") == "si" and f.get("s6_usd20")]
 print("filas", len(F), flush=True)
-out = []
+out = []; prev = None; DUE = collections.Counter()
 for k, f in enumerate(F):
-    ts = calendar.timegm(time.strptime(f["t_senal_utc"], "%Y-%m-%d %H:%M:%S")); be = bloque(ts)
+    ts = calendar.timegm(time.strptime(f["t_senal_utc"], "%Y-%m-%d %H:%M:%S")); be = bloque(ts, prev - 200_000 if prev else None); prev = be
     L = rpc("eth_getLogs", [{"address": f["par"], "fromBlock": hex(be - 2400), "toBlock": hex(be), "topics": [TRF]}])
     if L is None: out.append(dict(par=f["par"], err=1)); continue
     bal = collections.defaultdict(int)
@@ -51,9 +54,11 @@ for k, f in enumerate(F):
     c = sum(v for a, v in bal.items() if v > 0 and a not in DEAD and es_contrato(a))
     e = sum(v for a, v in bal.items() if v > 0 and a not in DEAD and not es_contrato(a))
     tot = q + c + e
+    top = max(((a, v) for a, v in bal.items() if v > 0 and a not in DEAD), key=lambda x: x[1], default=("", 0))[0]
+    DUE[top] += 1
     o = dict(par=f["par"], tok=f["contrato"], dia=f["t_senal_utc"][:10], motivo=f["motivo"], s6=float(f["s6_usd20"]), s6m=f.get("s6_motivo", ""),
              cot=f.get("cot_usd5", ""), lp_q=round(q / tot, 3) if tot else None, lp_c=round(c / tot, 3) if tot else None, lp_e=round(e / tot, 3) if tot else None,
-             n_tr=len(L))
+             n_tr=len(L), lp_top=top)
     out.append(o)
     if k % 25 == 0: print(k, o, flush=True)
 json.dump(out, open("datos/estudios/bsc_todo30/lp_lock.json", "w"))
@@ -69,6 +74,7 @@ seg = [o for o in ok if o["lp_q"] + o["lp_c"] >= 0.9]; noseg = [o for o in ok if
 R = [f"LP al entrar, BSC minuto 1 filtro: {len(out)} señales, con dato {len(ok)}, error {len(out) - len(ok)}",
      grupo("TODAS", ok), grupo("LP SEGURA (>=90 % quemada o en contrato)", seg), grupo("LP NO SEGURA", noseg),
      grupo(" no segura con >=50 % en billetera", [o for o in ok if o["lp_e"] >= 0.5])]
+R.append("dueños de LP más repetidos (dirección: señales) — si uno solo tiene casi todas, es la plataforma, no el creador: " + ", ".join(f"{a}:{n}" for a, n in DUE.most_common(5)))
 for d in sorted({o["dia"] for o in ok}):
     R.append(f" {d}: segura " + grupo("", [o for o in seg if o["dia"] == d]) + " || no segura " + grupo("", [o for o in noseg if o["dia"] == d]))
 open("datos/estudios/bsc_todo30/lp_lock_resumen.txt", "w").write("\n".join(R) + "\n"); print("\n".join(R))
