@@ -1,0 +1,105 @@
+"""30-dic (Fran): liquidez de BSC minuto 1, señales del filtro, en TRES momentos, con criterios fijados antes de medir:
+ 1) AL ENTRAR: quién tiene las fichas LP (quemada / contrato / billetera) y el dueño principal. "Segura" = >=90 % quemada o en contrato.
+ 2) MIENTRAS LA TENÍAMOS (entrada -> 6 min +60 s): WBNB retirado (Burn) / WBNB aportado antes de entrar (Mint). "Rug durante" = >=50 %.
+ 3) DESPUÉS DE SALIR (7 min -> 60 min): igual, solo para análisis.
+Versión liviana (reemplaza bsc_lp_lock y bsc_lp_retiro, que se quedaron sin tiempo por límite de consultas):
+bloque por interpolación de una tabla tiempo->bloque y UNA consulta de logs por señal. Guarda avance cada 50.
+Solo lectura. Salida: datos/estudios/bsc_todo30/lp.json + lp_resumen.txt"""
+import json, os, time, urllib.request, csv, calendar, collections, bisect
+U = os.environ.get("BSC_RPC_URL", "").strip()
+if U and not U.startswith("http"): U = "https://" + U
+TRF = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+MINT = "0x4c209b5fc8ad50758f13e2e1088ba56a560dff690a1c6fef26394f4c03821c4f"
+BURN = "0xdccd412f0b1252819cb1fd330b93224ca42612892bb3f4f789976e6d81936496"
+WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
+CERO = "0x" + "0" * 40; DEAD = {CERO, "0x000000000000000000000000000000000000dead"}
+N = 0
+def rpc(m, p):
+    global N
+    for i in range(10):
+        N += 1; time.sleep(0.15)
+        try:
+            q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(), headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
+            r = json.load(urllib.request.urlopen(q, timeout=60))
+            if "result" in r: return r["result"]
+            print("err", str(r.get("error"))[:120], flush=True)
+        except Exception as e: print("fallo", str(e)[:120], flush=True)
+        time.sleep(min(90, 5 * (i + 1) ** 2))
+    return None
+F = [f for f in csv.DictReader(open("datos/bsc_min1_papel.tsv"), delimiter="\t") if f.get("sombra_filtro") == "si" and f.get("s6_usd20")]
+T = [calendar.timegm(time.strptime(f["t_senal_utc"], "%Y-%m-%d %H:%M:%S")) for f in F]
+lat = int(rpc("eth_blockNumber", []), 16)
+def ts_de(b):
+    r = rpc("eth_getBlockByNumber", [hex(b), False]); return int(r["timestamp"], 16) if r else None
+tl = ts_de(lat); b0 = lat - 400_000; t0 = ts_de(b0); bt = (tl - t0) / (lat - b0)
+tab = []  # tabla tiempo->bloque cada ~6 h dentro del rango de señales
+b = lat - int((tl - min(T) + 7200) / bt)
+while b < lat:
+    t = ts_de(b)
+    if t: tab.append((t, b))
+    b += int(21600 / bt)
+tab.append((tl, lat)); tab.sort(); print("tabla", len(tab), "bt", round(bt, 3), flush=True)
+def bloque(ts):
+    i = max(1, min(len(tab) - 1, bisect.bisect_left([x[0] for x in tab], ts)))
+    (ta, ba), (tb, bb) = tab[i - 1], tab[i]
+    return int(ba + (ts - ta) * (bb - ba) / (tb - ta))
+CODE = {}
+def es_contrato(a):
+    if a not in CODE: c = rpc("eth_getCode", [a, "latest"]); CODE[a] = bool(c and len(c) > 2)
+    return CODE[a]
+SAL = "datos/estudios/bsc_todo30/lp.json"; out = []
+for k, (f, ts) in enumerate(zip(F, T)):
+    try:
+        be = bloque(ts); bs = bloque(ts + 420); bf = bloque(ts + 3600)
+        t0r = rpc("eth_call", [{"to": f["par"], "data": "0x0dfe1681"}, "latest"]); w0 = bool(t0r) and ("0x" + t0r[-40:]).lower() == WBNB
+        L = rpc("eth_getLogs", [{"address": f["par"], "fromBlock": hex(be - 3000), "toBlock": hex(bf), "topics": [[TRF, MINT, BURN]]}])
+        if L is None: out.append(dict(par=f["par"], err="logs")); continue
+        bal = collections.defaultdict(int); ap = rd = rs = 0
+        for l in L:
+            bn = int(l["blockNumber"], 16); tp = l["topics"][0]
+            if tp == TRF and bn <= be:
+                a = "0x" + l["topics"][1][-40:]; c = "0x" + l["topics"][2][-40:]; v = int(l["data"], 16); bal[a] -= v; bal[c] += v
+            elif tp in (MINT, BURN):
+                d = l["data"][2:]; w = int(d[0:64], 16) if w0 else int(d[64:128], 16)
+                if tp == MINT and bn <= be: ap += w
+                if tp == BURN and be < bn <= bs: rd += w
+                if tp == BURN and bs < bn <= bf: rs += w
+        bal.pop(f["par"].lower(), None)
+        pos = {a: v for a, v in bal.items() if v > 0 and a != CERO}; q = sum(v for a, v in pos.items() if a in DEAD) + max(bal.get(CERO, 0), 0) * 0
+        top = max(((a, v) for a, v in pos.items() if a not in DEAD), key=lambda x: x[1], default=("", 0))[0]
+        c = sum(v for a, v in pos.items() if a not in DEAD and es_contrato(a)) if pos else 0
+        tot = sum(pos.values()); e = tot - q - c
+        o = dict(par=f["par"], tok=f["contrato"], dia=f["t_senal_utc"][:10], t=f["t_senal_utc"], motivo=f["motivo"], s6=float(f["s6_usd20"]),
+                 cot=f.get("cot_usd5", ""), lp_q=round(q / tot, 3) if tot else None, lp_c=round(c / tot, 3) if tot else None,
+                 lp_e=round(e / tot, 3) if tot else None, lp_top=top, aporte_bnb=round(ap / 1e18, 3),
+                 ret_durante=round(rd / ap, 3) if ap else None, ret_despues=round(rs / ap, 3) if ap else None)
+    except Exception as ex:
+        o = dict(par=f["par"], err=str(ex)[:80])
+    out.append(o)
+    if k % 50 == 0:
+        print(k, N, o, flush=True); json.dump(out, open(SAL, "w"))
+json.dump(out, open(SAL, "w"))
+ok = [o for o in out if not o.get("err") and o.get("lp_q") is not None]
+def g(nom, G):
+    if not G: return f"{nom}: n 0"
+    u = [o["s6"] for o in G]; s3 = sum(sorted(u)[:-3]) if len(u) > 3 else sum(u)
+    rug = sum(o["motivo"] == "rug" for o in G); cz = sum(o["s6"] <= -10 for o in G)
+    return f"{nom}: n {len(G)} | pierden (s6<=-10) {cz} | rug 24 h {rug} | papel s6 +{sum(x for x in u if x > 0):.0f} / {sum(x for x in u if x < 0):.0f} neto {sum(u):+.0f} sin top3 {s3:+.0f}"
+DUE = collections.Counter(o["lp_top"] for o in ok)
+R = [f"LIQUIDEZ BSC minuto 1 (filtro): señales {len(out)}, con dato {len(ok)}, errores {len(out) - len(ok)}, consultas {N}",
+     "1) AL ENTRAR:", "  " + g("LP segura (>=90 % quemada o en contrato)", [o for o in ok if o["lp_q"] + o["lp_c"] >= 0.9]),
+     "  " + g("LP no segura", [o for o in ok if o["lp_q"] + o["lp_c"] < 0.9]),
+     "  dueños de LP más repetidos (si uno tiene casi todas = plataforma, no creador): " + ", ".join(f"{a}:{n}" for a, n in DUE.most_common(5))]
+d = [o for o in ok if o["ret_durante"] is not None]
+R += ["2) MIENTRAS LA TENÍAMOS (entrada a 6 min):", "  " + g("rug durante (retiro >=50 %)", [o for o in d if o["ret_durante"] >= 0.5]),
+      "  " + g("retiro parcial 10-50 %", [o for o in d if 0.1 <= o["ret_durante"] < 0.5]), "  " + g("sin retiro (<10 %)", [o for o in d if o["ret_durante"] < 0.1])]
+P = [o for o in d if o["s6"] <= -10]
+R.append(f"  de las {len(P)} que pierden: rug durante {sum(o['ret_durante'] >= 0.5 for o in P)} | parcial {sum(0.1 <= o['ret_durante'] < 0.5 for o in P)} | mercado (sin retiro) {sum(o['ret_durante'] < 0.1 for o in P)}")
+R += ["3) DESPUÉS DE SALIR (7 a 60 min), solo análisis:", "  " + g("rug después", [o for o in d if (o["ret_despues"] or 0) >= 0.5]), "  " + g("sin rug después", [o for o in d if (o["ret_despues"] or 0) < 0.5])]
+c = [o for o in d if o["cot"] not in ("", None)]
+for o in c:
+    if float(o["cot"]) < 0: R.append(f"  cot pierde {o['t']} {o['tok']} cot {o['cot']} ret_durante {o['ret_durante']} lp_top {o['lp_top']}")
+for dd in sorted({o["dia"] for o in d}):
+    D = [o for o in d if o["dia"] == dd]; PP = [o for o in D if o["s6"] <= -10]
+    R.append(f" {dd}: n {len(D)} pierden {len(PP)} rug durante {sum(o['ret_durante'] >= 0.5 for o in PP)} mercado {sum(o['ret_durante'] < 0.1 for o in PP)} | LP segura {sum(o['lp_q'] + o['lp_c'] >= 0.9 for o in D)}")
+open("datos/estudios/bsc_todo30/lp_resumen.txt", "w").write("\n".join(R) + "\n"); print("\n".join(R))
