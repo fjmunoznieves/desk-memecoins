@@ -1,0 +1,199 @@
+"""BOT BSC MINUTO 1 (30-dic, pedido de Fran: probar la regla con 50 USD en entradas de 5 USD para detectar fallas).
+Misma regla que el estudio en papel (scripts/bsc_min1_papel.py, filtro 'sombra'):
+  par nuevo PancakeSwap V2 contra WBNB -> en su 1.er minuto >=5 compras y >=1 venta -> contrato limpio (sin marcas de
+  trampa, no actualizable, dueño renunciado) -> entra en el swap siguiente al minuto 1 si la liquidez es < 30 BNB ->
+  sale a los 6 min, o antes si x2 (toma de ganancia), -50 % (piso) o la liquidez se retira (rug).
+Antes de cada compra (real_bsc.Ejecutor.comprar): ida y vuelta >= 85 %, código sin trampa y venta simulada en la red.
+
+MODOS (min1.ini):
+  simulacion (por defecto): arma cada orden real con la dirección del bot y la prueba en la red (estimate_gas), pero
+             NUNCA firma ni envía. No usa la llave.
+  real: exige modo = real, confirmo_real = si y llave.env. Lo enciende Fran a mano en el servidor.
+TOPES (min1.ini): monto_usd 5, max_abiertas 10 (=50 USD), freno_perdida_usd 50 (con -50 realizado deja de comprar
+y sigue vendiendo lo abierto). Registro: operaciones_min1.tsv y estado_min1.json en /opt/bot-wr."""
+import configparser, csv, json, os, re, sys, time, urllib.request
+DIR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, DIR)
+cfg = configparser.ConfigParser(); cfg.read(os.path.join(DIR, "min1.ini"))
+c = lambda k, d, f=str: f(cfg.get("bot", k, fallback=str(d)).strip() or d)
+MODO = c("modo", "simulacion"); MONTO = c("monto_usd", 5, float); MAXA = c("max_abiertas", 10, int)
+FRENO = c("freno_perdida_usd", 50, float); LIQ_MAX = c("liq_max_bnb", 30, float)
+if MODO not in ("simulacion", "real"): sys.exit("modo debe ser simulacion o real")
+import real_bsc
+DIR_BOT = "0x814421E32Df6A8eDC8deA9c23746c887cC7DF6b1"
+if MODO == "real":   # triple seguro, igual que el bot W-R
+    if c("confirmo_real", "no") != "si": sys.exit("modo real exige confirmo_real = si en min1.ini")
+    f = os.path.join(DIR, "llave.env")
+    if not os.path.exists(f): sys.exit("modo real exige llave.env")
+    llave = open(f).read().strip().split("=", 1)[-1].strip()
+    EX = real_bsc.Ejecutor(llave, desliz=c("deslizamiento_max", 0.12, float), reserva_gas_bnb=c("reserva_gas_bnb", 0.005, float)); del llave
+else:
+    EX = real_bsc.Ejecutor(None, simular_desde=c("direccion_simulada", DIR_BOT), desliz=c("deslizamiento_max", 0.12, float))
+
+FAB = "0xca143ce32fe78f1f7019d7d551a6402fc5350c73"
+PCRE = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
+SYNC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
+BURN = "0xdccd412f0b1252819cb1fd330b93224ca42612892bb3f4f789976e6d81936496"
+WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
+LOGS = [("https://rpc-bsc.48.club", 40), ("https://bsc.blockrazor.xyz", 20)]
+CALL = ["https://bsc-dataseed.bnbchain.org", "https://bsc-dataseed1.binance.org"]
+MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
+EST = os.path.join(DIR, "estado_min1.json"); TSV = os.path.join(DIR, "operaciones_min1.tsv")
+COLS = ["t_senal", "token", "par", "modo", "compras_60s", "ventas_60s", "liq_bnb", "estado", "t_compra", "usd_in", "tx_compra",
+        "t_salida", "motivo", "usd_out", "neto_usd", "tx_venta", "detalle", "dexscreener"]
+hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
+malos = {}
+
+
+def log(*a): print(hhmm(time.time()), *a, flush=True)
+
+
+def _post(u, m, p, to=20):
+    q = urllib.request.Request(u, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(),
+                               headers={"Content-Type": "application/json", "User-Agent": "desk-bot"})
+    return json.load(urllib.request.urlopen(q, timeout=to))
+
+
+def call(m, p):
+    for i in range(6):
+        try:
+            r = _post(CALL[i % len(CALL)], m, p)
+            if "result" in r: return r["result"]
+        except Exception: pass
+        time.sleep(0.5 * (i + 1))
+    return None
+
+
+def logs(a, b, filt):
+    for u, mx in sorted(LOGS, key=lambda x: malos.get(x[0], 0)):
+        if b - a + 1 > mx: continue
+        try:
+            r = _post(u, "eth_getLogs", [dict(filt, fromBlock=hex(a), toBlock=hex(b))])
+            if "result" in r: return r["result"]
+            malos[u] = malos.get(u, 0) + 1
+        except Exception: malos[u] = malos.get(u, 0) + 1
+    return None
+
+
+def contrato_ok(t):
+    co = call("eth_getCode", [t, "latest"])
+    if not co or len(co) <= 2: return False, "sin_codigo"
+    m = re.match(r"0x363d3d373d3d3d363d73([0-9a-fA-F]{40})5af4", co)
+    if m: co = call("eth_getCode", ["0x" + m.group(1), "latest"]) or "0x"
+    if any(x in bytes.fromhex(co[2:]) for x in MARCAS): return False, "trampa"
+    for slot in ("0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc", "0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50"):
+        if int(call("eth_getStorageAt", [t, slot, "latest"]) or "0x0", 16): return False, "actualizable"
+    o = call("eth_call", [{"to": t, "data": "0x8da5cb5b"}, "latest"])
+    if isinstance(o, str) and len(o) >= 66 and int(o[-40:], 16) not in (0, 0xdead): return False, "dueno_activo"
+    return True, "limpio"
+
+
+def cargar():
+    e = json.load(open(EST)) if os.path.exists(EST) else {}
+    e.setdefault("pares", {}); e.setdefault("pos", {}); e.setdefault("realizado", 0.0)
+    return e
+
+
+def guardar(e): json.dump(e, open(EST + ".tmp", "w")); os.replace(EST + ".tmp", EST)
+
+
+def fila(**k):
+    nueva = not os.path.exists(TSV)
+    with open(TSV, "a", newline="") as fh:
+        w = csv.DictWriter(fh, COLS, delimiter="\t", extrasaction="ignore")
+        if nueva: w.writeheader()
+        w.writerow(k)
+
+
+def comprar(e, par, p, liq, ahora):
+    abiertas = [q for q in e["pos"].values()]
+    base = dict(t_senal=p["t_senal"], token=p["tok"], par=par, modo=MODO, compras_60s=p["nb"], ventas_60s=p["ns"],
+                liq_bnb=round(liq, 3), dexscreener="https://dexscreener.com/bsc/" + par)
+    if liq >= LIQ_MAX: return fila(**base, estado="saltada", detalle=f"liquidez {liq:.1f} >= {LIQ_MAX} BNB")
+    if len(abiertas) >= MAXA: return fila(**base, estado="saltada", detalle=f"tope {MAXA} abiertas")
+    if e["realizado"] <= -FRENO: return fila(**base, estado="saltada", detalle=f"freno: pérdida realizada {e['realizado']:.2f}")
+    try: r = EX.comprar(par, p["tok"], MONTO, ida_vuelta_min=c("ida_vuelta_min", 0.85, float))
+    except Exception as ex: r = {"error": "excepción " + str(ex)[:100]}
+    if r.get("error"):
+        log("NO COMPRA", p["tok"], r["error"]); return fila(**base, estado="no_compra", detalle=r["error"])
+    tok_n = r.get("tokens") or r.get("esperado")
+    e["pos"][par] = dict(tok=p["tok"], te=ahora, pe=p["ult"], liq_e=liq, liq_ult=liq, tokens=tok_n, ruta=r.get("ruta"),
+                         usd_in=MONTO, tx=r.get("tx", "simulada"), base=base)
+    log("COMPRA", MODO, p["tok"], r.get("tx", "simulada"))
+
+
+def vender(e, par, motivo, ahora):
+    q = e["pos"].pop(par); det = ""
+    if MODO == "real":
+        try: r = EX.vender(par, q["tok"], 1.0)
+        except Exception as ex: r = {"error": "excepción " + str(ex)[:100]}
+        if r.get("error"):   # no se pudo vender: queda abierta y se reintenta al siguiente swap
+            q["fallos"] = q.get("fallos", 0) + 1; e["pos"][par] = q; log("VENTA FALLA", q["tok"], r["error"]); return
+        out = r["usd"]; tx = r["tx"]
+    else:   # simulación: lo que pagaría el router hoy por los tokens que habría recibido
+        try: out = EX.router.functions.getAmountsOut(int(q["tokens"]), list(reversed(q["ruta"]))).call()[-1] / 1e18 * EX.bnb_usd()
+        except Exception as ex: out = 0.0; det = "sin cotización de venta: " + str(ex)[:60]
+        tx = "simulada"
+    neto = out - q["usd_in"]; e["realizado"] += neto
+    fila(**q["base"], estado="cerrada", t_compra=hhmm(q["te"]), usd_in=q["usd_in"], tx_compra=q["tx"], t_salida=hhmm(ahora),
+         motivo=motivo, usd_out=round(out, 3), neto_usd=round(neto, 3), tx_venta=tx, detalle=det)
+    log("VENTA", MODO, q["tok"], motivo, f"{neto:+.2f}", f"realizado {e['realizado']:+.2f}")
+
+
+def main():
+    e = cargar(); pares, pos = e["pares"], e["pos"]
+    log(f"bot minuto 1 iniciado en modo {MODO} | {MONTO} USD por entrada | máx {MAXA} abiertas | freno {FRENO} USD | dirección {EX.yo}")
+    ult = int(call("eth_blockNumber", []), 16) - 5; n = 0
+    while True:
+        try:
+            lat = int(call("eth_blockNumber", []) or hex(ult), 16)
+            if lat - ult > 200: ult = lat - 20
+            if lat <= ult: time.sleep(1.5); continue
+            a, b = ult + 1, min(lat, ult + 20)
+            L1 = logs(a, b, {"address": FAB, "topics": [PCRE]}); L2 = logs(a, b, {"topics": [[SYNC, BURN]]})
+            if L1 is None or L2 is None: time.sleep(2); continue
+            ahora = time.time()
+            for x in L1:
+                t0_ = "0x" + x["topics"][1][-40:]; t1_ = "0x" + x["topics"][2][-40:]; par = ("0x" + x["data"][26:66]).lower()
+                if WBNB not in (t0_.lower(), t1_.lower()): continue
+                tok = t1_ if t0_.lower() == WBNB else t0_
+                pares[par] = dict(tok=tok, es0=(tok.lower() == t0_.lower()), visto=ahora, nb=0, ns=0, dec=False)
+            for x in L2:
+                par = x["address"].lower(); p = pares.get(par)
+                if not p: continue
+                if x["topics"][0] == BURN: p["burn_t"] = ahora; continue
+                d = x["data"][2:]; r0 = int(d[0:64], 16); r1 = int(d[64:128], 16)
+                rt, rb = (r0, r1) if p["es0"] else (r1, r0)
+                if rt <= 0 or rb <= 0: continue
+                pr = rb / rt; liq = rb / 1e18
+                if "t0" not in p: p["t0"] = ahora; p["p0"] = pr
+                elif ahora - p["t0"] <= 60:
+                    if rt < p["rt"]: p["nb"] += 1
+                    elif rt > p["rt"]: p["ns"] += 1
+                p["rt"] = rt; p["ult"] = pr
+                if ahora - p["t0"] > 60 and p.get("pend"):
+                    p["pend"] = False; comprar(e, par, p, liq, ahora); continue
+                if par in pos:
+                    q = pos[par]; q["liq_ult"] = liq; r = pr / q["pe"]
+                    if p.get("burn_t", 0) > q["te"] and liq < 0.2 * q["liq_e"]: vender(e, par, "rug", ahora)
+                    elif r >= 2: vender(e, par, "tp", ahora)
+                    elif r <= 0.5: vender(e, par, "piso", ahora)
+                    elif ahora - q["te"] >= 360: vender(e, par, "t6", ahora)
+            ult = b
+            for par, p in list(pares.items()):
+                if p.get("t0") and not p["dec"] and ahora - p["t0"] >= 60:
+                    p["dec"] = True
+                    if p["nb"] >= 5 and p["ns"] >= 1:
+                        ok, por = contrato_ok(p["tok"])
+                        if ok: p["pend"] = True; p["t_senal"] = hhmm(ahora); log("SEÑAL", p["tok"], p["nb"], p["ns"])
+                if ahora - p["visto"] > 900 and not p.get("t0"): pares.pop(par, None)
+                elif p["dec"] and par not in pos and not p.get("pend"): pares.pop(par, None)
+            for par, q in list(pos.items()):   # sin swaps: igual se cierra a los 6 min (+1 min de margen)
+                if ahora - q["te"] >= 420: vender(e, par, "t6_sin_swap", ahora)
+            n += 1
+            if n % 20 == 0: guardar(e)
+        except Exception as ex:
+            log("error ciclo", str(ex)[:160]); time.sleep(5)
+
+
+if __name__ == "__main__":
+    main()

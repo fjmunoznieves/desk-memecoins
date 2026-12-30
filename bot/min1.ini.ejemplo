@@ -1,0 +1,12 @@
+# Bot BSC minuto 1. Copiar a min1.ini. Este archivo NUNCA lleva llaves.
+[bot]
+# simulacion = arma y prueba cada orden en la red sin firmar ni enviar (por defecto). real = solo si Fran lo enciende.
+modo = simulacion
+confirmo_real = no
+monto_usd = 5
+max_abiertas = 10
+freno_perdida_usd = 50
+liq_max_bnb = 30
+ida_vuelta_min = 0.85
+deslizamiento_max = 0.12
+reserva_gas_bnb = 0.005
