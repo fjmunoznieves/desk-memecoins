@@ -1,6 +1,8 @@
 name: Granja reloj RH parte 4 (ventas reales 24 h por Transfer, solo lectura)
 on:
   workflow_dispatch:
+    inputs:
+      sel: {description: 'vacío = normal; botfalla = señales simuladas por el bot', default: ''}
 permissions:
   contents: write
 jobs:
@@ -12,10 +14,10 @@ jobs:
       - run: git fetch -q origin main && git reset -q --hard FETCH_HEAD
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python scripts/granja4_rh.py
+      - run: SEL="${{ inputs.sel }}" python scripts/granja4_rh.py
       - name: Guardar
         if: always()
         run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
-          cp datos/estudios/fran23/granja4_rh.json datos/estudios/fran23/granja4_rh_resumen.txt /tmp/ || exit 1
-          for i in 1 2 3 4 5 6; do git fetch -q origin main && git reset -q --hard origin/main; cp /tmp/granja4_rh.json /tmp/granja4_rh_resumen.txt datos/estudios/fran23/; git add datos/estudios/fran23/granja4_rh*; git commit -qm "granja4 RH" && git push -q origin HEAD:main && exit 0; sleep 5; done
+          cp datos/estudios/fran23/granja4_rh*.json datos/estudios/fran23/granja4_rh*_resumen.txt /tmp/ || exit 1
+          for i in 1 2 3 4 5 6; do git fetch -q origin main && git reset -q --hard origin/main; cp /tmp/granja4_rh*.json /tmp/granja4_rh*_resumen.txt datos/estudios/fran23/; git add datos/estudios/fran23/granja4_rh*; git commit -qm "granja4 RH" && git push -q origin HEAD:main && exit 0; sleep 5; done
