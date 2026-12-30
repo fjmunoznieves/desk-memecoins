@@ -29,6 +29,7 @@ def bloque(t):
     return hi
 R = [r for r in csv.DictReader(open("datos/bsc_min1_papel.tsv"), delimiter="\t") if r["sombra_filtro"] == "si"]
 LIM = int(os.environ.get("LIM", "0")) or len(R)
+dj = open("datos/estudios/bsc_todo30/reparto_billeteras.jsonl", "w")
 out = open("datos/estudios/bsc_todo30/reparto.tsv", "w"); w = csv.writer(out, delimiter="\t")
 w.writerow(["t_senal_utc", "contrato", "par", "fin", "fabrica37", "pct_otros", "n_otros", "pct_par", "s6_motivo", "s6_usd20", "cot_usd5"])
 for i, r in enumerate(R[-LIM:]):
@@ -52,12 +53,16 @@ for i, r in enumerate(R[-LIM:]):
     dest = dist if dist else por
     sup = tot or 1
     otros = {k: v for k, v in dest.items() if k not in (par, FAB, tok) and k not in MUERTAS}
+    dj.write(json.dumps({"tok": tok, "motivo": r["s6_motivo"], "otros": {k: round(100 * v / sup, 3) for k, v in otros.items()}, "creador": tx.get("from")}) + "\n")
     w.writerow([r["t_senal_utc"], tok, par, tok[-4:], "si" if (tx.get("to") or "").lower() == FAB else "no",
                 round(100 * sum(otros.values()) / sup, 2), len(otros), round(100 * dest.get(par, 0) / sup, 2), r["s6_motivo"], r["s6_usd20"], r["cot_usd5"]])
     if i % 25 == 0: out.flush(); print(i, flush=True)
-out.close()
+out.close(); dj.close()
+B = [json.loads(x) for x in open("datos/estudios/bsc_todo30/reparto_billeteras.jsonl")]
+frec = collections.Counter(a for b in B for a in b["otros"])
+res0 = [f"billeteras distintas {len(frec)} en {len(B)} tokens; en >=50 % de los tokens: {sum(1 for v in frec.values() if v >= len(B) / 2)}; top10 apariciones {[v for _, v in frec.most_common(10)]}"]
 D = list(csv.DictReader(open("datos/estudios/bsc_todo30/reparto.tsv"), delimiter="\t"))
-res = []
+res = res0
 def g(nom, f):
     x = [d for d in D if f(d)]; s6 = [float(d["s6_usd20"]) for d in x if d["s6_usd20"]]; rug = sum(d["s6_motivo"] == "rug" for d in x)
     res.append(f"{nom}: n {len(x)} rugs {rug} ({100*rug/max(1,len(x)):.0f} %) papel6 20 USD {sum(s6):+.1f}")
