@@ -1,0 +1,73 @@
+MEDICIÓN FRENTE W POR CADENA (paper) | 2026-12-30 03:57 UTC | desde 03-dic 16:10 UTC | regla congelada, solo se mide
+Evaluados 223839 | población 10520 | con velas GT 1 min 2620 | cerradas (TP, piso o 24 h) 2620
+Fallas de API (no medidos esta vez, se reintentan): 0
+PARCIAL: tope de 3,5 h, quedaron 791 tokens sin medir en esta corrida (siguen en la próxima; la caché avanza)
+Regla a TODA la población: TP x2 / piso -35 %, llenado realista, 20 USD c/u, costos 6 %. 'W' = tocó x2 antes de -35 %.
+
+[SOLANA] población 4657 | con velas 1308 | cerradas 1308 | W 286 (22 %)
+  Tomadas (puntaje >= 0,32): 126, W 40, +73.5 USD | NO tomadas: 1182, W 246 (x2 perdidos), +280903.7 USD | si se tomaban todas: +280977.3 USD
+  Todas sin top3: -4483.8 USD
+    puntaje 0.00-0.15: n 384 | W 76 (20 %) | -1413.7 USD
+    puntaje 0.15-0.20: n 713 | W 149 (21 %) | +282430.4 USD
+    puntaje 0.20-0.25: n 57 | W 15 (26 %) | -36.0 USD
+    puntaje 0.25-0.32: n 28 | W 6 (21 %) | -77.0 USD
+    puntaje 0.32-1.00: n 126 | W 40 (32 %) | +73.5 USD
+
+[BSC] población 1807 | con velas 496 | cerradas 496 | W 172 (35 %)
+  Tomadas (puntaje >= 0,32): 82, W 39, +531.8 USD | NO tomadas: 414, W 133 (x2 perdidos), -133.9 USD | si se tomaban todas: +397.9 USD
+  Todas sin top3: +188.8 USD
+    puntaje 0.20-0.25: n 104 | W 38 (37 %) | -334.2 USD
+    puntaje 0.25-0.32: n 310 | W 95 (31 %) | +200.3 USD
+    puntaje 0.32-1.00: n 82 | W 39 (48 %) | +531.8 USD
+  Salidas BSC (población cerrada, n 496): regla base +397.9 USD | sombra mitad x2 + trail 30 % +11545.7 USD
+
+[ROBINHOOD] población 4056 | con velas 816 | cerradas 816 | W 209 (26 %)
+  Tomadas (puntaje >= 0,32): 421, W 131, +854.8 USD | NO tomadas: 395, W 78 (x2 perdidos), +1254.4 USD | si se tomaban todas: +2109.3 USD
+  Todas sin top3: +1570.5 USD
+    puntaje 0.25-0.32: n 395 | W 78 (20 %) | +1254.4 USD
+    puntaje 0.32-1.00: n 421 | W 131 (31 %) | +854.8 USD
+
+[TODAS] población 10520 | con velas 2620 | cerradas 2620 | W 667 (25 %)
+  Tomadas (puntaje >= 0,32): 629, W 210, +1460.1 USD | NO tomadas: 1991, W 457 (x2 perdidos), +282024.3 USD | si se tomaban todas: +283484.4 USD
+  Todas sin top3: -2115.7 USD
+    puntaje 0.00-0.15: n 384 | W 76 (20 %) | -1413.7 USD
+    puntaje 0.15-0.20: n 713 | W 149 (21 %) | +282430.4 USD
+    puntaje 0.20-0.25: n 161 | W 53 (33 %) | -370.2 USD
+    puntaje 0.25-0.32: n 733 | W 179 (24 %) | +1377.7 USD
+    puntaje 0.32-1.00: n 629 | W 210 (33 %) | +1460.1 USD
+
+x2 PERDIDOS (W no tomados), mayor pico 24 h primero:
+  招财 | bsc | 0x97c4c139c03023230C0686569B9558249036d601 | puntaje 0.24 | pico x7616334654913318.0 | https://dexscreener.com/bsc/0x97c4c139c03023230C0686569B9558249036d601
+  UBF | solana | 3pmYD6z5NoRx1rywSZyYS61x1HJCgmtdKf75dYe2tJdF | puntaje 0.15 | pico x123770.7 | https://dexscreener.com/solana/3pmYD6z5NoRx1rywSZyYS61x1HJCgmtdKf75dYe2tJdF
+  ALM | solana | 12GX3oHWz8ZXyA2njTMXcBMRfkT415DXuMiDoS49t7oH | puntaje 0.16 | pico x528.6 | https://dexscreener.com/solana/12GX3oHWz8ZXyA2njTMXcBMRfkT415DXuMiDoS49t7oH
+  crack | solana | CKonCoALJ76qjGDy8j4p9sJHV82HV26ZzxsFA7HHXrVY | puntaje 0.15 | pico x214.7 | https://dexscreener.com/solana/CKonCoALJ76qjGDy8j4p9sJHV82HV26ZzxsFA7HHXrVY
+  ZOGE | solana | FdtpnaMxWKrRGz7vbXtdMGm8qiLdfgu3ksPiB2VszR1A | puntaje 0.22 | pico x185.6 | https://dexscreener.com/solana/FdtpnaMxWKrRGz7vbXtdMGm8qiLdfgu3ksPiB2VszR1A
+  PULSE | bsc | 0x5e84293402987168e43A5c9cE936E30eE73b7b89 | puntaje 0.29 | pico x137.6 | https://dexscreener.com/bsc/0x5e84293402987168e43A5c9cE936E30eE73b7b89
+  Happyfeet | solana | GkcFGpoR2CEnx2jtfp2qaSX7wo8ddzmSf9tKvVg4CSUw | puntaje 0.15 | pico x113.9 | https://dexscreener.com/solana/GkcFGpoR2CEnx2jtfp2qaSX7wo8ddzmSf9tKvVg4CSUw
+  ULTIMA | solana | 6Nk1s8tQeimomUQNWTA2XAWfy3JSE2KjSTbUb62xDKXq | puntaje 0.16 | pico x112.2 | https://dexscreener.com/solana/6Nk1s8tQeimomUQNWTA2XAWfy3JSE2KjSTbUb62xDKXq
+  XEUSD | bsc | 0x669145192AC449690864cF889fE653B3629020AD | puntaje 0.28 | pico x102.2 | https://dexscreener.com/bsc/0x669145192AC449690864cF889fE653B3629020AD
+  TWO | solana | By7wHAPSZsjCT29UzpuNk73AVUkUhWE9sE5QE7pJesjv | puntaje 0.12 | pico x95.3 | https://dexscreener.com/solana/By7wHAPSZsjCT29UzpuNk73AVUkUhWE9sE5QE7pJesjv
+  小水滴 | bsc | 0x76A50343c3Da7f87CA3Ca499d9A7096Bd433A968 | puntaje 0.22 | pico x79.7 | https://dexscreener.com/bsc/0x76A50343c3Da7f87CA3Ca499d9A7096Bd433A968
+  NANA | robinhood | 0xc4a5be0Df0Fd20127aA554cCCb3999F19f1F66d8 | puntaje 0.31 | pico x73.9 | https://dexscreener.com/robinhood/0xc4a5be0Df0Fd20127aA554cCCb3999F19f1F66d8
+  パンチ | robinhood | 0x3f563d7F6000d348981ae491952aF79093f6B94e | puntaje 0.32 | pico x67.1 | https://dexscreener.com/robinhood/0x3f563d7F6000d348981ae491952aF79093f6B94e
+  STRN | bsc | 0x94A9E0b9b5306AaACe42D405555e5cAf4608FD4F | puntaje 0.23 | pico x59.1 | https://dexscreener.com/bsc/0x94A9E0b9b5306AaACe42D405555e5cAf4608FD4F
+  CLNC | bsc | 0x7942c54826f5208De9448FC1aed33A54AaE0E871 | puntaje 0.29 | pico x57.5 | https://dexscreener.com/bsc/0x7942c54826f5208De9448FC1aed33A54AaE0E871
+
+FUERA DE LA POBLACIÓN (últimos 7 días): hoy en x2+ de MC (DexScreener, liq >= 10k y liq/MC >= 1 %, sin x200 = dato basura; cota baja, sin velas)
+  [solana] fuera 26300: liq < 15k 20651, sin fila 3029, MC > 4,4M 1486, liq/MC > 138 % 652, edad > 6 h 445, otro 37 | hoy x2+ 35: liq < 15k 25, edad > 6 h 9, liq/MC > 138 % 1
+      2027 | 8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump | x61.1 | liq < 15k | https://dexscreener.com/solana/8LfGm2V7n27JRxdNuJsWoWJxHCwtDGZUxU3SU1wpump
+      Max | 6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh | x52.0 | liq < 15k | https://dexscreener.com/solana/6n4ev4EuFt4E782kJm4kg4D1ENVJmPCzwSA9WiqaGrHh
+      BLOOD | SNKYX2Lf3g146FMDXri48Cqi9cWi3SStbno74Ndpump | x36.1 | liq < 15k | https://dexscreener.com/solana/SNKYX2Lf3g146FMDXri48Cqi9cWi3SStbno74Ndpump
+      Snape | 4xiJeoxuZxuHURTLWfWtvbNdbhz1kEAPjPh7s7Zcpump | x13.6 | edad > 6 h | https://dexscreener.com/solana/4xiJeoxuZxuHURTLWfWtvbNdbhz1kEAPjPh7s7Zcpump
+      POPE | 7B9wankJe4sceovdFqdboA2fpr6R5ZQThJ6s3FJhpump | x10.7 | liq < 15k | https://dexscreener.com/solana/7B9wankJe4sceovdFqdboA2fpr6R5ZQThJ6s3FJhpump
+  [bsc] fuera 23924: liq < 15k 14162, MC > 4,4M 6990, sin fila 1526, liq/MC > 138 % 806, edad > 6 h 413, otro 27 | hoy x2+ 16: liq < 15k 9, edad > 6 h 5, liq/MC > 138 % 1, otro 1
+      LWT | 0x93045C99218FbB242584c75d07e369F047709064 | x176.8 | liq/MC > 138 % | https://dexscreener.com/bsc/0x93045C99218FbB242584c75d07e369F047709064
+      善绵绵 | 0xD3675761249463eecD666990A064e253F125916A | x41.0 | liq < 15k | https://dexscreener.com/bsc/0xD3675761249463eecD666990A064e253F125916A
+      造浪 | 0xCA5200000000000000000072d6bfEd53c0C07777 | x19.8 | liq < 15k | https://dexscreener.com/bsc/0xCA5200000000000000000072d6bfEd53c0C07777
+      羊羊得亿 | 0xf95Dc0892aa93254d4d2613F3814480184417777 | x16.6 | liq < 15k | https://dexscreener.com/bsc/0xf95Dc0892aa93254d4d2613F3814480184417777
+      全球我最富 | 0xC3Fe544ffeab552d926E13c34A5083E5964D7777 | x7.9 | edad > 6 h | https://dexscreener.com/bsc/0xC3Fe544ffeab552d926E13c34A5083E5964D7777
+  [robinhood] fuera 7087: liq < 15k 5982, MC > 4,4M 686, liq/MC > 138 % 255, edad > 6 h 122, otro 38, sin fila 4 | hoy x2+ 2: liq < 15k 2
+      PYTHIA | 0xa1D07bE84428D97Fe4ba1B1827F6916368f340de | x13.1 | liq < 15k | https://dexscreener.com/robinhood/0xa1D07bE84428D97Fe4ba1B1827F6916368f340de
+      BOGO | 0x6B0000C0D39d6Dfd0D7E193A969b77FB6a7aDf6b | x5.0 | liq < 15k | https://dexscreener.com/robinhood/0x6B0000C0D39d6Dfd0D7E193A969b77FB6a7aDf6b
+
+Pocos casos: es para tener conocimiento, no para concluir. Decisión con datos el 20-dic.
