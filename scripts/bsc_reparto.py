@@ -35,8 +35,8 @@ for i, r in enumerate(R[-LIM:]):
     tok = r["contrato"].lower(); par = r["par"].lower()
     t = time.mktime(time.strptime(r["t_senal_utc"], "%Y-%m-%d %H:%M:%S")) - time.timezone - 60
     b0 = bloque(t); mint = None
-    for a in range(b0 - 200, b0 + 80, 40):
-        L = rpc("eth_getLogs", [{"address": tok, "fromBlock": hex(a), "toBlock": hex(a + 39), "topics": [TRF, Z]}])
+    for a in range(b0 - 200, b0 + 80, 20):
+        L = rpc("eth_getLogs", [{"address": tok, "fromBlock": hex(a), "toBlock": hex(a + 19), "topics": [TRF, Z]}])
         if L: mint = L[0]; break
     if not mint: w.writerow([r["t_senal_utc"], tok, par, tok[-4:], "?", "", "", "", r["s6_motivo"], r["s6_usd20"], r["cot_usd5"]]); continue
     rc = rpc("eth_getTransactionReceipt", [mint["transactionHash"]]); tx = rpc("eth_getTransactionByHash", [mint["transactionHash"]])
