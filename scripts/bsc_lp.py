@@ -23,6 +23,7 @@ def rpc(m, p):
             r = json.load(urllib.request.urlopen(q, timeout=60))
             if "result" in r: return r["result"]
             print("err", str(r.get("error"))[:120], flush=True)
+            if r.get("error", {}).get("code") == -32602: return None  # error de parámetros: reintentar no sirve
         except Exception as e: print("fallo", str(e)[:120], flush=True)
         time.sleep(min(90, 5 * (i + 1) ** 2))
     return None
@@ -52,7 +53,11 @@ for k, (f, ts) in enumerate(zip(F, T)):
     try:
         be = bloque(ts); bs = bloque(ts + 420); bf = bloque(ts + 3600)
         t0r = rpc("eth_call", [{"to": f["par"], "data": "0x0dfe1681"}, "latest"]); w0 = bool(t0r) and ("0x" + t0r[-40:]).lower() == WBNB
-        L = rpc("eth_getLogs", [{"address": f["par"], "fromBlock": hex(be - 3000), "toBlock": hex(bf), "topics": [[TRF, MINT, BURN]]}])
+        L = []  # el nodo acepta como máximo 10.000 bloques por consulta: se parte en tramos de 5.000
+        for a in range(be - 2500, bf + 1, 5000):
+            x = rpc("eth_getLogs", [{"address": f["par"], "fromBlock": hex(a), "toBlock": hex(min(a + 4999, bf)), "topics": [[TRF, MINT, BURN]]}])
+            if x is None: L = None; break
+            L += x
         if L is None: out.append(dict(par=f["par"], err="logs")); continue
         bal = collections.defaultdict(int); ap = rd = rs = 0
         for l in L:
