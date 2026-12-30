@@ -2,6 +2,8 @@ name: bsc_cobro_sombra
 # 25-dic: impuestos de compra/venta y cobro real de billeteras tempranas en una muestra de pares BSC (Infura). Manual, solo lectura.
 on:
   workflow_dispatch:
+    inputs:
+      tempb: {description: 'bloques para billeteras tempranas (20 = original)', default: '20'}
 permissions:
   contents: write
 jobs:
@@ -14,6 +16,7 @@ jobs:
       - name: Medir
         env:
           BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+          TEMPB: ${{ inputs.tempb }}
         run: python3 scripts/bsc_cobro_sombra.py
       - name: Guardar
         run: |

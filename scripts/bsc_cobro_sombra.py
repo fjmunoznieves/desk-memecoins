@@ -11,6 +11,8 @@ TRF = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 SWAP = "0xd78ad95fa46c994b6551d0da85fc275fe613ce37657fb8d5e3d130840159d822"
 WB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
 VENT = int(os.environ.get("VENT", 900))
+TEMPB = int(os.environ.get("TEMPB", 20) or 20)  # 30-dic: bloques tras la entrada para contar billeteras tempranas (variante sombra)
+SUF = "" if TEMPB == 20 else f"_t{TEMPB}"
 def rpc(m, p):
     for i in range(8):
         try:
@@ -76,14 +78,14 @@ for k, s in enumerate(M):
                 fee = sum(t[2] for t in x["t"] if t[0] == A and t[1] != par)
                 if net + fee: ts.append(fee / (net + fee))
                 if A in W and x["b"] <= a + VENT: W[A][2] += wout / 1e18; W[A][3] += 1; W[A][5] += net + fee
-    tem = [q for q in W.values() if q[0] is not None and q[0] <= a + 20]
+    tem = [q for q in W.values() if q[0] is not None and q[0] <= a + TEMPB]
     ven = [q for q in tem if q[3] > 0]
     out.append(dict(s, nbuy=len(tb), nsell=len(ts), tb=st.median(tb) if tb else None, ts=st.median(ts) if ts else None,
                     temp=len(tem), temp_vend=len(ven), bnb_in=sum(q[1] for q in ven), bnb_out=sum(q[2] for q in ven),
                     rat=[round(q[2] / q[1], 3) for q in ven if q[1] > 0],
                     bil=[[round(q[1], 4), round(q[2], 4), round(q[5] / q[4], 3) if q[4] else None] for q in tem]))
     if k % 20 == 0: print(k, out[-1], flush=True)
-json.dump(out, open("datos/estudios/bsc_todo30/cobro_sombra.json", "w"))
+json.dump(out, open(f"datos/estudios/bsc_todo30/cobro_sombra{SUF}.json", "w"))
 L = [f"Cobro real sombra BSC minuto 1 (filtro + 6 min): {len(out)} entradas | con error RPC {sum(1 for o in out if o.get('err'))}"]
 U2 = []; sinv = []
 for o in out:
@@ -99,5 +101,5 @@ if U2:
     L.append(f"COBRO REAL: ganancias {sum(x for x in u if x > 0):+.1f} / pérdidas {sum(x for x in u if x < 0):+.1f} | neto {sum(u):+.1f} | sin top3 {sum(s3):+.1f} | días + {sum(1 for v in D.values() if v > 0)}/{len(D)}")
     L.append("por día: " + " | ".join(f"{d} {v:+.1f}" for d, v in sorted(D.items())))
 L.append(f"sin billetera que vendiera en 7 min: {len(sinv)} | papel s6 de esas {sum(o['s6'] for o in sinv):+.1f} | si fueran -20: {-20 * len(sinv)}")
-open("datos/estudios/bsc_todo30/cobro_sombra_resumen.txt", "w").write("\n".join(L) + "\n")
+open(f"datos/estudios/bsc_todo30/cobro_sombra{SUF}_resumen.txt", "w").write("\n".join(L) + "\n")
 print("\n".join(L))
