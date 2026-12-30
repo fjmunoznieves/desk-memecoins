@@ -1,0 +1,9 @@
+name: bsc lanzador (quien crea los pares)
+on: workflow_dispatch
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/bsc_lanzador.py
