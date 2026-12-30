@@ -1,0 +1,22 @@
+name: bsc reparto al lanzar (min1)
+on:
+  workflow_dispatch:
+    inputs:
+      lim: {default: '0'}
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Medir
+        timeout-minutes: 280
+        run: mkdir -p datos/estudios/bsc_todo30 && python3 scripts/bsc_reparto.py
+        env: {LIM: '${{ inputs.lim }}'}
+      - name: Guardar
+        if: always()
+        run: |
+          cp datos/estudios/bsc_todo30/reparto*.t* /tmp/ 2>/dev/null || true
+          git config user.name desk-bot && git config user.email desk-bot@users.noreply.github.com
+          for i in 1 2 3; do git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/reparto*.t* datos/estudios/bsc_todo30/ 2>/dev/null; git add datos/estudios/bsc_todo30 && git commit -qm "reparto al lanzar BSC min1" && git push -q && break; sleep 5; done || true
