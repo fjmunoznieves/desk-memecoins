@@ -1,0 +1,26 @@
+name: rh_codigo_7777
+# 30-dic: compara el código de los tokens 7777 de RH que el bot no pudo vender vs los que sí. Manual, solo lectura.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Medir
+        run: python3 scripts/rh_codigo_7777.py
+      - name: Guardar
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          mkdir -p /tmp/o && cp datos/estudios/fran23/rh_codigo_7777.txt datos/estudios/fran23/rh7777_* /tmp/o/ 2>/dev/null; ls /tmp/o
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            cp /tmp/o/* datos/estudios/fran23/
+            git add datos/estudios/fran23/ && git commit -qm "rh_codigo_7777" || true
+            git push -q origin HEAD:main && break
+            sleep 10
+          done
