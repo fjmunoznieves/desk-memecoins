@@ -7,6 +7,8 @@ Costo supuesto 12 % ida y vuelta (impuestos/desliz BSC); también se guarda el m
 Estado entre turnos: datos/bsc_min1_estado.json. Registro: datos/bsc_min1_papel.tsv y resumen.
 """
 import json, os, re, time, urllib.request, csv
+from bsc_cotiza import cot_compra, cot_venta, _slot   # 30-dic: cotización en papel de NUESTRA compra/venta (sin firmar)
+COT_USD = float(os.environ.get("COT_USD", "5"))
 FAB = "0xca143ce32fe78f1f7019d7d551a6402fc5350c73"
 PCRE = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
 SYNC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
@@ -19,7 +21,8 @@ EST = "datos/bsc_min1_estado.json"; TSV = "datos/bsc_min1_papel.tsv"; RES = "dat
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "par", "compras_60s", "ventas_60s", "subida_60s", "liq_bnb", "p_entrada", "estado",
         "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "sim_venta",
-        "sombra_filtro", "s6_mult", "s6_usd20", "s6_motivo", "camino_min"]   # sombra 24-dic: filtro ventas>=1 y liq<30 BNB; salida a 6 min; precio por minuto
+        "sombra_filtro", "s6_mult", "s6_usd20", "s6_motivo", "camino_min",
+        "cot_ratio", "cot_usd5", "cot_det"]   # 30-dic: cotización propia (compra al entrar, venta a 6 min o al cierre si antes)   # sombra 24-dic: filtro ventas>=1 y liq<30 BNB; salida a 6 min; precio por minuto
 malos = {}
 
 
@@ -93,6 +96,26 @@ FIN = time.time() + MIN * 60; n_ev = 0; n_new = 0; n_err = 0; n_sync = 0
 hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
 
 
+def bnb_usd():
+    r = call("eth_call", [{"to": "0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae", "data": "0x0902f1ac"}, "latest"])
+    try: return int(r[2:66], 16) / int(r[66:130], 16)          # token0 USDT, token1 WBNB
+    except Exception: return None
+
+
+def cotizar_compra(par, q, tok):
+    if not BNBUSD: q["cdet"] = "sin_precio_bnb"; return
+    wei = int(COT_USD / BNBUSD * 1e18); t, e = cot_compra(tok, wei)
+    q["cw"] = wei; q["ctok"] = tok
+    if t: q["ct"] = t; _slot(tok.lower())
+    else: q["cdet"] = e
+
+
+def cotizar_venta(par, q):
+    w, e = cot_venta(q["ctok"], q["ct"])
+    if w is None: q["c6"] = 0.0 if str(e).startswith("VENTA_FALLA") else ""; q["cdet"] = e
+    else: q["c6"] = round(w / q["cw"], 4); q["cdet"] = "ok"
+
+
 def usd(mult, motivo): return round(-20.0 if motivo == "rug" else mult * 20 * (1 - COSTO) - 20, 2)
 
 
@@ -101,14 +124,20 @@ def camino(q): return ",".join(f"{k}:{v}" for k, v in sorted(q.get("cam", {}).it
 
 def cerrar(par, mult, motivo, t):
     u = usd(mult, motivo); q = pos.get(par, {})
+    if q.get("ct") and "c6" not in q:
+        try: cotizar_venta(par, q)
+        except Exception as e: q["c6"] = ""; q["cdet"] = "error:" + str(e)[:40]
     s6m, s6r = q.get("s6") or (mult, motivo)          # sombra: si cerró antes de 6 min, igual que la regla
     for f in filas:
         if f["par"] == par and f["estado"] == "abierta":
             f.update(estado="cerrada", mult=round(mult, 3), usd20=u, t_salida_utc=hhmm(t), motivo=motivo,
-                     s6_mult=round(s6m, 3), s6_usd20=usd(s6m, s6r), s6_motivo=s6r, camino_min=camino(q))
+                     s6_mult=round(s6m, 3), s6_usd20=usd(s6m, s6r), s6_motivo=s6r, camino_min=camino(q),
+                     cot_ratio=q.get("c6", ""), cot_usd5=(round(COT_USD * q["c6"] - COT_USD, 2) if isinstance(q.get("c6"), float) else ""),
+                     cot_det=q.get("cdet", ""))
     pos.pop(par, None)
 
 
+BNBUSD = bnb_usd(); print("BNB USD", BNBUSD, flush=True)
 while time.time() < FIN:
     t0 = time.time()
     lat = int(call("eth_blockNumber", []) or hex(ult), 16)
@@ -146,6 +175,8 @@ while time.time() < FIN:
             p["rt"] = rt; p["ult"] = pr
             if ahora - p["t0"] > 60 and p.get("pend"):      # entrada en el swap siguiente a la decisión
                 pos[par] = dict(pe=pr, te=ahora, abierta=True, liq_e=liq, liq_ult=liq); p["pend"] = False
+                try: cotizar_compra(par, pos[par], p["tok"])
+                except Exception as e: pos[par]["cdet"] = "error:" + str(e)[:40]
                 for f in filas:
                     if f["par"] == par and f["estado"] == "decidida":
                         f.update(estado="abierta", p_entrada=pr, liq_bnb=round(liq, 3),
@@ -155,7 +186,11 @@ while time.time() < FIN:
                 q = pos[par]; q["liq_ult"] = liq; r = pr / q["pe"]
                 el = ahora - q["te"]; mi = str(int(el // 60))
                 if int(mi) <= 15: q.setdefault("cam", {})[mi] = round(r, 3)      # último precio visto en cada minuto
-                if "s6" not in q and el >= 360: q["s6"] = (r, "t6")              # sombra: vende al 1.er swap tras 6 min
+                if "s6" not in q and el >= 360:
+                    q["s6"] = (r, "t6")              # sombra: vende al 1.er swap tras 6 min
+                    if q.get("ct") and "c6" not in q:
+                        try: cotizar_venta(par, q)
+                        except Exception as e: q["c6"] = ""; q["cdet"] = "error:" + str(e)[:40]
                 if p.get("burn_t", 0) > q["te"] and liq < 0.2 * q["liq_e"]: cerrar(par, 0, "rug", ahora)
                 elif r >= 2: cerrar(par, 2.0, "tp", ahora)
                 elif r <= 0.5: cerrar(par, r, "piso", ahora)
@@ -201,5 +236,12 @@ txt += linea(" regla tal cual (mismas filas)", [float(f["usd20"]) for f in nueva
 txt += linea(" filtro ventas>=1 y liq<30 BNB", [float(f["usd20"]) for f in nuevas if f.get("sombra_filtro") == "si"])
 txt += linea(" salida a 6 min", [float(f["s6_usd20"]) for f in nuevas])
 txt += linea(" filtro + salida a 6 min", [float(f["s6_usd20"]) for f in nuevas if f.get("sombra_filtro") == "si"])
+cq = [f for f in nuevas if f.get("cot_det")]
+cu = [float(f["cot_usd5"]) for f in cq if f.get("cot_usd5") not in ("", None)]
+if cq:
+    gg = sum(x for x in cu if x > 0); pp = sum(x for x in cu if x < 0)
+    txt += (f"COTIZACIÓN PROPIA (papel, {COT_USD:.0f} USD, compra al entrar y venta a 6 min, sin firmar; desde 30-dic): con dato {len(cq)}"
+            f" | cotizadas {len(cu)} | venta falla {sum(1 for f in cq if str(f['cot_det']).startswith('VENTA_FALLA'))}"
+            f" | +{gg:.2f} / {pp:.2f} | neto {gg + pp:+.2f} USD\n")
 open(RES, "w").write(txt); print(txt)
 if n_new == 0: raise SystemExit("bsc_min1: 0 pares nuevos leídos")
