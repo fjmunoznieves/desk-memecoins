@@ -23,7 +23,7 @@ QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "pool", "compras_60s", "ventas_60s", "subida_60s", "atraso_deteccion_s", "p_entrada",
         "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "hooks", "sim_venta", "sim_salida",
-        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo", "bot_sim", "bot_ida_vuelta", "bot_seg", "bot_demora", "bot_detalle"]
+        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo", "bot_sim", "bot_ida_vuelta", "bot_seg", "bot_demora", "bot_detalle", "bot_sim2b"]
 SIN_HOOK = "0x" + "0" * 40
 
 
@@ -37,8 +37,15 @@ def bot_papel(pid, p):
         if not k or k[0] != RS.ETH: return {"bot_sim": "sin_key_eth"}
         r = RS.simular_ida_vuelta(k, 6 * 10 ** 15)
         if r.get("tokens"): p["bot_k"] = list(k); p["bot_tok"] = r["tokens"]; p["bot_dem"] = {}
+        s2 = ""
+        if r.get("estado") == "venta_falla" and r.get("tokens"):
+            try:  # 30-dic: ¿falla también si la venta va en el bloque siguiente?
+                r2 = RS.simular_venta_bloque_siguiente(k, 6 * 10 ** 15, r["tokens"])
+                s2 = r2.get("estado", "") + (f" {r2['ida_vuelta']:.4f}" if r2.get("ida_vuelta") else "")
+            except Exception as e2:
+                s2 = "error " + str(e2)[:30]
         return {"bot_sim": r.get("estado"), "bot_ida_vuelta": round(r["ida_vuelta"], 4) if r.get("ida_vuelta") else "",
-                "bot_seg": round(time.time() - p["t0"], 1), "bot_detalle": str(r.get("detalle", ""))[:120].replace("\t", " ")}
+                "bot_seg": round(time.time() - p["t0"], 1), "bot_detalle": str(r.get("detalle", ""))[:120].replace("\t", " "), "bot_sim2b": s2}
     except Exception as e:
         return {"bot_sim": "error " + str(e)[:40]}
 
@@ -271,5 +278,8 @@ _s = sorted(float(f["bot_seg"]) for f in _bo if f.get("bot_seg"))
 txt += (f"bot papel (granja sin hook, desde 27-dic) | simuladas {len(_b)} | compra+venta OK {len(_bo)}"
         f" | ida y vuelta mediana {sorted(float(f['bot_ida_vuelta']) for f in _bo)[len(_bo)//2] if _bo else '-'}"
         f" | seg desde 1.er swap mediana {_s[len(_s)//2] if _s else '-'} | neto OK {sum(_v):+.2f}\n")
+_f2 = [f for f in _b if f.get("bot_sim2b")]
+txt += (f"bot venta en bloque siguiente (solo cuando falla la venta en el mismo bloque, desde 30-dic) | casos {len(_f2)}"
+        f" | ok {sum(f['bot_sim2b'].startswith('ok') for f in _f2)} | sigue fallando {sum(f['bot_sim2b'].startswith('venta_falla') for f in _f2)}\n")
 open(RES, "w").write(txt); print(txt)
 if n_logs == 0: raise SystemExit("rh_min1: 0 eventos leídos de la cadena")

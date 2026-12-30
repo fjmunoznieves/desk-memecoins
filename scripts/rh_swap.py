@@ -100,3 +100,23 @@ def simular_ida_vuelta(key, eth_wei, bloque="latest"):
     vuelta = _recibido(cs[3].get("logs"), ETH_LOG)
     gas = sum(int(x.get("gasUsed", "0x0"), 16) for x in cs)
     return {"estado": "ok", "tokens": tokens, "eth_vuelta": vuelta, "ida_vuelta": vuelta / eth_wei if eth_wei else 0, "gas": gas}
+
+
+def simular_venta_bloque_siguiente(key, eth_wei, tokens, bloque="latest"):
+    """30-dic: igual que simular_ida_vuelta pero la venta va en el BLOQUE SIGUIENTE simulado (para descartar que la falla
+    sea una regla 'no vender en el mismo bloque de la compra'). Solo simulación, dirección falsa, no firma ni gasta."""
+    tok = key[1]
+    to, val, data = orden_compra(key, eth_wei)
+    to2, _, data2 = orden_venta(key, tokens)
+    ap = "0x095ea7b3" + encode(["address", "uint256"], [PERMIT2, (1 << 256) - 1]).hex()
+    p2 = "0x87517c45" + encode(["address", "address", "uint160", "uint48"], [tok, ROUTER, MAX160, int(time.time()) + 3600]).hex()
+    b1 = {"stateOverrides": {FALSO: {"balance": hex(10 ** 20)}}, "calls": [
+        {"from": FALSO, "to": to, "value": hex(val), "data": data}, {"from": FALSO, "to": tok, "data": ap}, {"from": FALSO, "to": PERMIT2, "data": p2}]}
+    b2 = {"calls": [{"from": FALSO, "to": to2, "data": data2}]}
+    r, e = rpc("eth_simulateV1", [{"blockStateCalls": [b1, b2], "traceTransfers": True, "validation": False}, bloque])
+    if e or not r or len(r) < 2: return {"estado": "sim_error", "detalle": str(e)[:120]}
+    if any(x.get("status") != "0x1" for x in r[0]["calls"]): return {"estado": "compra_falla"}
+    c = r[1]["calls"][0]
+    if c.get("status") != "0x1": return {"estado": "venta_falla", "detalle": str(c.get("error"))[:120]}
+    v = _recibido(c.get("logs"), ETH_LOG)
+    return {"estado": "ok", "ida_vuelta": v / eth_wei if eth_wei else 0}
