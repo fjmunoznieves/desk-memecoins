@@ -1,5 +1,8 @@
 name: bsc lanzador (quien crea los pares)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      fabrica: {default: ''}
 jobs:
   m:
     runs-on: ubuntu-latest
@@ -7,3 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/bsc_lanzador.py
+        env: {FABRICA: '${{ inputs.fabrica }}'}
