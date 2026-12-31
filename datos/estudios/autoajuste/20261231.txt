@@ -1,4 +1,4 @@
-AUTOAJUSTE 2026-12-31 09:02 UTC | aprende < 21-12 <= prueba | tokens reales 759
+AUTOAJUSTE 2026-12-31 09:10 UTC | aprende < 21-12 <= prueba | tokens reales 759
 con fila universo 703 de 757
 
 [solana] TP2/piso0.65 base prueba (183, -58.5, -436.1, -275.5, 217.0, 1302.1)
@@ -41,13 +41,23 @@ con fila universo 703 de 757
   liqmc >= 0.385 APRENDE (87, 1206.4, 307.9, 1039.0, 167.4, 1634.8) PRUEBA (50, -64.1, -186.6, 25.7, -89.8, 292.0)
   v5 < 11208.0 APRENDE (215, 1155.5, 257.3, 795.3, 360.2, 2441.3) PRUEBA (124, -42.6, -192.5, 94.9, -137.5, 895.5)
 tokens reales 757 vistos 2+ veces 632
-A tranquilos 1.a vista TP2 APRENDE (149, 1140.6, 251.8, 122.1, 1018.4, 1700.1) PRUEBA (99, 260.9, 172.5, 129.0, 131.9, 724.0) {'solana': 70.8, 'bsc': 115.3, 'robinhood': 74.7}
-A tranquilos 1.a vista TP3 APRENDE (149, 1581.6, 683.5, 330.3, 1251.3, 2195.2) PRUEBA (99, 405.3, 253.3, 304.8, 100.5, 977.6) {'solana': 152.2, 'bsc': 159.2, 'robinhood': 93.9}
-B tranquilos en cualquier vista TP2 APRENDE (385, 425.6, -463.2, -161.9, 587.5, 2528.1) PRUEBA (270, -391.9, -487.0, -294.8, -97.1, 1218.5) {'solana': -405.7, 'bsc': 44.0, 'robinhood': -30.1}
-B tranquilos en cualquier vista TP3 APRENDE (385, 834.8, -73.8, 124.4, 710.4, 3346.7) PRUEBA (270, -390.5, -543.1, -214.5, -176.0, 1632.6) {'solana': -443.0, 'bsc': 94.2, 'robinhood': -41.7}
-C 2.a+ vista MC>=2x TP2 APRENDE (75, 235.6, -134.1, 312.2, -76.6, 692.7) PRUEBA (63, -167.9, -234.2, -133.2, -34.7, 230.5) {'solana': -135.1, 'bsc': -36.4, 'robinhood': 3.5}
-C 2.a+ vista MC>=2x TP3 APRENDE (75, 313.9, -80.5, 487.2, -173.3, 833.5) PRUEBA (63, -232.1, -350.3, -151.3, -80.8, 271.9) {'solana': -182.1, 'bsc': -23.4, 'robinhood': -26.6}
-D 2.a+ vista MC>=1,5x y edad<3h TP2 APRENDE (72, -142.1, -236.1, -66.2, -75.9, 338.2) PRUEBA (50, -121.7, -190.9, -163.9, 42.2, 211.9) {'solana': -119.6, 'bsc': -27.0, 'robinhood': 24.9}
-D 2.a+ vista MC>=1,5x y edad<3h TP3 APRENDE (72, -29.4, -167.3, 39.0, -68.5, 559.6) PRUEBA (50, -158.1, -284.0, -171.7, 13.6, 278.1) {'solana': -122.4, 'bsc': -35.3, 'robinhood': -0.4}
-E 2.a+ vista tranquilo y MC>=1,5x TP2 APRENDE (84, 310.3, -64.4, 305.2, 5.1, 729.0) PRUEBA (56, -260.6, -320.1, -124.9, -135.6, 138.7) {'solana': -229.5, 'bsc': -7.0, 'robinhood': -24.1}
-E 2.a+ vista tranquilo y MC>=1,5x TP3 APRENDE (84, 256.5, -133.5, 318.5, -62.0, 760.7) PRUEBA (56, -267.7, -385.2, -179.1, -88.6, 206.2) {'solana': -256.5, 'bsc': -1.6, 'robinhood': -9.5}
+A tranquilos 1.a vista TP2 APRENDE (149, 1140.6, 251.8, 1016.9, 123.7, 1700.1) PRUEBA (99, 260.9, 172.5, 208.7, 52.2, 724.0) {'solana': 70.8, 'bsc': 115.3, 'robinhood': 74.7}
+A tranquilos 1.a vista TP3 APRENDE (149, 1581.6, 683.5, 1228.5, 353.1, 2195.2) PRUEBA (99, 405.3, 253.3, 287.4, 118.0, 977.6) {'solana': 152.2, 'bsc': 159.2, 'robinhood': 93.9}
+B tranquilos en cualquier vista TP2 APRENDE (385, 425.6, -463.2, 686.0, -260.4, 2528.1) PRUEBA (270, -391.9, -487.0, -219.7, -172.1, 1218.5) {'solana': -405.7, 'bsc': 44.0, 'robinhood': -30.1}
+B tranquilos en cualquier vista TP3 APRENDE (385, 834.8, -73.8, 723.0, 111.9, 3346.7) PRUEBA (270, -390.5, -543.1, 43.4, -433.9, 1632.6) {'solana': -443.0, 'bsc': 94.2, 'robinhood': -41.7}
+C 2.a+ vista MC>=2x TP2 APRENDE (75, 235.6, -134.1, -97.3, 332.9, 692.7) PRUEBA (63, -167.9, -234.2, -76.1, -91.8, 230.5) {'solana': -135.1, 'bsc': -36.4, 'robinhood': 3.5}
+C 2.a+ vista MC>=2x TP3 APRENDE (75, 313.9, -80.5, -67.8, 381.7, 833.5) PRUEBA (63, -232.1, -350.3, -62.0, -170.2, 271.9) {'solana': -182.1, 'bsc': -23.4, 'robinhood': -26.6}
+D 2.a+ vista MC>=1,5x y edad<3h TP2 APRENDE (72, -142.1, -236.1, -97.2, -44.8, 338.2) PRUEBA (50, -121.7, -190.9, -138.7, 17.0, 211.9) {'solana': -119.6, 'bsc': -27.0, 'robinhood': 24.9}
+D 2.a+ vista MC>=1,5x y edad<3h TP3 APRENDE (72, -29.4, -167.3, -27.6, -1.8, 559.6) PRUEBA (50, -158.1, -284.0, -143.8, -14.3, 278.1) {'solana': -122.4, 'bsc': -35.3, 'robinhood': -0.4}
+E 2.a+ vista tranquilo y MC>=1,5x TP2 APRENDE (84, 310.3, -64.4, -36.6, 346.9, 729.0) PRUEBA (56, -260.6, -320.1, -110.7, -149.9, 138.7) {'solana': -229.5, 'bsc': -7.0, 'robinhood': -24.1}
+E 2.a+ vista tranquilo y MC>=1,5x TP3 APRENDE (84, 256.5, -133.5, -100.8, 357.3, 760.7) PRUEBA (56, -267.7, -385.2, -132.5, -135.1, 206.2) {'solana': -256.5, 'bsc': -1.6, 'robinhood': -9.5}
+
+== TRANQUILOS con rugs: pump sin par hoy y EVM sin par (granja o rug, peor caso -20 sin velas) ==
+APRENDE solana reales 41 824.0 | pump sin par hoy (rug/borrado) 122 -920.0 | JUNTOS 163 -96.1
+APRENDE bsc reales 59 430.9 | pump sin par hoy (rug/borrado) 398 -1157.9 | JUNTOS 457 -727.0
+APRENDE robinhood reales 42 338.1 | pump sin par hoy (rug/borrado) 1716 -21923.2 | JUNTOS 1758 -21585.1
+APRENDE todas reales 142 1592.9 | pump sin par hoy (rug/borrado) 2236 -24001.1 | JUNTOS 2378 -22408.2
+PRUEBA solana reales 33 68.3 | pump sin par hoy (rug/borrado) 58 -751.8 | JUNTOS 91 -683.6
+PRUEBA bsc reales 35 179.3 | pump sin par hoy (rug/borrado) 138 -2262.4 | JUNTOS 173 -2083.1
+PRUEBA robinhood reales 18 98.0 | pump sin par hoy (rug/borrado) 1060 -20278.9 | JUNTOS 1078 -20181.0
+PRUEBA todas reales 86 345.5 | pump sin par hoy (rug/borrado) 1256 -23293.2 | JUNTOS 1342 -22947.7
