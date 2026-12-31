@@ -13,6 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Medir
+        env: { BSC_RPC_URL: "${{ secrets.BSC_RPC_URL }}" }
         run: timeout 11000 python scripts/bsc_salidas.py || true
       - name: Guardar
         if: always()

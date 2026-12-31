@@ -1,17 +1,18 @@
 """Fran 31-dic: cuánto tiempo mantener (1..20 min) en señales BSC minuto 1 (papel filtro=si cerradas). Precio y liquidez del par desde
 eventos Sync (getLogs, endpoint público nodereal), sin firmar nada. Salida datos/estudios/quien/bsc_salidas.tsv"""
 import json, urllib.request, csv, time, datetime as D, concurrent.futures as F, threading, os, sys
-U = "https://bsc-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3"
+US = [u for u in [os.environ.get("BSC_RPC_URL"), "https://bsc-rpc.publicnode.com", "https://bsc.drpc.org", "https://bsc-mainnet.nodereal.io/v1/64a9df0874fb4a93b9d0a3849de012d3"] if u]
 SYNC = "0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1"
 WBNB = "0xbb4cdb9cbd36b01bd1cbaebf2de08d9173bc095c"
 def rpc(m, p):
-    for i in range(8):
+    for i in range(12):
+        U = US[i % len(US)]
         try:
             q = urllib.request.Request(U, data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": m, "params": p}).encode(), headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
             r = json.load(urllib.request.urlopen(q, timeout=60))
             if "result" in r: return r["result"]
         except Exception: pass
-        time.sleep(2 * (i + 1))
+        time.sleep(1 + i)
 head = int(rpc("eth_blockNumber", []), 16); cache = {}; LKc = threading.Lock()
 def ts(b):
     if b not in cache:
