@@ -4,7 +4,7 @@ Por token (población W Solana 3-31 dic, sol_bundle_lista.tsv): tx de creación 
 compradores en el slot de creación y el siguiente (bundle); billetera que fondeó a cada uno (1.a tx de la billetera si tiene <1000 firmas).
 Todo es anterior a la entrada (sin mirar el futuro)."""
 import json, os, time, urllib.request, collections
-SH = int(os.environ.get("SHARD", 0)); NSH = int(os.environ.get("NSHARD", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 19000)); T_INI = time.time(); DURO = float(os.environ.get("DURO", 540 if os.environ.get("PREF") == "sol_bundle_fran" else 3200))   # v3b: el tramo del yml mata a los 600 s
+SH = int(os.environ.get("SHARD", 0)); NSH = int(os.environ.get("NSHARD", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 19000)); T_INI = time.time(); DURO = float(os.environ.get("DURO", 540 if os.environ.get("PREF") in ("sol_bundle_fran", "sol_bundle_obj") else 3200))   # v3b: el tramo del yml mata a los 600 s
 RPCS = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"]
 SYS = "11111111111111111111111111111111"
 def rpc(m, params, n=8):
