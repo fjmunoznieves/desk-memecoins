@@ -35,7 +35,9 @@ def blk(t):
         else: hi=m
     return lo
 R=[r for r in csv.DictReader(open(sys.argv[1]),delimiter="\t") if r["estado"]=="cerrada"]
+SH=int(os.environ.get("SHARD","0")); NS=int(os.environ.get("NSH","1")); R=R[SH::NS]
 if len(sys.argv)>3: R=R[:int(sys.argv[3])]
+BJ=open(sys.argv[2]+".jsonl","w")
 LK=threading.Lock(); out=open(sys.argv[2],"w")
 out.write("t\tcontrato\tpool\tmotivo\tusd20\tswaps_pre\tfrom_pre\tto_pre\tswaps_post\tfrom_post\tnuevos_post\ttop_to\n")
 def uno(r):
@@ -56,6 +58,7 @@ def uno(r):
     fp={txs[x["transactionHash"]]["from"].lower() for x in pre}; tp=collections.Counter((txs[x["transactionHash"]]["to"] or "").lower() for x in pre+post)
     fo={txs[x["transactionHash"]]["from"].lower() for x in post}
     with LK:
+        BJ.write(json.dumps({'c':r['contrato'],'pre':sorted(fp),'post':sorted(fo)})+'\n'); BJ.flush()
         out.write(f"{r['t_senal_utc']}\t{r['contrato']}\t{r['pool']}\t{r['motivo']}\t{r['usd20']}\t{len(pre)}\t{len(fp)}\t{len({(txs[x['transactionHash']]['to'] or '').lower() for x in pre})}\t{len(post)}\t{len(fo)}\t{len(fo-fp)}\t{tp.most_common(1)[0][0] if tp else ''}:{tp.most_common(1)[0][1] if tp else 0}\n"); out.flush()
   except Exception as e: print("err",r["contrato"],e,flush=True)
 with F.ThreadPoolExecutor(2) as P: list(P.map(uno,R))

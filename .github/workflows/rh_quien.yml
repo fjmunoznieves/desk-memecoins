@@ -8,6 +8,9 @@ permissions:
   contents: write
 jobs:
   quien:
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1, 2, 3] }
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -17,16 +20,16 @@ jobs:
       - name: Leer cadena
         run: |
           L="${{ inputs.limite }}"; A=""; [ "$L" != "0" ] && A="$L"
-          DEBUG=1 timeout 19000 python scripts/rh_quien.py datos/rh_min1_papel.tsv /tmp/rh_quien.tsv $A || true
-          wc -l /tmp/rh_quien.tsv
+          SHARD=${{ matrix.shard }} NSH=4 timeout 19000 python scripts/rh_quien.py datos/rh_min1_papel.tsv /tmp/rh_quien_${{ matrix.shard }}.tsv $A || true
+          wc -l /tmp/rh_quien_${{ matrix.shard }}.tsv
       - name: Guardar
         if: always()
         run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           for i in 1 2 3 4 5 6; do
             git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p datos/estudios/quien && cp /tmp/rh_quien.tsv datos/estudios/quien/rh_quien.tsv
-            git add datos/estudios/quien/rh_quien.tsv
+            mkdir -p datos/estudios/quien && cp /tmp/rh_quien_${{ matrix.shard }}.tsv* datos/estudios/quien/
+            git add datos/estudios/quien/rh_quien_${{ matrix.shard }}.tsv*
             git diff --cached --quiet && exit 0
             git commit -qm "quien compra RH $(date -u +%FT%H:%MZ)"
             git push -q origin HEAD:main && exit 0
