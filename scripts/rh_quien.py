@@ -1,4 +1,4 @@
-import json,urllib.request,csv,sys,datetime as D,concurrent.futures as F,collections,threading
+import json,urllib.request,time,os,csv,sys,datetime as D,concurrent.futures as F,collections,threading
 U="https://rpc.mainnet.chain.robinhood.com"
 PM="0x8366a39cc670b4001a1121b8f6a443a643e40951"
 SWAP="0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f"
@@ -8,7 +8,9 @@ def rpc(m,p):
             q=urllib.request.Request(U,data=json.dumps({"jsonrpc":"2.0","id":1,"method":m,"params":p}).encode(),headers={"Content-Type":"application/json","User-Agent":"desk-estudio"})
             r=json.load(urllib.request.urlopen(q,timeout=40))
             if "result" in r: return r["result"]
-        except Exception: pass
+        except Exception as e:
+            if os.environ.get('DEBUG'): print('rpc',m,e,flush=True)
+        time.sleep(1.5*(i+1))
 head=int(rpc("eth_blockNumber",[]),16); cache={}
 def ts(b):
     if b not in cache: cache[b]=int(rpc("eth_getBlockByNumber",[hex(b),False])["timestamp"],16)
@@ -28,10 +30,12 @@ def uno(r):
   try:
     t=int(D.datetime.strptime(r["t_senal_utc"],"%Y-%m-%d %H:%M:%S").replace(tzinfo=D.timezone.utc).timestamp())
     a=blk(t-90); c=blk(t); b=blk(t+1200)
+    if os.environ.get('DEBUG'): print('bloques',r['contrato'],r['pool'],a,c,b,ts(c),t,flush=True)
     L=[]
     s=a
     while s<=b:
         e=min(b,s+9999); L+=rpc("eth_getLogs",[{"address":PM,"fromBlock":hex(s),"toBlock":hex(e),"topics":[SWAP,r["pool"]]}]) or []; s=e+1
+    if os.environ.get('DEBUG'): print('swaps',len(L),flush=True)
     hs=sorted({x["transactionHash"] for x in L})
     with F.ThreadPoolExecutor(8) as ex: txs=dict(zip(hs,ex.map(lambda h:rpc("eth_getTransactionByHash",[h]),hs)))
     pre=[x for x in L if int(x["blockNumber"],16)<=c]; post=[x for x in L if int(x["blockNumber"],16)>c]

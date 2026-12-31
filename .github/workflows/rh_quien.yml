@@ -17,7 +17,7 @@ jobs:
       - name: Leer cadena
         run: |
           L="${{ inputs.limite }}"; A=""; [ "$L" != "0" ] && A="$L"
-          timeout 19000 python scripts/rh_quien.py datos/rh_min1_papel.tsv /tmp/rh_quien.tsv $A || true
+          DEBUG=1 timeout 19000 python scripts/rh_quien.py datos/rh_min1_papel.tsv /tmp/rh_quien.tsv $A || true
           wc -l /tmp/rh_quien.tsv
       - name: Guardar
         if: always()
