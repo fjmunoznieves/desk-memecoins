@@ -12,13 +12,15 @@ for r in csv.DictReader(open("datos/frente_w_evaluados.tsv"), delimiter="\t"):
     if r["poblacion"] == "1" and r["token"] not in first and int(r["ts"]) >= DESDE: first[r["token"]] = r
 # 31-dic 08:30 UTC: filtro granja ANTES de medir (sin par en DexScreener = granja, no cobrable; se reporta aparte)
 import urllib.request, time
-DS = set()
+DS = set(); POOL = {}
 for cad in PAR:
     ts_ = [t for t, r in first.items() if r["cadena"] == cad]
     for i in range(0, len(ts_), 30):
         try:
             for p in json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.dexscreener.com/tokens/v1/{cad}/" + ",".join(ts_[i:i + 30]), headers={"User-Agent": "desk-estudio"}), timeout=30)):
                 DS.add(p["baseToken"]["address"].lower())
+                k = p["baseToken"]["address"]; l = (p.get("liquidity") or {}).get("usd") or 0
+                if k not in POOL or l > POOL[k][1]: POOL[k] = (p["pairAddress"], l)
         except Exception: pass
         time.sleep(.3)
 # 31-dic 09:20 UTC: un rug desaparece de DexScreener; "real" se fija la 1.a vez que tiene par y no se pierde.
@@ -28,6 +30,19 @@ REAL = set(json.load(open(RF))) if os.path.exists(RF) else set()
 REAL |= DS; os.makedirs(os.path.dirname(RF), exist_ok=True); json.dump(sorted(REAL), open(RF, "w"))
 GRANJA = {t for t in first if t.lower() not in REAL and not (first[t]["cadena"] == "solana" and t.endswith("pump"))}
 first = {t: r for t, r in first.items() if t not in GRANJA}
+# 31-dic 13:05 UTC: la caché de medicion_frente_w solo trae velas cerradas (corre 1 vez al día, ~04 UTC), así que
+# las abiertas salían "sin velas aún" todo el día. Para las que no están en caché, velas GT de 15 min en vivo (no se guardan).
+NET = {"solana": "solana", "bsc": "bsc", "robinhood": "robinhood"}
+for t, r in first.items():
+    if t in cache or t not in POOL: continue
+    for intento in range(3):
+      try:
+        d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.geckoterminal.com/api/v2/networks/{NET[r['cadena']]}/pools/{POOL[t][0]}/ohlcv/minute?aggregate=15&limit=100&currency=usd&token={t}", headers={"User-Agent": "desk-estudio", "Accept": "application/json"}), timeout=30))
+        v = d["data"]["attributes"]["ohlcv_list"]
+        if v: cache[t] = {"v": v, "cerrado": False, "vivo15": True}
+        break
+      except Exception as e: print("GT", t[:8], e); time.sleep(15)
+    time.sleep(4)
 out = []; tot = {}
 for t, r in first.items():
     cut, tp, piso, mcm = PAR[r["cadena"]]
