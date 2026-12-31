@@ -61,3 +61,29 @@ for r in csv.DictReader(open("datos/frente_wr.tsv"), delimiter="\t"):
 u = [x[2] for x in WR if x[2] is not None]
 L2 = [f"W-R BSC AJUSTADA x8/-50: cerradas {len(u)} | neto {sum(u):+.1f} | abiertas {len(WR) - len(u)}"] + [f"  {r['hora_utc']} {r['sym']} {r['token']} | {m} | {'' if v is None else f'{v:+.1f}'}" for r, m, v in WR]
 open("datos/w5_sombra_resumen.txt", "a").write("\n".join(L2) + "\n"); print(L2[0])
+# REGLA "TRANQUILOS" (31-dic 04:00 Col): tokens REALES (par DexScreener) de la población W con volumen 5 min < 4.721 USD al verlos,
+# las 3 redes, TP x3 / piso -50 %, 24 h. Aprendida 3-20 dic, probada 21-31 dic (n86 +345,5, sin top3 +195,6). Parámetros fijos.
+U = {}
+for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+    for r in csv.DictReader(open(f), delimiter="\t"):
+        if r["token"] in first: U[(r["token"], r["ts"])] = r
+TQ = []
+for t, r in first.items():
+    u0 = U.get((t, r["ts"]))
+    try: v5 = float(u0["v5"])
+    except Exception: continue
+    if v5 >= 4721: continue
+    c = cache.get(t); ts = int(r["ts"]); u = None; mot = "sin velas aún"
+    if c:
+        post = [x for x in sorted(tuple(x) for x in c["v"]) if ts <= x[0] <= ts + 86400]
+        if len(post) >= 3 and post[0][4]:
+            p = post[0][4]; mot = "abierta"
+            for j in range(1, len(post)):
+                cc = post[j][4] / p; nx = post[j + 1][1] / p if j + 1 < len(post) else cc
+                if cc >= 3 or cc < .5: u = 20 * min(cc, nx) * .94 - 20; mot = "x3" if cc >= 3 else "piso"; break
+            if u is None and c.get("cerrado"): u = 20 * post[-1][4] / p * .94 - 20; mot = "fin 24 h"
+    TQ.append((r, mot, u, v5))
+uu = [x[2] for x in TQ if x[2] is not None]
+L3 = [f"TRANQUILOS (v5<4.721, reales, x3/-50): cerradas {len(uu)} | ganancias {sum(v for v in uu if v > 0):+.1f} | pérdidas {sum(v for v in uu if v < 0):+.1f} | neto {sum(uu):+.1f} | abiertas {len(TQ) - len(uu)}"]
+L3 += [f"  {r['ts']} {r['cadena']} {r['sym']} {r['token']} v5 {v5:.0f} | {m} | {'' if v is None else f'{v:+.1f}'}" for r, m, v, v5 in TQ]
+open("datos/w5_sombra_resumen.txt", "a").write("\n".join(L3) + "\n"); print(L3[0])
