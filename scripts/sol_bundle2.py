@@ -17,7 +17,21 @@ def rpc(m, params, n=8):
         except Exception as e: pass
         time.sleep(2 * (i + 1))
     return None
-def tx(s): time.sleep(0.4); return rpc("getTransaction", [s, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+def tx(s):
+    for i in range(4):
+        time.sleep(0.4 + i)
+        r = rpc("getTransaction", [s, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}], 2)
+        if r: return r
+    return None
+def t_nacimiento(tok, ts):
+    lo, hi = ts - 25 * 86400, ts
+    for it in range(19):
+        mid = (lo + hi) / 2; a = ancla(mid)
+        if not a: return None
+        r = rpc("getSignaturesForAddress", [tok, {"limit": 1, "before": a}], 3)
+        if r: hi = mid
+        else: lo = mid
+    return hi
 def firmas_antiguas(cuenta, paginas, antes=None):
     ult = []
     for p in range(paginas):
@@ -84,7 +98,7 @@ for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl"):
     for l in open(fv1):
         j = json.loads(l)
         if "err" not in j: hechos.add(j["token"])
-if os.path.exists(OUT): hechos |= {json.loads(l)["token"] for l in open(OUT)}
+if os.path.exists(OUT): hechos |= {j["token"] for j in map(json.loads, open(OUT)) if "err" not in j}
 f = open(OUT, "a")
 for tok, ts, real, *_ in L:
     if time.time() > FIN: break
@@ -92,8 +106,8 @@ for tok, ts, real, *_ in L:
     d = {"token": tok, "ts": int(ts)}
     r, p = firmas_antiguas(tok, 3)
     if p == -1 or r is None:
-        T = t_creacion(tok); d["t_ds"] = T
-        a = ancla(min(T + 600, int(ts))) if T else ancla(int(ts))
+        T = t_nacimiento(tok, int(ts)); d["t_bin"] = T
+        a = ancla(min(T + 120, int(ts))) if T else None
         d["ancla"] = bool(a)
         if a: r, p = firmas_antiguas(tok, 30, a)
         else: r, p = None, -2
@@ -101,7 +115,7 @@ for tok, ts, real, *_ in L:
     d["paginas"] = p
     if p == -1: d["err"] = "muchas_firmas"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     s0 = r[0]["slot"]; d["slot0"] = s0; d["t0"] = r[0].get("blockTime")
-    t = tx(r[0]["signature"]) or rpc("getTransaction", [r[0]["signature"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}])
+    t = tx(r[0]["signature"])
     if not t: d["err"] = "sin_tx_creacion"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     cre = firmante(t); d["creador"] = cre
     logs = " ".join(t["meta"].get("logMessages") or []); d["pump"] = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" in logs
