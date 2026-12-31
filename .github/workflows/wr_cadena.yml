@@ -1,0 +1,35 @@
+name: W y W-R sin datos - compradores de fuera en cadena (solo lectura)
+# Fran 31-dic: ganancia cobrable del papel; compradores de fuera que compran y venden.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cadena:
+    strategy:
+      fail-fast: false
+      matrix: { cad: [bsc, robinhood] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Leer cadena
+        env:
+          BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
+        run: timeout 19000 python scripts/wr_cadena.py ${{ matrix.cad }} || true; wc -l /tmp/wr_cadena_${{ matrix.cad }}.tsv
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p datos/estudios/quien && cp /tmp/wr_cadena_${{ matrix.cad }}.* datos/estudios/quien/
+            git add datos/estudios/quien/wr_cadena_${{ matrix.cad }}.*
+            git diff --cached --quiet && exit 0
+            git commit -qm "W/W-R compradores en cadena ${{ matrix.cad }} $(date -u +%FT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          echo "::error::no pudo guardar"; exit 1
