@@ -13,13 +13,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
       - name: Bundle y fondeo
         env:
           SHARD: ${{ matrix.shard }}
-          NSHARD: 6
+          NSHARD: 10
           SEGUNDOS: ${{ inputs.segundos }}
         run: |
           for tramo in 1 2 3 4 5 6; do
@@ -31,6 +31,6 @@ jobs:
               git pull -q --rebase origin main && git push -q origin HEAD:main && break
               git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
             done
-            n=$(wc -l < datos/estudios/quien/sol_bundle2_${{ matrix.shard }}.jsonl); t=$(awk -F'\t' -v s=${{ matrix.shard }} 'NR>1 && (NR-2)%6==s' datos/estudios/quien/sol_bundle_lista.tsv | wc -l)
-            echo "hechos $n de $t"; [ "$n" -ge "$t" ] && break; [ "${{ inputs.segundos }}" -lt 1000 ] && break
+            n=$(wc -l < datos/estudios/quien/sol_bundle2_${{ matrix.shard }}.jsonl); t=$(awk -F'\t' -v s=${{ matrix.shard }} 'NR>1 && (NR-2)%10==s' datos/estudios/quien/sol_bundle_lista.tsv | wc -l)
+            echo "filas $n de $t"; [ "${{ inputs.segundos }}" -lt 1000 ] && break
           done

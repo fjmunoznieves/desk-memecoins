@@ -1,4 +1,4 @@
-"""v2 (31-dic 11:30 UTC): ancla por tiempo para tokens con >25k firmas (v1 no llegaba a la creación).
+"""v2b (31-dic 11:55 UTC): paginación profunda hasta 400 páginas (el ancla por tiempo no sirve: before= con firma ajena se ignora) para tokens con >25k firmas (v1 no llegaba a la creación).
 Fran 31-dic: método rug-radar/trapwire en Solana con datos de cadena (RPC público, solo lectura, sin Helius, sin claves).
 Por token (población W Solana 3-31 dic, sol_bundle_lista.tsv): tx de creación (firma más antigua del mint) -> creador y slot;
 compradores en el slot de creación y el siguiente (bundle); billetera que fondeó a cada uno (1.a tx de la billetera si tiene <1000 firmas).
@@ -94,7 +94,7 @@ L = [x for i, x in enumerate(L) if i % NSH == SH]
 OUT = f"datos/estudios/quien/sol_bundle2_{SH}.jsonl"
 hechos = set()
 import glob
-for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl"):
+for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl") + glob.glob("datos/estudios/quien/sol_bundle2_*.jsonl"):
     for l in open(fv1):
         j = json.loads(l)
         if "err" not in j: hechos.add(j["token"])
@@ -104,18 +104,16 @@ for tok, ts, real, *_ in L:
     if time.time() > FIN: break
     if tok in hechos: continue
     d = {"token": tok, "ts": int(ts)}
-    r, p = firmas_antiguas(tok, 3)
-    if p == -1 or r is None:
-        T = t_nacimiento(tok, int(ts)); d["t_bin"] = T
-        a = ancla(min(T + 120, int(ts))) if T else None
-        d["ancla"] = bool(a)
-        if a: r, p = firmas_antiguas(tok, 30, a)
-        else: r, p = None, -2
+    r, p = firmas_antiguas(tok, int(os.environ.get("PAGINAS", 400)))
     if r is None or not r: d["err"] = "sin_firmas"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     d["paginas"] = p
     if p == -1: d["err"] = "muchas_firmas"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     s0 = r[0]["slot"]; d["slot0"] = s0; d["t0"] = r[0].get("blockTime")
-    t = tx(r[0]["signature"])
+    t = None
+    for x in r[:4]:
+        if x["slot"] > s0 + 1: break
+        t = tx(x["signature"])
+        if t: d["tx_creacion_idx"] = r.index(x); break
     if not t: d["err"] = "sin_tx_creacion"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     cre = firmante(t); d["creador"] = cre
     logs = " ".join(t["meta"].get("logMessages") or []); d["pump"] = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" in logs
