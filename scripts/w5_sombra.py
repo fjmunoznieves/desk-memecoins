@@ -4,7 +4,7 @@ Mide solo tokens de la población W vistos desde 31-dic 08:15 UTC, con las velas
 import csv, json, gzip, datetime as D
 csv.field_size_limit(10**9)
 DESDE = 1798704900
-PAR = {"solana": (.20, 5, .85, 1e18), "bsc": (.25, 5, .85, 1e18), "robinhood": (0, 5, .5, 1e5)}
+PAR = {"solana": (.20, 5, .85, 1e18), "bsc": (.25, 5, .85, 1e18), "robinhood": (0, 3, .5, 1e5)}
 cache = json.load(gzip.open("datos/estudios/medicion_w/velas.json.gz"))
 first = {}
 for r in csv.DictReader(open("datos/frente_w_evaluados.tsv"), delimiter="\t"):
@@ -33,7 +33,7 @@ for t, r in first.items():
     p = post[0][4]; u = None; mot = "abierta"
     for j in range(1, len(post)):
         cc = post[j][4] / p; nx = post[j + 1][1] / p if j + 1 < len(post) else cc
-        if cc >= tp or cc < piso: u = 20 * min(cc, nx) * .94 - 20; mot = "x5" if cc >= tp else "piso"; break
+        if cc >= tp or cc < piso: u = 20 * min(cc, nx) * .94 - 20; mot = f"x{tp}" if cc >= tp else "piso"; break
     if u is None and c.get("cerrado"): u = 20 * post[-1][4] / p * .94 - 20; mot = "fin 24 h"
     out.append((r, mot, u))
 L = [f"(granjas sin par DexScreener excluidas: {len(GRANJA)})", f"SOMBRA W5 (papel) | {D.datetime.now(D.UTC):%Y-%m-%d %H:%M} UTC | desde 31-dic 08:15 UTC | parámetros fijos"]
