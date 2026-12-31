@@ -33,8 +33,23 @@ first = {t: r for t, r in first.items() if t not in GRANJA}
 # 31-dic 13:05 UTC: la caché de medicion_frente_w solo trae velas cerradas (corre 1 vez al día, ~04 UTC), así que
 # las abiertas salían "sin velas aún" todo el día. Para las que no están en caché, velas GT de 15 min en vivo (no se guardan).
 NET = {"solana": "solana", "bsc": "bsc", "robinhood": "robinhood"}
+U0 = {}
+for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+    for r in csv.DictReader(open(f), delimiter="\t"):
+        if r["token"] in first and r["ts"] == first[r["token"]]["ts"]: U0[r["token"]] = r
+def _usa(t, r):
+    cut, tp, piso, mcm = PAR[r["cadena"]]
+    w5 = r["puntaje"] and float(r["puntaje"]) >= cut and float(r["mc"] or 0) <= mcm
+    try: tq = float(U0[t]["v5"]) < 4721
+    except Exception: tq = False
+    return w5 or tq
 for t, r in first.items():
-    if t in cache or t not in POOL: continue
+    if not _usa(t, r): continue
+    ts0 = int(r["ts"]); c0 = cache.get(t)
+    if c0 and sum(1 for x in c0["v"] if ts0 <= x[0] <= ts0 + 86400) >= 3: continue
+    pk = next((k for k in POOL if k.lower() == t.lower()), None)
+    if not pk: continue
+    POOL[t] = POOL[pk]
     for intento in range(3):
       try:
         d = json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.geckoterminal.com/api/v2/networks/{NET[r['cadena']]}/pools/{POOL[t][0]}/ohlcv/minute?aggregate=15&limit=100&currency=usd&token={t}", headers={"User-Agent": "desk-estudio", "Accept": "application/json"}), timeout=30))
