@@ -1,0 +1,35 @@
+name: Quien compra RH minuto 1 (compradores de fuera vs grupo, solo lectura)
+# Fran 31-dic: condiciones 1-9 (compradores de fuera que compran y venden). Solo lee la cadena.
+on:
+  workflow_dispatch:
+    inputs:
+      limite: { default: "0" }
+permissions:
+  contents: write
+jobs:
+  quien:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Leer cadena
+        run: |
+          L="${{ inputs.limite }}"; A=""; [ "$L" != "0" ] && A="$L"
+          timeout 19000 python scripts/rh_quien.py datos/rh_min1_papel.tsv /tmp/rh_quien.tsv $A || true
+          wc -l /tmp/rh_quien.tsv
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p datos/estudios/quien && cp /tmp/rh_quien.tsv datos/estudios/quien/rh_quien.tsv
+            git add datos/estudios/quien/rh_quien.tsv
+            git diff --cached --quiet && exit 0
+            git commit -qm "quien compra RH $(date -u +%FT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          echo "::error::no pudo guardar"; exit 1
