@@ -1,0 +1,36 @@
+name: sol_bundle2
+on:
+  workflow_dispatch:
+    inputs:
+      segundos:
+        default: '3000'
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle y fondeo
+        env:
+          SHARD: ${{ matrix.shard }}
+          NSHARD: 6
+          SEGUNDOS: ${{ inputs.segundos }}
+        run: |
+          for tramo in 1 2 3 4 5 6; do
+            timeout 3300 python3 scripts/sol_bundle2.py || true
+            for i in 1 2 3 4 5 6; do
+              git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
+              git add datos/estudios/quien/sol_bundle2_${{ matrix.shard }}.jsonl
+              git commit -qm "sol_bundle2 shard ${{ matrix.shard }} tramo $tramo" || break
+              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
+            done
+            n=$(wc -l < datos/estudios/quien/sol_bundle2_${{ matrix.shard }}.jsonl); t=$(awk -F'\t' -v s=${{ matrix.shard }} 'NR>1 && (NR-2)%6==s' datos/estudios/quien/sol_bundle_lista.tsv | wc -l)
+            echo "hechos $n de $t"; [ "$n" -ge "$t" ] && break; [ "${{ inputs.segundos }}" -lt 1000 ] && break
+          done
