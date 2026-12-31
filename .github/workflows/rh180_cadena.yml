@@ -1,0 +1,34 @@
+name: RH 180 dias - compradores de fuera en cadena (solo lectura)
+# Fran 31-dic 04:12 Col: analizar 180 dias con compradores de fuera que compraron y vendieron.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  cadena:
+    strategy:
+      fail-fast: false
+      matrix: { sh: [0, 1, 2, 3] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Leer cadena
+        env: { ENTRADA: datos/estudios/quien/rh180_entradas.tsv, SALIDA: "rh180_cadena_${{ matrix.sh }}", SHARD: "${{ matrix.sh }}", NSHARD: "4", DESDE1: "1" }
+        run: timeout 19000 python scripts/wr_cadena.py robinhood || true; wc -l /tmp/rh180_cadena_${{ matrix.sh }}_robinhood.tsv
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p datos/estudios/quien && cp /tmp/rh180_cadena_${{ matrix.sh }}_robinhood.* datos/estudios/quien/
+            git add datos/estudios/quien/rh180_cadena_${{ matrix.sh }}_robinhood.*
+            git diff --cached --quiet && exit 0
+            git commit -qm "RH 180 d compradores en cadena parte ${{ matrix.sh }} $(date -u +%FT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          echo "::error::no pudo guardar"; exit 1

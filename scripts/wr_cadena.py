@@ -20,14 +20,15 @@ def ts(b):
     if b not in cache: cache[b] = int(rpc("eth_getBlockByNumber", [hex(b), False])["timestamp"], 16)
     return cache[b]
 def blk(t):
-    lo, hi = max(1, head - 20000000), head
+    lo, hi = (1 if os.environ.get("DESDE1") else max(1, head - 20000000)), head
     while lo < hi:
         m = (lo + hi) // 2
         if ts(m) < t: lo = m + 1
         else: hi = m
     return lo
-R = [r for r in csv.DictReader(open("datos/estudios/quien/wr_sin_datos.tsv"), delimiter="\t") if r["cadena"] == CAD]
-LK = threading.Lock(); out = open(f"/tmp/wr_cadena_{CAD}.tsv", "w"); BJ = open(f"/tmp/wr_cadena_{CAD}.jsonl", "w")
+R = [r for r in csv.DictReader(open(os.environ.get("ENTRADA", "datos/estudios/quien/wr_sin_datos.tsv")), delimiter="\t") if r["cadena"] == CAD]
+SH, NS = int(os.environ.get("SHARD", "0")), int(os.environ.get("NSHARD", "1")); R = R[SH::NS]
+LK = threading.Lock(); out = open(f"/tmp/{os.environ.get('SALIDA','wr_cadena')}_{CAD}.tsv", "w"); BJ = open(f"/tmp/{os.environ.get('SALIDA','wr_cadena')}_{CAD}.jsonl", "w")
 out.write("regla\tcadena\ttoken\tt_entrada\tusd20\ttransfers\tcompradores\tvendedores\n")
 def uno(r):
     try:
