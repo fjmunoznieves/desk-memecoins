@@ -1,0 +1,31 @@
+name: Salidas RH minuto 1 a 1-20 min (solo lectura)
+# Fran 31-dic: cuánto tiempo mantener. Precio/liquidez desde Sync del par.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Medir
+        run: timeout 11000 python scripts/rh_salidas.py || true
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/estudios/quien/rh_salidas.tsv /tmp/ || exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p datos/estudios/quien && cp /tmp/rh_salidas.tsv datos/estudios/quien/
+            git add datos/estudios/quien/rh_salidas.tsv
+            git diff --cached --quiet && exit 0
+            git commit -qm "salidas RH 1-20 min $(date -u +%FT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          exit 1
