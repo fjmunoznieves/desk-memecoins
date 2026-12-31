@@ -89,10 +89,10 @@ def t_creacion(tok):
         ts = [p["pairCreatedAt"] / 1000 for p in ps if p.get("pairCreatedAt")]
         return min(ts) if ts else None
     except Exception: return None
-L = [l.split("\t") for l in open("datos/estudios/quien/sol_bundle_lista.tsv").read().splitlines()[1:]]
+L = [l.split("\t") for l in open(os.environ.get("LISTA", "datos/estudios/quien/sol_bundle_lista.tsv")).read().splitlines()[1:]]
 L = [x for i, x in enumerate(L) if i % NSH == SH]
 import hashlib; L.sort(key=lambda x: hashlib.md5(x[0].encode()).hexdigest())  # 31-dic 14:35: orden mezclado para cubrir aprende y prueba a la vez
-OUT = f"datos/estudios/quien/sol_bundle2_{SH}.jsonl"
+OUT = f"datos/estudios/quien/{os.environ.get('PREF', 'sol_bundle2')}_{SH}.jsonl"
 hechos = set()
 import glob
 for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl") + glob.glob("datos/estudios/quien/sol_bundle2_*.jsonl"):
