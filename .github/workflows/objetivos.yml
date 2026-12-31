@@ -1,0 +1,46 @@
+name: Token objetivos (nacidos que pasan 100k, papel, solo estudio)
+# Fran 31-dic 09:54 Col: lista diaria "token objetivos". Solo manual.
+on:
+  workflow_dispatch:
+    inputs:
+      fase:
+        description: "lista | max"
+        default: "lista"
+      nshards:
+        default: "4"
+permissions:
+  contents: write
+concurrency:
+  group: objetivos-${{ inputs.fase }}
+jobs:
+  lista:
+    if: inputs.fase == 'lista'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Firmas de migración
+        run: |
+          git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
+          FASE=lista SEGUNDOS=5400 python3 scripts/objetivos_sol.py || true
+          git add datos/estudios/objetivos/ && git commit -qm "objetivos lista $(date -u +%H:%MZ)" || true
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5)); done
+  max:
+    if: inputs.fase == 'max'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - name: MC máximo por token
+        run: |
+          git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
+          if [ ${{ matrix.shard }} -ge ${{ inputs.nshards }} ]; then echo "shard fuera"; exit 0; fi
+          for tramo in 1 2 3 4 5 6; do
+            FASE=max SHARD=${{ matrix.shard }} NSHARDS=${{ inputs.nshards }} SEGUNDOS=3000 python3 scripts/objetivos_sol.py || true
+            git add datos/estudios/objetivos/sol_max_*.jsonl && git commit -qm "objetivos max shard ${{ matrix.shard }} tramo $tramo" || true
+            for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5)); done
+          done
