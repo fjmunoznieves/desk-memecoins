@@ -4,7 +4,7 @@ Por token (población W Solana 3-31 dic, sol_bundle_lista.tsv): tx de creación 
 compradores en el slot de creación y el siguiente (bundle); billetera que fondeó a cada uno (1.a tx de la billetera si tiene <1000 firmas).
 Todo es anterior a la entrada (sin mirar el futuro)."""
 import json, os, time, urllib.request, collections
-SH = int(os.environ.get("SHARD", 0)); NSH = int(os.environ.get("NSHARD", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 19000))
+SH = int(os.environ.get("SHARD", 0)); NSH = int(os.environ.get("NSHARD", 1)); FIN = time.time() + int(os.environ.get("SEGUNDOS", 19000)); T_INI = time.time(); DURO = float(os.environ.get("DURO", 540 if os.environ.get("PREF") == "sol_bundle_fran" else 3200))   # v3b: el tramo del yml mata a los 600 s
 RPCS = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"]
 SYS = "11111111111111111111111111111111"
 def rpc(m, params, n=8):
@@ -137,7 +137,7 @@ for fv in glob.glob(f"datos/estudios/quien/{os.environ.get('PREF', 'sol_bundle2'
 if os.path.exists(OUT): hechos |= {j["token"] for j in map(json.loads, open(OUT)) if "err" not in j}
 f = open(OUT, "a")
 for tok, ts, real, *_ in L:
-    if time.time() > FIN: break
+    if time.time() > FIN or time.time() - T_INI > DURO - 60: break
     if tok in hechos: continue
     d = {"token": tok, "ts": int(ts)}
     r = None; p = 0
@@ -165,6 +165,7 @@ for tok, ts, real, *_ in L:
     d["tx_slot01"] = len(temp)
     comp = []
     for x in temp[:15]:
+        if time.time() - T_INI > DURO: d["bundle_parcial"] = True; break
         tt = tx(x["signature"])
         if tt: comp.append(firmante(tt))
     if cre not in comp and any(True for _ in [0]): pass
@@ -173,6 +174,7 @@ for tok, ts, real, *_ in L:
     d["tx_20_slots"] = (r[min(19, len(r) - 1)]["slot"] - s0)
     fond = {}
     for w in [cre] + d["bundle"][:7]:
+        if time.time() - T_INI > DURO: d["fondeo_parcial"] = True; break   # guardar lo leído antes de que el tramo corte
         fond[w] = fondeo(w)
     d["fondeo"] = fond
     f.write(json.dumps(d) + "\n"); f.flush()
