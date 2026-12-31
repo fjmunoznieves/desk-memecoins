@@ -25,6 +25,7 @@ jobs:
           SEGUNDOS: ${{ inputs.segundos }}
         run: |
           for tramo in $(seq 1 30); do
+            git pull -q --rebase origin main || git rebase --abort || true
             timeout 600 python3 scripts/sol_bundle2.py || true
             for i in 1 2 3 4 5 6; do
               git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com

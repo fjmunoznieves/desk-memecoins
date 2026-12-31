@@ -35,6 +35,7 @@ def t_nacimiento(tok, ts):
 def firmas_antiguas(cuenta, paginas, antes=None):
     ult = []
     for p in range(paginas):
+        if time.time() - T_INI > DURO - 20: return (list(reversed(ult)) if ult else []), -1   # v3c: sin tiempo = como muchas_firmas
         prm = {"limit": 1000}
         if antes: prm["before"] = antes
         r = rpc("getSignaturesForAddress", [cuenta, prm]); time.sleep(0.5)
