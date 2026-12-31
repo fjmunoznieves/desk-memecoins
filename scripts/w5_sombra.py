@@ -9,6 +9,19 @@ cache = json.load(gzip.open("datos/estudios/medicion_w/velas.json.gz"))
 first = {}
 for r in csv.DictReader(open("datos/frente_w_evaluados.tsv"), delimiter="\t"):
     if r["poblacion"] == "1" and r["token"] not in first and int(r["ts"]) >= DESDE: first[r["token"]] = r
+# 31-dic 08:30 UTC: filtro granja ANTES de medir (sin par en DexScreener = granja, no cobrable; se reporta aparte)
+import urllib.request, time
+DS = set()
+for cad in PAR:
+    ts_ = [t for t, r in first.items() if r["cadena"] == cad]
+    for i in range(0, len(ts_), 30):
+        try:
+            for p in json.load(urllib.request.urlopen(urllib.request.Request(f"https://api.dexscreener.com/tokens/v1/{cad}/" + ",".join(ts_[i:i + 30]), headers={"User-Agent": "desk-estudio"}), timeout=30)):
+                DS.add(p["baseToken"]["address"].lower())
+        except Exception: pass
+        time.sleep(.3)
+GRANJA = {t for t in first if t.lower() not in DS}
+first = {t: r for t, r in first.items() if t not in GRANJA}
 out = []; tot = {}
 for t, r in first.items():
     cut, tp, piso, mcm = PAR[r["cadena"]]
@@ -23,7 +36,7 @@ for t, r in first.items():
         if cc >= tp or cc < piso: u = 20 * min(cc, nx) * .94 - 20; mot = "x5" if cc >= tp else "piso"; break
     if u is None and c.get("cerrado"): u = 20 * post[-1][4] / p * .94 - 20; mot = "fin 24 h"
     out.append((r, mot, u))
-L = [f"SOMBRA W5 (papel) | {D.datetime.now(D.UTC):%Y-%m-%d %H:%M} UTC | desde 31-dic 08:15 UTC | parámetros fijos"]
+L = [f"(granjas sin par DexScreener excluidas: {len(GRANJA)})", f"SOMBRA W5 (papel) | {D.datetime.now(D.UTC):%Y-%m-%d %H:%M} UTC | desde 31-dic 08:15 UTC | parámetros fijos"]
 for cad in PAR:
     u = [x[2] for x in out if x[0]["cadena"] == cad and x[2] is not None]
     g = sum(x for x in u if x > 0); q = sum(x for x in u if x < 0); s = sorted(u)
