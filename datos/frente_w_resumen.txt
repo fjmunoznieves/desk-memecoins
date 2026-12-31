@@ -1,23 +1,50 @@
-FRENTE W (paper, regla congelada) | actualizado 2026-12-31 16:05 UTC | desde 03-dic 16:10 UTC | decisión 20-dic
-Evaluados 230496 (de la población 10773) | señales 996 | medidas 678 | esperando 24 h 13 | sin datos 305 | nuevas en esta corrida 0
-Acierto (TP x2) 225/678 = 33 % (equilibrio 33 %) | suma 20 USD c/u +1380.5 | sin top3 +1171.3
+FRENTE W (paper, regla congelada) | actualizado 2026-12-31 19:18 UTC | desde 03-dic 16:10 UTC | decisión 20-dic
+Evaluados 231199 (de la población 10811) | señales 1023 | medidas 680 | esperando 24 h 37 | sin datos 306 | nuevas en esta corrida 27
+Acierto (TP x2) 225/680 = 33 % (equilibrio 33 %) | suma 20 USD c/u +1366.2 | sin top3 +1157.0
 Las 4 carteras en papel (cada una empieza con 100 USD; costos 6 %):
-  1/5 del capital, máx 8  : tomadas 72, saltadas 606, máx abiertas 4 | capital 12.4 USD (-87.6)
-  1/5 del capital, máx 10 : tomadas 72, saltadas 606, máx abiertas 4 | capital 12.4 USD (-87.6)
-  20 fijo, máx 8          : tomadas 77, saltadas 601, máx abiertas 4 | capital 16.8 USD (-83.2)
-  20 fijo, máx 10         : tomadas 77, saltadas 601, máx abiertas 4 | capital 16.8 USD (-83.2)
+  1/5 del capital, máx 8  : tomadas 72, saltadas 608, máx abiertas 4 | capital 12.4 USD (-87.6)
+  1/5 del capital, máx 10 : tomadas 72, saltadas 608, máx abiertas 4 | capital 12.4 USD (-87.6)
+  20 fijo, máx 8          : tomadas 77, saltadas 603, máx abiertas 4 | capital 16.8 USD (-83.2)
+  20 fijo, máx 10         : tomadas 77, saltadas 603, máx abiertas 4 | capital 16.8 USD (-83.2)
   solana: n 152 | acierto 28 % | -11.0 USD
   bsc: n 80 | acierto 49 % | +535.2 USD
-  robinhood: n 446 | acierto 32 % | +856.2 USD
+  robinhood: n 448 | acierto 32 % | +841.9 USD
   W-3 PRUEBA (BSC, mitad x2 + trail 30 %, desde 09-dic 09:15 UTC): n 48 | +2276.5 USD (regla W en esos mismos +565.3) | sin top3 +1140.0 | mitades +864.9 / +1411.5
      cartera W-3 20 fijo máx 10: tomadas 48, saltadas 0 | capital 2376.5 USD (+2276.5)
   W-3 referencia rellenada (BSC 03-dic → 09-dic, misma salida sobre señales ya medidas): n 32 | +184.2 USD (regla W en esos mismos -30.0) | sin top3 -192.8 | mitades +235.4 / -51.1
-  W-4 RH PRUEBA (Robinhood, TP x2 / piso -50 %, desde 09-dic 10:15 UTC): n 392 | +795.2 USD (regla W en esos mismos +732.2) | sin top3 +714.1 | mitades +806.0 / -10.7
-     cartera W-4 RH 20 fijo máx 10: tomadas 388, saltadas 4 | capital 851.7 USD (+751.7)
-  W-2 (ampliación BSC/Robinhood desde 8-dic): señales 643 | medidas 377 | acierto 34 % | +1075.3 USD
+  W-4 RH PRUEBA (Robinhood, TP x2 / piso -50 %, desde 09-dic 10:15 UTC): n 394 | +779.1 USD (regla W en esos mismos +717.9) | sin top3 +698.0 | mitades +811.5 / -32.4
+     cartera W-4 RH 20 fijo máx 10: tomadas 390, saltadas 4 | capital 835.6 USD (+735.6)
+  W-2 (ampliación BSC/Robinhood desde 8-dic): señales 667 | medidas 378 | acierto 34 % | +1070.4 USD
 Criterio 20-dic (>= 30 medidas, acierto >= 33 %, + sin top3): CUMPLE
 
 Señales (más recientes primero):
+  2026-12-31 19:09 UTC | 10M | solana | 7UxbedeQJMkdLNh7ZRcfikVFYG56b1kMxZ7ggoaDpump | MC 181k | puntaje 0.81 | pendiente | https://dexscreener.com/solana/7UxbedeQJMkdLNh7ZRcfikVFYG56b1kMxZ7ggoaDpump
+  2026-12-31 19:09 UTC | 2027 | robinhood | 0xC602F616fD202bcc695ad20E3d108913B8e39801 | MC 96k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xC602F616fD202bcc695ad20E3d108913B8e39801
+  2026-12-31 19:09 UTC | ASI | robinhood | 0x17EAb16Ce2C48437B70FAFfd6143aab4680A134e | MC 63k | puntaje 0.56 | pendiente | https://dexscreener.com/robinhood/0x17EAb16Ce2C48437B70FAFfd6143aab4680A134e
+  2026-12-31 17:05 UTC | GABL | solana | HE1eE6AGYC4f7wrRUSdzSqGK9x1AsnCPA85jjP9Fpump | MC 141k | puntaje 0.32 | pendiente | https://dexscreener.com/solana/HE1eE6AGYC4f7wrRUSdzSqGK9x1AsnCPA85jjP9Fpump
+  2026-12-31 17:05 UTC | SI | bsc | 0x1c9cD4761609A99F22880922B7959446EeCDf65c | MC 1400k | puntaje 0.35 | pendiente | https://dexscreener.com/bsc/0x1c9cD4761609A99F22880922B7959446EeCDf65c
+  2026-12-31 17:05 UTC | 币安十年 | bsc | 0xc79D89f4f80baC98E38c1aAb1c917Edb54777777 | MC 976k | puntaje 0.34 | pendiente | https://dexscreener.com/bsc/0xc79D89f4f80baC98E38c1aAb1c917Edb54777777
+  2026-12-31 17:05 UTC | 2027 | robinhood | 0xB1d25C490B2FCDE5C89f422565974d4E269fF69f | MC 99k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xB1d25C490B2FCDE5C89f422565974d4E269fF69f
+  2026-12-31 17:05 UTC | MUSKFT | robinhood | 0xfFFf2b39E2F8aaF32865A0d93A8B5776CD94F1D1 | MC 498k | puntaje 0.37 | pendiente | https://dexscreener.com/robinhood/0xfFFf2b39E2F8aaF32865A0d93A8B5776CD94F1D1
+  2026-12-31 17:05 UTC | DORY | robinhood | 0x2D7eBf35c55819c09428c7f1373747b4507A1e18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x2D7eBf35c55819c09428c7f1373747b4507A1e18
+  2026-12-31 17:05 UTC | FREECUBA | robinhood | 0x5f6fCb6fdE690ef7aF26b7F5cC5f98296df11e18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x5f6fCb6fdE690ef7aF26b7F5cC5f98296df11e18
+  2026-12-31 17:05 UTC | BLUE | robinhood | 0x20FdeA808499e837Dae894Ed6d9a2D31Bc731E18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x20FdeA808499e837Dae894Ed6d9a2D31Bc731E18
+  2026-12-31 17:05 UTC | 2027 | robinhood | 0xF1b0DD16b3b3012BF048BF3c236694C64030ae0B | MC 52k | puntaje 0.36 | pendiente | https://dexscreener.com/robinhood/0xF1b0DD16b3b3012BF048BF3c236694C64030ae0B
+  2026-12-31 17:05 UTC | CLAUDIA | robinhood | 0xe2b2CD891AD94dba541B425eb20494f0A74C5CFa | MC 96k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xe2b2CD891AD94dba541B425eb20494f0A74C5CFa
+  2026-12-31 17:05 UTC | CATCOIN | robinhood | 0xB0F84eDf8908049982f00205381E8Fc17d6A1E18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xB0F84eDf8908049982f00205381E8Fc17d6A1E18
+  2026-12-31 17:05 UTC | Afterglow | robinhood | 0xB7389b533B2e2C5EcA657cFa2d0032ca5F82cB12 | MC 118k | puntaje 0.37 | pendiente | https://dexscreener.com/robinhood/0xB7389b533B2e2C5EcA657cFa2d0032ca5F82cB12
+  2026-12-31 17:05 UTC | A | robinhood | 0x977248F2A66d6757EF4c99c98035AA54dB1f1E18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x977248F2A66d6757EF4c99c98035AA54dB1f1E18
+  2026-12-31 17:05 UTC | OPTIMUS | robinhood | 0xe9000FD3C9105Bd5DDB01ec55f74108B29B81e18 | MC 21k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xe9000FD3C9105Bd5DDB01ec55f74108B29B81e18
+  2026-12-31 17:05 UTC | GOODBYE | robinhood | 0xe0368Adce7782405578A90E23912fF8bb22B1e18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xe0368Adce7782405578A90E23912fF8bb22B1e18
+  2026-12-31 17:05 UTC | BROTHER | robinhood | 0x633752B37E2Fa111824B1c1C41c3aF0575701E18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x633752B37E2Fa111824B1c1C41c3aF0575701E18
+  2026-12-31 17:05 UTC | SHAREHOLDER | robinhood | 0xb9241693aCE0C6e4837dfC0F22803dE1635657aB | MC 184k | puntaje 0.40 | pendiente | https://dexscreener.com/robinhood/0xb9241693aCE0C6e4837dfC0F22803dE1635657aB
+  2026-12-31 17:05 UTC | MERS | robinhood | 0xC07fe48dFe87BbF8B3328873974297c9481f1e18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xC07fe48dFe87BbF8B3328873974297c9481f1e18
+  2026-12-31 17:05 UTC | DUMBASS | robinhood | 0x5dfF4EADE6b96FdC9b3ddF3D56Ea032DaEe91E18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x5dfF4EADE6b96FdC9b3ddF3D56Ea032DaEe91E18
+  2026-12-31 17:05 UTC | SHITPISSASS | robinhood | 0x187148e6Fa6F41Bf5Bf22d543313521E3B951E18 | MC 21k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x187148e6Fa6F41Bf5Bf22d543313521E3B951E18
+  2026-12-31 17:05 UTC | NEX | robinhood | 0x5c21B8237122177c622c9fdb22b08B38d1d6D05a | MC 96k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x5c21B8237122177c622c9fdb22b08B38d1d6D05a
+  2026-12-31 17:05 UTC | STARCLOUD | robinhood | 0x42b4350A51F0314234935dD8290DAA0543BF1E18 | MC 20k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x42b4350A51F0314234935dD8290DAA0543BF1E18
+  2026-12-31 17:05 UTC | 2027 | robinhood | 0x8800c428400F8310359D9f300CC5Bd9751cCF2f0 | MC 99k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x8800c428400F8310359D9f300CC5Bd9751cCF2f0
+  2026-12-31 17:05 UTC | Katniss | robinhood | 0x3cC7F5cA6a259913ee28B4531279a5c1A43eC448 | MC 243k | puntaje 0.42 | pendiente | https://dexscreener.com/robinhood/0x3cC7F5cA6a259913ee28B4531279a5c1A43eC448
   2026-12-31 10:11 UTC | 2027 | robinhood | 0x1fAAb81A66099C4ef42d1Ff80693ba9F42261AD3 | MC 103k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0x1fAAb81A66099C4ef42d1Ff80693ba9F42261AD3
   2026-12-31 05:11 UTC | PEPE2027 | robinhood | 0x48E76a4e71D38F676E7Ae46274B87C562FE0bB20 | MC 289k | puntaje 0.36 | pendiente | https://dexscreener.com/robinhood/0x48E76a4e71D38F676E7Ae46274B87C562FE0bB20
   2026-12-31 02:11 UTC | ELON | solana | 9SJBtB8DQkjZKYf3xUigdzKSUZzWs9mysdhT4Ev1pump | MC 109k | puntaje 1.00 | pendiente | https://dexscreener.com/solana/9SJBtB8DQkjZKYf3xUigdzKSUZzWs9mysdhT4Ev1pump
@@ -28,33 +55,6 @@ Señales (más recientes primero):
   2026-12-30 23:05 UTC | WIFYEAR | solana | FfGgRpgRwCyrRj4NUyuGmqVum7ZHCvzgTZoKRRpqpump | MC 124k | puntaje 0.44 | pendiente | https://dexscreener.com/solana/FfGgRpgRwCyrRj4NUyuGmqVum7ZHCvzgTZoKRRpqpump
   2026-12-30 20:58 UTC | USFF | robinhood | 0xd1AAe2734a784Da17e502C1a7616690BaEB3B289 | MC 122k | puntaje 0.35 | pendiente | https://dexscreener.com/robinhood/0xd1AAe2734a784Da17e502C1a7616690BaEB3B289
   2026-12-30 20:58 UTC | SOCK | robinhood | 0xd4D47d244ce76DaCf845b450708A3AB8e406ac8F | MC 58k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xd4D47d244ce76DaCf845b450708A3AB8e406ac8F
-  2026-12-30 16:50 UTC | Max | robinhood | 0xD1F45280FeFA652c40147Ec0fce09BE2C086D84c | MC 173k | puntaje 0.36 | pendiente | https://dexscreener.com/robinhood/0xD1F45280FeFA652c40147Ec0fce09BE2C086D84c
-  2026-12-30 16:50 UTC | HANDS | robinhood | 0xe2E9F57D2e76f2E2C4BF9E8CC76ff7Cd0Cd7b16d | MC 73k | puntaje 0.34 | pendiente | https://dexscreener.com/robinhood/0xe2E9F57D2e76f2E2C4BF9E8CC76ff7Cd0Cd7b16d
-  2026-12-30 16:50 UTC | QELIO | robinhood | 0x20400aE014343D93080C0E1223b979b5A101670D | MC 17k | puntaje 0.37 | pendiente | https://dexscreener.com/robinhood/0x20400aE014343D93080C0E1223b979b5A101670D
-  2026-12-30 14:41 UTC | Eve | solana | H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump | MC 44k | puntaje 0.82 | piso -35 % x0.63 -8.1 USD (pico 24 h x0.97) | https://dexscreener.com/solana/H3pJ2eBxhgoKUEauHWv8rXHVMUKMcMpNHjy3pGShpump
-  2026-12-30 14:41 UTC | CorHealth | robinhood | 0xF9407B7e4Eeee6478325a91648c2c16cdC028625 | MC 37k | puntaje 0.33 | sin datos | https://dexscreener.com/robinhood/0xF9407B7e4Eeee6478325a91648c2c16cdC028625
-  2026-12-30 14:41 UTC | USER | robinhood | 0x447a121f6603BF3189854b751f42742DEF0e5A49 | MC 159k | puntaje 0.36 | piso -35 % x0.65 -7.8 USD (pico 24 h x1.28) | https://dexscreener.com/robinhood/0x447a121f6603BF3189854b751f42742DEF0e5A49
-  2026-12-30 14:41 UTC | QUINNIE | robinhood | 0xe020DD4bA271E2A3a70E1E49DaD5B09d69Ca6f3d | MC 106k | puntaje 0.34 | TP x2 x2.01 +17.7 USD (pico 24 h x3.06) | https://dexscreener.com/robinhood/0xe020DD4bA271E2A3a70E1E49DaD5B09d69Ca6f3d
-  2026-12-30 14:41 UTC | CHEST | robinhood | 0x111dD71f144aB486113F97c82555988E43CbA9b0 | MC 107k | puntaje 0.39 | piso -35 % x0.62 -8.4 USD (pico 24 h x1.40) | https://dexscreener.com/robinhood/0x111dD71f144aB486113F97c82555988E43CbA9b0
-  2026-12-30 09:31 UTC | WORTHLESS | robinhood | 0x0ea887cd0b722fda2C7d6B2f87e80A4DfC3AB7E5 | MC 61k | puntaje 0.32 | TP x2 x2.03 +18.1 USD (pico 24 h x4.55) | https://dexscreener.com/robinhood/0x0ea887cd0b722fda2C7d6B2f87e80A4DfC3AB7E5
-  2026-12-30 09:31 UTC | Dittmann | robinhood | 0x717C65F96C996eD1cE4fDbAf427ce3239d10158B | MC 33k | puntaje 0.34 | TP x2 x2.01 +17.8 USD (pico 24 h x3.62) | https://dexscreener.com/robinhood/0x717C65F96C996eD1cE4fDbAf427ce3239d10158B
-  2026-12-30 09:31 UTC | AINN | robinhood | 0x9bd505431DC0b9a2c532C26Ba6eb26B3c0Aa51A2 | MC 46k | puntaje 0.32 | fin 24 h x1.19 +2.4 USD (pico 24 h x1.21) | https://dexscreener.com/robinhood/0x9bd505431DC0b9a2c532C26Ba6eb26B3c0Aa51A2
-  2026-12-30 09:31 UTC | ZIPZAP | robinhood | 0x86619204e9c8db2799b1632aDE3bF529c434F634 | MC 21k | puntaje 0.35 | TP x2 x2.32 +23.6 USD (pico 24 h x3.05) | https://dexscreener.com/robinhood/0x86619204e9c8db2799b1632aDE3bF529c434F634
-  2026-12-30 09:31 UTC | AINN | robinhood | 0xbCfF6E292F1B7D9B7eCD60236Eb76Aa79A82ae3F | MC 45k | puntaje 0.33 | sin datos | https://dexscreener.com/robinhood/0xbCfF6E292F1B7D9B7eCD60236Eb76Aa79A82ae3F
-  2026-12-30 02:11 UTC | MOONCAT | bsc | 0xd4b01481C0B631382E93E297686d5beb9CC84AD9 | MC 101k | puntaje 0.34 | sin datos | https://dexscreener.com/bsc/0xd4b01481C0B631382E93E297686d5beb9CC84AD9
-  2026-12-30 02:11 UTC | GROK | robinhood | 0x49c3ABb3E730fc5aA30A8BB63EF74f1bb07cbbB0 | MC 147k | puntaje 0.99 | piso -35 % x0.64 -8.1 USD (pico 24 h x1.66) | https://dexscreener.com/robinhood/0x49c3ABb3E730fc5aA30A8BB63EF74f1bb07cbbB0
-  2026-12-29 23:42 UTC | SHORT | robinhood | 0x1Ea9473EC12870d77186795a9d54F816DDe86E5f | MC 77k | puntaje 0.39 | sin datos | https://dexscreener.com/robinhood/0x1Ea9473EC12870d77186795a9d54F816DDe86E5f
-  2026-12-29 23:11 UTC | OBL | solana | Hfx5frT7yYfnvkK66tPPenL7ngm5jv48jCdR1RJkpump | MC 86k | puntaje 1.00 | piso -35 % x0.55 -9.6 USD (pico 24 h x1.12) | https://dexscreener.com/solana/Hfx5frT7yYfnvkK66tPPenL7ngm5jv48jCdR1RJkpump
-  2026-12-29 23:11 UTC | mimbo | robinhood | 0xE7E4171dBDBe56C7BAD22b636D3DDFFD7f2A9598 | MC 136k | puntaje 0.35 | TP x2 x2.13 +20.1 USD (pico 24 h x3.50) | https://dexscreener.com/robinhood/0xE7E4171dBDBe56C7BAD22b636D3DDFFD7f2A9598
-  2026-12-29 23:11 UTC | COWBOY | robinhood | 0xb87084F86EeB4CbC3fbd29F59e80E1cc3507f67A | MC 75k | puntaje 0.35 | sin datos | https://dexscreener.com/robinhood/0xb87084F86EeB4CbC3fbd29F59e80E1cc3507f67A
-  2026-12-29 22:11 UTC | Anthropig | robinhood | 0xCB05069794ee0cf413a987E67738Cc893A2cA439 | MC 83k | puntaje 0.32 | piso -35 % x0.59 -8.9 USD (pico 24 h x1.64) | https://dexscreener.com/robinhood/0xCB05069794ee0cf413a987E67738Cc893A2cA439
-  2026-12-29 21:11 UTC | DOLLAR | robinhood | 0xb2Be480328eB4a08945D0AD0814aE3E4350C1e18 | MC 26k | puntaje 0.32 | fin 24 h x0.95 -2.2 USD (pico 24 h x1.03) | https://dexscreener.com/robinhood/0xb2Be480328eB4a08945D0AD0814aE3E4350C1e18
-  2026-12-29 20:12 UTC | CAT | robinhood | 0xeD3Af0eDf0089CBC869422AD23C04c32B60a9221 | MC 67k | puntaje 0.36 | sin datos | https://dexscreener.com/robinhood/0xeD3Af0eDf0089CBC869422AD23C04c32B60a9221
-  2026-12-29 19:11 UTC | PUMPATHON | solana | 29MW9FNDVg2NLF8vRpt7q6ob49xGU82vr7xM1efrpump | MC 101k | puntaje 1.00 | piso -35 % x0.58 -9.1 USD (pico 24 h x1.01) | https://dexscreener.com/solana/29MW9FNDVg2NLF8vRpt7q6ob49xGU82vr7xM1efrpump
-  2026-12-29 19:11 UTC | QUANT | robinhood | 0xA63122C8709D20bf9908Fc16e81B74d35654b525 | MC 289k | puntaje 0.37 | piso -35 % x0.63 -8.2 USD (pico 24 h x1.36) | https://dexscreener.com/robinhood/0xA63122C8709D20bf9908Fc16e81B74d35654b525
-  2026-12-29 19:11 UTC | BAT | robinhood | 0xf01b7569dA580577C10935f34298c80aA6E38fdc | MC 66k | puntaje 0.33 | sin datos | https://dexscreener.com/robinhood/0xf01b7569dA580577C10935f34298c80aA6E38fdc
-  2026-12-29 18:11 UTC | claudio | solana | 9JDopb1viVqejM31r1pnD31HeAtBqgqPTHW7eAebpump | MC 62k | puntaje 1.00 | piso -35 % x0.64 -7.9 USD (pico 24 h x0.93) | https://dexscreener.com/solana/9JDopb1viVqejM31r1pnD31HeAtBqgqPTHW7eAebpump
-  2026-12-29 17:37 UTC | AudaCity | bsc | 0xAa0957156f3564bc970E5eC6DADc9afA72E97777 | MC 3763k | puntaje 0.33 | TP x2 x2.22 +21.8 USD (pico 24 h x41.39) | https://dexscreener.com/bsc/0xAa0957156f3564bc970E5eC6DADc9afA72E97777
-  2026-12-29 17:37 UTC | CC | robinhood | 0x05421fa68deE3e88e4b09860B546a2d960149E62 | MC 17k | puntaje 0.34 | sin datos | https://dexscreener.com/robinhood/0x05421fa68deE3e88e4b09860B546a2d960149E62
-  2026-12-29 17:12 UTC | gln | robinhood | 0x4A2dAC2bA62259d89839b391837d08D21fd44459 | MC 210k | puntaje 0.34 | TP x2 x2.01 +17.9 USD (pico 24 h x2.80) | https://dexscreener.com/robinhood/0x4A2dAC2bA62259d89839b391837d08D21fd44459
-  2026-12-29 17:12 UTC | AUDACITY | robinhood | 0xFCEFD1357DF2fF849b525379F4F25f6976D26678 | MC 74k | puntaje 0.35 | sin datos | https://dexscreener.com/robinhood/0xFCEFD1357DF2fF849b525379F4F25f6976D26678
+  2026-12-30 16:50 UTC | Max | robinhood | 0xD1F45280FeFA652c40147Ec0fce09BE2C086D84c | MC 173k | puntaje 0.36 | piso -35 % x0.56 -9.5 USD (pico 24 h x1.38) | https://dexscreener.com/robinhood/0xD1F45280FeFA652c40147Ec0fce09BE2C086D84c
+  2026-12-30 16:50 UTC | HANDS | robinhood | 0xe2E9F57D2e76f2E2C4BF9E8CC76ff7Cd0Cd7b16d | MC 73k | puntaje 0.34 | fin 24 h x0.81 -4.9 USD (pico 24 h x1.32) | https://dexscreener.com/robinhood/0xe2E9F57D2e76f2E2C4BF9E8CC76ff7Cd0Cd7b16d
+  2026-12-30 16:50 UTC | QELIO | robinhood | 0x20400aE014343D93080C0E1223b979b5A101670D | MC 17k | puntaje 0.37 | sin datos | https://dexscreener.com/robinhood/0x20400aE014343D93080C0E1223b979b5A101670D
