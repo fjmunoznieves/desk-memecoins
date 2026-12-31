@@ -58,7 +58,7 @@ open(OUT, "w").write("\n".join(out) + "\n"); print("\n".join(out))
 # ---- consenso MADURO (token con >=7 días al consenso): nacimiento = ts - edad_h de universo_escaneos/ligero (+ meta de la escucha)
 import csv as _csv
 nac = {}
-for fu in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+for fu in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
     for r in _csv.DictReader(open(fu), delimiter="\t"):
         try: nac.setdefault(r["token"], int(r["ts"]) - float(r["edad_h"]) * 3600)
         except (ValueError, TypeError): pass

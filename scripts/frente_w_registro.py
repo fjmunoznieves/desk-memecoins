@@ -15,7 +15,7 @@ M = json.load(open("datos/frente_w_modelo.json")); ns["M"] = M; puntaje = ns["pu
 CACHE = "datos/estudios/medicion_w/velas.json.gz"
 cache = json.load(gzip.open(CACHE)) if os.path.exists(CACHE) else {}
 ahora = int(time.time())
-U = [r for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv") for r in leer(f) if (r.get("ts") or "").isdigit()]
+U = [r for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv") for r in leer(f) if (r.get("ts") or "").isdigit()]
 U.sort(key=lambda r: int(r["ts"]))
 por_tok = collections.defaultdict(list)
 for r in U:

@@ -81,7 +81,7 @@ sen = leer(SEN); ya_wr = {r["token"].lower() for r in sen}
 ya_w = {r["token"].lower() for r in leer("datos/frente_w.tsv")}
 # ---------- 1) candidatos ----------
 primera = {}
-for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
     for r in leer(f):
         if r.get("cadena") in CAD and (r.get("ts") or "").isdigit() and r.get("token"):
             if r["token"] not in primera or int(r["ts"]) < int(primera[r["token"]]["ts"]): primera[r["token"]] = r

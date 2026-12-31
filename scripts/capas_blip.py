@@ -23,7 +23,7 @@ def registrar():
         try: A[r["token"]].append((float(r["ts"]), r["billetera"]))
         except Exception: pass
     filas = []
-    for fx in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+    for fx in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
         if not os.path.exists(fx): continue
         for r in csv.DictReader(open(fx), delimiter="\t"):
             if r.get("cadena") != "solana": continue

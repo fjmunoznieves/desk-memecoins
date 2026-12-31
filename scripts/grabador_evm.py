@@ -28,7 +28,7 @@ def get(u):
 def universo():
     subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "main"], check=False)
     T = {}
-    for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+    for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
         txt = subprocess.run(["git", "show", f"FETCH_HEAD:{f}"], capture_output=True, text=True).stdout or (open(f).read() if os.path.exists(f) else "")
         for r in csv.DictReader(io.StringIO(txt), delimiter="\t"):
             try:

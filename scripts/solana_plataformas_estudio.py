@@ -80,7 +80,7 @@ for nom, D in (("meteora_dbc", {m: v for m, v in N.items() if v["plat"] == "mete
        f">= 100k {sum(v.get('mc',0) >= 1e5 for v in D.values())} ({sum(v.get('mc',0) >= 1e5 for v in D.values())/n*100 if n else 0:.2f} %) | >= 1M {sum(v.get('mc',0) >= 1e6 for v in D.values())} | quote {dict(collections.Counter(v.get('quote','sol') for v in D.values()).most_common(3))}")
 # 3) velas de los vivos + cuándo los vio el escaneo
 U = {}
-for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
     if not os.path.exists(f): continue
     for r in csv.DictReader(open(f), delimiter="\t"):
         if (r.get("ts") or "").isdigit() and r.get("token") and (r["token"] not in U or int(r["ts"]) < U[r["token"]]): U[r["token"]] = int(r["ts"])

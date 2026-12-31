@@ -5,7 +5,7 @@ import csv, collections
 src = open("scripts/capas_blip_uno_a_uno.py").read()
 exec(src[:src.index("fila = {}")])
 filas = []
-for fx in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+for fx in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
     for r in csv.DictReader(open(fx), delimiter="\t"):
         if r.get("cadena") != "solana": continue
         try: filas.append((float(r["ts"]), float(r["mc"]), float(r["liq"] or 0), r))

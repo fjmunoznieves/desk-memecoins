@@ -9,7 +9,7 @@ import os
 src = open("scripts/frente_w.py").read()
 exec(src[:src.index("# ---------- 1) registrar")])
 exec(src[src.index("def get(u"):src.index("ahora = time.time(); medidas")])
-U = [r for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv") for r in leer(f) if (r.get("ts") or "").isdigit()]
+U = [r for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv") for r in leer(f) if (r.get("ts") or "").isdigit()]
 U.sort(key=lambda r: int(r["ts"]))
 por = collections.defaultdict(list)
 for r in U: por[r["token"]].append(r)

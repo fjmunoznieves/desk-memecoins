@@ -25,7 +25,7 @@ def get(u):
     return None
 def registrar():
     filas = leer(F); ya = {r["token"] for r in filas}; primero = {}
-    for fn in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+    for fn in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
         for r in leer(fn):
             if r.get("cadena") != "robinhood" or not (r.get("ts") or "").isdigit(): continue
             t = r["token"]

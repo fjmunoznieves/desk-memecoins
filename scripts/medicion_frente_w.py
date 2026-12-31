@@ -110,7 +110,7 @@ for r, m in perd[:15]:
     o(f"  {r['sym']} | {r['cadena']} | {r['token']} | puntaje {float(r['puntaje']):.2f} | pico x{m['pico']:.1f} | https://dexscreener.com/{r['cadena']}/{r['token']}")
 # 2) fuera de la población
 U = {}
-for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero.tsv"):
+for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
     for r in leer(f):
         if (r.get("ts") or "").isdigit() and r["token"] and (r["token"] not in U or int(r["ts"]) < int(U[r["token"]]["ts"])): U[r["token"]] = r
 def motivo(t):
