@@ -17,16 +17,19 @@ cfg = configparser.ConfigParser(); cfg.read(os.path.join(DIR, "min1.ini"))
 c = lambda k, d, f=str: f(cfg.get("bot", k, fallback=str(d)).strip() or d)
 MODO = c("modo", "simulacion"); MONTO = c("monto_usd", 5, float); MAXA = c("max_abiertas", 10, int)
 FRENO = c("freno_perdida_usd", 50, float); LIQ_MAX = c("liq_max_bnb", 30, float)
+MAXOPS = c("max_operaciones", 0, int)            # 0 = sin tope; prueba real 30-dic (Fran): 12 operaciones de 10 USD
+PARAR_VENTA = c("parar_si_venta_falla", "si") == "si"   # Fran 30-dic: si una venta falla, no compra más y vende lo abierto
 if MODO not in ("simulacion", "real"): sys.exit("modo debe ser simulacion o real")
 import real_bsc
 sys.path.insert(0, os.path.join(DIR, "..", "scripts"))
-import bsc_cotiza   # simulación de compra/venta con impuestos reales (eth_simulateV1, sin llave)
+try: import bsc_cotiza   # simulación de compra/venta con impuestos reales (eth_simulateV1, sin llave)
+except ImportError: bsc_cotiza = None
 DIR_BOT = "0x814421E32Df6A8eDC8deA9c23746c887cC7DF6b1"
 if MODO == "real":   # triple seguro, igual que el bot W-R
     if c("confirmo_real", "no") != "si": sys.exit("modo real exige confirmo_real = si en min1.ini")
     f = os.path.join(DIR, "llave.env")
     if not os.path.exists(f): sys.exit("modo real exige llave.env")
-    llave = open(f).read().strip().split("=", 1)[-1].strip()
+    llave = [l.split("=", 1)[1].strip() for l in open(f) if l.startswith("LLAVE=")][0]
     EX = real_bsc.Ejecutor(llave, desliz=c("deslizamiento_max", 0.12, float), reserva_gas_bnb=c("reserva_gas_bnb", 0.005, float)); del llave
 else:
     EX = real_bsc.Ejecutor(None, simular_desde=c("direccion_simulada", DIR_BOT), desliz=c("deslizamiento_max", 0.12, float))
@@ -112,13 +115,16 @@ def comprar(e, par, p, liq, ahora):
                 liq_bnb=round(liq, 3), dexscreener="https://dexscreener.com/bsc/" + par)
     if liq >= LIQ_MAX: return fila(**base, estado="saltada", detalle=f"liquidez {liq:.1f} >= {LIQ_MAX} BNB")
     if len(abiertas) >= MAXA: return fila(**base, estado="saltada", detalle=f"tope {MAXA} abiertas")
+    if e.get("parado"): return fila(**base, estado="saltada", detalle="parado: " + e["parado"])
+    if MAXOPS and e.get("n_ops", 0) >= MAXOPS: return fila(**base, estado="saltada", detalle=f"tope de {MAXOPS} operaciones alcanzado")
     if e["realizado"] <= -FRENO: return fila(**base, estado="saltada", detalle=f"freno: pérdida realizada {e['realizado']:.2f}")
     try: r = EX.comprar(par, p["tok"], MONTO, ida_vuelta_min=c("ida_vuelta_min", 0.85, float))
     except Exception as ex: r = {"error": "excepción " + str(ex)[:100]}
     if r.get("error"):
         log("NO COMPRA", p["tok"], r["error"]); return fila(**base, estado="no_compra", detalle=r["error"])
+    e["n_ops"] = e.get("n_ops", 0) + 1; guardar(e)
     tok_n = r.get("tokens")
-    if MODO != "real":   # tokens que de verdad llegarían (con impuesto de compra), no la cotización del router
+    if MODO != "real" and bsc_cotiza:   # tokens que de verdad llegarían (con impuesto de compra), no la cotización del router
         try: tok_n, err = bsc_cotiza.cot_compra(p["tok"], int(r["bnb"] * 1e18))
         except Exception as ex: tok_n, err = None, str(ex)[:60]
         if not tok_n: tok_n = r.get("esperado"); r["det"] = "tokens sin impuesto: " + str(err)
@@ -133,10 +139,16 @@ def vender(e, par, motivo, ahora):
         try: r = EX.vender(par, q["tok"], 1.0)
         except Exception as ex: r = {"error": "excepción " + str(ex)[:100]}
         if r.get("error"):   # no se pudo vender: queda abierta y se reintenta al siguiente swap
-            q["fallos"] = q.get("fallos", 0) + 1; e["pos"][par] = q; log("VENTA FALLA", q["tok"], r["error"]); return
+            q["fallos"] = q.get("fallos", 0) + 1; e["pos"][par] = q; log("VENTA FALLA", q["tok"], r["error"])
+            if PARAR_VENTA and not e.get("parado"):
+                e["parado"] = f"venta falló en {q['tok']} ({r['error'][:60]})"; guardar(e)
+                log("PARADO: no compra más; sigue intentando vender lo abierto")
+                fila(**q["base"], estado="venta_falla", t_compra=hhmm(q["te"]), usd_in=q["usd_in"], tx_compra=q["tx"], t_salida=hhmm(ahora), motivo=motivo, detalle=r["error"][:120])
+            return
         out = r["usd"]; tx = r["tx"]
     else:   # simulación: venta real simulada (aprobación + venta con impuesto, saldo puesto en la billetera ficticia)
         try:
+            if not bsc_cotiza: raise RuntimeError("falta bsc_cotiza.py")
             w, err = bsc_cotiza.cot_venta(q["tok"], int(q["tokens"]))
             if w is None: out = 0.0; det = err
             else: out = w / 1e18 * EX.bnb_usd()
@@ -150,7 +162,7 @@ def vender(e, par, motivo, ahora):
 
 def main():
     e = cargar(); pares, pos = e["pares"], e["pos"]
-    log(f"bot minuto 1 iniciado en modo {MODO} | {MONTO} USD por entrada | máx {MAXA} abiertas | freno {FRENO} USD | dirección {EX.yo}")
+    log(f"bot minuto 1 iniciado en modo {MODO} | {MONTO} USD por entrada | máx {MAXA} abiertas | freno {FRENO} USD | tope {MAXOPS or 'sin'} operaciones (llevadas {e.get('n_ops', 0)}) | parar si venta falla: {PARAR_VENTA} | dirección {EX.yo}")
     ult = int(call("eth_blockNumber", []), 16) - 5; n = 0
     while True:
         try:
@@ -200,6 +212,10 @@ def main():
                 if ahora - q["te"] >= 420: vender(e, par, "t6_sin_swap", ahora)
             n += 1
             if n % 20 == 0: guardar(e)
+            fin = e.get("parado") or (MAXOPS and e.get("n_ops", 0) >= MAXOPS)
+            if fin and not pos and not e.get("avisado_fin"):
+                e["avisado_fin"] = True; guardar(e)
+                log(f"PRUEBA TERMINADA: {e.get('n_ops', 0)} operaciones, realizado {e['realizado']:+.2f} USD" + (f" | {e['parado']}" if e.get("parado") else "") + " | ya no compra más")
         except Exception as ex:
             log("error ciclo", str(ex)[:160]); time.sleep(5)
 
