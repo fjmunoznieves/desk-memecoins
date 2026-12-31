@@ -43,6 +43,36 @@ def firmas_antiguas(cuenta, paginas, antes=None):
         ult = r; antes = r[-1]["signature"]
         if len(r) < 1000: return list(reversed(r)), p + 1
     return (list(reversed(ult)) if ult else []), -1   # -1 = no llegó al inicio
+
+# 31-dic 16:15 UTC v3: tokens pump.fun -> firmas de la CURVA (PDA ["bonding-curve", mint]); la curva solo tiene las compras previas a la
+# graduación, así que la firma más antigua (creación) aparece en pocas páginas aunque el mint tenga millones de firmas.
+import hashlib
+_A = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+def b58d(s):
+    n = 0
+    for c in s: n = n * 58 + _A.index(c)
+    b = n.to_bytes((n.bit_length() + 7) // 8, "big"); return b"\0" * (len(s) - len(s.lstrip("1"))) + b
+def b58e(b):
+    n = int.from_bytes(b, "big"); s = ""
+    while n: n, r = divmod(n, 58); s = _A[r] + s
+    return "1" * (len(b) - len(b.lstrip(b"\0"))) + s
+_P = 2 ** 255 - 19; _D = (-121665 * pow(121666, _P - 2, _P)) % _P
+def en_curva(b):
+    y = int.from_bytes(b, "little") & ((1 << 255) - 1)
+    if y >= _P: return False
+    y2 = y * y % _P; u = (y2 - 1) % _P; v = (_D * y2 + 1) % _P
+    x2 = u * pow(v, _P - 2, _P) % _P
+    if x2 == 0: return True
+    x = pow(x2, (_P + 3) // 8, _P)
+    if (x * x - x2) % _P: x = x * pow(2, (_P - 1) // 4, _P) % _P
+    return (x * x - x2) % _P == 0
+def pda(seeds, prog):
+    pb = b58d(prog)
+    for bump in range(255, -1, -1):
+        h = hashlib.sha256(b"".join(seeds) + bytes([bump]) + pb + b"ProgramDerivedAddress").digest()
+        if not en_curva(h): return b58e(h)
+PUMP = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
+def curva(tok): return pda([b"bonding-curve", b58d(tok)], PUMP)
 def firmante(t):
     ks = t["transaction"]["message"]["accountKeys"]; return ks[0]["pubkey"]
 def fondeo(w):
@@ -99,14 +129,19 @@ for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl") + glob.glob(
     for l in open(fv1):
         j = json.loads(l)
         if "err" not in j: hechos.add(j["token"])
-        elif "t_bin" not in j and "t_ds" not in j and "ancla" not in j and "/sol_bundle2_" in fv1 and j["err"] in ("muchas_firmas", "sin_firmas"): hechos.add(j["token"])  # 31-dic 14:35: v2b ya probó 400 páginas, no repetir
+        elif "t_bin" not in j and "t_ds" not in j and "ancla" not in j and "/sol_bundle2_" in fv1 and j["err"] in ("muchas_firmas", "sin_firmas") and not j["token"].endswith("pump"): hechos.add(j["token"])  # 31-dic 14:35: v2b ya probó 400 páginas, no repetir
 if os.path.exists(OUT): hechos |= {j["token"] for j in map(json.loads, open(OUT)) if "err" not in j}
 f = open(OUT, "a")
 for tok, ts, real, *_ in L:
     if time.time() > FIN: break
     if tok in hechos: continue
     d = {"token": tok, "ts": int(ts)}
-    r, p = firmas_antiguas(tok, int(os.environ.get("PAGINAS", 400)))
+    r = None; p = 0
+    if tok.endswith("pump"):
+        cv = curva(tok); d["curva"] = cv
+        r, p = firmas_antiguas(cv, int(os.environ.get("PAGINAS_CURVA", 60)))
+        if not r or p == -1: r = None; d["curva_falla"] = p
+    if r is None: r, p = firmas_antiguas(tok, int(os.environ.get("PAGINAS", 400)))
     if r is None or not r: d["err"] = "sin_firmas"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     d["paginas"] = p
     if p == -1: d["err"] = "muchas_firmas"; f.write(json.dumps(d) + "\n"); f.flush(); continue
