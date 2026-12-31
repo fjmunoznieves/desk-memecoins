@@ -19,12 +19,27 @@ def rpc(m, params, n=8):
         except Exception as e: pass
         time.sleep(2 * (i + 1))
     return None
+def txs(sigs):
+    """31-dic 16:40: lote de getTransaction en UNA llamada (JSON-RPC por lotes), publicnode primero; si falla, de a una."""
+    body = [{"jsonrpc": "2.0", "id": i, "method": "getTransaction", "params": [s, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}]} for i, s in enumerate(sigs)]
+    for u in ("https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"):
+        for k in range(3):
+            try:
+                q = urllib.request.Request(u, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "User-Agent": "desk-estudio"})
+                r = json.load(urllib.request.urlopen(q, timeout=60))
+                if isinstance(r, list):
+                    out = {x["id"]: x.get("result") for x in r}
+                    if sum(1 for v in out.values() if v) >= len(sigs) * 0.5: return [out.get(i) for i in range(len(sigs))]
+            except Exception: pass
+            time.sleep(2 + 3 * k)
+    return [rpc("getTransaction", [s, {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}], 4) for s in sigs]
+ESTAD = {"gt429": 0, "tok": 0}
 def get(u, n=6):
     for i in range(n):
         try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "desk-estudio", "Accept": "application/json"}), timeout=25))
         except urllib.error.HTTPError as e:
             if e.code in (404, 401, 400): return None
-            time.sleep(8 * (i + 1))
+            ESTAD["gt429"] += 1; time.sleep(4 * (i + 1))
         except Exception: time.sleep(4)
     return None
 if FASE == "lista":
@@ -57,12 +72,13 @@ elif FASE == "max":
     F = [json.loads(l) for l in gzip.open(f"{D}/sol_firmas.jsonl.gz", "rt")]
     F = [x for x in F if x["t"] >= DESDE][SH::NS]
     F = [x for x in F if x["sig"] not in hecho]
+    F.sort(key=lambda z: -z["t"])   # 31-dic 16:40: más recientes primero (entrega por días hacia atrás)
     print("shard", SH, "pendientes", len(F), flush=True)
     f = open(OUT, "a"); G = "https://api.geckoterminal.com/api/v2/networks/solana"
     while F and time.time() < FIN:
         lote, F = F[:30], F[30:]; mints = {}
-        for x in lote:
-            t = rpc("getTransaction", [x["sig"], {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}], 4); time.sleep(0.25)
+        TT = txs([x["sig"] for x in lote])
+        for x, t in zip(lote, TT):
             if not t: f.write(json.dumps({"sig": x["sig"], "err": "sin_tx"}) + "\n"); continue
             logs = " ".join(t.get("meta", {}).get("logMessages") or [])
             ms = {b["mint"] for b in (t.get("meta", {}).get("postTokenBalances") or []) if b["mint"].endswith("pump")}
@@ -94,5 +110,5 @@ elif FASE == "max":
                         if k: row["cruces"][str(int(n))] = k
                         k2 = next((x[0] for x in v if x[4] * 1e9 >= n), None)
                         if k2: row.setdefault("cruces_cierre", {})[str(int(n))] = k2
-            f.write(json.dumps(row) + "\n"); f.flush()
-    f.close(); print("shard", SH, "quedan", len(F))
+            f.write(json.dumps(row) + "\n"); f.flush(); ESTAD["tok"] += 1
+    f.close(); print("shard", SH, "quedan", len(F), ESTAD)
