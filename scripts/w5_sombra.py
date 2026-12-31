@@ -31,3 +31,20 @@ for cad in PAR:
 for r, mot, u in sorted(out, key=lambda x: x[0]["ts"]):
     L.append(f"  {r['ts']} {r['cadena']} {r['sym']} {r['token']} puntaje {float(r['puntaje']):.2f} | {mot} | {'' if u is None else f'{u:+.1f}'}")
 open("datos/w5_sombra_resumen.txt", "w").write("\n".join(L) + "\n"); print("\n".join(L[:4]))
+# W-R BSC ajustada (31-dic): mismas entradas W-R BSC, salida TP x8 / piso -50 %, desde 31-dic 08:15 UTC
+WR = []
+for r in csv.DictReader(open("datos/frente_wr.tsv"), delimiter="\t"):
+    if r["cadena"] != "bsc" or not r["t_entrada"] or float(r["t_entrada"]) < DESDE: continue
+    c = cache.get(r["token"]); te = float(r["t_entrada"]); u = None; mot = "sin velas aún"
+    if c:
+        post = [x for x in sorted(tuple(x) for x in c["v"]) if te - 60 <= x[0] <= te + 86400]
+        if len(post) >= 3 and post[0][4]:
+            p = post[0][4]; mot = "abierta"
+            for j in range(1, len(post)):
+                cc = post[j][4] / p; nx = post[j + 1][1] / p if j + 1 < len(post) else cc
+                if cc >= 8 or cc < .5: u = 20 * min(cc, nx) * .94 - 20; mot = "x8" if cc >= 8 else "piso"; break
+            if u is None and c.get("cerrado"): u = 20 * post[-1][4] / p * .94 - 20; mot = "fin 24 h"
+    WR.append((r, mot, u))
+u = [x[2] for x in WR if x[2] is not None]
+L2 = [f"W-R BSC AJUSTADA x8/-50: cerradas {len(u)} | neto {sum(u):+.1f} | abiertas {len(WR) - len(u)}"] + [f"  {r['hora_utc']} {r['sym']} {r['token']} | {m} | {'' if v is None else f'{v:+.1f}'}" for r, m, v in WR]
+open("datos/w5_sombra_resumen.txt", "a").write("\n".join(L2) + "\n"); print(L2[0])
