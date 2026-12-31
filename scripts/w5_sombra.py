@@ -1,3 +1,4 @@
+import os
 """Sombra W5 (Fran 31-dic 3:10 a. m. Col: "ajusta todos los parámetros de W"). Parámetros FIJOS, aprendidos 3-20 dic y probados 21-31 dic:
 Solana puntaje >= 0,20; BSC >= 0,25; Robinhood todos con MC <= 100k. Salida TP x5 / piso -15 % (RH -50 %), 24 h, 20 USD, costo 6 %.
 Mide solo tokens de la población W vistos desde 31-dic 08:15 UTC, con las velas que guarda medicion_frente_w. Papel, no cambia W."""
@@ -20,7 +21,12 @@ for cad in PAR:
                 DS.add(p["baseToken"]["address"].lower())
         except Exception: pass
         time.sleep(.3)
-GRANJA = {t for t in first if t.lower() not in DS}
+# 31-dic 09:20 UTC: un rug desaparece de DexScreener; "real" se fija la 1.a vez que tiene par y no se pierde.
+# pump.fun sin par = rug o borrado, cuenta (no es granja). Instrucción Fran 10/14-dic: sin datos = -20.
+RF = "datos/estudios/autoajuste/real_al_entrar.json"
+REAL = set(json.load(open(RF))) if os.path.exists(RF) else set()
+REAL |= DS; os.makedirs(os.path.dirname(RF), exist_ok=True); json.dump(sorted(REAL), open(RF, "w"))
+GRANJA = {t for t in first if t.lower() not in REAL and not (first[t]["cadena"] == "solana" and t.endswith("pump"))}
 first = {t: r for t, r in first.items() if t not in GRANJA}
 out = []; tot = {}
 for t, r in first.items():
@@ -57,6 +63,7 @@ for r in csv.DictReader(open("datos/frente_wr.tsv"), delimiter="\t"):
                 cc = post[j][4] / p; nx = post[j + 1][1] / p if j + 1 < len(post) else cc
                 if cc >= 8 or cc < .5: u = 20 * min(cc, nx) * .94 - 20; mot = "x8" if cc >= 8 else "piso"; break
             if u is None and c.get("cerrado"): u = 20 * post[-1][4] / p * .94 - 20; mot = "fin 24 h"
+    if u is None and time.time() > ts + 86400 + 6 * 3600: u = -20; mot = "sin velas tras 24 h (rug/borrado = -20)"
     WR.append((r, mot, u))
 u = [x[2] for x in WR if x[2] is not None]
 L2 = [f"W-R BSC AJUSTADA x8/-50: cerradas {len(u)} | neto {sum(u):+.1f} | abiertas {len(WR) - len(u)}"] + [f"  {r['hora_utc']} {r['sym']} {r['token']} | {m} | {'' if v is None else f'{v:+.1f}'}" for r, m, v in WR]
@@ -82,6 +89,7 @@ for t, r in first.items():
                 cc = post[j][4] / p; nx = post[j + 1][1] / p if j + 1 < len(post) else cc
                 if cc >= 3 or cc < .5: u = 20 * min(cc, nx) * .94 - 20; mot = "x3" if cc >= 3 else "piso"; break
             if u is None and c.get("cerrado"): u = 20 * post[-1][4] / p * .94 - 20; mot = "fin 24 h"
+    if u is None and time.time() > ts + 86400 + 6 * 3600: u = -20; mot = "sin velas tras 24 h (rug/borrado = -20)"
     TQ.append((r, mot, u, v5))
 uu = [x[2] for x in TQ if x[2] is not None]
 L3 = [f"TRANQUILOS (v5<4.721, reales, x3/-50): cerradas {len(uu)} | ganancias {sum(v for v in uu if v > 0):+.1f} | pérdidas {sum(v for v in uu if v < 0):+.1f} | neto {sum(uu):+.1f} | abiertas {len(TQ) - len(uu)}"]
