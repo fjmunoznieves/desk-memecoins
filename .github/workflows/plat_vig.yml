@@ -1,0 +1,35 @@
+name: Registro plataformas vs vigilante en vivo (solo lectura)
+# Fran 31-dic: qué tenían faucet/MM/SOCK al verlos frente al resto.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bajar trades del vigilante
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse -b datos-solana-min https://github.com/${{ github.repository }}.git vig
+          cd vig && git sparse-checkout set --no-cone 'vig_vivo/*_trades.jsonl.gz' && ls vig_vivo | wc -l
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Medir
+        run: python scripts/plat_vig.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/estudios/quien/plat_vig.tsv /tmp/ || exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p datos/estudios/quien && cp /tmp/plat_vig.tsv datos/estudios/quien/
+            git add datos/estudios/quien/plat_vig.tsv
+            git diff --cached --quiet && exit 0
+            git commit -qm "plataformas vs vigilante $(date -u +%FT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          exit 1
