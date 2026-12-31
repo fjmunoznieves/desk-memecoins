@@ -18,6 +18,7 @@ c = lambda k, d, f=str: f(cfg.get("bot", k, fallback=str(d)).strip() or d)
 MODO = c("modo", "simulacion"); MONTO = c("monto_usd", 5, float); MAXA = c("max_abiertas", 10, int)
 FRENO = c("freno_perdida_usd", 50, float); LIQ_MAX = c("liq_max_bnb", 30, float)
 MAXOPS = c("max_operaciones", 0, int)            # 0 = sin tope; prueba real 30-dic (Fran): 12 operaciones de 10 USD
+SEGUIR = c("seguir_con_utilidades", "no") == "si"   # Fran 30-dic: pasado el tope, sigue con entradas pagadas por la ganancia ya cobrada
 PARAR_VENTA = c("parar_si_venta_falla", "si") == "si"   # Fran 30-dic: si una venta falla, no compra más y vende lo abierto
 if MODO not in ("simulacion", "real"): sys.exit("modo debe ser simulacion o real")
 import real_bsc
@@ -116,7 +117,12 @@ def comprar(e, par, p, liq, ahora):
     if liq >= LIQ_MAX: return fila(**base, estado="saltada", detalle=f"liquidez {liq:.1f} >= {LIQ_MAX} BNB")
     if len(abiertas) >= MAXA: return fila(**base, estado="saltada", detalle=f"tope {MAXA} abiertas")
     if e.get("parado"): return fila(**base, estado="saltada", detalle="parado: " + e["parado"])
-    if MAXOPS and e.get("n_ops", 0) >= MAXOPS: return fila(**base, estado="saltada", detalle=f"tope de {MAXOPS} operaciones alcanzado")
+    extra = False
+    if MAXOPS and e.get("n_ops", 0) >= MAXOPS:
+        libre = e["realizado"] - MONTO * sum(1 for q in abiertas if q.get("extra"))   # ganancia cobrada que no está ya en juego
+        if not (SEGUIR and libre >= MONTO):
+            return fila(**base, estado="saltada", detalle=f"tope de {MAXOPS} operaciones" + (f"; ganancia libre {libre:.2f} < {MONTO}" if SEGUIR else ""))
+        extra = True
     if e["realizado"] <= -FRENO: return fila(**base, estado="saltada", detalle=f"freno: pérdida realizada {e['realizado']:.2f}")
     try: r = EX.comprar(par, p["tok"], MONTO, ida_vuelta_min=c("ida_vuelta_min", 0.85, float))
     except Exception as ex: r = {"error": "excepción " + str(ex)[:100]}
@@ -129,7 +135,7 @@ def comprar(e, par, p, liq, ahora):
         except Exception as ex: tok_n, err = None, str(ex)[:60]
         if not tok_n: tok_n = r.get("esperado"); r["det"] = "tokens sin impuesto: " + str(err)
     e["pos"][par] = dict(tok=p["tok"], te=ahora, pe=p["ult"], liq_e=liq, liq_ult=liq, tokens=tok_n, ruta=r.get("ruta"),
-                         usd_in=MONTO, tx=r.get("tx", "simulada"), base=base)
+                         usd_in=MONTO, tx=r.get("tx", "simulada"), base=base, extra=extra)
     log("COMPRA", MODO, p["tok"], r.get("tx", "simulada"))
 
 
@@ -162,7 +168,7 @@ def vender(e, par, motivo, ahora):
 
 def main():
     e = cargar(); pares, pos = e["pares"], e["pos"]
-    log(f"bot minuto 1 iniciado en modo {MODO} | {MONTO} USD por entrada | máx {MAXA} abiertas | freno {FRENO} USD | tope {MAXOPS or 'sin'} operaciones (llevadas {e.get('n_ops', 0)}) | parar si venta falla: {PARAR_VENTA} | dirección {EX.yo}")
+    log(f"bot minuto 1 iniciado en modo {MODO} | {MONTO} USD por entrada | máx {MAXA} abiertas | freno {FRENO} USD | tope {MAXOPS or 'sin'} operaciones (llevadas {e.get('n_ops', 0)}) | sigue con utilidades: {SEGUIR} | parar si venta falla: {PARAR_VENTA} | dirección {EX.yo}")
     ult = int(call("eth_blockNumber", []), 16) - 5; n = 0
     while True:
         try:
@@ -212,7 +218,7 @@ def main():
                 if ahora - q["te"] >= 420: vender(e, par, "t6_sin_swap", ahora)
             n += 1
             if n % 20 == 0: guardar(e)
-            fin = e.get("parado") or (MAXOPS and e.get("n_ops", 0) >= MAXOPS)
+            fin = e.get("parado") or (MAXOPS and e.get("n_ops", 0) >= MAXOPS and not (SEGUIR and e["realizado"] >= MONTO))
             if fin and not pos and not e.get("avisado_fin"):
                 e["avisado_fin"] = True; guardar(e)
                 log(f"PRUEBA TERMINADA: {e.get('n_ops', 0)} operaciones, realizado {e['realizado']:+.2f} USD" + (f" | {e['parado']}" if e.get("parado") else "") + " | ya no compra más")
