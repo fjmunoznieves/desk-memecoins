@@ -91,6 +91,7 @@ def t_creacion(tok):
     except Exception: return None
 L = [l.split("\t") for l in open("datos/estudios/quien/sol_bundle_lista.tsv").read().splitlines()[1:]]
 L = [x for i, x in enumerate(L) if i % NSH == SH]
+import hashlib; L.sort(key=lambda x: hashlib.md5(x[0].encode()).hexdigest())  # 31-dic 14:35: orden mezclado para cubrir aprende y prueba a la vez
 OUT = f"datos/estudios/quien/sol_bundle2_{SH}.jsonl"
 hechos = set()
 import glob
@@ -98,6 +99,7 @@ for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl") + glob.glob(
     for l in open(fv1):
         j = json.loads(l)
         if "err" not in j: hechos.add(j["token"])
+        elif "t_bin" not in j and "t_ds" not in j and "ancla" not in j and "/sol_bundle2_" in fv1 and j["err"] in ("muchas_firmas", "sin_firmas"): hechos.add(j["token"])  # 31-dic 14:35: v2b ya probó 400 páginas, no repetir
 if os.path.exists(OUT): hechos |= {j["token"] for j in map(json.loads, open(OUT)) if "err" not in j}
 f = open(OUT, "a")
 for tok, ts, real, *_ in L:
