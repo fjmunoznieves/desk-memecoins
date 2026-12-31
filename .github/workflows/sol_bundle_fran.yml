@@ -13,19 +13,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1]
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - name: Bundle y fondeo
         env:
           SHARD: ${{ matrix.shard }}
-          NSHARD: 2
+          NSHARD: 6
           LISTA: datos/estudios/quien/fran_sol_lista.tsv
           PREF: sol_bundle_fran
           SEGUNDOS: ${{ inputs.segundos }}
         run: |
-          for tramo in 1 2 3 4 5 6; do
-            timeout 3300 python3 scripts/sol_bundle2.py || true
+          for tramo in $(seq 1 30); do
+            timeout 600 python3 scripts/sol_bundle2.py || true
             for i in 1 2 3 4 5 6; do
               git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
               git add datos/estudios/quien/sol_bundle_fran_${{ matrix.shard }}.jsonl
@@ -33,6 +33,6 @@ jobs:
               git pull -q --rebase origin main && git push -q origin HEAD:main && break
               git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
             done
-            n=$(wc -l < datos/estudios/quien/sol_bundle_fran_${{ matrix.shard }}.jsonl); t=$(awk -F'\t' -v s=${{ matrix.shard }} 'NR>1 && (NR-2)%2==s' datos/estudios/quien/fran_sol_lista.tsv | wc -l)
+            n=$(wc -l < datos/estudios/quien/sol_bundle_fran_${{ matrix.shard }}.jsonl); t=$(awk -F'\t' -v s=${{ matrix.shard }} 'NR>1 && (NR-2)%6==s' datos/estudios/quien/fran_sol_lista.tsv | wc -l)
             echo "filas $n de $t"; [ "${{ inputs.segundos }}" -lt 1000 ] && break
           done

@@ -125,11 +125,15 @@ import hashlib; L.sort(key=lambda x: hashlib.md5(x[0].encode()).hexdigest())  # 
 OUT = f"datos/estudios/quien/{os.environ.get('PREF', 'sol_bundle2')}_{SH}.jsonl"
 hechos = set()
 import glob
-for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl") + glob.glob("datos/estudios/quien/sol_bundle2_*.jsonl"):
+for fv1 in glob.glob("datos/estudios/quien/sol_bundle_[0-9].jsonl") + glob.glob("datos/estudios/quien/sol_bundle2_*.jsonl") + glob.glob(f"datos/estudios/quien/{os.environ.get('PREF', 'sol_bundle2')}_*.jsonl"):
     for l in open(fv1):
         j = json.loads(l)
         if "err" not in j: hechos.add(j["token"])
         elif "t_bin" not in j and "t_ds" not in j and "ancla" not in j and "/sol_bundle2_" in fv1 and j["err"] in ("muchas_firmas", "sin_firmas") and not j["token"].endswith("pump"): hechos.add(j["token"])  # 31-dic 14:35: v2b ya probó 400 páginas, no repetir
+for fv in glob.glob(f"datos/estudios/quien/{os.environ.get('PREF', 'sol_bundle2')}_*.jsonl"):   # v3: no repetir intentos ya hechos con curva (o no-pump)
+    for l in open(fv):
+        j = json.loads(l)
+        if "curva" in j or not j["token"].endswith("pump"): hechos.add(j["token"])
 if os.path.exists(OUT): hechos |= {j["token"] for j in map(json.loads, open(OUT)) if "err" not in j}
 f = open(OUT, "a")
 for tok, ts, real, *_ in L:
@@ -147,10 +151,13 @@ for tok, ts, real, *_ in L:
     if p == -1: d["err"] = "muchas_firmas"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     s0 = r[0]["slot"]; d["slot0"] = s0; d["t0"] = r[0].get("blockTime")
     t = None
-    for x in r[:4]:
-        if x["slot"] > s0 + 1: break
-        t = tx(x["signature"])
-        if t: d["tx_creacion_idx"] = r.index(x); break
+    for x in r[:8]:
+        if x["slot"] > s0 + 2: break
+        t2 = tx(x["signature"]) or tx(x["signature"])
+        if not t2: continue
+        if t is None: t = t2; d["tx_creacion_idx"] = r.index(x)
+        if PUMP in " ".join(t2["meta"].get("logMessages") or []) and "Create" in " ".join(t2["meta"].get("logMessages") or []):
+            t = t2; d["tx_creacion_idx"] = r.index(x); break
     if not t: d["err"] = "sin_tx_creacion"; f.write(json.dumps(d) + "\n"); f.flush(); continue
     cre = firmante(t); d["creador"] = cre
     logs = " ".join(t["meta"].get("logMessages") or []); d["pump"] = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P" in logs
