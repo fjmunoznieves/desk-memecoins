@@ -24,7 +24,8 @@ json.dump(sorted(ds),open(DSF,"w")); json.dump(sorted(vis),open(DSF+".vistos","w
 hoy=D.datetime.now(D.UTC); corte=(hoy-D.timedelta(days=10)).replace(hour=0,minute=0,second=0,microsecond=0).timestamp()
 out=io.StringIO()
 print(f"AUTOAJUSTE {hoy:%Y-%m-%d %H:%M} UTC | aprende < {D.datetime.fromtimestamp(corte,D.UTC):%d-%m} <= prueba | tokens reales {len(ds)}",file=out)
-for s in ("scripts/auto_reales_vars.py","scripts/auto_rastro.py","scripts/auto_tranq_rug.py"):
+# 1-ene (Fran): + auto_reglas_vivas.py = W-R, RH minuto 1 y papel compradores (solo sugerencias, no cambia reglas en vivo)
+for s in ("scripts/auto_reales_vars.py","scripts/auto_rastro.py","scripts/auto_tranq_rug.py","scripts/auto_reglas_vivas.py"):
     src=open(s).read().replace("__DSF__",DSF).replace("__CORTE__",str(corte))
     with contextlib.redirect_stdout(out):
         try: exec(compile(src,s,"exec"),{"__name__":"__main__"})
