@@ -189,7 +189,19 @@ def cartera(L, maxab, div, inicio=100.0):
         if len(ab) >= maxab or caja < tam: salt += 1; continue
         caja -= tam; ab.append((t_out, tam, m)); tom += 1; mx = max(mx, len(ab))
     return tom, salt, mx, caja + sum(y[1] * y[2] * 0.94 for y in ab)
+def cartera_reinv(L, maxab, div, inicio=100.0):
+    """Fran (1-ene-2027): medir siempre reinvirtiendo utilidades. Entradas de 20 USD (las de 1/5 del capital siguen con 1/5, mín 20);
+    cupos = capital/20 (100 -> 5, 120 -> 6, 140 -> 7), capital = caja + abiertas a costo, tope el máx original de cada cartera."""
+    L = sorted((int(r["t_entrada"]), int(r["salida"]), float(r["mult"])) for r in L)
+    caja = inicio; ab = []; tom = salt = mx = 0
+    for t_in, t_out, m in L:
+        for y in [y for y in ab if y[0] <= t_in]: caja += y[1] * y[2] * 0.94; ab.remove(y)
+        cap = caja + sum(y[1] for y in ab); tam = 20 if div is None else max(20, cap / div); cupos = min(maxab, int(cap // 20))
+        if len(ab) >= cupos or caja < tam: salt += 1; continue
+        caja -= tam; ab.append((t_out, tam, m)); tom += 1; mx = max(mx, len(ab))
+    return tom, salt, mx, caja + sum(y[1] * y[2] * 0.94 for y in ab)
 CARTERAS = [("1/5 del capital, máx 8", 8, 5), ("1/5 del capital, máx 10", 10, 5), ("20 fijo, máx 8", 8, None), ("20 fijo, máx 10", 10, None)]
+CART_DESDE = 1798761600   # 2027-01-01 00:00 UTC: reinicio de las 4 carteras con 100 USD (las de 3-dic quebraron el 9-dic)
 med = [r for r in sen if r["estado"] == "medido"]
 out = []; p_ = out.append
 p_(f"FRENTE W (paper, regla congelada) | actualizado {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC | desde 03-dic 16:10 UTC | decisión 20-dic")
@@ -198,10 +210,14 @@ p_(f"Evaluados {len(eva)} (de la población {sum(r['poblacion'] == '1' or r['pob
 if med:
     u = sorted((float(r["usd20"]) for r in med), reverse=True); ac = sum(r["motivo"] == "TP x2" for r in med)
     p_(f"Acierto (TP x2) {ac}/{len(med)} = {ac/len(med)*100:.0f} % (equilibrio 33 %) | suma 20 USD c/u {sum(u):+.1f} | sin top3 {sum(u[3:]):+.1f}")
-    p_("Las 4 carteras en papel (cada una empieza con 100 USD; costos 6 %):")
+    medN = [r for r in med if int(r["t_entrada"]) >= CART_DESDE]
+    p_("Las 4 carteras en papel desde 01-ene-2027 00:00 UTC (100 USD c/u, reinvirtiendo: entradas 20 USD, cupos = capital/20 hasta el máx; costos 6 %):")
     for lab, mx_, dv in CARTERAS:
-        t, sl, mx, c = cartera(med, mx_, dv)
-        p_(f"  {lab:24s}: tomadas {t}, saltadas {sl}, máx abiertas {mx} | capital {c:.1f} USD ({c - 100:+.1f})")
+        t, sl, mx, c = cartera_reinv(medN, mx_, dv)
+        p_(f"  {lab:24s}: tomadas {t}, saltadas {sl}, máx abiertas {mx} | capital {c:.1f} USD ({c - 100:+.1f}) | cupos ahora {min(mx_, int(c // 20))}")
+    medV = [r for r in med if int(r["t_entrada"]) < CART_DESDE]
+    p_("  carteras 3-dic → 9-dic (quebradas; regla vieja sin reinvertir cupos, medidas hasta 31-dic): " + " | ".join(
+        f"{lab} {cartera(medV, mx_, dv)[3]:.1f} USD" for lab, mx_, dv in CARTERAS))
     for cad in ("solana", "bsc", "robinhood"):
         L = [r for r in med if r["cadena"] == cad]
         if L: p_(f"  {cad}: n {len(L)} | acierto {sum(r['motivo'] == 'TP x2' for r in L)/len(L)*100:.0f} % | {sum(float(r['usd20']) for r in L):+.1f} USD")

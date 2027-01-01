@@ -10,11 +10,15 @@
 set -u
 MSG="$1"; shift
 PROPIOS="$*"
-F="datos/frente_w.tsv datos/frente_w_evaluados.tsv datos/frente_w_resumen.txt"
+F="datos/frente_w.tsv datos/frente_w_evaluados.tsv datos/frente_w_resumen.txt datos/frente_w_registro.tsv datos/frente_w_registro_resumen.txt"
+# 1-ene-2027: el registro de aprendizaje W (frente_w_registro.py) solo se corrió a mano el 10-dic y nadie lo llamaba desde entonces.
+# Ahora se recalcula en cada guardado del frente W (cada hora en escaneo_ligero y frente_w); solo lee, no cambia regla ni modelo.
+registro() { timeout 600 python3 scripts/frente_w_registro.py > /dev/null || echo "::warning::frente_w_registro.py falló"; }
 git config user.name "desk-bot"
 git config user.email "desk-bot@users.noreply.github.com"
 tmp=$(mktemp -d)
 for f in $PROPIOS; do [ -e "$f" ] && cp -r --parents "$f" "$tmp"/; done
+registro
 git add $F $PROPIOS 2>/dev/null || true
 git commit -qm "$MSG" || { echo "sin cambios"; exit 0; }
 for i in 1 2 3 4 5 6 7 8; do
@@ -29,6 +33,7 @@ for i in 1 2 3 4 5 6 7 8; do
   [ -d "$tmp/datos" ] && cp -r "$tmp"/datos/. datos/
   python3 scripts/frente_w.py > /dev/null || echo "::warning::frente_w.py falló al recalcular"
   rm -f datos/frente_w_avisos.md   # los avisos ya se publicaron en el paso anterior
+  registro
   git add $F $PROPIOS 2>/dev/null || true
   git commit -qm "$MSG (recalculado tras conflicto)" || true
   sleep $((RANDOM % 20 + 5))
