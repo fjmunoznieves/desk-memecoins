@@ -11,18 +11,20 @@ SOLANA (2026-12-11 .. 2026-12-30, 20 días, medido)
   salidas: piso 1440, tp 602, cierre 442, rug 129, sin_datos 21
 
 BSC (2026-12-15 .. 2026-12-30, 16 días, medido)
-  contratos limpios: n 301 | 174 / 127 | neto 1.740 | sin top3 1.685 | mitades 1.706 / 33 | azar ≥ 0.6 % (media azar 708)
-  todas (sin granja): n 482 | 268 / 214 | neto 2.538 | sin top3 2.483 | mitades 2.094 / 444 | azar ≥ 0.0 % (media azar -3.150)
-  vuelven al top (sin granja): n 52 | 19 / 33 | neto -6 | sin top3 -61 | mitades 110 / -116 | azar ≥ 14.7 % (media azar -227)
-  no vuelven (sin granja): n 430 | 249 / 181 | neto 2.544 | sin top3 2.489 | mitades 2.081 / 463
+  contratos limpios: n 121 | 27 / 94 | neto -486 | sin top3 -541 | mitades -469 / -17 | azar ≥ 99.8 % (media azar -104)
+  todas (sin granja): n 229 | 62 / 167 | neto -591 | sin top3 -646 | mitades -543 / -48 | azar ≥ 0.0 % (media azar -2.595)
+  vuelven al top (sin granja): n 42 | 11 / 31 | neto -144 | sin top3 -199 | mitades -2 / -142 | azar ≥ 72.4 % (media azar -88)
+  no vuelven (sin granja): n 187 | 51 / 136 | neto -447 | sin top3 -502 | mitades -456 / 9
   granja: NO COBRABLE (no suma): n 8 | 2 / 6 | neto -31 | sin top3 -58 | mitades -26 / -5
-  salidas: tp 248, cierre 103, piso 96, rug 35
+  REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar): n 482 | 268 / 214 | neto 2.538 | sin top3 2.483 | mitades 2.094 / 444
+  salidas: cierre 86, piso 85, tp 44, rug 14
 
 ROBINHOOD (2026-12-15 .. 2026-12-30, 16 días, medido)
-  contratos limpios: n 237 | 176 / 61 | neto 1.549 | sin top3 1.494 | mitades 1.015 / 534 | azar ≥ 0.0 % (media azar 621)
-  todas (sin granja): n 544 | 393 / 151 | neto 3.084 | sin top3 3.029 | mitades 1.850 / 1.235 | azar ≥ 0.0 % (media azar 152)
-  vuelven al top (sin granja): n 11 | 11 / 0 | neto 195 | sin top3 140 | mitades 129 / 66 | azar ≥ 0.5 % (media azar -33)
-  no vuelven (sin granja): n 533 | 382 / 151 | neto 2.889 | sin top3 2.834 | mitades 1.710 / 1.180
-  granja: NO COBRABLE (no suma): n 15 | 5 / 10 | neto -45 | sin top3 -98 | mitades -17 / -28
-  salidas: cierre 313, tp 160, piso 35, sin_datos 28, rug 8
+  contratos limpios: n 55 | 19 / 36 | neto -47 | sin top3 -102 | mitades 55 / -102 | azar ≥ 0.1 % (media azar -368)
+  todas (sin granja): n 100 | 32 / 68 | neto -266 | sin top3 -321 | mitades -142 / -125 | azar ≥ 6.5 % (media azar -544)
+  vuelven al top (sin granja): n 1 | 1 / 0 | neto 5 | sin top3 0 | mitades 0 / 5 | azar ≥ 22.8 % (media azar -28)
+  no vuelven (sin granja): n 99 | 31 / 68 | neto -271 | sin top3 -327 | mitades -142 / -130
+  granja: NO COBRABLE (no suma): n 9 | 1 / 8 | neto -82 | sin top3 -77 | mitades -49 / -33
+  REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar): n 544 | 393 / 151 | neto 3.084 | sin top3 3.029 | mitades 1.850 / 1.235
+  salidas: cierre 52, piso 28, tp 14, rug 6
 
