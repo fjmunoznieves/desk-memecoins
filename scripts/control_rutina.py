@@ -86,7 +86,8 @@ ARCHIVOS = [
 
 BOTS = {"desk-bot", "github-actions[bot]", "github-actions"}
 # workflows que solo lanza el horario de GitHub y nadie más relanza (guardian.py cubre escaneo y reloj; el relevo cubre los lectores)
-RELANZAR = {"frente_w.yml", "escucha_A.yml", "muertos.yml"}
+# 1-ene 16:00: relanzar quedó APAGADO (coordinador: cupo de 20 trabajos lleno, no sumar trabajos). Para prenderlo, llenar el conjunto.
+RELANZAR = set()  # antes {"frente_w.yml", "escucha_A.yml", "muertos.yml"}; probado: relanzó frente_w 53162176460
 res = []  # (nivel OK/AVISO/FALLA, chequeo, clave, texto, pedido)
 
 
