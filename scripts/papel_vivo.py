@@ -14,6 +14,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", ""); GTOKEN = os.environ.get("GITHUB_
 TR = collections.defaultdict(list); SIGS = set(); MIG = {}; SYM = {}; NACE = {}
 FB = collections.defaultdict(dict)   # billetera -> {mint: 1.ª compra} en lo cargado/en vivo; cuentan solo las posteriores al conteo horario
 SNAP = {"ts": 0, "c": {}}; DET = {}; DET_TARDE = set(); n = collections.Counter()
+GANCHO = None   # 1-ene: función opcional que recibe cada línea de la historia (reeval_solana.gancho_historia)
 SOLV = None; CARGADOS = set()   # sha de archivos de la rama ya cargados (16-dic: recarga en cada ciclo)
 def _api(metodo, ruta, cuerpo=None, raw=False):
     q = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{ruta}", data=json.dumps(cuerpo).encode() if cuerpo else None, method=metodo,
@@ -74,12 +75,16 @@ def _cargar_rama(inicial):
     for txt in BRUTO:   # 1.ª pasada: migraciones y símbolos (para guardar solo trades de migrados)
         for l in txt.splitlines():
             if '"migrate"' in l or '"create"' in l:
-                try: agregar(json.loads(l))
+                try:
+                    d = json.loads(l); agregar(d)
+                    if GANCHO: GANCHO(d)
                 except Exception: pass
     for txt in BRUTO:
         for l in txt.splitlines():
             if '"migrate"' in l or '"create"' in l: continue
-            try: agregar(json.loads(l), solo_mig=True)
+            try:
+                d = json.loads(l); agregar(d, solo_mig=True)
+                if GANCHO: GANCHO(d)   # 1-ene: reeval_solana.py toma creador y snipers de tokens nacidos en turnos anteriores (no cambia la regla)
             except Exception: pass
     BRUTO.clear(); n["hist_tokens_migrados"] = len(MIG)
     try:
