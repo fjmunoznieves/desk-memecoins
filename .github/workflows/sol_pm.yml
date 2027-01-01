@@ -1,0 +1,37 @@
+name: sol_pm primeros minutos en la curva (estudio, paper)
+# 1-ene-2027 (Fran 12:12 UTC): primeros 10 min de cada token de sol_bundle_obj leídos de la cadena. Manual, sin horario.
+on:
+  workflow_dispatch:
+    inputs:
+      tramos:
+        default: '20'
+permissions:
+  contents: write
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Primeros minutos
+        env:
+          SHARD: ${{ matrix.shard }}
+          NSHARD: 4
+        run: |
+          for tramo in $(seq 1 ${{ inputs.tramos }}); do
+            git pull -q --rebase origin main || git rebase --abort || true
+            timeout 600 python3 scripts/sol_primeros_min.py || true
+            touch datos/estudios/quien/sol_pm_${{ matrix.shard }}.jsonl
+            for i in 1 2 3 4 5 6; do
+              git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
+              git add datos/estudios/quien/sol_pm_${{ matrix.shard }}.jsonl
+              git commit -qm "sol_pm shard ${{ matrix.shard }} tramo $tramo" || break
+              git pull -q --rebase origin main && git push -q origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
+            done
+            echo "filas $(wc -l < datos/estudios/quien/sol_pm_${{ matrix.shard }}.jsonl)"
+          done
