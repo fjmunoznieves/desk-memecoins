@@ -1,0 +1,14 @@
+MÉTODO 7 PASOS (Fran 24-nov) en Robinhood 180 d | 2027-01-01 15:36 UTC
+tokens con precio en cadena y compras 2648 | x100 previos 94 | billeteras bot (bloque 0 en >=3 tokens) 105 | billeteras 'listas' distintas (1.os 20 de x100, sin bots) 1125
+Papel con precio en cadena (medido); costo 6 % supuesto; rug -20. Limpio = t150 limpio_no_modificable.
+
+== CONTRATOS LIMPIOS (cifra principal) ==
+  SEÑAL 7 pasos (>=3 billeteras listas): n 145 | tp 46 piso 33 rug 33 24h 33 | ganancias +871.5 / pérdidas -1166.0 | neto -294.5 | sin top3 -350.9 | mitad 1 +59.5 / mitad 2 -354.0 | azar mismo n: mediana +833.8, sorteos >= 100.0 %
+  control: todos los tokens, entrada al 3.er comprador cualquiera: n 1661 | tp 773 piso 65 rug 200 24h 623 | ganancias +15641.6 / pérdidas -6133.9 | neto +9507.7 | sin top3 +9451.3 | mitad 1 +3597.5 / mitad 2 +5910.2
+== no cobrable (modificable / trampa / sin revisar) ==
+  SEÑAL 7 pasos: n 27 | tp 8 piso 4 rug 4 24h 11 | ganancias +163.6 / pérdidas -161.6 | neto +2.0 | sin top3 -54.4 | mitad 1 +28.8 / mitad 2 -26.8 | azar mismo n: mediana +100.3, sorteos >= 96.0 %
+  control 3.er comprador: n 208 | tp 65 piso 7 rug 13 24h 123 | ganancias +1361.5 / pérdidas -593.4 | neto +768.1 | sin top3 +711.7 | mitad 1 +171.9 / mitad 2 +596.1
+
+OJO: el precio en cadena no ve el retiro de liquidez sin swaps (23-dic: 164/308 pools muertos con retiro >=90 %), así que
+los rugs están SUBCONTADOS en señal y control por igual: las cifras positivas del control NO son cobrables.
+¿Qué mejorar? ver líneas: si la señal no supera al control ni al azar, las billeteras de los x100 no anticipan.
