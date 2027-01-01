@@ -1,0 +1,63 @@
+AUDITORÍA DE RESÚMENES | 2027-01-01 15:25 UTC | archivos 41 | líneas con neto 225
+líneas sin mención de rugs (ni en el archivo) 17 | sin 'sin top3' 29 | sin mitades o días 57
+Regla: toda cifra lleva rugs en -20, sin top3 y mitades por fecha; las líneas de abajo NO cumplen y no deben citarse solas.
+
+datos/auditoria_resumenes.txt (2 líneas)
+   l.1 falta sin top3, mitades/días: AUDITORÍA DE RESÚMENES | 2027-01-01 15:25 UTC | archivos 40 | líneas con neto 157
+   l.24 falta sin top3: l.5 falta mitades/días: 22-27 dic no marcados: tokens 2481 | muertos en 1 h 0.6 % | entrada 60 s: n2187 ganan 1515 | ganancias +24129 / pérdidas -1888
+datos/bsc_min1_resumen.txt (9 líneas)
+   l.2 falta sin top3, mitades/días: señales 3244 | abiertas 261 | cerradas 2983 | ganan 1033 | ganancias +15100.56 / pérdidas -35255.84 | neto -20155.28 USD (20 por entrada, costo 12 %)
+   l.5 falta mitades/días: regla tal cual (mismas filas): cerradas 2910 | ganan 1000 | +14608.84 / -34490.51 | neto -19881.67 | sin top3 -19927.27
+   l.6 falta mitades/días: filtro ventas>=1 y liq<30 BNB: cerradas 1451 | ganan 863 | +13015.29 / -8191.01 | neto +4824.28 | sin top3 +4778.68
+   l.7 falta mitades/días: salida a 6 min: cerradas 2910 | ganan 1915 | +17808.48 / -15451.43 | neto +2357.05 | sin top3 +2302.72
+   l.8 falta mitades/días: filtro + salida a 6 min: cerradas 1451 | ganan 1080 | +14642.51 / -3552.90 | neto +11089.61 | sin top3 +11035.28
+   l.9 falta sin top3, mitades/días: COTIZACIÓN PROPIA (papel, 5 USD, compra al entrar y venta a 6 min, sin firmar; desde 30-dic): con dato 1169 | cotizadas 1145 | venta falla 0 | +1400.3
+   ...
+datos/estudios/fran23/granja5_rh_resumen.txt (5 líneas)
+   l.1 falta rugs, sin top3, mitades/días: Granja RH parte 5 (v3, todos los Transfer, tramos adaptativos): núcleo granja 64 billeteras (>=10 de 100 señales). Sombra W-R RH limpia: n 149 neto +7
+   l.3 falta rugs, sin top3, mitades/días: W-R sin núcleo (0 %): n 148 neto +705.3
+   l.4 falta rugs, sin top3, mitades/días: W-R núcleo < 20 %: n 149 neto +723.0
+   l.5 falta rugs, sin top3, mitades/días: W-R núcleo >= 20 %: n 0 neto +0.0
+   l.6 falta rugs, sin top3, mitades/días: W-R sin movimientos medidos: n 0 neto +0.0 | tramos fallidos 0
+datos/estudios/phva_sol/dip_creador_resumen.txt (4 líneas)
+   l.10 falta sin top3, mitades/días: Q1 (0..0): n 1184 neto -1014.9 caídas>10 104
+   l.11 falta sin top3, mitades/días: Q2 (1..2): n 276 neto -167.2 caídas>10 16
+   l.12 falta sin top3, mitades/días: Q3 (3..9): n 733 neto -493.2 caídas>10 33
+   l.13 falta sin top3, mitades/días: Q4 (10..1000000000): n 590 neto -222.3 caídas>10 19
+datos/estudios/phva_sol/dip_externo_resumen.txt (9 líneas)
+   l.2 falta mitades/días: costo 1,25 %/lado: n 2872 | ganan 1677 | ganancias +3145.0 / pérdidas -4901.1 | neto -1756.1 | sin top3 -1832.7
+   l.3 falta mitades/días: costo 2,5 %/lado: n 2872 | ganan 1447 | ganancias +2274.9 / pérdidas -5431.8 | neto -3156.9 | sin top3 -3230.1
+   l.4 falta sin top3, mitades/días: 2026-12-20: n 316 neto +5.0
+   l.5 falta sin top3, mitades/días: 2026-12-21: n 295 neto -188.7
+   l.6 falta sin top3, mitades/días: 2026-12-22: n 310 neto -173.2
+   l.7 falta sin top3, mitades/días: 2026-12-23: n 467 neto -356.2
+   ...
+datos/papel_compradores_resumen.txt (3 líneas)
+   l.3 falta rugs, mitades/días: OFICIAL desde congelado: n 102 (cerradas 102, abiertas 0) | ganan 50 +480.0 / pierden 52 -345.5 | neto +134.5 | sin top3 +105.7 | GT ok 97/102
+   l.5 falta rugs, mitades/días: Referencia antes de congelar (dentro de muestra): n 17 (cerradas 17, abiertas 0) | ganan 11 +105.6 / pierden 6 -28.4 | neto +77.2 | sin top3 +48.4 | G
+   l.8 falta rugs, mitades/días: EN VIVO cada 5 min (desde 16-dic; entrada = 1.er trade desde max(cruce+60 s, detección)): n 52 (cerradas 52, abiertas 0) | ganan 21 +201.6 / pierden 3
+datos/plataformas_registro_resumen.txt (14 líneas)
+   l.3 falta mitades/días: pumpswap           50-100k   n 223 | llega 200k   6 % | 500k   2 % | ganan 39 | ganancias +596.7 | pérdidas -3271.4 | NETO -2674.8 | sin top3 -2731.2
+   l.4 falta mitades/días: pumpswap           100-200k  n 206 | llega 200k  43 % | 500k   4 % | ganan 47 | ganancias +616.6 | pérdidas -2117.6 | NETO -1500.9 | sin top3 -1557.3
+   l.5 falta mitades/días: raydium            100-200k  n  45 | llega 200k  62 % | 500k   7 % | ganan 10 | ganancias +105.1 | pérdidas -297.1 | NETO -192.0 | sin top3 -248.4
+   l.6 falta mitades/días: raydium            50-100k   n  43 | llega 200k   5 % | 500k   2 % | ganan 8 | ganancias +109.2 | pérdidas -313.2 | NETO -204.0 | sin top3 -260.4
+   l.7 falta mitades/días: meteora-damm-v2    50-100k   n  17 | llega 200k  12 % | 500k   6 % | ganan 7 | ganancias +64.1 | pérdidas -93.8 | NETO -29.7 | sin top3 -79.2
+   l.8 falta mitades/días: meteora-damm-v2    100-200k  n  14 | llega 200k  79 % | 500k   0 % | ganan 7 | ganancias +82.2 | pérdidas -84.0 | NETO -1.8 | sin top3 -58.2
+   ...
+datos/rh_min1_resumen.txt (7 líneas)
+   l.2 falta rugs, sin top3, mitades/días: señales 1695 | abiertas 10 | cerradas 1685 | ganan 1187 | ganancias +20835.89 / pérdidas -8004.15 | neto +12831.74 USD (20 por entrada, 6 %)
+   l.4 falta rugs, sin top3, mitades/días: sombra pool quieto 15 min (desde 24-dic): cerradas 1423 | quieto 138 | ganancias +17397.82 / pérdidas -6615.41 | neto +10782.41 USD
+   l.5 falta rugs, sin top3, mitades/días: sombra temperatura | granja min x9 | día previo caliente: cerradas 962 | ganancias +14879.87 / pérdidas -2139.60 | neto +12740.27
+   l.6 falta rugs, sin top3, mitades/días: sombra temperatura | granja min x9 | día previo frío: cerradas 29 | ganancias +404.80 / pérdidas -120.00 | neto +284.80
+   l.7 falta rugs, sin top3, mitades/días: sombra temperatura | sin granja | día previo caliente: cerradas 547 | ganancias +4251.60 / pérdidas -4797.18 | neto -545.58
+   l.8 falta rugs, sin top3, mitades/días: sombra temperatura | sin granja | día previo frío: cerradas 29 | ganancias +211.20 / pérdidas -270.15 | neto -58.95
+   ...
+datos/w5_sombra_resumen.txt (5 líneas)
+   l.3 falta mitades/días: solana: cerradas 7 | ganan 1 | ganancias +99.6 | pérdidas -57.7 | neto +41.9 | sin top3 -45.5 | abiertas/sin velas 8
+   l.4 falta mitades/días: bsc: cerradas 10 | ganan 2 | ganancias +151.5 | pérdidas -98.4 | neto +53.2 | sin top3 -94.3 | abiertas/sin velas 14
+   l.5 falta mitades/días: robinhood: cerradas 0 | ganan 0 | ganancias +0.0 | pérdidas +0.0 | neto +0.0 | sin top3 +0.0 | abiertas/sin velas 57
+   l.102 falta sin top3, mitades/días: W-R BSC AJUSTADA x8/-50: cerradas 0 | neto +0.0 | abiertas 0
+   l.103 falta sin top3, mitades/días: TRANQUILOS (v5<4.721, reales, x3/-50): cerradas 8 | ganancias +119.6 | pérdidas -91.4 | neto +28.2 | abiertas 73
+datos/wr_rh_sombra_resumen.txt (2 líneas)
+   l.2 falta rugs: EN VIVO desde 26-dic 19:29 UTC: n 6 cerradas (+0 abiertas) | gana 0 (0 %) | ganancias +0.0 / pérdidas -74.2 | neto -74.2 | sin top3 -47.3 | días + 0/4
+   l.3 falta rugs: Historial 9-26 dic (antes del OK): n 149 cerradas (+0 abiertas) | gana 85 (57 %) | ganancias +1489.1 / pérdidas -766.2 | neto +723.0 | sin top3 +628.1
