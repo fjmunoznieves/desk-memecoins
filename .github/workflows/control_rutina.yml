@@ -20,7 +20,7 @@ on:
 permissions:
   contents: write
   issues: write
-  actions: read
+  actions: write   # relanza frente_w, escucha_A o muertos si GitHub no los lanzó (403 con read, corrida 53158653946)
 concurrency:
   group: control-rutina
   cancel-in-progress: false
