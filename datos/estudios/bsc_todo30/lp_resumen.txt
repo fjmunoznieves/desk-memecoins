@@ -1,16 +1,46 @@
-LIQUIDEZ BSC minuto 1 (filtro): señales 1482, con dato 633 (43%; el resto sin leer todavía), consultas este turno 0
+LIQUIDEZ BSC minuto 1 (filtro): señales 1507, con dato 1199 (80%; el resto sin leer todavía), consultas este turno 0
 1) AL ENTRAR:
-  LP segura (>=90 % quemada o en contrato): n 223 | pierden (s6<=-10) 21 | rug 24 h 3 | papel s6 +1461 / -622 neto +838 sin top3 +793
-  LP no segura: n 410 | pierden (s6<=-10) 46 | rug 24 h 132 | papel s6 +4886 / -920 neto +3966 sin top3 +3912
-  dueños de LP más repetidos (si uno tiene casi todas = plataforma, no creador): 0x0ed943ce24baebf257488771759f9bf482c39706:159, :38, 0xd77d61a081100619a5800a7cc6185789a92ba3eb:7, 0x47d7547272fbe7373b266010026659782e115cd5:6, 0x062e8cab807562df2340124fae7ffdd205386122:5
+  LP segura (>=90 % quemada o en contrato): n 391 | pierden (s6<=-10) 44 | rug 24 h 5 | papel s6 +2179 / -1245 neto +935 sin top3 +889
+  LP no segura: n 808 | pierden (s6<=-10) 92 | rug 24 h 269 | papel s6 +9584 / -1840 neto +7744 sin top3 +7690
+  dueños de LP más repetidos (si uno tiene casi todas = plataforma, no creador): 0x0ed943ce24baebf257488771759f9bf482c39706:262, :77, 0xd77d61a081100619a5800a7cc6185789a92ba3eb:13, 0x47d7547272fbe7373b266010026659782e115cd5:12, 0x062e8cab807562df2340124fae7ffdd205386122:10
 2) MIENTRAS LA TENÍAMOS (entrada a 6 min):
-  rug durante (retiro >=50 %): n 54 | pierden (s6<=-10) 48 | rug 24 h 47 | papel s6 +75 / -960 neto -885 sin top3 -930
+  rug durante (retiro >=50 %): n 106 | pierden (s6<=-10) 93 | rug 24 h 91 | papel s6 +181 / -1860 neto -1679 sin top3 -1724
   retiro parcial 10-50 %: n 0
-  sin retiro (<10 %): n 578 | pierden (s6<=-10) 19 | rug 24 h 88 | papel s6 +6272 / -580 neto +5692 sin top3 +5638
-  de las 67 que pierden: rug durante 48 | parcial 0 | mercado (sin retiro) 19
+  sin retiro (<10 %): n 1090 | pierden (s6<=-10) 43 | rug 24 h 183 | papel s6 +11567 / -1220 neto +10347 sin top3 +10293
+  de las 136 que pierden: rug durante 93 | parcial 0 | mercado (sin retiro) 43
 3) DESPUÉS DE SALIR (7 a 60 min), solo análisis:
   rug después: n 0
-  sin rug después: n 632 | pierden (s6<=-10) 67 | rug 24 h 135 | papel s6 +6347 / -1540 neto +4807 sin top3 +4753
+  sin rug después: n 1196 | pierden (s6<=-10) 136 | rug 24 h 274 | papel s6 +11748 / -3080 neto +8669 sin top3 +8614
+  cot pierde 2026-12-30 06:03:41 0xd55f71fcba2fd0bdf2ae49a9fcea17e1ecef7777 cot -5.0 ret_durante 1.619 lp_top 0x4c4208952b7282cc3d4f6bdcea54e24d65f24d34
+  cot pierde 2026-12-30 07:00:03 0xf5877aaf73f9443a12bf6f19071af88c7415e1a1 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-30 07:13:54 0x692ac271f05b304b3d47130ba3b4e01a6e49ffff cot -4.74 ret_durante 0.0 lp_top 0xd77d61a081100619a5800a7cc6185789a92ba3eb
+  cot pierde 2026-12-30 08:21:36 0x6fc7f23c9d6cf9b4af84b2339f4176351e00ffff cot -5.0 ret_durante 0.0 lp_top 0xd77d61a081100619a5800a7cc6185789a92ba3eb
+  cot pierde 2026-12-30 08:30:50 0x09efcdbaa7e989ec7d42f411e4852c47882bffff cot -5.0 ret_durante 0.0 lp_top 0xd77d61a081100619a5800a7cc6185789a92ba3eb
+  cot pierde 2026-12-30 11:04:23 0x8a804316862e239138c787949ad274b7d360a8e3 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-30 12:05:43 0x1001b4c0a24cbdaa83243b61e712a4b9b09d7777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-30 13:03:43 0x9374fda1fe4a0583d48c5a49f1254ff3aa8b7777 cot -5.0 ret_durante 1.621 lp_top 0x400a3ce334ac56fb947895da0ceaab5ee534c7cc
+  cot pierde 2026-12-30 13:17:40 0x6cff2fa78c64c2d62d7f2f8f4efdf2a48553ffff cot -5.0 ret_durante 0.0 lp_top 0x062e8cab807562df2340124fae7ffdd205386122
+  cot pierde 2026-12-30 13:38:38 0x8b64c46f8a79483afb19f16101cfa7848d3effff cot -5.0 ret_durante 0.0 lp_top 0x062e8cab807562df2340124fae7ffdd205386122
+  cot pierde 2026-12-30 14:27:12 0xca7d2b0cf12c25de98f2c0ee8a6156a0df7a7777 cot -5.0 ret_durante 1.415 lp_top 0xfe40e4731bfef709563d2ee6ff69a001cfaf845e
+  cot pierde 2026-12-30 14:41:00 0xe8a4de76605a5c1f37e71f72e021caae4e674444 cot -5.0 ret_durante 1.281 lp_top 0xb9e3c74e4f7544a192eda3806f187ed622499ae2
+  cot pierde 2026-12-30 16:55:23 0x417db13dd98965f24fea193dc6680f780fdd7777 cot -5.0 ret_durante 1.41 lp_top 0x09c4b5933aee7d0ca51941f566bde103d13c6226
+  cot pierde 2026-12-30 17:30:55 0x8b542e32e6a9c7928ce7e0f2b07e438121074444 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-30 17:32:41 0x956b1f296c382da69bbaec053100225ec5a74444 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-30 17:47:46 0xc93100f7d0330d2ed17806ea63e64c143126726e cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-30 19:59:32 0x0c84d73336133a91c6235275ed6db3c8d7037777 cot -5.0 ret_durante 1.429 lp_top 0x36842d4faebae9aa240e7156ebd4948584783ee1
+  cot pierde 2026-12-30 22:26:09 0x214cc0d4dcd879822f669514d452483fa6437777 cot -5.0 ret_durante 1.513 lp_top 0xe12684ab6f1cc97b9624175aa5f855ba15bd84c6
+  cot pierde 2026-12-30 23:26:42 0x280d30bc127fa335c2d68caaa1a4b3ddb94e7777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-31 00:23:27 0x84d0096b0a8505062bd8a03842427ef3389c7777 cot -5.0 ret_durante 1.748 lp_top 0x219e75644c629146ae1086b4b61b507a0ed26c29
+  cot pierde 2026-12-31 01:13:57 0x1bf052d8f022798faf93bec43d2b52ae835c7777 cot -5.0 ret_durante 1.284 lp_top 0x81e7f3375b166e0c43db49b74f6ac5583277d352
+  cot pierde 2026-12-31 02:09:18 0x394a9a0b0879b1069db08755a1f4e3824e767777 cot -5.0 ret_durante 0.0 lp_top 0x8c3733cdec7a0feacafa5b0dab83a437bf8a4e07
+  cot pierde 2026-12-31 02:20:20 0x22334e8e05960a166d614c9be5a14a67c1b57777 cot -4.99 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-31 02:33:13 0x5e4f594e6bd93339b49a604d43a20a798ba17777 cot -5.0 ret_durante 1.299 lp_top 0xb9c5c41dd24ad15ae2af8d0d307fb85a38663d11
+  cot pierde 2026-12-31 03:08:29 0xbaa1e7e221b228d3b66bb3ff8f98bc111c8b7777 cot -5.0 ret_durante 0.0 lp_top 0x96e241b92d75498c5aa9384daf800f427c8126a3
+  cot pierde 2026-12-31 04:33:39 0x56ffb4f003e509865233426dd26b067b08827777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-31 04:35:04 0xb5ebc688eaeb5956705e98ef0859b627fb1a7777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-31 04:36:23 0xbafab372c34562dbfe1bea3490d312b416517777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-31 04:37:38 0xe3dabdfa75a76b7c65b9f20ac592ff10ce097777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
+  cot pierde 2026-12-31 04:39:08 0xaf157afeb8f9504465107a99ccc39564de777777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
   cot pierde 2026-12-30 04:22:17 0x545dfbd4a8675dd0bccccdcfdb06852ec6477777 cot -5.0 ret_durante 1.23 lp_top 0x09d547a7feb007d46707d556d3a7242355f16b81
   cot pierde 2026-12-30 07:23:09 0xf8dccb09362bfe2d4aaa3faed0b79262979be239 cot -5.0 ret_durante 0.0 lp_top 0xd77d61a081100619a5800a7cc6185789a92ba3eb
   cot pierde 2026-12-30 07:30:09 0x4a5e1b065197ee9d10a9a20db6369d5cf3d8ffff cot -5.0 ret_durante 0.0 lp_top 0xd77d61a081100619a5800a7cc6185789a92ba3eb
@@ -96,11 +126,11 @@ LIQUIDEZ BSC minuto 1 (filtro): señales 1482, con dato 633 (43%; el resto sin l
   cot pierde 2026-12-31 06:41:50 0x1ea1273a4ac704dcf6088d058420b746ac927777 cot -5.0 ret_durante 0.0 lp_top 0x0ed943ce24baebf257488771759f9bf482c39706
   cot pierde 2026-12-31 06:46:15 0x2bb827bc326f3c284a939c960a8a70f2b2edffff cot -4.74 ret_durante 0.0 lp_top 0x37bd503adab09fe89ffca54e0eb44f1c017bf50f
   cot pierde 2026-12-31 07:14:46 0x9d7f88d29db6c2d157109d925546e1b3e188ffff cot -4.82 ret_durante 0.0 lp_top 0x37bd503adab09fe89ffca54e0eb44f1c017bf50f
- 2026-12-24: n 8 pierden 2 rug durante 2 mercado 0 | LP segura 1
- 2026-12-25: n 79 pierden 11 rug durante 11 mercado 0 | LP segura 8
- 2026-12-26: n 77 pierden 13 rug durante 11 mercado 2 | LP segura 13
- 2026-12-27: n 110 pierden 8 rug durante 2 mercado 6 | LP segura 72
- 2026-12-28: n 54 pierden 8 rug durante 7 mercado 1 | LP segura 15
- 2026-12-29: n 127 pierden 9 rug durante 7 mercado 2 | LP segura 21
- 2026-12-30: n 91 pierden 11 rug durante 4 mercado 7 | LP segura 25
- 2026-12-31: n 86 pierden 5 rug durante 4 mercado 1 | LP segura 67
+ 2026-12-24: n 17 pierden 3 rug durante 3 mercado 0 | LP segura 3
+ 2026-12-25: n 159 pierden 20 rug durante 19 mercado 1 | LP segura 18
+ 2026-12-26: n 154 pierden 28 rug durante 21 mercado 7 | LP segura 29
+ 2026-12-27: n 218 pierden 21 rug durante 10 mercado 11 | LP segura 142
+ 2026-12-28: n 108 pierden 13 rug durante 9 mercado 4 | LP segura 30
+ 2026-12-29: n 255 pierden 16 rug durante 13 mercado 3 | LP segura 42
+ 2026-12-30: n 179 pierden 26 rug durante 11 mercado 15 | LP segura 51
+ 2026-12-31: n 106 pierden 9 rug durante 7 mercado 2 | LP segura 73
