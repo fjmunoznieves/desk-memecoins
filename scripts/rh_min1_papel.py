@@ -283,6 +283,11 @@ txt = (f"actualizado {hhmm(time.time())} UTC | regla RH minuto 1 en papel (desde
        f"señales {len(filas)} | abiertas {sum(f['estado'] in ('abierta','decidida') for f in filas)} | cerradas {len(cer)}"
        f" | ganan {sum(x > 0 for x in u)} | ganancias +{g:.2f} / pérdidas {pe:.2f} | neto {g + pe:+.2f} USD (20 por entrada, 6 %)\n"
        f"este turno: eventos v4 leídos {n_logs}, swaps de pools nuevos {n_sw}, pools nuevos {n_new}, errores RPC {n_err}, último bloque {ult}\n")
+# 1-ene (lista 144 #4): la misma cifra con rugs, sin top3 y mitades por fecha en la misma línea de lectura.
+_c = sorted(cer, key=lambda f: f.get("t_senal_utc", "")); _h = len(_c) // 2
+txt += (f"  misma regla: rugs {sum(f.get('motivo') == 'rug' for f in cer)} (cuentan -20) | sin top3 {sum(sorted(u)[:-3]) if len(u) > 3 else 0:+.2f}"
+        f" | mitad 1 {sum(float(f['usd20']) for f in _c[:_h]):+.2f} / mitad 2 {sum(float(f['usd20']) for f in _c[_h:]):+.2f}"
+        f" | NO COBRABLE: la ganancia viene de tokens de granja (filtro_rug_hist 1-ene: las que pasan el filtro -625,6)\n")
 q = [float(f["q15_usd20"]) for f in filas if f.get("q15_motivo")]
 gq = sum(x for x in q if x > 0); pq = sum(x for x in q if x < 0)
 txt += (f"sombra pool quieto 15 min (desde 24-dic): cerradas {len(q)} | quieto {sum(1 for f in filas if f.get('q15_motivo') == 'quieto')}"

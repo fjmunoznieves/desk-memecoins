@@ -258,6 +258,11 @@ txt = (f"actualizado {hhmm(time.time())} UTC | regla BSC minuto 1 honestos en pa
        f"señales {len(filas)} | abiertas {sum(f['estado'] in ('abierta','decidida') for f in filas)} | cerradas {len(cer)}"
        f" | ganan {sum(x > 0 for x in u)} | ganancias +{g:.2f} / pérdidas {pe:.2f} | neto {g + pe:+.2f} USD (20 por entrada, costo 12 %)\n"
        f"este turno: pares WBNB nuevos {n_new}, Sync de pares seguidos {n_sync}, errores RPC {n_err}, bloques saltados {saltados}, último bloque {ult}\n")
+# 1-ene (lista 144 #4): la misma cifra con rugs, sin top3 y mitades por fecha en la misma línea de lectura.
+_c = sorted(cer, key=lambda f: f.get("t_senal_utc", "")); _h = len(_c) // 2
+txt += (f"  misma regla: rugs {sum(f.get('motivo') == 'rug' for f in cer)} (cuentan -20) | sin top3 {sum(sorted(u)[:-3]) if len(u) > 3 else 0:+.2f}"
+        f" | mitad 1 {sum(float(f['usd20']) for f in _c[:_h]):+.2f} / mitad 2 {sum(float(f['usd20']) for f in _c[_h:]):+.2f}"
+        f" | NO COBRABLE: real 31-dic 6/6 rugs; compras del minuto 1 = red del creador\n")
 def linea(nom, xs):
     if not xs: return f"{nom}: 0 cerradas\n"
     gg = sum(x for x in xs if x > 0); pp = sum(x for x in xs if x < 0); s3 = sum(sorted(xs)[:-3]) if len(xs) > 3 else 0
