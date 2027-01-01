@@ -4,8 +4,8 @@ name: Relevo horario de lectores al minuto (paper)
 # cola creada hace menos de 50 min (evita duplicados con el lanzamiento manual o con el cron de respaldo de :26).
 on:
   schedule:
-    - cron: "56 * * * *"
-    - cron: "26 * * * *"
+    - cron: "7,37 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 permissions:
   actions: write
