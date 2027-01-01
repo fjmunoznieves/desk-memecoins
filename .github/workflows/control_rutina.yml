@@ -1,0 +1,51 @@
+name: Control de rutina (sin Claude)
+# 1-ene-2027 (bloque rutina/medición de la lista de pendientes de Fran). Sin "schedule:" propio: corre cada vez que
+# termina el "Relevo horario" (que GitHub lanza a los :56 y :26), así que hereda su horario sin tocarlo.
+#  1) una vez al día (hora 23 UTC = 6 p. m. Colombia, o si hoy no hay filas desde las 13 UTC) corre scripts/phva_diario.py:
+#     el PHVA diario deja de depender de la tarea horaria de Claude (pedido 97, 125);
+#  2) corre scripts/control_rutina.py (reglas en datos/reglas_trabajo.tsv): marca FALLA lo que no se midió, corridas con
+#     hueco, procesos detenidos, cifras incompletas, reglas congeladas cambiadas; avisa solo en el issue "control-rutina".
+# Checkout parcial (el repo pesa ~16 GB): solo scripts y archivos chicos de datos. Paper; no cambia ninguna regla.
+on:
+  workflow_run:
+    workflows: ["Relevo horario de lectores al minuto (paper)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      phva:
+        description: "forzar phva_diario.py (1 = sí)"
+        required: false
+        default: "0"
+permissions:
+  contents: write
+  issues: write
+  actions: read
+concurrency:
+  group: control-rutina
+  cancel-in-progress: false
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /datos/*resumen*.txt
+            /datos/phva_registro.tsv
+            /datos/phva_diario.tsv
+            /datos/rh_min1_papel.tsv
+            /datos/bsc_min1_papel.tsv
+            /datos/estudios/medicion_w/medicion_*.txt
+            /datos/reglas_trabajo.tsv
+            /datos/reglas_congeladas.tsv
+            /datos/control_rutina.txt
+            /datos/control_rutina_hist.tsv
+      - name: PHVA diario, control y guardado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORZAR: ${{ github.event.inputs.phva || '0' }}
+        run: bash scripts/control_rutina.sh
