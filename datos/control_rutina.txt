@@ -1,27 +1,27 @@
-CONTROL DE RUTINA (paper, automático sin Claude) | 2027-01-01 16:23 UTC = 2027-01-01 11:23 AM Colombia
-Resultado: FALLA 44 | AVISO 3 | OK 61
+CONTROL DE RUTINA (paper, automático sin Claude) | 2027-01-01 16:57 UTC = 2027-01-01 11:57 AM Colombia
+Resultado: FALLA 45 | AVISO 3 | OK 62
 Reglas verificadas: datos/reglas_trabajo.tsv. Cada FALLA lleva entre [] el n del pedido de Fran que controla.
 
 == R05 corridas: FALLA 1 de 19
-  FALLA [10] vigilante_vivo.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 3.1 h | tope éxito 3.0 h
-  AVISO [10] escucha_A.yml: 1 corrida(s) en cola hace más de 30 min (cupo de 20 trabajos lleno)
-  OK    [10,97] relevo_horario.yml (horario GitHub :56/:26): última creada hace 0.4 h (01-01 10:57 am Col, workflow_dispatch, success) | última exitosa hace 0.2 h
-  OK    [10] grabador_solana.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.1 h
-  OK    [10] grabador_plataformas.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 1.3 h
-  OK    [10] grabador_evm.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 1.3 h
-  OK    [10] vigilante_evm.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.8 h
-  OK    [10,97] frente_wr.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, pending) | última exitosa hace 1.1 h
-  OK    [10] bot_papel.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, pending) | última exitosa hace 1.0 h
-  OK    [10] rh_min1_papel.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, pending) | última exitosa hace 0.8 h
-  OK    [10] bsc_min1_papel.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, pending) | última exitosa hace 0.7 h
-  OK    [10] wr_rh_sombra.yml (relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 1.3 h
-  OK    [10] escaneo_ligero.yml (horario :05 + relevo): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.6 h
-  OK    [10] frente_w.yml (horario :55): última creada hace 0.5 h (01-01 10:56 am Col, workflow_dispatch, success) | última exitosa hace 0.0 h
-  OK    [10] escaneo.yml (horario 8:47/14:07/20:47 UTC + guardián): última creada hace 1.8 h (01-01 09:36 am Col, workflow_dispatch, success) | última exitosa hace 1.2 h
-  OK    [10] escucha_A.yml (horario cada 6 h): última creada hace 0.2 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 5.2 h
-  OK    [10] guardian.yml (horario 6:22/9:22/14:22/21:22 UTC): última creada hace 1.3 h (01-01 10:06 am Col, schedule, success) | última exitosa hace 0.8 h
-  OK    [10] reloj.yml (horario 6:07 UTC): última creada hace 1.5 h (01-01 09:51 am Col, schedule, cancelled) | última exitosa hace 9.7 h
-  OK    [10] muertos.yml (horario 6:23 UTC): última creada hace 1.3 h (01-01 10:07 am Col, schedule, success) | última exitosa hace 0.3 h
+  FALLA [10] vigilante_vivo.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 3.7 h | tope éxito 3.0 h
+  AVISO [10] bsc_min1_papel.yml: 1 corrida(s) en cola hace más de 30 min (cupo de 20 trabajos lleno)
+  OK    [10,97] relevo_horario.yml (horario GitHub :56/:26): última creada hace 0.0 h (01-01 11:56 am Col, workflow_dispatch, success) | última exitosa hace 0.0 h
+  OK    [10] grabador_solana.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.6 h
+  OK    [10] grabador_plataformas.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 1.9 h
+  OK    [10] grabador_evm.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.5 h
+  OK    [10] vigilante_evm.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.3 h
+  OK    [10,97] frente_wr.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.2 h
+  OK    [10] bot_papel.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.2 h
+  OK    [10] rh_min1_papel.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.3 h
+  OK    [10] bsc_min1_papel.yml (relevo): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, pending) | última exitosa hace 1.3 h
+  OK    [10] wr_rh_sombra.yml (relevo): última creada hace 0.0 h (01-01 11:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.5 h
+  OK    [10] escaneo_ligero.yml (horario :05 + relevo): última creada hace 0.0 h (01-01 11:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.1 h
+  OK    [10] frente_w.yml (horario :55): última creada hace 1.0 h (01-01 10:56 am Col, workflow_dispatch, success) | última exitosa hace 0.6 h
+  OK    [10] escaneo.yml (horario 8:47/14:07/20:47 UTC + guardián): última creada hace 0.0 h (01-01 11:55 am Col, schedule, in_progress) | última exitosa hace 1.7 h
+  OK    [10] escucha_A.yml (horario cada 6 h): última creada hace 0.8 h (01-01 11:11 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.3 h
+  OK    [10] guardian.yml (horario 6:22/9:22/14:22/21:22 UTC): última creada hace 1.8 h (01-01 10:06 am Col, schedule, success) | última exitosa hace 1.4 h
+  OK    [10] reloj.yml (horario 6:07 UTC): última creada hace 2.1 h (01-01 09:51 am Col, schedule, cancelled) | última exitosa hace 10.3 h
+  OK    [10] muertos.yml (horario 6:23 UTC): última creada hace 1.8 h (01-01 10:07 am Col, schedule, success) | última exitosa hace 0.9 h
 
 == R06 relevo_solo: FALLA 1 de 1
   FALLA [97] relevo_horario NO corrió por horario de GitHub en 24 h: los lectores siguen dependiendo de que alguien lo lance
@@ -103,22 +103,22 @@ Reglas verificadas: datos/reglas_trabajo.tsv. Cada FALLA lleva entre [] el n del
   FALLA [42] 2027-01-01 'Vigilante 50-100k Solana (base)': es la BASE SIN FILTRO y figura como resultado de una regla (neto -12077); debe ir como referencia, no como regla
 
 == R07 datos_frescos: FALLA 2 de 16
-  FALLA [1,30] H31 revivir (sombra): datos/h31_sombra.tsv cambió por última vez hace 329.0 h (18-12 06:26 pm Col, autor desk-bot) | tope 72 h
-  FALLA [110] lista top de billeteras renovada: datos/billeteras_top_lista.tsv cambió por última vez hace 1132.0 h (15-11 07:24 am Col, autor Claude) | tope 192 h
+  FALLA [1,30] H31 revivir (sombra): datos/h31_sombra.tsv cambió por última vez hace 329.5 h (18-12 06:26 pm Col, autor desk-bot) | tope 72 h
+  FALLA [110] lista top de billeteras renovada: datos/billeteras_top_lista.tsv cambió por última vez hace 1132.6 h (15-11 07:24 am Col, autor Claude) | tope 192 h
   AVISO [97] autoajuste diario (autoaprendizaje): el último cambio lo subió 'Claude' a mano, no un proceso de GitHub: depende de la sesión de Claude
   AVISO [97] lista top de billeteras renovada: el último cambio lo subió 'Claude' a mano, no un proceso de GitHub: depende de la sesión de Claude
-  OK    [1] H16 resurrecciones: datos/h16_resurrecciones.tsv cambió por última vez hace 1.2 h (01-01 10:13 am Col, autor desk-bot) | tope 26 h
-  OK    [6,22] H17 narrativas del día: datos/narrativas.json cambió por última vez hace 1.2 h (01-01 10:13 am Col, autor desk-bot) | tope 14 h
-  OK    [6,22] H17 registro de narrativas: datos/h17_narrativas.tsv cambió por última vez hace 1.2 h (01-01 10:13 am Col, autor desk-bot) | tope 14 h
-  OK    [58] foto de metas DexScreener: datos/metas_dexscreener.tsv cambió por última vez hace 1.2 h (01-01 10:13 am Col, autor desk-bot) | tope 14 h
-  OK    [13] datos de la Mesa FOMO (tabla interactiva): datos/mesa.json cambió por última vez hace 1.2 h (01-01 10:13 am Col, autor desk-bot) | tope 26 h
-  OK    [84] registro de aprendizaje W: datos/frente_w_registro.tsv cambió por última vez hace 0.0 h (01-01 11:21 am Col, autor desk-bot) | tope 3 h
-  OK    [84,105,124] autoajuste diario (autoaprendizaje): datos/estudios/autoajuste cambió por última vez hace 0.6 h (01-01 10:48 am Col, autor Claude) | tope 26 h
-  OK    [97,125] PHVA diario (cifra por regla): datos/phva_diario.tsv cambió por última vez hace 0.7 h (01-01 10:40 am Col, autor desk-bot) | tope 26 h
-  OK    [23,29] salidas en sombra (medición de hipótesis): datos/salidas_sombra.tsv cambió por última vez hace 6.1 h (01-01 05:16 am Col, autor desk-bot) | tope 26 h
-  OK    [29] control del presupuesto de salidas (arreglo 21-nov): datos/control_salidas.tsv cambió por última vez hace 6.1 h (01-01 05:16 am Col, autor desk-bot) | tope 26 h
-  OK    [29] control de la foto de cartera (arreglo 21-nov): datos/control_cartera.tsv cambió por última vez hace 1.2 h (01-01 10:13 am Col, autor desk-bot) | tope 26 h
-  OK    [111] lista diaria de tokens honestos que dieron utilidad: datos/ganadores_limpios.tsv cambió por última vez hace 0.7 h (01-01 10:40 am Col, autor desk-bot) | tope 26 h
+  OK    [1] H16 resurrecciones: datos/h16_resurrecciones.tsv cambió por última vez hace 1.7 h (01-01 10:13 am Col, autor desk-bot) | tope 26 h
+  OK    [6,22] H17 narrativas del día: datos/narrativas.json cambió por última vez hace 1.7 h (01-01 10:13 am Col, autor desk-bot) | tope 14 h
+  OK    [6,22] H17 registro de narrativas: datos/h17_narrativas.tsv cambió por última vez hace 1.7 h (01-01 10:13 am Col, autor desk-bot) | tope 14 h
+  OK    [58] foto de metas DexScreener: datos/metas_dexscreener.tsv cambió por última vez hace 1.7 h (01-01 10:13 am Col, autor desk-bot) | tope 14 h
+  OK    [13] datos de la Mesa FOMO (tabla interactiva): datos/mesa.json cambió por última vez hace 1.7 h (01-01 10:13 am Col, autor desk-bot) | tope 26 h
+  OK    [84] registro de aprendizaje W: datos/frente_w_registro.tsv cambió por última vez hace 0.1 h (01-01 11:49 am Col, autor desk-bot) | tope 3 h
+  OK    [84,105,124] autoajuste diario (autoaprendizaje): datos/estudios/autoajuste cambió por última vez hace 1.1 h (01-01 10:48 am Col, autor Claude) | tope 26 h
+  OK    [97,125] PHVA diario (cifra por regla): datos/phva_diario.tsv cambió por última vez hace 1.3 h (01-01 10:40 am Col, autor desk-bot) | tope 26 h
+  OK    [23,29] salidas en sombra (medición de hipótesis): datos/salidas_sombra.tsv cambió por última vez hace 6.7 h (01-01 05:16 am Col, autor desk-bot) | tope 26 h
+  OK    [29] control del presupuesto de salidas (arreglo 21-nov): datos/control_salidas.tsv cambió por última vez hace 6.7 h (01-01 05:16 am Col, autor desk-bot) | tope 26 h
+  OK    [29] control de la foto de cartera (arreglo 21-nov): datos/control_cartera.tsv cambió por última vez hace 1.7 h (01-01 10:13 am Col, autor desk-bot) | tope 26 h
+  OK    [111] lista diaria de tokens honestos que dieron utilidad: datos/ganadores_limpios.tsv cambió por última vez hace 1.3 h (01-01 10:40 am Col, autor desk-bot) | tope 26 h
 
 == R09 congeladas: FALLA 0 de 2
   OK    [87] datos/frente_w_modelo.json sin cambios desde 2026-12-03 (regla W congelada 3-dic (modelo))
@@ -126,6 +126,10 @@ Reglas verificadas: datos/reglas_trabajo.tsv. Cada FALLA lleva entre [] el n del
 
 == R01 sin_suerte: FALLA 0 de 1
   OK    [14] palabra prohibida ausente en 19 reportes revisados
+
+== R12 plan_mejora: FALLA 1 de 2
+  FALLA [PHVA] datos/tablero_pendientes.csv no existe
+  OK    [PHVA] toda hipótesis y todo pendiente tiene siguiente paso con fecha; nada cerrado como imposible
 
 == R10 hora_colombia: FALLA 0 de 1
   OK    [formato] encabezado con hora UTC y Colombia
