@@ -31,6 +31,10 @@ REGLAS FIJADAS ANTES DE MEDIR (1-ene-2027, no se cambian sin OK de Fran; cada um
      se muestra aparte y no suma. Limpios = clase limpio_* en datos/estudios/t150/resultado_lista_*.tsv.
      Azar: 1.000 sorteos por día de 100 billeteras (mismo filtro de elegibles, sin las del top), misma regla de entrada/salida.
      Vuelven: billeteras del top de D que ya estuvieron antes, salieron y reentraron; contra sorteos del mismo tamaño.
+  v3 (1-ene, antes de entregar): en BSC/RH el grabador solo guarda tokens que el escaneo vio (MC 10k-10M) y al entrar baja sus
+     últimos 300 trades: las compras ANTERIORES al avistamiento están condicionadas a que el token sobrevivió (sesgo de
+     supervivencia, mismo error del 23-dic). La cifra principal BSC/RH usa solo compras con hora ≥ 1.er avistamiento del token en
+     datos/universo_escaneos.tsv + universo_ligero*.tsv (top y azar igual). Solana no lo necesita (el grabador ve todo pump.fun).
 """
 import os, sys, gzip, json, glob, csv, math, time, hashlib, collections, datetime as dt, urllib.request
 import numpy as np
@@ -40,7 +44,7 @@ VENT = 30; MIN_DIAS = int(os.environ.get("MIN_DIAS_PRUEBA", 7)); MIN_TOK = 5; TO
 GRUPO_MAX = 10; B0_MAX = 3; OPM_MAX = 120; EXCH_TOK = 500; SOL_MAX_OP = 100.0; B0_SEG = 1.0
 TRAMO = 15; RETRASO = 5; ENTRADA = 20.0; TP = 2.0; PISO = 0.5; RUG = 0.10; HORAS = 24; COSTO = 0.04; SORTEOS = 1000
 REDES = ("solana", "bsc", "robinhood")
-VERSION = "v2"   # v1 (1-ene 17:41 UTC) contaba ventas de tokens no comprados (creador/transferidos): archivada en datos/top100/v1_con_error/
+VERSION = "v3"  # v3: medición BSC/RH solo con compras posteriores al 1.er avistamiento del token por el escaneo (sesgo de supervivencia)   # v1 (1-ene 17:41 UTC) contaba ventas de tokens no comprados (creador/transferidos): archivada en datos/top100/v1_con_error/
 
 def h64(s):
     return int.from_bytes(hashlib.blake2b(s.encode(), digest_size=8).digest(), "little", signed=True)
@@ -330,11 +334,29 @@ class Eval:
                 else: r = ("cierre", ENTRADA * (v[j - 1, 3] / e) * (1 - COSTO) - ENTRADA)
         self.cache[k] = r; return r
 
-def medir_dia(R, D, top_wh, eleg, vuelven, granja_tok, clases):
+def cargar_avist():
+    A = {}
+    for f in ("datos/universo_escaneos.tsv", "datos/universo_ligero_1.tsv", "datos/universo_ligero.tsv"):
+        if not os.path.exists(f): log("falta", f); continue
+        for r in csv.DictReader(open(f), delimiter="\t"):
+            c = r.get("cadena")
+            if c not in ("bsc", "robinhood"): continue
+            try: t = int(float(r["ts"]))
+            except (ValueError, TypeError, KeyError): continue
+            k = (c, (r.get("token") or "").lower())
+            if t < A.get(k, 1 << 62): A[k] = t
+    log("avistamientos BSC/RH", len(A)); return A
+
+def medir_dia(R, D, top_wh, eleg, vuelven, granja_tok, clases, avist):
     """Entradas del top de D vs 1.000 sorteos de billeteras elegibles (sin el top)."""
     E = Eval(R, D)
     if not E.ok: return None
     wh, mh, q, fts, _ = R.pares(D); compra = q[:, 1] > 0
+    AV = {}
+    def visible(m, t):   # BSC/RH: la compra tiene que ser posterior al 1.er avistamiento del token por el escaneo
+        if R.red == "solana": return True
+        if m not in AV: AV[m] = avist.get((R.red, (R.T.get(m) or {}).get("mint", "")), 1 << 62)
+        return t >= AV[m]
     todos_w = eleg | set(top_wh)
     el = np.isin(wh, np.fromiter(todos_w, dtype=np.int64)) & compra & (fts > 0)
     B = collections.defaultdict(list)
@@ -343,10 +365,11 @@ def medir_dia(R, D, top_wh, eleg, vuelven, granja_tok, clases):
     def limpio(m):
         if m not in LIM: LIM[m] = clases.get((R.red, (R.T.get(m) or {}).get("mint", ""))) or ""
         return LIM[m].startswith("limpio")
-    def entradas(ws):
+    def entradas(ws, todas=False):
         e = {}
         for w in ws:
             for m, t in B.get(w, ()):
+                if not todas and not visible(m, t): continue
                 if m not in e or t < e[m][0]: e[m] = (t, w)
         return e
     def neto(e):
@@ -356,10 +379,14 @@ def medir_dia(R, D, top_wh, eleg, vuelven, granja_tok, clases):
             r = E.res(m, t)[1]; tot += r
             if limpio(m): lim += r
         return tot, lim
-    et = entradas(top_wh); filas = []
+    et = entradas(top_wh, todas=True) if R.red != "solana" else {}; filas = []
     for m, (t, w) in sorted(et.items(), key=lambda x: x[1][0]):
         tipo, r = E.res(m, t)
-        filas.append([D, R.red, (R.T.get(m) or {}).get("mint", ""), str(w), int(t), tipo, round(r, 2), int(m in granja_tok), int(limpio(m)), int(w in vuelven)])
+        # 'visible' de la 1.ª compra visible del top en ese token (puede ser otra billetera/hora que la 1.ª absoluta)
+        filas.append([D, R.red, (R.T.get(m) or {}).get("mint", ""), str(w), int(t), tipo, round(r, 2), int(m in granja_tok), int(limpio(m)), int(w in vuelven), 0])
+    for m, (t, w) in sorted(entradas(top_wh).items(), key=lambda x: x[1][0]):
+        tipo, r = E.res(m, t)
+        filas.append([D, R.red, (R.T.get(m) or {}).get("mint", ""), str(w), int(t), tipo, round(r, 2), int(m in granja_tok), int(limpio(m)), int(w in vuelven), 1])
     pool = np.array(sorted(eleg - set(top_wh)), dtype=np.int64)
     rng = np.random.default_rng(int(hashlib.md5(f"{R.red}{D}".encode()).hexdigest()[:8], 16))
     az, azl, azv = [], [], []; k = len(vuelven)
@@ -382,7 +409,7 @@ def leer_top(f, red):
 
 def rank():
     os.makedirs(OUT, exist_ok=True); os.makedirs(f"{AGG}/med_{VERSION}", exist_ok=True)
-    solusd = sol_usd_serie(); clases = cargar_clases(); log("clases t150", len(clases))
+    solusd = sol_usd_serie(); clases = cargar_clases(); log("clases t150", len(clases)); avist = cargar_avist()
     hoy = os.environ.get("HOY") or dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")
     for red in REDES:
         R = Red(red, solusd)
@@ -407,7 +434,7 @@ def rank():
                 prev = [tops[k] for k in sorted(tops) if k < D]
                 antes = set(b for t in prev for b in t); ayer = set(prev[-1]) if prev else set()
                 vuelven = {w for w in tops[D] if w in antes and w not in ayer}
-                m = medir_dia(R, D, tops[D], eleg, vuelven, granja_tok, clases)
+                m = medir_dia(R, D, tops[D], eleg, vuelven, granja_tok, clases, avist)
                 if m:
                     m["stats"] = st; json.dump(m, open(f"{AGG}/med_{VERSION}/{red}_{D}.json", "w")); log(red, D, "medido entradas", len(m["entradas"]))
         dirs = direcciones(R, {x["wh"] for fl, _ in nuevos.values() for x in fl})
@@ -527,16 +554,18 @@ def informe_medicion():
                 tot = np.sum(np.array(az), axis=0); paz = f" | azar ≥ {100 * np.mean(tot >= neto):.1f} % (media azar {fmt(float(np.mean(tot)))})"
             return f"  {nombre}: n {len(xs)} | {g} / {len(xs) - g} | neto {fmt(neto)} | sin top3 {fmt(s3)} | mitades {fmt(m1)} / {fmt(m2)}{paz}"
         L.append(f"{red.upper()} ({ms[0]['dia']} .. {ms[-1]['dia']}, {len(ms)} días, medido)")
-        L.append(linea("contratos limpios", lambda e: e[8] == 1 and e[7] == 0, [m["azar_limpios"] for m in ms]))
-        L.append(linea("todas (sin granja)", lambda e: e[7] == 0, [m["azar"] for m in ms]))
-        L.append(linea("vuelven al top (sin granja)", lambda e: e[7] == 0 and e[9] == 1, [m["azar_vuelven"] for m in ms if m["n_vuelven"]]))
-        L.append(linea("no vuelven (sin granja)", lambda e: e[7] == 0 and e[9] == 0))
-        L.append(linea("granja: NO COBRABLE (no suma)", lambda e: e[7] == 1))
-        tipos = collections.Counter(e[5] for e in E if e[7] == 0); L.append("  salidas: " + ", ".join(f"{k} {v}" for k, v in tipos.most_common()))
+        L.append(linea("contratos limpios", lambda e: e[10] == 1 and e[8] == 1 and e[7] == 0, [m["azar_limpios"] for m in ms]))
+        L.append(linea("todas (sin granja)", lambda e: e[10] == 1 and e[7] == 0, [m["azar"] for m in ms]))
+        L.append(linea("vuelven al top (sin granja)", lambda e: e[10] == 1 and e[7] == 0 and e[9] == 1, [m["azar_vuelven"] for m in ms if m["n_vuelven"]]))
+        L.append(linea("no vuelven (sin granja)", lambda e: e[10] == 1 and e[7] == 0 and e[9] == 0))
+        L.append(linea("granja: NO COBRABLE (no suma)", lambda e: e[10] == 1 and e[7] == 1))
+        if red != "solana":
+            L.append(linea("REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar)", lambda e: e[10] == 0 and e[7] == 0))
+        tipos = collections.Counter(e[5] for e in E if e[10] == 1 and e[7] == 0); L.append("  salidas: " + ", ".join(f"{k} {v}" for k, v in tipos.most_common()))
         L.append("")
     open(f"{OUT}/medicion.txt", "w").write("\n".join(L) + "\n"); print("\n".join(L))
     with open(f"{OUT}/medicion_entradas.tsv", "w") as fo:
-        fo.write("dia\tred\ttoken\tbilletera_hash\tts_compra\tsalida\tresultado_usd\tgranja\tlimpio\tvuelve\n")
+        fo.write("dia\tred\ttoken\tbilletera_hash\tts_compra\tsalida\tresultado_usd\tgranja\tlimpio\tvuelve\tvisible\n")
         for e in ent_all: fo.write("\t".join(str(x) for x in e) + "\n")
 
 def xlsx(hoy):
