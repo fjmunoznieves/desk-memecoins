@@ -75,7 +75,7 @@ def senales():
     return S
 
 
-def filtrar(S):
+def filtrar(S, GMIN=GRUPO_MIN_TOKENS, MINX=MIN_EXTERNOS, MAXF=MAX_FRAC_GRUPO):
     """Conteo causal por cadena: billetera -> tokens distintos vistos en señales ANTERIORES (todas las tablas de esa cadena)."""
     for cad in ("robinhood", "bsc"):
         L = sorted([s for s in S if s["cad"] == cad], key=lambda s: s["t"])
@@ -88,13 +88,13 @@ def filtrar(S):
             grupo = 0; ext = set(); tot = 0
             for w in c:
                 w = w.lower(); tot += 1
-                if w in via or n[w] + (0 if s["tok"] in toks else 1) >= GRUPO_MIN_TOKENS: grupo += 1
+                if w in via or n[w] + (0 if s["tok"] in toks else 1) >= GMIN: grupo += 1
                 else: ext.add(w)
             s["grupo_frac"] = grupo / tot; s["externos"] = len(ext)
-            s["venta_ext"] = (sum(1 for w in (s["ventas"] or []) if n[w.lower()] + 1 < GRUPO_MIN_TOKENS and w.lower() not in via)
+            s["venta_ext"] = (sum(1 for w in (s["ventas"] or []) if n[w.lower()] + 1 < GMIN and w.lower() not in via)
                               if s["con_ventas"] else None)
-            s["motivo"] = ("mayoria_grupo" if grupo / tot > MAX_FRAC_GRUPO else
-                           "pocos_externos" if len(ext) < MIN_EXTERNOS else "pasa")
+            s["motivo"] = ("mayoria_grupo" if grupo / tot > MAXF else
+                           "pocos_externos" if len(ext) < MINX else "pasa")
         # actualiza el conteo DESPUÉS de evaluar todas las señales del mismo instante (sin mirar el futuro)
             if s["tok"] not in toks:
                 toks.add(s["tok"])
@@ -154,6 +154,32 @@ def main():
             for rg in regs:
                 out.append(linea(f"[{rg}] PASA", [s for s in P if s["regla"] == rg], [s for s in X if s["regla"] == rg]))
         out.append("")
+    # UMBRALES CON DATO (pedido 18-nov: nada a criterio): rejilla aprendida en la 1.ª mitad por fecha de cada conjunto
+    # (mejor neto sin top3 con n>=20) y probada en la 2.ª mitad, contra azar del mismo n en la 2.ª mitad.
+    out.append("== UMBRALES DEL FILTRO APRENDIDOS CON DATO (aprende mitad 1 por fecha, prueba mitad 2; n>=20 en aprendizaje) ==")
+    import copy, itertools
+    base = senales(); REJ = list(itertools.product((5, 10, 20), (1, 3, 5, 8, 12, 20), (0.2, 0.35, 0.5, 0.7, 0.9)))
+    RES = {}
+    for g, mx, mf in REJ:
+        S2 = filtrar(copy.deepcopy(base), g, mx, mf); RES[(g, mx, mf)] = S2
+    for conj in ("RH 180 d", "RH min1", "RH W/W-R", "BSC min1", "BSC W/W-R"):
+        X0 = sorted([s for s in base if s["conj"] == conj], key=lambda s: s["t"])
+        if len(X0) < 40: continue
+        tcorte = X0[len(X0) // 2]["t"]
+        mejor = None
+        for k, S2 in RES.items():
+            A = [s["usd"] for s in S2 if s["conj"] == conj and s["t"] < tcorte and s["motivo"] == "pasa"]
+            if len(A) < 20: continue
+            v = sum(sorted(A)[:-3])
+            if mejor is None or v > mejor[0]: mejor = (v, k, len(A))
+        if not mejor:
+            out.append(f"  {conj}: ninguna combinación deja >=20 señales en la mitad 1"); continue
+        v, k, nA = mejor; S2 = RES[k]
+        B = [s for s in S2 if s["conj"] == conj and s["t"] >= tcorte]
+        out.append(f"  {conj}: corte {time.strftime('%Y-%m-%d %H:%M', time.gmtime(tcorte))} | mejor en mitad 1: grupo>={k[0]} tokens, "
+                   f"externos>={k[1]}, mayoría grupo>{k[2]:.0%} (n {nA}, sin top3 {v:+.1f})")
+        out.append("    prueba mitad 2 con esos umbrales ->" + linea("PASA", [s for s in B if s["motivo"] == "pasa"], B)[1:])
+        out.append("    mitad 2 sin filtro ->" + linea("todas", B)[1:])
     txt = "\n".join(out) + "\n"
     open(Q + "filtro_rug_hist_resumen.txt", "w").write(txt); print(txt)
 

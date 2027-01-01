@@ -1,4 +1,4 @@
-PRUEBA HISTÓRICA DEL FILTRO ANTI-RUG (filtro_rug.py, criterios a+b; conteo de billeteras causal) | generado 2027-01-01 15:19 UTC
+PRUEBA HISTÓRICA DEL FILTRO ANTI-RUG (filtro_rug.py, criterios a+b; conteo de billeteras causal) | generado 2027-01-01 15:22 UTC
 Entradas 20 USD; usd20 de cada tabla (papel con precio del pool, rug = -20). MEDIDO sobre datos guardados; c1 (retiro de liquidez) y c2 (creador vendió) NO evaluados aquí (necesitan RPC). Cifras de papel: NO cobrables hasta cumplir las 5 condiciones.
 Umbrales: grupo >= 10 tokens (definición 31-dic), externos >= 5 (corte 5+ indep. 31-dic), mayoría grupo > 50% (pedido de Fran): CRITERIO, no optimizados.
 
@@ -48,3 +48,19 @@ Umbrales: grupo >= 10 tokens (definición 31-dic), externos >= 5 (corte 5+ indep
   [W] PASA: n 33 | ganan 10 | rugs/-20 8 (24%) | ganancias +182.3 / pérdidas -297.3 | neto -115.0 | sin top3 -187.2 | mitad 1 -81.8 / mitad 2 -33.2 | azar (mismo n): mediana +128.5, sorteos >= 100.0 %
   [W-R] PASA: n 41 | ganan 13 | rugs/-20 1 (2%) | ganancias +158.9 / pérdidas -244.2 | neto -85.2 | sin top3 -151.6 | mitad 1 -21.4 / mitad 2 -63.9 | azar (mismo n): mediana +1110.3, sorteos >= 100.0 %
 
+== UMBRALES DEL FILTRO APRENDIDOS CON DATO (aprende mitad 1 por fecha, prueba mitad 2; n>=20 en aprendizaje) ==
+  RH 180 d: corte 2026-11-03 06:19 | mejor en mitad 1: grupo>=20 tokens, externos>=1, mayoría grupo>90% (n 254, sin top3 +2231.8)
+    prueba mitad 2 con esos umbrales -> PASA: n 97 | ganan 70 | rugs/-20 2 (2%) | ganancias +2145.2 / pérdidas -272.1 | neto +1873.1 | sin top3 +1377.6 | mitad 1 +759.7 / mitad 2 +1113.4 | azar (mismo n): mediana +1916.5, sorteos >= 57.2 %
+    mitad 2 sin filtro -> todas: n 264 | ganan 233 | rugs/-20 2 (1%) | ganancias +5593.6 / pérdidas -275.1 | neto +5318.5 | sin top3 +4823.0 | mitad 1 +2662.4 / mitad 2 +2656.1
+  RH min1: corte 2026-12-25 20:32 | mejor en mitad 1: grupo>=20 tokens, externos>=8, mayoría grupo>70% (n 284, sin top3 +627.9)
+    prueba mitad 2 con esos umbrales -> PASA: n 114 | ganan 33 | rugs/-20 29 (25%) | ganancias +580.8 / pérdidas -970.7 | neto -389.9 | sin top3 -442.7 | mitad 1 -86.0 / mitad 2 -303.9 | azar (mismo n): mediana +933.6, sorteos >= 100.0 %
+    mitad 2 sin filtro -> todas: n 805 | ganan 585 | rugs/-20 167 (21%) | ganancias +10296.0 / pérdidas -3738.1 | neto +6557.9 | sin top3 +6505.1 | mitad 1 +3103.3 / mitad 2 +3454.6
+  RH W/W-R: corte 2026-12-16 12:13 | mejor en mitad 1: grupo>=10 tokens, externos>=1, mayoría grupo>50% (n 201, sin top3 +971.1)
+    prueba mitad 2 con esos umbrales -> PASA: n 191 | ganan 91 | rugs/-20 1 (1%) | ganancias +1558.7 / pérdidas -1006.3 | neto +552.4 | sin top3 +474.3 | mitad 1 +364.9 / mitad 2 +187.4 | azar (mismo n): mediana +442.4, sorteos >= 6.0 %
+    mitad 2 sin filtro -> todas: n 216 | ganan 99 | rugs/-20 1 (0%) | ganancias +1729.0 / pérdidas -1226.3 | neto +502.7 | sin top3 +424.6 | mitad 1 +310.4 / mitad 2 +192.3
+  BSC min1: corte 2026-12-29 07:05 | mejor en mitad 1: grupo>=5 tokens, externos>=8, mayoría grupo>20% (n 39, sin top3 +134.0)
+    prueba mitad 2 con esos umbrales -> PASA: n 0
+    mitad 2 sin filtro -> todas: n 1492 | ganan 467 | rugs/-20 958 (64%) | ganancias +6748.6 / pérdidas -19560.9 | neto -12812.3 | sin top3 -12857.9 | mitad 1 -7902.4 / mitad 2 -4909.9
+  BSC W/W-R: corte 2026-12-16 12:44 | mejor en mitad 1: grupo>=5 tokens, externos>=1, mayoría grupo>20% (n 45, sin top3 -54.7)
+    prueba mitad 2 con esos umbrales -> PASA: n 42 | ganan 13 | rugs/-20 2 (5%) | ganancias +346.2 / pérdidas -257.1 | neto +89.1 | sin top3 -140.1 | mitad 1 -51.0 / mitad 2 +140.1 | azar (mismo n): mediana +431.1, sorteos >= 95.7 %
+    mitad 2 sin filtro -> todas: n 64 | ganan 24 | rugs/-20 2 (3%) | ganancias +991.4 / pérdidas -348.6 | neto +642.7 | sin top3 +56.9 | mitad 1 +487.5 / mitad 2 +155.2
