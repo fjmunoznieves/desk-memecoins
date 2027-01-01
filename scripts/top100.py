@@ -42,9 +42,10 @@ import numpy as np
 FASE = os.environ.get("FASE", "rank"); AGG = os.environ.get("AGG", "agg"); OUT = os.environ.get("OUT", "datos/top100")
 VENT = 30; MIN_DIAS = int(os.environ.get("MIN_DIAS_PRUEBA", 7)); MIN_TOK = 5; TOP = 100
 GRUPO_MAX = 10; B0_MAX = 3; OPM_MAX = 120; EXCH_TOK = 500; SOL_MAX_OP = 100.0; B0_SEG = 1.0
+CONS_TOK = 10; CONS_PCT = 0.60
 TRAMO = 15; RETRASO = 5; ENTRADA = 20.0; TP = 2.0; PISO = 0.5; RUG = 0.10; HORAS = 24; COSTO = 0.04; SORTEOS = 1000
 REDES = ("solana", "bsc", "robinhood")
-VERSION = "v3"  # v3: medición BSC/RH solo con compras posteriores al 1.er avistamiento del token por el escaneo (sesgo de supervivencia)   # v1 (1-ene 17:41 UTC) contaba ventas de tokens no comprados (creador/transferidos): archivada en datos/top100/v1_con_error/
+VERSION = "v4"  # v4: + sombras PHVA (salida espejo; ranking por consistencia). v3  # v3: medición BSC/RH solo con compras posteriores al 1.er avistamiento del token por el escaneo (sesgo de supervivencia)   # v1 (1-ene 17:41 UTC) contaba ventas de tokens no comprados (creador/transferidos): archivada en datos/top100/v1_con_error/
 
 def h64(s):
     return int.from_bytes(hashlib.blake2b(s.encode(), digest_size=8).digest(), "little", signed=True)
@@ -54,7 +55,7 @@ def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 def agg_dia(red, raw, dia):
     files = sorted(glob.glob(f"{raw}/{dia}/*.jsonl.gz"))
     P = {}; OPS = collections.Counter(); OPM = collections.Counter(); TOK = {}; S = {}; vistos = set(); WM = {}; MM = {}
-    crea = {}; b0c = []; grande = set(); n = 0
+    crea = {}; b0c = []; grande = set(); n = 0; VT = collections.defaultdict(list)
     def tok(key, mint, red_):
         t = TOK.get(key)
         if t is None: t = TOK[key] = {"mint": mint, "red": red_, "grupo": "", "crea_t": 0.0, "minblk": 0}
@@ -103,7 +104,7 @@ def agg_dia(red, raw, dia):
                     a[0] += q; a[1] += cant; a[6] += 1
                     if not a[4] or ts < a[4]: a[4] = ts; a[5] = p; a[8] = blk
                 else:
-                    a[2] += q; a[3] += cant; a[7] += 1
+                    a[2] += q; a[3] += cant; a[7] += 1; VT[(wh, mh)].append(int(ts))
                 OPS[wh] += 1; OPM[(wh, int(ts // 60))] += 1
                 bk = (mh, int(ts // TRAMO)); s = S.get(bk)
                 if s is None: S[bk] = [ts, p, p, p, ts, p]   # t_primero p_primero min max t_ultimo p_ultimo
@@ -128,6 +129,10 @@ def agg_dia(red, raw, dia):
     np.savez_compressed(f"{d}/pares.npz", wh=np.array([k[0] for k in ks], dtype=np.int64), mh=np.array([k[1] for k in ks], dtype=np.int64),
                         q=V[:, :4].astype(np.float32), fts=V[:, 4].astype(np.int64), fblk=V[:, 8].astype(np.int64))
     wl = list(OPS.keys())
+    vw, vm, vt = [], [], []
+    for (w_, m_), L in VT.items():
+        for t_ in sorted(set(L))[:50]: vw.append(w_); vm.append(m_); vt.append(t_)
+    np.savez_compressed(f"{d}/ventas.npz", wh=np.array(vw, dtype=np.int64), mh=np.array(vm, dtype=np.int64), ts=np.array(vt, dtype=np.int64))
     np.savez_compressed(f"{d}/billeteras.npz", wh=np.array(wl, dtype=np.int64), ops=np.array([OPS[w] for w in wl], dtype=np.int32),
                         maxmin=np.array([maxm[w] for w in wl], dtype=np.int32))
     sk = sorted(S.keys())
@@ -212,6 +217,12 @@ class Red:
     def soltar(self, antes):
         for k in [k for k in self.P if k < antes]: self.P.pop(k, None); self.W.pop(k, None)
         for k in [k for k in self.ser if k < antes]: self.ser.pop(k, None)
+    def ventas(self, d, ws):
+        f = f"{AGG}/{self.fuente}/{d}/ventas.npz"; V = collections.defaultdict(list)
+        if not os.path.exists(f): return None
+        z = np.load(f); ok = np.isin(z["wh"], ws)
+        for w, m, t in zip(z["wh"][ok], z["mh"][ok], z["ts"][ok]): V[(int(w), int(m))].append(int(t))
+        return V
     def serie(self, d):
         if d not in self.ser:
             f = f"{AGG}/{self.fuente}/{d}/serie.npz"
@@ -279,11 +290,16 @@ def ranking(R, D):
     eleg = (~bot) & (ntok >= MIN_TOK)
     orden = np.argsort(-punt, kind="stable")
     top = [i for i in orden if eleg[i] and punt[i] > 0][:TOP]
+    # SOMBRA C (PHVA 1-ene, fijada antes de medir): consistencia = ≥10 tokens realizados y ≥60 % ganadores (criterio)
+    nwin = np.bincount(wi, weights=(rz > 0) & real, minlength=len(uw))
+    cons = eleg & (ntok >= CONS_TOK) & (nwin >= CONS_PCT * np.maximum(ntok, 1))
+    topc = [int(uw[i]) for i in orden if cons[i] and punt[i] > 0][:TOP]
     st = {"ventana": f"{ven[0]}..{ven[-1]}", "dias": len(ven), "billeteras": int(len(uw)), "bots": int(bot.sum()),
           "bot_granja": int((gmax >= GRUPO_MAX).sum()), "bot_bloque0": int((nb0 >= B0_MAX).sum()), "bot_opm": int(np.isin(uw, np.fromiter(opm, dtype=np.int64)).sum()) if opm else 0,
           "bot_exchange": int((todos > EXCH_TOK).sum()), "elegibles": int(eleg.sum()), "tokens_granja": len(granja_tok)}
     filas = [dict(wh=int(uw[i]), puntaje=float(punt[i]), tokens=int(ntok[i]), ganancia=float(gan[i]), perdida=float(per[i]), operados=int(todos[i])) for i in top]
-    return filas, set(int(x) for x in uw[eleg]), st, granja_tok
+    st["consistentes"] = int(cons.sum())
+    return filas, set(int(x) for x in uw[eleg]), st, granja_tok, topc
 
 def clave(red, b):
     b = b.strip(); return h64(red + ":" + (b if red == "solana" else b.lower()))
@@ -315,6 +331,21 @@ class Eval:
         for k, L in partes.items():
             tr = np.concatenate([x[0] for x in L]); v = np.concatenate([x[1] for x in L]); o = np.argsort(tr, kind="stable")
             self.S[k] = (tr[o], v[o])
+    def espejo(self, mh, ts, tv):
+        """Salida espejo: vende cuando la billetera copiada vende (1.er tramo ≥5 s después de su venta), sin TP ni piso;
+        rug (mínimo ≤10 % antes de salir) o sin datos = −20; si no vende en 24 h, cierre a 24 h."""
+        k = ("e", mh, int(ts), int(tv or 0))
+        if k in self.cache: return self.cache[k]
+        s = self.S.get(mh); r = ("sin_datos", -ENTRADA)
+        if s is not None:
+            tr, v = s; t0 = math.ceil((ts + RETRASO) / TRAMO); fin = int((ts + HORAS * 3600) // TRAMO)
+            if tv and tv < ts + HORAS * 3600: fin = min(fin, math.ceil((tv + RETRASO) / TRAMO))
+            i = int(np.searchsorted(tr, t0)); j = int(np.searchsorted(tr, fin, side="right"))
+            if i < j:
+                e = v[i, 0]; mn = v[i:j, 1].copy(); mn[0] = min(e, v[i, 3])
+                if mn.min() <= e * RUG: r = ("rug", -ENTRADA)
+                else: r = ("espejo" if tv and tv < ts + HORAS * 3600 else "cierre", ENTRADA * (v[j - 1, 3] / e) * (1 - COSTO) - ENTRADA)
+        self.cache[k] = r; return r
     def res(self, mh, ts):
         k = (mh, int(ts))
         if k in self.cache: return self.cache[k]
@@ -347,10 +378,22 @@ def cargar_avist():
             if t < A.get(k, 1 << 62): A[k] = t
     log("avistamientos BSC/RH", len(A)); return A
 
-def medir_dia(R, D, top_wh, eleg, vuelven, granja_tok, clases, avist):
-    """Entradas del top de D vs 1.000 sorteos de billeteras elegibles (sin el top)."""
+def medir_dia(R, D, top_wh, eleg, vuelven, granja_tok, clases, avist, topc):
+    """Entradas del top de D vs 1.000 sorteos de billeteras elegibles (sin el top). Sombras: salida espejo y top por consistencia."""
     E = Eval(R, D)
     if not E.ok: return None
+    sig = (dt.date.fromisoformat(D) + dt.timedelta(days=1)).isoformat()
+    wsel = np.fromiter(eleg | set(top_wh) | set(topc), dtype=np.int64)
+    V0 = R.ventas(D, wsel); V1 = R.ventas(sig, wsel)
+    if V0 is None or V1 is None: log(R.red, D, "sin ventas.npz: no se mide"); return None
+    VT = collections.defaultdict(list)
+    for V in (V0, V1):
+        for k, L in V.items(): VT[k] += L
+    def tventa(w, m, t):
+        L = VT.get((w, m))
+        if not L: return 0
+        x = [y for y in L if y > t]
+        return min(x) if x else 0
     wh, mh, q, fts, _ = R.pares(D); compra = q[:, 1] > 0
     AV = {}
     def visible(m, t):   # BSC/RH: la compra tiene que ser posterior al 1.er avistamiento del token por el escaneo
@@ -372,32 +415,36 @@ def medir_dia(R, D, top_wh, eleg, vuelven, granja_tok, clases, avist):
                 if not todas and not visible(m, t): continue
                 if m not in e or t < e[m][0]: e[m] = (t, w)
         return e
-    def neto(e):
-        tot = 0.0; lim = 0.0
+    CNT = [0, 0]
+    def neto(e, esp=False):
+        tot = 0.0; lim = 0.0; CNT[0] = CNT[1] = 0
         for m, (t, w) in e.items():
             if m in granja_tok: continue
-            r = E.res(m, t)[1]; tot += r
-            if limpio(m): lim += r
+            r = (E.espejo(m, t, tventa(w, m, t)) if esp else E.res(m, t))[1]; tot += r; CNT[0] += 1
+            if limpio(m): lim += r; CNT[1] += 1
         return tot, lim
     et = entradas(top_wh, todas=True) if R.red != "solana" else {}; filas = []
-    for m, (t, w) in sorted(et.items(), key=lambda x: x[1][0]):
-        tipo, r = E.res(m, t)
-        # 'visible' de la 1.ª compra visible del top en ese token (puede ser otra billetera/hora que la 1.ª absoluta)
-        filas.append([D, R.red, (R.T.get(m) or {}).get("mint", ""), str(w), int(t), tipo, round(r, 2), int(m in granja_tok), int(limpio(m)), int(w in vuelven), 0])
-    for m, (t, w) in sorted(entradas(top_wh).items(), key=lambda x: x[1][0]):
-        tipo, r = E.res(m, t)
-        filas.append([D, R.red, (R.T.get(m) or {}).get("mint", ""), str(w), int(t), tipo, round(r, 2), int(m in granja_tok), int(limpio(m)), int(w in vuelven), 1])
+    def fila(m, t, w, vis, conj):
+        tipo, r = E.res(m, t); te, re_ = E.espejo(m, t, tventa(w, m, t))
+        return [D, R.red, (R.T.get(m) or {}).get("mint", ""), str(w), int(t), tipo, round(r, 2), int(m in granja_tok), int(limpio(m)), int(w in vuelven), vis, te, round(re_, 2), conj]
+    # 'visible' = 1.ª compra del top posterior al avistamiento (puede ser otra billetera/hora que la 1.ª absoluta)
+    for m, (t, w) in sorted(et.items(), key=lambda x: x[1][0]): filas.append(fila(m, t, w, 0, "top"))
+    for m, (t, w) in sorted(entradas(top_wh).items(), key=lambda x: x[1][0]): filas.append(fila(m, t, w, 1, "top"))
+    for m, (t, w) in sorted(entradas(topc).items(), key=lambda x: x[1][0]): filas.append(fila(m, t, w, 1, "consistencia"))
     pool = np.array(sorted(eleg - set(top_wh)), dtype=np.int64)
     rng = np.random.default_rng(int(hashlib.md5(f"{R.red}{D}".encode()).hexdigest()[:8], 16))
-    az, azl, azv = [], [], []; k = len(vuelven)
+    az, azl, azv, aze, azel, azn, aznl = [], [], [], [], [], [], []; k = len(vuelven)
     for _ in range(SORTEOS):
-        if len(pool) == 0: az.append(0.0); azl.append(0.0); azv.append(0.0); continue
+        if len(pool) == 0: az.append(0.0); azl.append(0.0); azv.append(0.0); aze.append(0.0); azel.append(0.0); azn.append(0); aznl.append(0); continue
         s = rng.choice(pool, size=min(TOP, len(pool)), replace=False)
-        a, b = neto(entradas(int(x) for x in s)); az.append(round(a, 2)); azl.append(round(b, 2))
+        ee = entradas(int(x) for x in s)
+        a, b = neto(ee); az.append(round(a, 2)); azl.append(round(b, 2)); azn.append(CNT[0]); aznl.append(CNT[1])
+        a, b = neto(ee, esp=True); aze.append(round(a, 2)); azel.append(round(b, 2))
         if k:
             s2 = rng.choice(pool, size=min(k, len(pool)), replace=False); azv.append(round(neto(entradas(int(x) for x in s2))[0], 2))
         else: azv.append(0.0)
-    return {"dia": D, "red": R.red, "entradas": filas, "azar": az, "azar_limpios": azl, "azar_vuelven": azv, "n_vuelven": k, "pool": int(len(pool))}
+    return {"dia": D, "red": R.red, "entradas": filas, "azar": az, "azar_limpios": azl, "azar_vuelven": azv, "azar_espejo": aze, "azar_espejo_limpios": azel, "azar_n": azn, "azar_n_limpios": aznl,
+            "n_vuelven": k, "pool": int(len(pool))}
 
 # ---------------------------------------------------------------- FASE rank
 def fmt(x): return f"{x:,.0f}".replace(",", ".")
@@ -426,7 +473,7 @@ def rank():
             R.soltar((dt.date.fromisoformat(D) - dt.timedelta(days=VENT)).isoformat())
             rk = ranking(R, D)
             if rk is None: continue
-            filas, eleg, st, granja_tok = rk
+            filas, eleg, st, granja_tok, topc = rk
             if ya: tops[D] = [clave(red, r["billetera"]) for r in ya]
             else:
                 tops[D] = [x["wh"] for x in filas]; nuevos[D] = (filas, st); log(red, D, "top", len(filas), json.dumps(st))
@@ -434,7 +481,7 @@ def rank():
                 prev = [tops[k] for k in sorted(tops) if k < D]
                 antes = set(b for t in prev for b in t); ayer = set(prev[-1]) if prev else set()
                 vuelven = {w for w in tops[D] if w in antes and w not in ayer}
-                m = medir_dia(R, D, tops[D], eleg, vuelven, granja_tok, clases, avist)
+                m = medir_dia(R, D, tops[D], eleg, vuelven, granja_tok, clases, avist, topc)
                 if m:
                     m["stats"] = st; json.dump(m, open(f"{AGG}/med_{VERSION}/{red}_{D}.json", "w")); log(red, D, "medido entradas", len(m["entradas"]))
         dirs = direcciones(R, {x["wh"] for fl, _ in nuevos.values() for x in fl})
@@ -537,35 +584,51 @@ def informe_medicion():
         m = json.load(open(f)); M[m["red"]].append(m)
     L = ["MEDICIÓN TOP 100 vs AZAR (papel; top del día D armado solo con días anteriores; reglas en scripts/top100.py, fijadas 1-ene-2027)",
          f"Entrada {ENTRADA:.0f} USD, TP x{TP:g} / piso −{(1-PISO)*100:.0f} % / cierre {HORAS} h, costo {COSTO*100:.0f} %, rugs y sin datos −20, granja = no cobrable (aparte).",
-         "Formato: n | ganancias / pérdidas | neto | sin top3 | mitades | % azar ≥  (medido = sobre datos grabados; supuesto = costo 4 % y latencia 5 s)", ""]
+         "Formato: n | ganancias / pérdidas | neto | sin top3 | mitades | % azar ≥  (medido = sobre datos grabados; supuesto = costo 4 % y latencia 5 s)",
+         "Criterio de éxito (fijado 1-ene antes de medir las sombras): limpios y todas con neto > 0, sin top3 > 0, ambas mitades > 0 y azar ≥ ≤ 5 %;",
+         "después confirmar en ≥7 días nuevos (no vistos). Si no se cumple NO se cierra: siguiente ajuste con fecha (regla PHVA R12).", ""]
     ent_all = []
     for red in REDES:
         ms = sorted(M.get(red, []), key=lambda m: m["dia"])
         if not ms: L.append(f"{red}: sin días medidos todavía"); continue
         E = [e for m in ms for e in m["entradas"]]; ent_all += E
-        def linea(nombre, filtro, az=None):
+        def linea(nombre, filtro, az=None, col=6, azn=None):
             xs = [e for e in E if filtro(e)]
             if not xs: return f"  {nombre}: n 0"
-            r = [e[6] for e in xs]; g = sum(1 for x in r if x > 0); neto = sum(r); s3 = neto - sum(sorted(r)[-3:])
+            r = [e[col] for e in xs]; g = sum(1 for x in r if x > 0); neto = sum(r); s3 = neto - sum(sorted(r)[-3:])
             dias = sorted({e[0] for e in xs}); mid = dias[len(dias) // 2] if dias else ""
-            m1 = sum(e[6] for e in xs if e[0] < mid); m2 = sum(e[6] for e in xs if e[0] >= mid)
+            m1 = sum(e[col] for e in xs if e[0] < mid); m2 = sum(e[col] for e in xs if e[0] >= mid)
             paz = ""
-            if az is not None:
+            if az is not None and azn is not None:   # tamaños distintos: se compara el promedio por entrada
+                tot = np.sum(np.array(az), axis=0) / np.maximum(np.sum(np.array(azn), axis=0), 1); pe = neto / len(xs)
+                paz = f" | por entrada {pe:+.2f} | azar ≥ {100 * np.mean(tot >= pe):.1f} % (azar por entrada {float(np.mean(tot)):+.2f})"
+            elif az is not None:
                 tot = np.sum(np.array(az), axis=0); paz = f" | azar ≥ {100 * np.mean(tot >= neto):.1f} % (media azar {fmt(float(np.mean(tot)))})"
             return f"  {nombre}: n {len(xs)} | {g} / {len(xs) - g} | neto {fmt(neto)} | sin top3 {fmt(s3)} | mitades {fmt(m1)} / {fmt(m2)}{paz}"
         L.append(f"{red.upper()} ({ms[0]['dia']} .. {ms[-1]['dia']}, {len(ms)} días, medido)")
-        L.append(linea("contratos limpios", lambda e: e[10] == 1 and e[8] == 1 and e[7] == 0, [m["azar_limpios"] for m in ms]))
-        L.append(linea("todas (sin granja)", lambda e: e[10] == 1 and e[7] == 0, [m["azar"] for m in ms]))
-        L.append(linea("vuelven al top (sin granja)", lambda e: e[10] == 1 and e[7] == 0 and e[9] == 1, [m["azar_vuelven"] for m in ms if m["n_vuelven"]]))
-        L.append(linea("no vuelven (sin granja)", lambda e: e[10] == 1 and e[7] == 0 and e[9] == 0))
-        L.append(linea("granja: NO COBRABLE (no suma)", lambda e: e[10] == 1 and e[7] == 1))
+        T_ = lambda e: e[13] == "top" and e[10] == 1; C_ = lambda e: e[13] == "consistencia" and e[10] == 1
+        L.append(" A) top 100, salida TP x2 / piso −50 % / 24 h (regla principal)")
+        L.append(linea("contratos limpios", lambda e: T_(e) and e[8] == 1 and e[7] == 0, [m["azar_limpios"] for m in ms]))
+        L.append(linea("todas (sin granja)", lambda e: T_(e) and e[7] == 0, [m["azar"] for m in ms]))
+        L.append(linea("vuelven al top (sin granja)", lambda e: T_(e) and e[7] == 0 and e[9] == 1, [m["azar_vuelven"] for m in ms if m["n_vuelven"]]))
+        L.append(linea("no vuelven (sin granja)", lambda e: T_(e) and e[7] == 0 and e[9] == 0))
+        L.append(linea("granja: NO COBRABLE (no suma)", lambda e: T_(e) and e[7] == 1))
         if red != "solana":
-            L.append(linea("REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar)", lambda e: e[10] == 0 and e[7] == 0))
-        tipos = collections.Counter(e[5] for e in E if e[10] == 1 and e[7] == 0); L.append("  salidas: " + ", ".join(f"{k} {v}" for k, v in tipos.most_common()))
+            L.append(linea("REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar)", lambda e: e[13] == "top" and e[10] == 0 and e[7] == 0))
+        tipos = collections.Counter(e[5] for e in E if T_(e) and e[7] == 0); L.append("  salidas: " + ", ".join(f"{k} {v}" for k, v in tipos.most_common()))
+        L.append(" B) SOMBRA PHVA: mismo top 100, salida ESPEJO (vende cuando la billetera vende; sin TP/piso; 24 h)")
+        L.append(linea("contratos limpios", lambda e: T_(e) and e[8] == 1 and e[7] == 0, [m["azar_espejo_limpios"] for m in ms], 12))
+        L.append(linea("todas (sin granja)", lambda e: T_(e) and e[7] == 0, [m["azar_espejo"] for m in ms], 12))
+        L.append(" C) SOMBRA PHVA: top por CONSISTENCIA (≥10 tokens, ≥60 % ganadores), salida TP/piso  [azar = sorteos de A, por entrada]")
+        L.append(linea("contratos limpios", lambda e: C_(e) and e[8] == 1 and e[7] == 0, [m["azar_limpios"] for m in ms], 6, [m["azar_n_limpios"] for m in ms]))
+        L.append(linea("todas (sin granja)", lambda e: C_(e) and e[7] == 0, [m["azar"] for m in ms], 6, [m["azar_n"] for m in ms]))
+        L.append(" D) SOMBRA PHVA: consistencia + salida espejo  [azar = sorteos de B, por entrada]")
+        L.append(linea("contratos limpios", lambda e: C_(e) and e[8] == 1 and e[7] == 0, [m["azar_espejo_limpios"] for m in ms], 12, [m["azar_n_limpios"] for m in ms]))
+        L.append(linea("todas (sin granja)", lambda e: C_(e) and e[7] == 0, [m["azar_espejo"] for m in ms], 12, [m["azar_n"] for m in ms]))
         L.append("")
     open(f"{OUT}/medicion.txt", "w").write("\n".join(L) + "\n"); print("\n".join(L))
     with open(f"{OUT}/medicion_entradas.tsv", "w") as fo:
-        fo.write("dia\tred\ttoken\tbilletera_hash\tts_compra\tsalida\tresultado_usd\tgranja\tlimpio\tvuelve\tvisible\n")
+        fo.write("dia\tred\ttoken\tbilletera_hash\tts_compra\tsalida\tresultado_usd\tgranja\tlimpio\tvuelve\tvisible\tsalida_espejo\tresultado_espejo_usd\tconjunto\n")
         for e in ent_all: fo.write("\t".join(str(x) for x in e) + "\n")
 
 def xlsx(hoy):
