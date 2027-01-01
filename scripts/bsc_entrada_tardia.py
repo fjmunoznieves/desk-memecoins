@@ -37,6 +37,23 @@ def salida(v, i, pe):
     return 20 * (c / pe - 1), "fin"
 
 
+def trailing(v, i, pe, tr=0.15):
+    """27-dic (hallazgo GitHub, lista 144 #130): salida por trailing 15 % desde el máximo DE CIERRE tras la entrada; rug igual que arriba."""
+    mx = pe
+    for x in v[i + 1:]:
+        h, lo = float(x[2]), float(x[3])
+        if lo <= (1 - tr) * mx:
+            ps = min((1 - tr) * mx, float(x[1]))   # si la vela abre por debajo del corte (hueco), se vende a la apertura
+            if float(x[4]) < 0.5 * ps:   # vela de desplome (p. ej. retiro de liquidez): no se pudo vender al corte
+                if v[-1][0] - v[i][0] < 3600 and float(v[-1][4]) < 0.2 * pe: return -20.0, "rug"   # y el par muere: rug -20
+                ps = float(x[4])   # peor caso = cierre de esa vela
+            return 20 * (ps / pe - 1), ("tp" if ps > pe else "piso")
+        mx = max(mx, float(x[4]))   # máximo por CIERRE (las mechas de GT en pools finos no son vendibles)
+    c = float(v[-1][4])
+    if v[-1][0] - v[i][0] < 3600 and c < 0.5 * pe: return -20.0, "rug"
+    return 20 * (c / pe - 1), "fin"
+
+
 R = collections.defaultdict(list); sin = 0
 for tok, t, v in V:
     if not v: sin += 1; continue
@@ -58,6 +75,7 @@ for tok, t, v in V:
             i = next((i for i, x in enumerate(v) if float(x[4]) * oferta >= X), None)
             if i is None or i == 0 and float(v[0][4]) * oferta >= 2 * X: continue   # nació ya muy arriba: no es cruce
             u, m = salida(v, i, float(v[i][4])); R[(f"cruce {X // 1000}k MC", clase)].append((t, u - 20 * COSTO, m))
+            u, m = trailing(v, i, float(v[i][4])); R[(f"cruce {X // 1000}k MC trailing 15 %", clase)].append((t, u - 20 * COSTO, m))
 
 
 def linea(lab, X):
@@ -70,11 +88,14 @@ def linea(lab, X):
 
 
 out = [f"BSC 180 d: ¿entrar tarde pierde? | {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} | muestra {len(V)} pares, sin velas {sin}",
-       "Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20). Limpio = no modificable + venta simulada OK (t150). Cruce MC = cierre x oferta real.", ""]
+       "Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20). Limpio = no modificable + venta simulada OK (t150). Cruce MC = cierre x oferta real.",
+       "Trailing 15 %: máximo por cierre, venta al corte o a la apertura si la vela abre por debajo. Sin trailing en 'temprana': desde el precio de",
+       "lanzamiento las velas dan multiplicadores de miles (no ejecutables con la liquidez real), no se puede medir honesto.", ""]
 for clase, tit in (("limpio", "CONTRATOS LIMPIOS no modificables y venta simulada OK (cifra principal)"), ("modificable", "modificables (no cobrable)"),
                    ("trampa", "trampas (no cobrable)"), ("sin_revisar", "contrato sin revisar (no cobrable)")):
     out.append(f"== {tit} ==")
-    for ent in ("temprana", "tardía x1.75", "tardía x2", "tardía x3", "tardía x5", "cruce 50k MC", "cruce 100k MC"):
+    for ent in ("temprana", "tardía x1.75", "tardía x2", "tardía x3", "tardía x5", "cruce 50k MC",
+                "cruce 50k MC trailing 15 %", "cruce 100k MC", "cruce 100k MC trailing 15 %"):
         out.append(linea(ent, R[(ent, clase)]))
     out.append("")
 txt = "\n".join(out) + "\n"; open(D + "entrada_tardia_resumen.txt", "w").write(txt); print(txt)

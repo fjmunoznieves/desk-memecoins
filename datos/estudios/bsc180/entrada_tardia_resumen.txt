@@ -1,5 +1,7 @@
-BSC 180 d: ¿entrar tarde pierde? | 2027-01-01 15:29 UTC | muestra 5633 pares, sin velas 3742
+BSC 180 d: ¿entrar tarde pierde? | 2027-01-01 16:04 UTC | muestra 5633 pares, sin velas 3742
 Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20). Limpio = no modificable + venta simulada OK (t150). Cruce MC = cierre x oferta real.
+Trailing 15 %: máximo por cierre, venta al corte o a la apertura si la vela abre por debajo. Sin trailing en 'temprana': desde el precio de
+lanzamiento las velas dan multiplicadores de miles (no ejecutables con la liquidez real), no se puede medir honesto.
 
 == CONTRATOS LIMPIOS no modificables y venta simulada OK (cifra principal) ==
   temprana: n 1428 | tp 620 piso 251 rug 459 fin 98 | ganancias +11076.4 / pérdidas -13520.5 | neto -2444.1 | sin top3 -2496.9 | mitad 1 -1522.6 / mitad 2 -921.5 | por entrada -1.71
@@ -8,7 +10,9 @@ Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20)
   tardía x3: n 554 | tp 81 piso 122 rug 308 fin 43 | ganancias +1478.1 / pérdidas -8507.4 | neto -7029.3 | sin top3 -7082.1 | mitad 1 -3182.1 / mitad 2 -3847.2 | por entrada -12.69
   tardía x5: n 236 | tp 33 piso 64 rug 97 fin 42 | ganancias +610.2 / pérdidas -3071.8 | neto -2461.6 | sin top3 -2514.4 | mitad 1 -1115.7 / mitad 2 -1345.9 | por entrada -10.43
   cruce 50k MC: n 406 | tp 192 piso 87 rug 114 fin 13 | ganancias +3383.8 / pérdidas -3658.5 | neto -274.6 | sin top3 -327.4 | mitad 1 +1312.6 / mitad 2 -1587.2 | por entrada -0.68
+  cruce 50k MC trailing 15 %: n 406 | tp 135 piso 122 rug 132 fin 17 | ganancias +5124.9 / pérdidas -5207.8 | neto -82.8 | sin top3 -2547.5 | mitad 1 +3553.5 / mitad 2 -3636.3 | por entrada -0.20
   cruce 100k MC: n 387 | tp 159 piso 77 rug 137 fin 14 | ganancias +2798.4 / pérdidas -4057.2 | neto -1258.8 | sin top3 -1311.6 | mitad 1 +196.8 / mitad 2 -1455.6 | por entrada -3.25
+  cruce 100k MC trailing 15 %: n 387 | tp 152 piso 138 rug 79 fin 18 | ganancias +5068.0 / pérdidas -3535.4 | neto +1532.6 | sin top3 -745.9 | mitad 1 +3141.9 / mitad 2 -1609.3 | por entrada +3.96
 
 == modificables (no cobrable) ==
   temprana: n 367 | tp 234 piso 18 rug 65 fin 50 | ganancias +4150.7 / pérdidas -1789.5 | neto +2361.2 | sin top3 +2308.4 | mitad 1 +873.8 / mitad 2 +1487.4 | por entrada +6.43
@@ -17,7 +21,9 @@ Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20)
   tardía x3: n 233 | tp 31 piso 29 rug 140 fin 33 | ganancias +561.6 / pérdidas -3570.0 | neto -3008.4 | sin top3 -3061.2 | mitad 1 -1457.6 / mitad 2 -1550.8 | por entrada -12.91
   tardía x5: n 91 | tp 24 piso 10 rug 30 fin 27 | ganancias +422.4 / pérdidas -860.8 | neto -438.4 | sin top3 -491.2 | mitad 1 -78.0 / mitad 2 -360.4 | por entrada -4.82
   cruce 50k MC: n 164 | tp 62 piso 9 rug 85 fin 8 | ganancias +1091.2 / pérdidas -2034.8 | neto -943.6 | sin top3 -996.4 | mitad 1 -836.8 / mitad 2 -106.8 | por entrada -5.75
+  cruce 50k MC trailing 15 %: n 164 | tp 29 piso 27 rug 100 fin 8 | ganancias +1068.2 / pérdidas -2740.9 | neto -1672.7 | sin top3 -2380.1 | mitad 1 -1250.8 / mitad 2 -421.8 | por entrada -10.20
   cruce 100k MC: n 129 | tp 33 piso 17 rug 71 fin 8 | ganancias +586.9 / pérdidas -1817.5 | neto -1230.6 | sin top3 -1283.4 | mitad 1 -1134.6 / mitad 2 -96.0 | por entrada -9.54
+  cruce 100k MC trailing 15 %: n 129 | tp 34 piso 37 rug 50 fin 8 | ganancias +1131.2 / pérdidas -1629.5 | neto -498.3 | sin top3 -1225.9 | mitad 1 -868.7 / mitad 2 +370.5 | por entrada -3.86
 
 == trampas (no cobrable) ==
   temprana: n 96 | tp 86 piso 2 rug 3 fin 5 | ganancias +1531.0 / pérdidas -98.8 | neto +1432.2 | sin top3 +1379.4 | mitad 1 +740.2 / mitad 2 +692.0 | por entrada +14.92
@@ -26,7 +32,9 @@ Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20)
   tardía x3: n 88 | tp 68 piso 6 rug 10 fin 4 | ganancias +1212.4 / pérdidas -303.2 | neto +909.3 | sin top3 +856.5 | mitad 1 +584.9 / mitad 2 +324.4 | por entrada +10.33
   tardía x5: n 78 | tp 66 piso 4 rug 6 fin 2 | ganancias +1177.2 / pérdidas -184.0 | neto +993.2 | sin top3 +940.4 | mitad 1 +516.8 / mitad 2 +476.4 | por entrada +12.73
   cruce 50k MC: n 74 | tp 70 piso 1 rug 3 fin 0 | ganancias +1232.0 / pérdidas -79.6 | neto +1152.4 | sin top3 +1099.6 | mitad 1 +611.2 / mitad 2 +541.2 | por entrada +15.57
+  cruce 50k MC trailing 15 %: n 74 | tp 28 piso 18 rug 25 fin 3 | ganancias +13891.7 / pérdidas -782.1 | neto +13109.6 | sin top3 +346.3 | mitad 1 +10323.3 / mitad 2 +2786.3 | por entrada +177.16
   cruce 100k MC: n 75 | tp 65 piso 2 rug 8 fin 0 | ganancias +1144.0 / pérdidas -204.0 | neto +940.0 | sin top3 +887.2 | mitad 1 +611.2 / mitad 2 +328.8 | por entrada +12.53
+  cruce 100k MC trailing 15 %: n 75 | tp 25 piso 20 rug 27 fin 3 | ganancias +368929117.6 / pérdidas -818.6 | neto +368928298.9 | sin top3 +494.6 | mitad 1 +368926681.9 / mitad 2 +1617.0 | por entrada +4919043.99
 
 == contrato sin revisar (no cobrable) ==
   temprana: n 0
@@ -35,5 +43,7 @@ Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20)
   tardía x3: n 0
   tardía x5: n 0
   cruce 50k MC: n 0
+  cruce 50k MC trailing 15 %: n 0
   cruce 100k MC: n 0
+  cruce 100k MC trailing 15 %: n 0
 
