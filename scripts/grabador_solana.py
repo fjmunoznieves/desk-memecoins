@@ -5,6 +5,11 @@ Salida: datos/estudios/solana_min/AAAA-MM-DD/HH_<turno>.jsonl.gz (una línea por
 Variables: MINUTOS (duración del turno), VENTANA_MIN, TURNO (etiqueta)."""
 import asyncio, json, time, os, gzip, collections, datetime as dt
 MINUTOS = float(os.environ.get("MINUTOS", 340)); VENTANA = float(os.environ.get("VENTANA_MIN", 120)) * 60
+# 1-ene-2027 (Fran OK 11:51 UTC "OK cambiar grabador Solana"): medido 30-dic, de 62 tokens que pasaron 100k solo 7 tenían trades de curva
+# grabados (turnos de 1 h: solo se seguían los nacidos en el turno, 120 min). Ahora: (1) se ADOPTA cualquier token de pump.fun cuyo MC en
+# la curva llegue a UMBRAL_SOL aunque haya nacido en otro turno; (2) un token se deja de seguir por INACTIVIDAD (sin trades INACTIVO_MIN),
+# no por edad. Los trades de un token adoptado llevan "adop":1 en su primer evento.
+UMBRAL_SOL = float(os.environ.get("UMBRAL_SOL", 45)); INACTIVO = float(os.environ.get("INACTIVO_MIN", 45)) * 60
 TURNO = os.environ.get("TURNO", "x"); BASE = "datos/estudios/solana_min/"
 CAMPOS = ("txType", "mint", "traderPublicKey", "solAmount", "tokenAmount", "marketCapSol", "vSolInBondingCurve", "vTokensInBondingCurve",
           "newTokenBalance", "pool", "name", "symbol", "initialBuy", "bondingCurveKey", "signature")
@@ -95,7 +100,7 @@ async def sesion():
                 vivos[m["mint"]] = ahora
             elif tipo in ("buy", "sell"): n["trades"] += 1
             if ahora - ult_limpieza > 60:   # dejar de seguir los que pasaron su ventana
-                viejos = [k for k, t in vivos.items() if ahora - t > VENTANA]
+                viejos = [k for k, t in vivos.items() if ahora - t > INACTIVO]
                 for k in viejos: vivos.pop(k)
                 ult_limpieza = ahora; n["max_seguidos"] = max(n["max_seguidos"], len(vivos))
 async def logs(RPC):
@@ -115,10 +120,15 @@ async def logs(RPC):
             for e in decodificar(v.get("logs")):
                 if e["dex"] != "pf": continue
                 n["logs_trades_pf"] += 1
-                if e["clave"] in vivos:
+                adop = 0
+                if e["clave"] not in vivos and (e["precio"] or 0) * 1e9 >= UMBRAL_SOL:
+                    adop = 1; n["adoptados"] += 1
+                if e["clave"] in vivos or adop:
+                    vivos[e["clave"]] = time.time()   # última actividad
                     n["trades"] += 1
                     ev = dict(txType="buy" if e["compra"] else "sell", mint=e["clave"], trader=e["usuario"], sol=round(e["sol"], 6),
                               precio=e["precio"], ts=e["ts"], t=round(time.time(), 2), sig=v.get("signature"))
+                    if adop: ev["adop"] = 1
                     archivo().write(json.dumps(ev, separators=(",", ":")) + "\n"); PV.agregar(ev)
 async def logs_ps(RPC):
     import websockets
