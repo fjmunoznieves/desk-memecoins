@@ -1,0 +1,47 @@
+name: Venta simulada Solana con Jupiter (cotización, paper, solo lectura)
+# Lista de 144, ítem 138 / correcciones #11: ¿se puede vender cada token Solana de las reglas de papel y cuánto cuesta la ida y vuelta?
+# Solo manual. No firma ni envía transacciones: solo cotizaciones públicas de Jupiter y getAccountInfo del RPC público. Sin llaves.
+on:
+  workflow_dispatch:
+    inputs:
+      lista:
+        description: "Mints extra separados por coma (opcional)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  venta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            datos/papel_compradores.tsv
+            datos/papel_vivo.tsv
+            datos/estudios/quien/obj_sol_lista.tsv
+            datos/estudios/quien/sol_venta_sim.tsv
+          sparse-checkout-cone-mode: false
+      - name: Medir
+        env:
+          LISTA: ${{ inputs.lista }}
+          SEGUNDOS: "2700"
+        run: python scripts/sol_venta_sim.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          cp datos/estudios/quien/sol_venta_sim.tsv datos/estudios/quien/sol_venta_sim_resumen.txt /tmp/ || exit 1
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/estudios/quien && cp /tmp/sol_venta_sim.tsv /tmp/sol_venta_sim_resumen.txt datos/estudios/quien/
+            git add -f datos/estudios/quien/sol_venta_sim.tsv datos/estudios/quien/sol_venta_sim_resumen.txt
+            git diff --cached --quiet && exit 0
+            git commit -qm "venta simulada Solana (Jupiter) $(date -u +%FT%H:%MZ)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 10 + 3))
+          done
+          exit 1
