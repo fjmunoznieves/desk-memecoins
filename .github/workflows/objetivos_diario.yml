@@ -1,0 +1,30 @@
+name: Token objetivos diario (nuevos del día + re-chequeo 7 días, papel)
+# 1-ene-2027 (Fran 10:23 Col: token objetivos se actualiza solo cada día). Un trabajo: firmas nuevas de migración y luego
+# MC máximo de los nuevos + re-lectura de los migrados de los últimos 7 días. Lo lanza también la rutina horaria a las 04 UTC.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: objetivos-max
+jobs:
+  diario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Firmas nuevas y MC máximo
+        run: |
+          git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
+          sube() { git add datos/estudios/objetivos/ && git commit -qm "$1" || true
+            for i in $(seq 8); do git pull -q --rebase origin main && git push -q origin HEAD:main && return 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5)); done
+            echo "::error::objetivos diario: no pudo subir"; return 1; }
+          FASE=lista SEGUNDOS=2400 python3 scripts/objetivos_sol.py || true
+          sube "objetivos diario lista $(date -u +%F)"
+          for tramo in 1 2 3 4 5; do
+            FASE=max SHARD=0 NSHARDS=1 RECHEQUEO_DIAS=7 SEGUNDOS=2700 python3 scripts/objetivos_sol.py | tee /tmp/o.log || true
+            sube "objetivos diario max tramo $tramo $(date -u +%F)"
+            grep -q "quedan 0 " /tmp/o.log && break
+          done

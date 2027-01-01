@@ -65,10 +65,18 @@ if FASE == "lista":
 elif FASE == "max":
     SH = int(os.environ.get("SHARD", 0)); NS = int(os.environ.get("NSHARDS", 1)); OUT = f"{D}/sol_max_{SH:02d}.jsonl"
     hecho = set()
+    # 1-ene (Fran: re-chequeo diario): los migrados de los últimos RECHEQUEO_DIAS se vuelven a leer si su última lectura tiene >20 h,
+    # para que un token que cruza un tramo días después de nacer aparezca. La tabla se queda con la lectura más reciente por token.
+    RCH = float(os.environ.get("RECHEQUEO_DIAS", 0)) * 86400; AHORA = time.time(); ult_chk = {}
     for fx in glob.glob(f"{D}/sol_max_*.jsonl"):
         for l in open(fx):
-            try: hecho.add(json.loads(l)["sig"])
+            try:
+                x = json.loads(l)
+                if RCH and x.get("mig_ts", 0) >= AHORA - RCH:
+                    ult_chk[x["sig"]] = max(ult_chk.get(x["sig"], 0), x.get("chk_ts", x.get("mig_ts", 0)))
+                else: hecho.add(x["sig"])
             except Exception: pass
+    hecho |= {s for s, c in ult_chk.items() if c >= AHORA - 72000}
     F = [json.loads(l) for l in gzip.open(f"{D}/sol_firmas.jsonl.gz", "rt")]
     F = [x for x in F if x["t"] >= DESDE][SH::NS]
     F = [x for x in F if x["sig"] not in hecho]
@@ -94,7 +102,7 @@ elif FASE == "max":
             if p.get("dexId") != "pumpfun" and ((p.get("liquidity") or {}).get("usd") or 0) > e["liq"]: e["pool"], e["liq"] = p["pairAddress"], (p.get("liquidity") or {}).get("usd") or 0
         for sig, (m, tm) in mints.items():
             e = ds.get(m) or {}; pool = e.get("pool"); nac = e.get("nac") or tm
-            row = {"sig": sig, "mint": m, "sym": e.get("sym"), "mig_ts": tm, "nac_ts": nac, "pool": pool, "max_mc": None, "cruces": {}}
+            row = {"sig": sig, "mint": m, "sym": e.get("sym"), "mig_ts": tm, "chk_ts": int(time.time()), "nac_ts": nac, "pool": pool, "max_mc": None, "cruces": {}}
             if not pool:
                 r = get(f"{G}/tokens/{m}/pools?page=1"); time.sleep(2.1)
                 P = [(q["attributes"]["address"], ((q.get("relationships") or {}).get("dex") or {}).get("data", {}).get("id")) for q in (r or {}).get("data") or []]
