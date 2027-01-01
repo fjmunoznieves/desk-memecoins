@@ -110,7 +110,7 @@ def resumen(solusd):
     L = open(OUT).read().splitlines(); h = L[0].split("\t"); R = [dict(zip(h, l.split("\t"))) for l in L[1:]]
     out = [f"VENTA SIMULADA SOLANA (Jupiter, cotización, paper) | {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} | SOL {solusd:.2f} USD | entrada {USD:.0f} USD | slippage máx {SLIP/100:.0f} %",
            "Cotización del momento de la corrida (no del momento de entrada). Sin ruta de venta = no vendible hoy = -20 USD (medido).",
-           "grupo | n | con compra | vendibles | no vendibles | ida y vuelta mediana % | peor 10 % | pierde >10 % en ida y vuelta | freeze | mint_auth | Token-2022"]
+           "grupo | n | con compra | vendibles | no vendibles | ida y vuelta mediana % | peor 10 % | pierde >10 % en ida y vuelta | freeze | mint_auth | Token-2022 (normal en pump.fun nuevo) | con transferFee/otras ext. de riesgo"]
     for g in sorted({r["grupo"] for r in R}):
         X = [r for r in R if r["grupo"] == g]
         comp = [r for r in X if r["compra_ok"] == "1"]; ven = [r for r in X if r["venta_ok"] == "1"]
@@ -118,7 +118,7 @@ def resumen(solusd):
         med = f"{statistics.median(iv):.1f}" if iv else "-"
         p10 = f"{iv[max(0, len(iv)//10 - 1)]:.1f}" if iv else "-"
         out.append(f"{g} | {len(X)} | {len(comp)} | {len(ven)} | {len(X)-len(ven)} | {med} | {p10} | {sum(1 for v in iv if v < -10)} | "
-                   f"{sum(r['freeze']=='si' for r in X)} | {sum(r['mint_auth']=='si' for r in X)} | {sum(r['prog']=='t22' for r in X)}")
+                   f"{sum(r['freeze']=='si' for r in X)} | {sum(r['mint_auth']=='si' for r in X)} | {sum(r['prog']=='t22' for r in X)} | {sum(any(k in r['ext'] for k in ('transferFee','permanentDelegate','nonTransferable','transferHook','pausable')) for r in X)}")
     e = collections.Counter(r["compra_err"] or r["venta_err"] for r in R if r["venta_ok"] != "1")
     out.append("motivos sin venta: " + ", ".join(f"{k} {v}" for k, v in e.most_common(8)))
     out.append("contadores: " + json.dumps(n))

@@ -24,6 +24,7 @@ jobs:
             datos/papel_vivo.tsv
             datos/estudios/quien/obj_sol_lista.tsv
             datos/estudios/quien/sol_venta_sim.tsv
+            datos/estudios/quien/sol_venta_sim_resumen.txt
           sparse-checkout-cone-mode: false
       - name: Medir
         env:
@@ -38,7 +39,7 @@ jobs:
           for i in 1 2 3 4 5 6; do
             git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
             mkdir -p datos/estudios/quien && cp /tmp/sol_venta_sim.tsv /tmp/sol_venta_sim_resumen.txt datos/estudios/quien/
-            git add -f datos/estudios/quien/sol_venta_sim.tsv datos/estudios/quien/sol_venta_sim_resumen.txt
+            git add --sparse -f datos/estudios/quien/sol_venta_sim.tsv datos/estudios/quien/sol_venta_sim_resumen.txt
             git diff --cached --quiet && exit 0
             git commit -qm "venta simulada Solana (Jupiter) $(date -u +%FT%H:%MZ)"
             git push -q origin HEAD:main && exit 0
