@@ -231,8 +231,36 @@ def sin_suerte(textos_extra):
         anota("OK", "sin_suerte", "suerte_ok", f"palabra prohibida ausente en {len(fs)} reportes revisados", "14")
 
 
+def plan_mejora():
+    """R12 (Fran 1-ene 11:24 Col): plan de mejoramiento (PHVA) en TODO. Nada se cierra como 'no sirve',
+    'imposible' u 'obsoleto': se ajusta a una versión medible con su siguiente paso y fecha."""
+    malos = 0
+    f = "datos/phva_registro.tsv"
+    if os.path.exists(f):
+        for r in csv.DictReader(open(f, encoding="utf-8"), delimiter="\t"):
+            est = (r.get("estado") or "").lower()
+            if re.search(r"cerrad|descartad|imposible|obsolet", est):
+                malos += 1; anota("FALLA", "plan_mejora", f"phva_cerrada:{r.get('id')}", f"hipótesis {r.get('id')} {r.get('hipotesis','')[:40]} en estado '{est}' sin plan de mejora", "PHVA")
+            elif not (r.get("mejora") or "").strip() or not (r.get("fecha_proxima") or "").strip():
+                malos += 1; anota("FALLA", "plan_mejora", f"phva_sin_mejora:{r.get('id')}", f"hipótesis {r.get('id')} {r.get('hipotesis','')[:40]} sin mejora o sin fecha próxima", "PHVA")
+    t = "datos/tablero_pendientes.csv"
+    if not os.path.exists(t):
+        anota("FALLA", "plan_mejora", "tablero_no_existe", "datos/tablero_pendientes.csv no existe", "PHVA")
+    else:
+        for r in csv.DictReader(open(t, encoding="utf-8-sig")):
+            e, q, fe = r.get("estado", ""), (r.get("que_falta_o_prueba") or ""), (r.get("fecha") or "")
+            if re.search(r"PROPONGO CERRAR|imposible|obsolet", q, re.I):
+                malos += 1; anota("FALLA", "plan_mejora", f"tablero_cierre:{r['n']}", f"pendiente #{r['n']} propuesto como imposible/obsoleto en vez de ajustarlo", "PHVA")
+            elif e == "🚧" and (not fe.strip() or not q.strip()):
+                malos += 1; anota("FALLA", "plan_mejora", f"tablero_sin_fecha:{r['n']}", f"pendiente #{r['n']} en trabajo sin fecha o sin siguiente paso", "PHVA")
+            elif e == "✅" and not q.strip():
+                malos += 1; anota("FALLA", "plan_mejora", f"tablero_sin_prueba:{r['n']}", f"pendiente #{r['n']} marcado ✅ sin prueba", "PHVA")
+    if not malos:
+        anota("OK", "plan_mejora", "plan_mejora_ok", "toda hipótesis y todo pendiente tiene siguiente paso con fecha; nada cerrado como imposible", "PHVA")
+
+
 def main():
-    corridas(); phva(); cifra_completa(); datos_frescos(); congeladas()
+    corridas(); phva(); cifra_completa(); datos_frescos(); congeladas(); plan_mejora()
     if not any(x[1] == "base_sin_filtro" for x in res):
         anota("OK", "base_sin_filtro", "base_ok", "ninguna cifra diaria es la base sin filtro", "42")
     enc = f"CONTROL DE RUTINA (paper, automático sin Claude) | {AHORA:%Y-%m-%d %H:%M} UTC = {AHORA.astimezone(COL):%Y-%m-%d %I:%M %p} Colombia"
@@ -256,7 +284,7 @@ def main():
     por_regla = {}
     for r in reglas:
         por_regla.setdefault(r["chequeo"], r["id"])
-    for chequeo in ["corridas", "relevo_solo", "phva_medida", "phva_fechas", "cifra_completa", "base_sin_filtro", "datos_frescos", "congeladas", "sin_suerte", "hora_colombia", "reglas"]:
+    for chequeo in ["corridas", "relevo_solo", "phva_medida", "phva_fechas", "cifra_completa", "base_sin_filtro", "datos_frescos", "congeladas", "sin_suerte", "plan_mejora", "hora_colombia", "reglas"]:
         xs = [x for x in res if x[1] == chequeo]
         if not xs: continue
         nf = sum(1 for x in xs if x[0] == "FALLA")
