@@ -1,0 +1,20 @@
+TEMÁTICA por token Solana (pump.fun migrados 17-dic..1-ene, MC máx medido GT 1 h) | n con nombre 6833 de 7937
+Temática por palabras clave (criterio). Mitad 1 = 17-24 dic, mitad 2 = 25-dic..1-ene (hora Colombia). % >=300k y % <100k MEDIDOS.
+tema | m1 n | m1 >=300k | m1 <100k | m2 n | m2 >=300k | m2 <100k | ¿separa? (>=1,5x el total en las dos mitades, n>=30)
+TODOS | 3603 | 9.7 % | 81.2 % | 3230 | 12.8 % | 78.8 % | referencia
+sin noticia | 3017 | 8.8 % | 82.6 % | 2259 | 9.7 % | 81.9 % | no
+otro | 2085 | 9.8 % | 81.8 % | 1905 | 12.8 % | 79.0 % | no
+noticia GDELT 48 h | 586 | 14.0 % | 73.9 % | 971 | 19.8 % | 71.4 % | no
+animal | 612 | 4.2 % | 88.9 % | 449 | 5.1 % | 86.0 % | no
+cripto_meta | 459 | 8.7 % | 82.4 % | 453 | 7.7 % | 85.2 % | no
+fiestas | 318 | 11.0 % | 73.0 % | 317 | 22.4 % | 69.1 % | no
+ia_tecno | 160 | 13.8 % | 72.5 % | 114 | 7.0 % | 84.2 % | no
+politica | 144 | 3.5 % | 83.3 % | 95 | 4.2 % | 85.3 % | no
+serie_united_states | 50 | 86.0 % | 8.0 % | 46 | 97.8 % | 2.2 % | SÍ
+comida | 41 | 7.3 % | 87.8 % | 23 | 4.3 % | 95.7 % | no
+anime_juego | 35 | 14.3 % | 71.4 % | 22 | 0.0 % | 90.9 % | no
+chino_asia | 21 | 4.8 % | 81.0 % | 27 | 3.7 % | 77.8 % | no
+persona_famosa | 9 | 0.0 % | 88.9 % | 14 | 0.0 % | 92.9 % | no
+
+Limitación: solo tokens con nombre en DexScreener/GT; tokens sin pool vivo a veces no tienen nombre (se dice el n). No hay plata en esta tabla:
+es la tasa de llegada; cualquier temática que separe tendría que pasar a regla con entrada, salida, -20 por rug, sin top3 y mitades (con OK de Fran).
