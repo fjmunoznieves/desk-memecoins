@@ -27,13 +27,16 @@ jobs:
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
           du -sh datos/estudios/plat_min || true
           rm -rf /tmp/pm && cp -r datos/estudios/plat_min /tmp/pm || { echo "::error::Grabador plataformas: sin datos"; exit 1; }
-          for i in $(seq 14); do
-            rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$(cd $GITHUB_WORKSPACE && git remote get-url origin)"
-            git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
-            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
-            mkdir -p plat_min && cp -r /tmp/pm/* plat_min/ && git add plat_min
-            git diff --cached --quiet || git commit -q -m "Grabador plataformas turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
-            git -c http.extraheader="$(cd $GITHUB_WORKSPACE && git config --get http.https://github.com/.extraheader)" push -q origin datos-solana-min && exit 0
-            cd $GITHUB_WORKSPACE; sleep $((RANDOM % 40 + 5))
+          # 1-ene: clonar la rama UNA vez y reintentar con fetch+rebase y timeouts (el turno h13 quedó colgado 2 h en fetch)
+          H="$(git config --get http.https://github.com/.extraheader)"; URL="$(git remote get-url origin)"
+          rm -rf /tmp/rama && mkdir /tmp/rama && cd /tmp/rama && git init -q && git remote add origin "$URL"
+          git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
+          timeout 900 git -c http.extraheader="$H" fetch -q --depth 1 origin datos-solana-min && git checkout -q -b datos-solana-min FETCH_HEAD || git checkout -q --orphan datos-solana-min
+          mkdir -p plat_min && cp -r /tmp/pm/* plat_min/ && git add plat_min
+          git diff --cached --quiet || git commit -q -m "Grabador plataformas turno ${{ inputs.turno }} $(date -u +%FT%H:%MZ)"
+          for i in $(seq 20); do
+            timeout 300 git -c http.extraheader="$H" push -q origin HEAD:datos-solana-min && exit 0
+            sleep $((RANDOM % 15 + 3))
+            timeout 300 git -c http.extraheader="$H" fetch -q origin datos-solana-min && git rebase -q FETCH_HEAD || { git rebase --abort 2>/dev/null; echo "rebase falló intento $i"; }
           done
           echo "::error::Grabador plataformas: no pudo guardar"; exit 1
