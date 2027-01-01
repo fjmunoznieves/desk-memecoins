@@ -1,0 +1,15 @@
+MIG-V (migración + vol 1.ª vela <= 5,6 % MC, TP x3 / piso -20 %, 6 % costos, 20 USD) | 2027-01-01 15:36 UTC
+Todo MEDIDO sobre velas GT de 1 min ya guardadas; sin top3 = quitando las 3 mejores; mitades por fecha de migración.
+
+== Z 180 d (mig180): 8879 tokens, 7856 con velas válidas, 1023 sin datos | migraciones 2026-06-12 .. 2026-12-06
+   MIG-V: n 2171 | ganan 302 +8732.1 / pierden 1869 -21263.0 | neto -12530.9 | sin top3 -12647.3 | mitades -6693.2 / -5837.7 | TP x3 211
+   BASE (toda migración, misma salida): n 7856 | ganan 717 +24366.9 / pierden 7139 -70939.3 | neto -46572.3 | sin top3 -46688.7 | mitades -21293.4 / -25278.9 | TP x3 610
+   contra azar (2.000 sorteos de 2171 migraciones): 27.2 % de sorteos iguales o mejores; mediana azar -12869.2
+   peor caso si los 1023 sin datos hubieran dado señal y valieran -20 USD: MIG-V -32990.9 (supuesto)
+
+== M observado (grabador desde 4-dic): 5424 tokens, 4722 con velas válidas, 702 sin datos | migraciones 2026-12-04 .. 2026-12-12
+   MIG-V: n 1884 | ganan 368 +9443.1 / pierden 1516 -17928.7 | neto -8485.7 | sin top3 -8602.1 | mitades -3591.0 / -4894.7 | TP x3 230
+   BASE (toda migración, misma salida): n 4722 | ganan 548 +16149.4 / pierden 4174 -40528.2 | neto -24378.8 | sin top3 -24495.2 | mitades -11154.1 / -13224.7 | TP x3 401
+   contra azar (2.000 sorteos de 1884 migraciones): 0.9 % de sorteos iguales o mejores; mediana azar -9721.1
+   peor caso si los 702 sin datos hubieran dado señal y valieran -20 USD: MIG-V -22525.7 (supuesto)
+
