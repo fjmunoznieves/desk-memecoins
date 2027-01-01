@@ -1,0 +1,28 @@
+MEDICIÓN TOP 100 vs AZAR (papel; top del día D armado solo con días anteriores; reglas en scripts/top100.py, fijadas 1-ene-2027)
+Entrada 20 USD, TP x2 / piso −50 % / cierre 24 h, costo 4 %, rugs y sin datos −20, granja = no cobrable (aparte).
+Formato: n | ganancias / pérdidas | neto | sin top3 | mitades | % azar ≥  (medido = sobre datos grabados; supuesto = costo 4 % y latencia 5 s)
+
+SOLANA (2026-12-11 .. 2026-12-30, 20 días, medido)
+  contratos limpios: n 726 | 238 / 488 | neto -1.995 | sin top3 -2.051 | mitades -1.593 / -403 | azar ≥ 97.9 % (media azar -912)
+  todas (sin granja): n 1744 | 469 / 1275 | neto -6.462 | sin top3 -6.517 | mitades -5.100 / -1.362 | azar ≥ 26.5 % (media azar -6.984)
+  vuelven al top (sin granja): n 31 | 8 / 23 | neto -152 | sin top3 -207 | mitades -92 / -61 | azar ≥ 34.8 % (media azar -215)
+  no vuelven (sin granja): n 1713 | 461 / 1252 | neto -6.310 | sin top3 -6.365 | mitades -4.964 / -1.346
+  granja: NO COBRABLE (no suma): n 22 | 9 / 13 | neto 31 | sin top3 -24 | mitades 69 / -38
+  salidas: piso 817, tp 425, cierre 347, rug 126, sin_datos 29
+
+BSC (2026-12-15 .. 2026-12-30, 16 días, medido)
+  contratos limpios: n 176 | 47 / 129 | neto -552 | sin top3 -607 | mitades -460 / -92 | azar ≥ 100.0 % (media azar 1.044)
+  todas (sin granja): n 673 | 119 / 554 | neto -6.142 | sin top3 -6.197 | mitades -2.653 / -3.489 | azar ≥ 100.0 % (media azar -1.717)
+  vuelven al top (sin granja): n 34 | 12 / 22 | neto -41 | sin top3 -96 | mitades -36 / -6 | azar ≥ 60.6 % (media azar -45)
+  no vuelven (sin granja): n 639 | 107 / 532 | neto -6.101 | sin top3 -6.156 | mitades -2.651 / -3.450
+  granja: NO COBRABLE (no suma): n 8 | 1 / 7 | neto -71 | sin top3 -74 | mitades -3 / -68
+  salidas: rug 272, piso 165, cierre 149, tp 87
+
+ROBINHOOD (2026-12-15 .. 2026-12-30, 16 días, medido)
+  contratos limpios: n 168 | 86 / 82 | neto 224 | sin top3 169 | mitades 281 / -57 | azar ≥ 97.7 % (media azar 805)
+  todas (sin granja): n 819 | 261 / 558 | neto -828 | sin top3 -883 | mitades -529 / -299 | azar ≥ 100.0 % (media azar 551)
+  vuelven al top (sin granja): n 17 | 14 / 3 | neto 133 | sin top3 78 | mitades -5 / 138 | azar ≥ 2.5 % (media azar 3)
+  no vuelven (sin granja): n 802 | 247 / 555 | neto -961 | sin top3 -1.016 | mitades -662 / -299
+  granja: NO COBRABLE (no suma): n 22 | 2 / 20 | neto -116 | sin top3 -123 | mitades -56 / -60
+  salidas: cierre 633, tp 76, piso 61, sin_datos 28, rug 21
+
