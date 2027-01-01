@@ -1,0 +1,25 @@
+name: sonda_rh_venta_falla
+# 1-ene (lista 144 #135): diagnóstico de las ventas fallidas del bot RH en papel. Manual, solo lectura (simulación).
+on: {workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - name: Sonda
+        run: pip install -q eth-abi && mkdir -p datos/estudios/rh_bot && timeout 2100 python3 scripts/sonda_rh_venta_falla.py || true
+      - name: Guardar
+        if: always()
+        run: |
+          cp datos/estudios/rh_bot/venta_falla_diag.* /tmp/ || exit 1
+          for i in $(seq 14); do
+            git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/estudios/rh_bot && cp /tmp/venta_falla_diag.* datos/estudios/rh_bot/
+            git add datos/estudios/rh_bot && git -c user.name=desk -c user.email=desk@users.noreply.github.com commit -qm "sonda_rh_venta_falla" || true
+            git push -q origin HEAD:main && exit 0
+            sleep $((RANDOM % 30 + 5))
+          done
+          exit 1
