@@ -46,7 +46,7 @@ for t, r in first.items():
         if not real: clase = "granja_sin_par"
         else:
             m = CL.get(tl)
-            clase = "sin_clase" if m is None else ("pasa_venta" if m[0] == "pasa" and (m[1] or 0) >= 1 else ("pasa" if m[0] == "pasa" else "rech_" + m[0]))
+            clase = "sin_clase" if m is None else ("pasa_venta" if m[0] == "pasa" and (m[1] or 0) >= 1 else ("pasa" if m[0] == "pasa" else ("sin_dato" if m[0] == "sin_dato" else "rech_" + m[0])))
     P.append(dict(t=t, cad=cad, ts=ts, p=float(r["puntaje"]) if r["puntaje"] else None, mc=float(r["mc"] or 0), path=path, op=op, clase=clase, v5=V5.get(t)))
 def sim(x, tp, piso):
     if x["path"] is None: return -20.0   # sin velas tras 24 h = rug/sin datos
@@ -96,6 +96,7 @@ for regla in ("W5", "TRANQUILOS"):
             print(linea("LIMPIOS (filtro anti-granja pasa, cond. 4)", [x for x in X if x["clase"] in ("pasa", "pasa_venta")], tp, piso, reales))
             print(linea("LIMPIOS + >=1 venta externa previa (cond. 1+4)", [x for x in X if x["clase"] == "pasa_venta"], tp, piso, reales))
             print(linea("reales sin clase (cond. 4 sin verificar)", [x for x in X if x["clase"] == "sin_clase"], tp, piso))
+            print(linea("reales sin compradores leídos en la ventana (sin_dato)", [x for x in X if x["clase"] == "sin_dato"], tp, piso))
             print(linea("NO COBRABLE rechazados por granja (mayoría grupo / pocos externos)", [x for x in X if x["clase"].startswith("rech_")], tp, piso))
             print(linea("NO COBRABLE granja sin par DS", [x for x in X if x["clase"] == "granja_sin_par"], tp, piso))
         print(linea("BASE sin filtro", X, tp, piso))

@@ -12,7 +12,8 @@ Condiciones: (1) compra y venta real de terceros  (2) no rug: liquidez quemada/b
   (4) filtro anti-granja = scripts/filtro_rug.py (grupo = billetera en >=10 tokens o vía fábrica 0x37dc/router; rechaza si >50 %
       de las compras previas son del grupo o hay <5 externos). Umbrales = CRITERIO fijado el 1-ene, no optimizados.
   (2) retiro de liquidez (c1) y venta del creador (c2) NO están en el histórico (necesitan RPC): ver cada regla.
-Fuentes nuevas de hoy (scripts fuera del repo, salida abajo): w5_tranq_5cond.py, resto_5cond.py, min1_ajuste.py.
+Fuentes nuevas de hoy: scripts/reglas_5cond/ (w5_tranq_5cond.py, resto_5cond.py, min1_ajuste.py), salida en los anexos.
+Tope de vela x50 de medicion_w: 0 entradas W5/TRANQUILOS descartadas por él (medido).
 Veredicto: SIRVE = cumple (1)(2)(4) medidas + limpio neto +, sin top3 +, azar <5 %, en 180 d Y observado. Hoy ninguna llega.
 Criterio de éxito de cada ajuste (fijado ANTES de medir): >=30 casos nuevos (días no vistos), neto +, sin top3 +, azar <5 %.
 
@@ -23,23 +24,29 @@ Criterio de éxito de cada ajuste (fijado ANTES de medir): >=30 casos nuevos (d�
   RH 180 d cruce 50k TP x3/-50 (= salida W5 RH), filtro pasa: n 207 | +3756,2 / -839,5 | +2916,7 | s3 +2355,7 | azar 82,8 % | +1158,1 / +1758,6
      (datos/estudios/quien/filtro_rug_hist_resumen.txt; el filtro NO mejora al azar: la base RH 180 d ya es +)
   BSC 180 d cruce 50k limpios: n 406 | +3383,8 / -3658,5 | -274,6 | s3 -327,4 | sin azar | +1312,6 / -1587,2 (bsc180/entrada_tardia_resumen.txt)
-OBSERVADO 3-dic a 31-dic (población W, 1.ª vista; velas 15 min de medicion_frente_w) [medido, costo 6 % supuesto]:
-  LIMPIOS RH (filtro pasa): n 8 | +190,6 / -21,9 | +168,7 | s3 +44,8 | azar 0,6 % | +55,6 / +113,0   (8/8 con venta externa previa)
-  LIMPIOS BSC (filtro pasa): n 15 | +126,8 / -76,9 | +49,9 | s3 -73,5 | azar 36,5 % | +90,5 / -40,6
-     + >=1 venta externa previa: n 12 | +99,2 / -61,3 | +37,9 | s3 -61,3 | azar 35,2 %
+OBSERVADO 3-dic a 31-dic (población W, 1.ª vista; velas 15 min de medicion_frente_w) [medido, costo 6 % supuesto].
+  Clase anti-granja: filtro_rug_hist + lectura en cadena de HOY (run 53171080162, 17:10-17:5x UTC, 193/194 tokens leídos):
+  LIMPIOS RH (filtro pasa): n 24 | +491,8 / -88,3 | +403,6 | s3 +264,1 | azar 0,0 % | +167,4 / +236,1
+     + >=1 venta externa previa (cond. 1): n 23 | +483,0 / -88,3 | +394,7 | s3 +255,2 | azar 0,0 %
+     solo 21-dic a 1-ene (días no vistos al ajustar W5): n 4 +113,0 -> casi todo es de la muestra de aprendizaje 3-20 dic
+  LIMPIOS BSC (filtro pasa): n 131 | +516,1 / -626,6 | -110,5 | s3 -346,7 | azar 97,7 % | +70,4 / -180,9 ; 21-dic a 1-ene n 59 -232,9
+     + >=1 venta externa previa: n 125 | +488,4 / -591,8 | -103,3 | s3 -339,6 | azar 96,8 %
   Solana (sin filtro de billeteras; pump sin par = rug -20): n 180 | +341,2 / -1354,6 | -1013,5 | s3 -1253,9 | azar 27,4 % | -535,4 / -478,1
-  reales SIN CLASE anti-granja (cond. 4 sin verificar): BSC n 176 +585,0 s3 +137,3 | RH n 55 +287,4 s3 +147,5
-  NO COBRABLE: BSC granja sin par n 690 -3135,9 (366 sin velas) | RH granja/rug sin par n 3578 -53187,2 (2831 sin velas = -20)
+     (solo los que siguen en DexScreener: n 119 -387,0)
+  reales sin compradores en la ventana (sin_dato): BSC n 31 +322,5 | RH n 9 +44,9 ; sin pool hoy (no leídos): BSC n 28 +383,0 | RH n 22 +11,3
+  NO COBRABLE granja (mayoría grupo/pocos externos): BSC n 10 +92,4 | RH n 19 +55,3
+  NO COBRABLE granja/rug sin par DS: BSC n 690 -3135,9 (366 sin velas) | RH n 3578 -53187,2 (2831 sin velas = -20)
   BASE sin filtro: Sol n 489 -774,2 | BSC n 890 -2448,5 | RH n 3652 -52672,2
+  (azar = sorteos del mismo n entre todos los tokens REALES de la misma red con la misma salida)
 EN VIVO sombra desde 31-dic 08:15 UTC (datos/w5_sombra_resumen.txt) [medido]:
   Sol n 7 | +99,6 / -57,7 | +41,9 | s3 -45,5 ; BSC n 10 | +151,5 / -118,3 | +33,2 | s3 -114,0 ; RH 0 cerradas de 63 "sin velas aún"
   FALLA DE MEDICIÓN hallada hoy: RH W5 no cierra ninguna (sin velas GT para pools RH); el bloque W5 no aplica "sin velas tras 24 h = -20".
-Condiciones: (1) medida solo en 23 EVM limpios (20/23 con venta externa) | (2) rugs -20 sí; venta simulada y LP NO cruzados con W5
-  | (3) pendiente 2-ene | (4) medida en 43 de 274 EVM reales (23 pasan, 20 granja); 194 sin clase en lectura de cadena HOY (run abajo) | Solana: (1)(4) no medidas.
-VEREDICTO: NO SIRVE TODAVÍA (RH limpios +168,7 con n 8 no alcanza n>=30; Solana pierde; BSC limpios no supera azar).
+Condiciones: (1) RH 23/24 y BSC 125/131 limpios con venta externa previa | (2) rugs -20 sí; venta simulada y LP NO cruzados con W5
+  | (3) pendiente 2-ene | (4) medida: BSC 141 de 200 reales, RH 43 de 74 | Solana: (1)(4) no medidas.
+VEREDICTO: NO SIRVE TODAVÍA. RH limpios +403,6 azar 0,0 % pero n 24 (<30) y solo 4 en días no vistos; BSC limpios pierden; Solana pierde.
 SIGUIENTE AJUSTE:
-  a) 1-ene 17:10 UTC workflow ay_w5tq_cadena.yml, run 53171080162 (compradores/vendedores en cadena de 194 W5/TRANQUILOS sin clase) -> clasificar y
-     recalcular limpios W5 BSC/RH: 2-ene 14:00 UTC.
+  a) HECHO hoy (run 53171080162): clases arriba. Siguiente: W5 RH limpio en sombra con filtro anti-granja al entrar desde 2-ene;
+     revisión 9-ene con el criterio fijo (>=30 nuevas). W5 BSC: probar salida TRANQUILOS x3/-50 y corte de puntaje en limpios (aprende <21-dic, prueba >=21-dic): 3-ene.
   b) sombra W5 RH: usar precio de cadena (lector RH min1) + regla "sin velas tras 24 h = -20" en el bloque W5: 2-ene.
   c) Solana W5: cruzar con huella bundled/scam en cadena (sol_bundle2, badattrading: SCAM w5 -300,4) en W5 Sol 3-31 dic: 3-ene.
 
@@ -119,19 +126,22 @@ SIGUIENTE AJUSTE: a) resultado bsc_lp (retiro de liquidez al entrar/mientras/des
 ----------------------------------------------------------------------------------------------------------------
 180 d [medido] RH 180 d tranquilo filtro pasa: n 60 | +1174,6 / -302,5 | +872,1 | s3 +333,5 | azar 71,1 % | +374,1 / +498,1
   + venta externa previa: n 57 | +1174,6 / -280,1 | +894,5 | s3 +355,9 | azar 64,7 %.  BSC y Solana 180 d: no medido (falta v5 en 180 d).
-OBSERVADO 3-dic a 31-dic [medido, costo 6 %]:
-  LIMPIOS RH (pasa): n 4 | +99,2 / -12,3 | +86,9 | s3 -12,3 | azar 4,0 % | +10,1 / +76,8
-  LIMPIOS BSC (pasa): n 8 | +89,2 / -34,6 | +54,6 | s3 -27,9 | azar 16,4 % | +32,3 / +22,3  (+venta n 6 +28,9 azar 27,2 %)
+OBSERVADO 3-dic a 31-dic [medido, costo 6 %] (clase anti-granja con la lectura en cadena de hoy, run 53171080162):
+  LIMPIOS BSC (pasa): n 52 | +537,6 / -233,7 | +304,0 | s3 +179,4 | azar 0,5 % | +199,1 / +104,9
+     + >=1 venta externa previa (cond. 1): n 46 | +481,9 / -197,9 | +284,0 | s3 +159,4 | azar 0,7 % | +187,6 / +96,4
+     solo 21-dic a 1-ene (no vistos al fijar v5<4.721): n 20 | +161,7 / -95,3 | +66,4 | s3 -53,7
+  LIMPIOS RH (pasa): n 14 | +317,4 / -34,9 | +282,5 | s3 +146,2 | azar 0,1 % | +114,1 / +168,3 ; 21-dic a 1-ene n 2 +37,5
+     + venta externa: n 13 +273,6 azar 0,0 %
   Solana (pump sin par = rug -20): n 257 | +2224,6 / -2948,6 | -724,0 | s3 -1655,0 | azar 0,1 % | +112,1 / -836,1
      (solo los que siguen en DexScreener: n 77 +832,2 -> sesgo de supervivencia, NO usar)
-  reales SIN CLASE: BSC n 84 +454,1 s3 +315,6 | RH n 53 +257,5 s3 +117,7
-  NO COBRABLE granja sin par: BSC n 536 -3188,5 | RH n 2776 -41819,1
+  sin compradores en la ventana: BSC n 19 +189,3 | RH n 14 +47,6 ; sin pool hoy: BSC n 16 -2,1 | RH n 22 +25,6
+  NO COBRABLE granja: BSC n 10 +59,0 | RH n 13 +26,8 ; granja/rug sin par: BSC n 536 -3188,5 | RH n 2776 -41819,1
   BASE sin filtro: Sol n 863 -9353,3 | BSC n 633 -2638,3 | RH n 2839 -41436,6
   EN VIVO sombra (w5_sombra_resumen.txt): n 12 | +119,6 / -171,1 | -51,5 (75 abiertas)
   Autoajuste 1-ene (autoajuste/20270101.txt) PRUEBA 21-31 dic reales con rugs: n 156 -1401,2.
-Condiciones: (1) 10/12 limpios con venta externa | (2) rugs -20 | (3) 2-ene | (4) medida en 23 de 160 EVM reales (12 pasan) | Solana (1)(4) no medidas.
-VEREDICTO: NO SIRVE TODAVÍA (Solana pierde; EVM limpios n 12 sin tamaño; 180 d RH no supera azar).
-SIGUIENTE AJUSTE: a) misma corrida de cadena de hoy (137 TRANQUILOS EVM sin clase) -> 2-ene 14:00 UTC; b) Solana: huella bundle + venta
+Condiciones: (1) BSC 46/52, RH 13/14 con venta externa previa | (2) rugs -20; LP no verificado | (3) 2-ene | (4) medida: BSC 62 de 97 reales, RH 27 de 63 | Solana (1)(4) no medidas.
+VEREDICTO: NO SIRVE TODAVÍA. BSC limpios n 52 +304,0 azar 0,5 % cumple tamaño y azar en lo observado, pero en días no vistos (21-dic+) n 20 +66,4 con sin top3 -53,7; RH n 14; Solana pierde; 180 d RH no supera azar.
+SIGUIENTE AJUSTE: a) HECHO hoy (clases arriba). Siguiente: sombra TRANQUILOS EVM limpios (filtro anti-granja al entrar) desde 2-ene, revisión 9-ene; b) Solana: huella bundle + venta
   simulada al entrar: 3-ene; c) v5 en 180 d desde velas 1 min (bsc180 / mig180) para TRANQUILOS 180 d: 4-ene.
 
 ----------------------------------------------------------------------------------------------------------------
@@ -176,12 +186,61 @@ W-R RH limpia+filtro | obs n56 +343,0 s3 +268,6 az 3,1 % | 180d ref +2916,7 az 8
 Copia RH >=50+filtro | obs n30 +321,2 s3 +268,4 az 0,7 % | 180d no medido          | 1 no 2 parcial 3 pend 4 sí   | NO TODAVÍA | clasificar 2-ene, rev 9-ene
 RH min1 limpios      | obs n295 -625,6 (v60>=16: n73 +399,1) | 180d no medido (ref supuesto) | 1 proxy 2 parcial 3 pend 4 sí | NO TODAVÍA | sombra 2-ene, rev 6-ene
 BSC min1 limpios     | obs n190 -203,8 (6 min+filtro n101 +299,0 az 1,5 %) | 180d -2444,1 | 1 no 2 LP en curso 3 pend 4 sí | NO TODAVÍA | bsc_lp 2-ene
-W5                   | RH n8 +168,7 / BSC n15 +49,9 / Sol n180 -1013,5 | 180d ref RH +2916,7 BSC -274,6 | 4 en 43/274 | NO TODAVÍA | cadena 2-ene
-TRANQUILOS           | RH n4 +86,9 / BSC n8 +54,6 / Sol n257 -724,0 | 180d RH n60 +872,1 az 71,1 % | 4 en 23/160 | NO TODAVÍA | cadena 2-ene
+W5                   | RH n24 +403,6 az 0,0 % (4 en días nuevos) / BSC n131 -110,5 / Sol n180 -1013,5 | 180d ref RH +2916,7 BSC -274,6 | 4 en 184/274 | NO TODAVÍA | sombra RH 2-ene, rev 9-ene
+TRANQUILOS           | BSC n52 +304,0 az 0,5 % (21-dic+: n20 +66,4 s3 -53,7) / RH n14 +282,5 / Sol n257 -724,0 | 180d RH n60 +872,1 az 71,1 % | 4 en 89/160 | NO TODAVÍA | sombra 2-ene, rev 9-ene
 W-R BSC              | obs n41 -85,2 az 100 % | 180d ref -274,6 | 1 sí 2 parcial 3 pend 4 sí | NO TODAVÍA | sin dato 2-ene, salidas 3-ene
 Papel compradores    | obs n102 +54,6 (costo medido) / vivo n52 +10,4 | 180d no medido | 1 sí 2 29/119 3 pend 4 parcial | NO TODAVÍA | venta al entrar 2-ene
 
-================ ANEXO A: salida w5_tranq_5cond.py (scripts/reglas_5cond/) ================
+================ ANEXO A0: w5_tranq_5cond.py CON la lectura en cadena de hoy (cifras vigentes de W5/TRANQUILOS) ================
+W5 y TRANQUILOS con condiciones | 2027-01-01 17:52 UTC | población W 1.a vista 1796316027..1798714331
+azar = % de 2000 sorteos del mismo n entre TODOS los tokens reales de la misma red (misma salida) con neto >= al de la regla.
+Papel (medido sobre velas 15 min guardadas por medicion_frente_w; costo 6 % supuesto); sin velas tras 24 h = -20 (medido como rug/sin datos).
+
+######## W5 ########
+[solana] TP x5 / piso 0.85
+  LIMPIOS? reales (par DS) — sin filtro de billeteras (cond. 1 y 4 NO medidas): n 119 | ganancias +239.0 / pérdidas -626.0 | neto -387.0 | sin top3 -580.3 | azar 4.2 % | 3-20 dic -294.3 / 21 dic-1 ene -92.7 | mitades -290.5 / -96.6 | sin velas -20: 0
+  reales + pump sin par (rugs a -20): n 180 | ganancias +341.2 / pérdidas -1354.6 | neto -1013.5 | sin top3 -1253.9 | azar 27.4 % | 3-20 dic -500.6 / 21 dic-1 ene -512.9 | mitades -535.4 / -478.1 | sin velas -20: 20
+  BASE sin filtro: n 489 | ganancias +4150.0 / pérdidas -4924.2 | neto -774.2 | sin top3 -1676.6 | 3-20 dic +55.6 / 21 dic-1 ene -829.8 | mitades +306.5 / -1080.7 | sin velas -20: 163
+[bsc] TP x5 / piso 0.85
+  LIMPIOS (filtro anti-granja pasa, cond. 4): n 131 | ganancias +516.1 / pérdidas -626.6 | neto -110.5 | sin top3 -346.7 | azar 97.7 % | 3-20 dic +122.4 / 21 dic-1 ene -232.9 | mitades +70.4 / -180.9 | sin velas -20: 2
+  LIMPIOS + >=1 venta externa previa (cond. 1+4): n 125 | ganancias +488.4 / pérdidas -591.8 | neto -103.3 | sin top3 -339.6 | azar 96.8 % | 3-20 dic +114.2 / 21 dic-1 ene -217.5 | mitades +62.2 / -165.5 | sin velas -20: 2
+  reales sin clase (cond. 4 sin verificar): n 28 | ganancias +535.8 / pérdidas -152.8 | neto +383.0 | sin top3 -64.7 | 3-20 dic +159.0 / 21 dic-1 ene +224.0 | mitades +13.9 / +369.2 | sin velas -20: 0
+  reales sin compradores leídos en la ventana (sin_dato): n 31 | ganancias +466.2 / pérdidas -143.7 | neto +322.5 | sin top3 +89.3 | 3-20 dic +326.1 / 21 dic-1 ene -3.6 | mitades +267.8 / +54.7 | sin velas -20: 1
+  NO COBRABLE rechazados por granja (mayoría grupo / pocos externos): n 10 | ganancias +106.7 / pérdidas -14.3 | neto +92.4 | sin top3 -7.4 | 3-20 dic +12.3 / 21 dic-1 ene +80.1 | mitades +6.1 / +86.3 | sin velas -20: 0
+  NO COBRABLE granja sin par DS: n 690 | ganancias +6568.7 / pérdidas -9704.6 | neto -3135.9 | sin top3 -3800.8 | 3-20 dic -1103.0 / 21 dic-1 ene -2032.9 | mitades -196.2 / -2939.7 | sin velas -20: 366
+  BASE sin filtro: n 890 | ganancias +8193.5 / pérdidas -10642.0 | neto -2448.5 | sin top3 -3120.3 | 3-20 dic -483.1 / 21 dic-1 ene -1965.4 | mitades +244.2 / -2692.7 | sin velas -20: 369
+[robinhood] TP x3 / piso 0.5
+  LIMPIOS (filtro anti-granja pasa, cond. 4): n 24 | ganancias +491.8 / pérdidas -88.3 | neto +403.6 | sin top3 +264.1 | azar 0.0 % | 3-20 dic +290.5 / 21 dic-1 ene +113.0 | mitades +167.4 / +236.1 | sin velas -20: 0
+  LIMPIOS + >=1 venta externa previa (cond. 1+4): n 23 | ganancias +483.0 / pérdidas -88.3 | neto +394.7 | sin top3 +255.2 | azar 0.0 % | 3-20 dic +281.7 / 21 dic-1 ene +113.0 | mitades +158.6 / +236.1 | sin velas -20: 0
+  reales sin clase (cond. 4 sin verificar): n 22 | ganancias +98.0 / pérdidas -86.8 | neto +11.3 | sin top3 -75.6 | 3-20 dic -2.1 / 21 dic-1 ene +13.4 | mitades -2.1 / +13.4 | sin velas -20: 2
+  reales sin compradores leídos en la ventana (sin_dato): n 9 | ganancias +91.7 / pérdidas -46.8 | neto +44.9 | sin top3 -41.8 | 3-20 dic +42.9 / 21 dic-1 ene +2.0 | mitades +37.6 / +7.3 | sin velas -20: 1
+  NO COBRABLE rechazados por granja (mayoría grupo / pocos externos): n 19 | ganancias +153.7 / pérdidas -98.4 | neto +55.3 | sin top3 -65.6 | 3-20 dic +80.2 / 21 dic-1 ene -24.9 | mitades +78.2 / -22.9 | sin velas -20: 0
+  NO COBRABLE granja sin par DS: n 3578 | ganancias +6152.4 / pérdidas -59339.6 | neto -53187.2 | sin top3 -53734.3 | 3-20 dic -27552.6 / 21 dic-1 ene -25634.6 | mitades -22490.4 / -30696.8 | sin velas -20: 2831
+  BASE sin filtro: n 3652 | ganancias +6987.7 / pérdidas -59659.8 | neto -52672.2 | sin top3 -53219.3 | 3-20 dic -27141.2 / 21 dic-1 ene -25531.0 | mitades -22076.5 / -30595.7 | sin velas -20: 2834
+
+######## TRANQUILOS ########
+[solana] TP x3 / piso 0.5
+  LIMPIOS? reales (par DS) — sin filtro de billeteras (cond. 1 y 4 NO medidas): n 77 | ganancias +1430.4 / pérdidas -598.2 | neto +832.2 | sin top3 -64.8 | azar 0.0 % | 3-20 dic +824.0 / 21 dic-1 ene +8.3 | mitades +765.8 / +66.5 | sin velas -20: 3
+  reales + pump sin par (rugs a -20): n 257 | ganancias +2224.6 / pérdidas -2948.6 | neto -724.0 | sin top3 -1655.0 | azar 0.1 % | 3-20 dic -78.8 / 21 dic-1 ene -645.2 | mitades +112.1 / -836.1 | sin velas -20: 34
+  BASE sin filtro: n 863 | ganancias +3842.7 / pérdidas -13196.0 | neto -9353.3 | sin top3 -10284.3 | 3-20 dic -3309.3 / 21 dic-1 ene -6044.0 | mitades -2558.0 / -6795.4 | sin velas -20: 502
+[bsc] TP x3 / piso 0.5
+  LIMPIOS (filtro anti-granja pasa, cond. 4): n 52 | ganancias +537.6 / pérdidas -233.7 | neto +304.0 | sin top3 +179.4 | azar 0.5 % | 3-20 dic +237.6 / 21 dic-1 ene +66.4 | mitades +199.1 / +104.9 | sin velas -20: 1
+  LIMPIOS + >=1 venta externa previa (cond. 1+4): n 46 | ganancias +481.9 / pérdidas -197.9 | neto +284.0 | sin top3 +159.4 | azar 0.7 % | 3-20 dic +226.1 / 21 dic-1 ene +57.9 | mitades +187.6 / +96.4 | sin velas -20: 1
+  reales sin clase (cond. 4 sin verificar): n 16 | ganancias +169.2 / pérdidas -171.3 | neto -2.1 | sin top3 -134.8 | 3-20 dic -27.9 / 21 dic-1 ene +25.8 | mitades -69.0 / +66.9 | sin velas -20: 1
+  reales sin compradores leídos en la ventana (sin_dato): n 19 | ganancias +251.8 / pérdidas -62.5 | neto +189.3 | sin top3 +70.5 | 3-20 dic +198.7 / 21 dic-1 ene -9.4 | mitades +148.9 / +40.4 | sin velas -20: 1
+  NO COBRABLE rechazados por granja (mayoría grupo / pocos externos): n 10 | ganancias +75.0 / pérdidas -16.1 | neto +59.0 | sin top3 -3.1 | 3-20 dic +22.5 / 21 dic-1 ene +36.5 | mitades +16.3 / +42.7 | sin velas -20: 0
+  NO COBRABLE granja sin par DS: n 536 | ganancias +4449.2 / pérdidas -7637.6 | neto -3188.5 | sin top3 -3418.9 | 3-20 dic -1157.9 / 21 dic-1 ene -2030.6 | mitades -658.2 / -2530.2 | sin velas -20: 262
+  BASE sin filtro: n 633 | ganancias +5482.9 / pérdidas -8121.2 | neto -2638.3 | sin top3 -2868.7 | 3-20 dic -727.0 / 21 dic-1 ene -1911.3 | mitades -285.7 / -2352.6 | sin velas -20: 265
+[robinhood] TP x3 / piso 0.5
+  LIMPIOS (filtro anti-granja pasa, cond. 4): n 14 | ganancias +317.4 / pérdidas -34.9 | neto +282.5 | sin top3 +146.2 | azar 0.1 % | 3-20 dic +245.0 / 21 dic-1 ene +37.5 | mitades +114.1 / +168.3 | sin velas -20: 0
+  LIMPIOS + >=1 venta externa previa (cond. 1+4): n 13 | ganancias +308.5 / pérdidas -34.9 | neto +273.6 | sin top3 +137.4 | azar 0.0 % | 3-20 dic +236.1 / 21 dic-1 ene +37.5 | mitades +105.3 / +168.3 | sin velas -20: 0
+  reales sin clase (cond. 4 sin verificar): n 22 | ganancias +106.6 / pérdidas -81.1 | neto +25.6 | sin top3 -62.7 | 3-20 dic +13.4 / 21 dic-1 ene +12.1 | mitades +8.1 / +17.5 | sin velas -20: 2
+  reales sin compradores leídos en la ventana (sin_dato): n 14 | ganancias +91.7 / pérdidas -44.1 | neto +47.6 | sin top3 -39.0 | 3-20 dic +45.6 / 21 dic-1 ene +2.0 | mitades +43.5 / +4.1 | sin velas -20: 1
+  NO COBRABLE rechazados por granja (mayoría grupo / pocos externos): n 13 | ganancias +59.7 / pérdidas -32.9 | neto +26.8 | sin top3 -29.3 | 3-20 dic +40.5 / 21 dic-1 ene -13.6 | mitades +47.1 / -20.3 | sin velas -20: 0
+  NO COBRABLE granja sin par DS: n 2776 | ganancias +4315.4 / pérdidas -46134.5 | neto -41819.1 | sin top3 -41939.7 | 3-20 dic -21945.3 / 21 dic-1 ene -19873.8 | mitades -17050.5 / -24768.5 | sin velas -20: 2245
+  BASE sin filtro: n 2839 | ganancias +4890.8 / pérdidas -46327.4 | neto -41436.6 | sin top3 -41576.5 | 3-20 dic -21600.8 / 21 dic-1 ene -19835.8 | mitades -16530.3 / -24906.3 | sin velas -20: 2248
+
+================ ANEXO A: w5_tranq_5cond.py ANTES de la lectura en cadena (solo filtro_rug_hist) ================
 W5 y TRANQUILOS con condiciones | 2027-01-01 16:57 UTC | población W 1.a vista 1796316027..1798714331
 azar = % de 2000 sorteos del mismo n entre TODOS los tokens reales de la misma red (misma salida) con neto >= al de la regla.
 Papel (medido sobre velas 15 min guardadas por medicion_frente_w; costo 6 % supuesto); sin velas tras 24 h = -20 (medido como rug/sin datos).
