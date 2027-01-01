@@ -10,8 +10,11 @@ SOLO PAPEL: no compra, no firma, no usa llaves.
 - 24-dic (Fran OK 12:49 UTC): SOMBRA "salida por pool quieto": columnas q15_*; si pasan 15 min sin swaps en el pool de una
   posición abierta, se anota cierre al último precio (supuesto: se consigue ese precio). No cambia la regla ni sus columnas.
 Estado entre turnos: datos/rh_min1_estado.json. Registro: datos/rh_min1_papel.tsv y resumen.
+- 1-ene-2027 FILTRO ANTI-RUG (scripts/filtro_rug.py) antes de cada entrada: columnas filtro_rug (motivo o "pasa") y filtro_det.
+  La regla entra SOLO si filtro_rug = pasa; las rechazadas se siguen en sombra para medir lo evitado. No cambia TP / piso / 24 h.
 """
-import json, os, re, time, urllib.request, csv
+import json, os, re, time, urllib.request, csv, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import filtro_rug as FR   # 1-ene: filtro anti-rug
 U = "https://rpc.mainnet.chain.robinhood.com"
 PM = "0x8366a39cc670b4001a1121b8f6a443a643e40951"
 INIT = "0xdd466e674ea557f56295e2d0218a125ea4b4f0f6f3307b95f85e6110838d6438"
@@ -23,7 +26,8 @@ QUOTES = {"0x0000000000000000000000000000000000000000", "0xc6911796042b15d7fa4f6
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "pool", "compras_60s", "ventas_60s", "subida_60s", "atraso_deteccion_s", "p_entrada",
         "estado", "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "hooks", "sim_venta", "sim_salida",
-        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo", "bot_sim", "bot_ida_vuelta", "bot_seg", "bot_demora", "bot_detalle", "bot_sim2b"]
+        "q15_mult", "q15_usd20", "q15_t_salida_utc", "q15_motivo", "bot_sim", "bot_ida_vuelta", "bot_seg", "bot_demora", "bot_detalle", "bot_sim2b",
+        "filtro_rug", "filtro_det"]
 SIN_HOOK = "0x" + "0" * 40
 
 
@@ -139,6 +143,22 @@ FIN = time.time() + MIN * 60; n_sw = 0; n_new = 0; n_logs = 0; n_err = 0
 hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
 
 
+CONTEO = FR.Conteo("robinhood")
+
+
+def filtro(p):
+    """Filtro anti-rug con las compras/ventas del 1.er minuto (tx.from / tx.to), creador del pool y liquidez v4."""
+    try:
+        cre = FR.txs(rpc, [p.get("ctx")], hilos=2).get(p.get("ctx"), (None,))[0] if p.get("ctx") else None
+        comp, ven = FR.compras_de(rpc, [tuple(b) for b in p.get("bh", [])], [tuple(v) for v in p.get("sh", [])])
+        if comp is None: return "sin_dato", "no se leyeron las transacciones del minuto 1"
+        m, d = FR.evaluar(comp, CONTEO, "robinhood", p["tok"], creador=cre, ventas=ven, aportado=p.get("lq_add"), retirado=p.get("lq_rem"))
+        CONTEO.sumar(p["tok"], [c[0] for c in comp])
+        return m, d
+    except Exception as e: return "sin_dato", "error " + str(e)[:60]
+    finally: p["bh"] = []; p["sh"] = []
+
+
 def cerrar_q(pid, mult, motivo, t):
     u = round(-20.0 if motivo == "rug" else mult * 20 * 0.94 - 20, 2)
     for f in filas:
@@ -172,10 +192,15 @@ while time.time() < FIN:
                 if c0.lower() in QUOTES: tok = c1
                 elif c1.lower() in QUOTES: tok = c0
                 else: continue
-                pools[pid] = dict(tok=tok, es0=(tok == c0), hooks="0x" + x["data"][2 + 128 + 24:2 + 192], visto=ahora, ini=int(x["blockNumber"], 16), sw=[], nb=0, ns=0, rem=False, dec=False)
+                pools[pid] = dict(tok=tok, es0=(tok == c0), hooks="0x" + x["data"][2 + 128 + 24:2 + 192], visto=ahora, ini=int(x["blockNumber"], 16), sw=[], nb=0, ns=0, rem=False, dec=False,
+                                  ctx=x.get("transactionHash"), bh=[], sh=[], lq_add=0, lq_rem=0)
                 n_new += 1; continue
             p = pools.get(pid)
             if tp == MODL:
+                if p:   # filtro anti-rug: liquidez aportada / retirada (liquidityDelta)
+                    _ld = s(x["data"][2 + 128:2 + 192])
+                    if _ld > 0: p["lq_add"] = p.get("lq_add", 0) + _ld
+                    else: p["lq_rem"] = p.get("lq_rem", 0) - _ld
                 if p and s(x["data"][2 + 128:2 + 192]) < 0:
                     p["rem"] = True
                     if pid in pos and pos[pid].get("abierta"):
@@ -192,6 +217,8 @@ while time.time() < FIN:
             p["sw"].append(pr); p["sw"] = p["sw"][-3:]
             if ahora - p["t0"] <= 60:
                 p["nb"] += compra; p["ns"] += (not compra); p["ult"] = pr
+                _q = abs(a0 if p["es0"] else s(d[64:128]))   # cantidad de token del swap (filtro anti-rug)
+                p.setdefault("bh" if compra else "sh", []).append((x.get("transactionHash"), _q))
             elif p.get("pend"):     # entrada en el siguiente swap tras decidir
                 pos[pid] = dict(pe=pr, te=ahora, abierta=True); p["pend"] = False
                 for f in filas:
@@ -214,7 +241,8 @@ while time.time() < FIN:
                 ok, por = contrato_ok(p["tok"])
                 if ok:
                     p["pend"] = True
-                    filas.append(dict(t_senal_utc=hhmm(ahora), contrato=p["tok"], pool=pid, compras_60s=p["nb"], ventas_60s=p["ns"],
+                    fr_m, fr_d = filtro(p)
+                    filas.append(dict(filtro_rug=fr_m, filtro_det=fr_d, t_senal_utc=hhmm(ahora), contrato=p["tok"], pool=pid, compras_60s=p["nb"], ventas_60s=p["ns"],
                                       subida_60s=round(ret, 3), atraso_deteccion_s=round(p["t0"] - p["visto"], 1), p_entrada="",
                                       estado="decidida", mult="", usd20="", t_salida_utc="", motivo="",
                                       dexscreener="https://dexscreener.com/robinhood/" + p["tok"],
@@ -246,6 +274,7 @@ while time.time() < FIN:
 # no guardar pools ya decididos sin señal
 pools = {k: v for k, v in pools.items() if not v["dec"] or k in pos or v.get("pend")}
 json.dump({"pools": pools, "pos": pos, "ult": ult}, open(EST, "w"))
+CONTEO.guardar()
 with open(TSV, "w") as f:
     w = csv.DictWriter(f, COLS, delimiter="\t", extrasaction="ignore"); w.writeheader(); w.writerows(filas)
 cer = [f for f in filas if f["estado"] == "cerrada"]; u = [float(f["usd20"]) for f in cer]
@@ -281,5 +310,13 @@ txt += (f"bot papel (granja sin hook, desde 27-dic) | simuladas {len(_b)} | comp
 _f2 = [f for f in _b if f.get("bot_sim2b")]
 txt += (f"bot venta en bloque siguiente (solo cuando falla la venta en el mismo bloque, desde 30-dic) | casos {len(_f2)}"
         f" | ok {sum(f['bot_sim2b'].startswith('ok') for f in _f2)} | sigue fallando {sum(f['bot_sim2b'].startswith('venta_falla') for f in _f2)}\n")
+_fr = [f for f in cer if f.get("filtro_rug")]
+if _fr:
+    def _l(nom, xs):
+        v = [float(f["usd20"]) for f in xs]; gg = sum(x for x in v if x > 0); pp = sum(x for x in v if x < 0)
+        return f"{nom}: cerradas {len(v)} | rugs {sum(f['motivo'] == 'rug' for f in xs)} | +{gg:.2f} / {pp:.2f} | neto {gg + pp:+.2f} | sin top3 {sum(sorted(v)[:-3]) if len(v) > 3 else 0:+.2f}\n"
+    txt += "FILTRO ANTI-RUG (desde 1-ene; la regla solo entra si pasa; las rechazadas se siguen en sombra para medir lo evitado):\n"
+    txt += _l(" pasa (regla con filtro)", [f for f in _fr if f["filtro_rug"] == "pasa"])
+    for m in sorted({f["filtro_rug"] for f in _fr} - {"pasa"}): txt += _l(f" rechazada {m}", [f for f in _fr if f["filtro_rug"] == m])
 open(RES, "w").write(txt); print(txt)
 if n_logs == 0: raise SystemExit("rh_min1: 0 eventos leídos de la cadena")

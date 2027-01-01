@@ -9,6 +9,7 @@ curl -fsSL "$URL/bot_wr.py" -o "$DIR/bot_wr.py"
 curl -fsSL "$URL/config.ini.ejemplo" -o "$DIR/config.ini.ejemplo"
 curl -fsSL "$URL/telegram.sh" -o "$DIR/telegram.sh"
 curl -fsSL "$URL/real_bsc.py" -o "$DIR/real_bsc.py"
+curl -fsSL "${URL%/bot}/scripts/filtro_rug.py" -o "$DIR/filtro_rug.py"   # 1-ene: filtro anti-rug (sin él el bot no entra)
 curl -fsSL "$URL/crear_llave.sh" -o "$DIR/crear_llave.sh"
 curl -fsSL "$URL/retirar.sh" -o "$DIR/retirar.sh"
 # librería para firmar órdenes (solo se usa en modo real); ~80 MB en disco

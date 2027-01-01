@@ -5,9 +5,13 @@ la de entrada) = -20; a las 24 h al último precio. Historial: n145 69 %, con 12
 SOLO PAPEL: no compra, no firma, no usa llaves. Lee PancakeSwap V2 (pares contra WBNB) cada ~3 s.
 Costo supuesto 12 % ida y vuelta (impuestos/desliz BSC); también se guarda el múltiplo bruto.
 Estado entre turnos: datos/bsc_min1_estado.json. Registro: datos/bsc_min1_papel.tsv y resumen.
+1-ene-2027 FILTRO ANTI-RUG (scripts/filtro_rug.py) antes de cada entrada: columnas filtro_rug (motivo o "pasa") y filtro_det.
+La regla entra SOLO si filtro_rug = pasa; las rechazadas se siguen en sombra (mismas columnas de resultado) para medir lo evitado.
+No cambia TP / piso / rug / 24 h.
 """
 import json, os, re, time, urllib.request, csv
 from bsc_cotiza import cot_compra, cot_venta, _slot   # 30-dic: cotización en papel de NUESTRA compra/venta (sin firmar)
+import filtro_rug as FR   # 1-ene: filtro anti-rug antes de entrar
 COT_USD = float(os.environ.get("COT_USD", "5"))
 FAB = "0xca143ce32fe78f1f7019d7d551a6402fc5350c73"
 PCRE = "0x0d3648bd0f6ba80134a33ba9275ac585d9d315f0ad8355cddefde31afa28d0e9"
@@ -22,7 +26,7 @@ MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 COLS = ["t_senal_utc", "contrato", "par", "compras_60s", "ventas_60s", "subida_60s", "liq_bnb", "p_entrada", "estado",
         "mult", "usd20", "t_salida_utc", "motivo", "dexscreener", "sim_venta",
         "sombra_filtro", "s6_mult", "s6_usd20", "s6_motivo", "camino_min",
-        "cot_ratio", "cot_usd5", "cot_det"]   # 30-dic: cotización propia (compra al entrar, venta a 6 min o al cierre si antes)   # sombra 24-dic: filtro ventas>=1 y liq<30 BNB; salida a 6 min; precio por minuto
+        "cot_ratio", "cot_usd5", "cot_det", "filtro_rug", "filtro_det"]   # 30-dic: cotización propia (compra al entrar, venta a 6 min o al cierre si antes)   # sombra 24-dic: filtro ventas>=1 y liq<30 BNB; salida a 6 min; precio por minuto
 malos = {}
 
 
@@ -137,6 +141,23 @@ def cerrar(par, mult, motivo, t):
     pos.pop(par, None)
 
 
+CONTEO = FR.Conteo("bsc"); RPCF = FR.rpc_de(CALL)
+
+
+def filtro(par, p):
+    """Filtro anti-rug con las compras/ventas del 1.er minuto (tx.from / tx.to), creador del par y liquidez."""
+    try:
+        cre = FR.txs(RPCF, [p.get("ctx")]).get(p.get("ctx"), (None,))[0] if p.get("ctx") else None
+        comp, ven = FR.compras_de(RPCF, [tuple(b) for b in p.get("bh", [])], [tuple(v) for v in p.get("sh", [])])
+        if comp is None: return "sin_dato", "no se leyeron las transacciones del minuto 1"
+        m, d = FR.evaluar(comp, CONTEO, "bsc", p["tok"], creador=cre, ventas=ven, liq_max=p.get("lmax"), liq_ahora=p.get("liq"),
+                          aportado=p.get("lmax"), retirado=p.get("ret"))
+        CONTEO.sumar(p["tok"], [c[0] for c in comp])
+        return m, d
+    except Exception as e: return "sin_dato", "error " + str(e)[:60]
+    finally: p["bh"] = []; p["sh"] = []
+
+
 BNBUSD = bnb_usd(); print("BNB USD", BNBUSD, flush=True)
 while time.time() < FIN:
     t0 = time.time()
@@ -152,7 +173,8 @@ while time.time() < FIN:
             t0_ = "0x" + x["topics"][1][-40:]; t1_ = "0x" + x["topics"][2][-40:]; par = "0x" + x["data"][26:66]
             if WBNB not in (t0_.lower(), t1_.lower()): continue
             tok = t1_ if t0_.lower() == WBNB else t0_
-            pares[par.lower()] = dict(tok=tok, es0=(tok.lower() == t0_.lower()), visto=ahora, nb=0, ns=0, dec=False, burn=False)
+            pares[par.lower()] = dict(tok=tok, es0=(tok.lower() == t0_.lower()), visto=ahora, nb=0, ns=0, dec=False, burn=False,
+                                      ctx=x.get("transactionHash"), bh=[], sh=[], lmax=0.0, ret=0.0)
             n_new += 1
         for x in L2:
             par = x["address"].lower(); p = pares.get(par)
@@ -160,6 +182,9 @@ while time.time() < FIN:
             n_ev += 1
             if x["topics"][0] == BURN:
                 p["burn"] = True
+                try:   # filtro anti-rug: WBNB retirado (Burn: amount0, amount1)
+                    _d = x["data"][2:]; p["ret"] = p.get("ret", 0.0) + int(_d[64:128] if p["es0"] else _d[0:64], 16) / 1e18
+                except Exception: pass
                 if par in pos and pos[par].get("abierta") and pos[par].get("liq_ult", 1) < 0.2 * pos[par]["liq_e"]:
                     cerrar(par, 0, "rug", ahora)
                 p["burn_t"] = ahora
@@ -168,10 +193,11 @@ while time.time() < FIN:
             rt, rb = (r0, r1) if p["es0"] else (r1, r0)
             if rt <= 0 or rb <= 0: continue
             n_sync += 1; pr = rb / rt; liq = rb / 1e18
+            p["lmax"] = max(p.get("lmax", 0.0), liq); p["liq"] = liq
             if "t0" not in p: p["t0"] = ahora; p["p0"] = pr
             elif ahora - p["t0"] <= 60:
-                if rt < p["rt"]: p["nb"] += 1
-                elif rt > p["rt"]: p["ns"] += 1
+                if rt < p["rt"]: p["nb"] += 1; p.setdefault("bh", []).append((x.get("transactionHash"), p["rt"] - rt))
+                elif rt > p["rt"]: p["ns"] += 1; p.setdefault("sh", []).append((x.get("transactionHash"), rt - p["rt"]))
             p["rt"] = rt; p["ult"] = pr
             if ahora - p["t0"] > 60 and p.get("pend"):      # entrada en el swap siguiente a la decisión
                 pos[par] = dict(pe=pr, te=ahora, abierta=True, liq_e=liq, liq_ult=liq); p["pend"] = False
@@ -181,6 +207,9 @@ while time.time() < FIN:
                     if f["par"] == par and f["estado"] == "decidida":
                         f.update(estado="abierta", p_entrada=pr, liq_bnb=round(liq, 3),
                                  sombra_filtro="si" if int(f["ventas_60s"]) >= 1 and liq < 30 else "no")
+                        if f.get("filtro_rug") == "pasa":   # filtro anti-rug: liquidez otra vez justo al entrar
+                            m2, d2 = FR.evaluar([], CONTEO, "bsc", liq_max=p.get("lmax"), liq_ahora=liq, aportado=p.get("lmax"), retirado=p.get("ret"))
+                            if m2 == "retiro_liquidez": f.update(filtro_rug=m2, filtro_det="al entrar: " + d2)
                 continue
             if par in pos and pos[par].get("abierta"):
                 q = pos[par]; q["liq_ult"] = liq; r = pr / q["pe"]
@@ -204,10 +233,12 @@ while time.time() < FIN:
                 ok, por = contrato_ok(p["tok"])
                 if ok:
                     p["pend"] = True
+                    fr_m, fr_d = filtro(par, p)
                     filas.append(dict(t_senal_utc=hhmm(ahora), contrato=p["tok"], par=par, compras_60s=p["nb"], ventas_60s=p["ns"],
                                       subida_60s=round(p["ult"] / p["p0"], 3), liq_bnb="", p_entrada="", estado="decidida",
                                       mult="", usd20="", t_salida_utc="", motivo="",
-                                      dexscreener="https://dexscreener.com/bsc/" + par, sim_venta=sim_venta(p["tok"], par)))
+                                      dexscreener="https://dexscreener.com/bsc/" + par, sim_venta=sim_venta(p["tok"], par),
+                                      filtro_rug=fr_m, filtro_det=fr_d))
                     print(hhmm(ahora), "SEÑAL", p["tok"], p["nb"], p["ns"], flush=True)
         if ahora - p["visto"] > 900 and not p.get("t0"): pares.pop(par, None)            # sin liquidez en 15 min
         elif p["dec"] and par not in pos and not p.get("pend"): pares.pop(par, None)
@@ -218,6 +249,7 @@ while time.time() < FIN:
 for f in filas:
     if f["estado"] == "abierta" and f["par"] in pos: f["camino_min"] = camino(pos[f["par"]])
 json.dump({"pares": pares, "pos": pos, "ult": ult}, open(EST, "w"))
+CONTEO.guardar()
 with open(TSV, "w") as f:
     w = csv.DictWriter(f, COLS, delimiter="\t", extrasaction="ignore"); w.writeheader(); w.writerows(filas)
 cer = [f for f in filas if f["estado"] == "cerrada"]; u = [float(f["usd20"]) for f in cer]
@@ -243,5 +275,13 @@ if cq:
     txt += (f"COTIZACIÓN PROPIA (papel, {COT_USD:.0f} USD, compra al entrar y venta a 6 min, sin firmar; desde 30-dic): con dato {len(cq)}"
             f" | cotizadas {len(cu)} | venta falla {sum(1 for f in cq if str(f['cot_det']).startswith('VENTA_FALLA'))}"
             f" | +{gg:.2f} / {pp:.2f} | neto {gg + pp:+.2f} USD\n")
+fr_ = [f for f in nuevas if f.get("filtro_rug")]
+if fr_:
+    txt += "FILTRO ANTI-RUG (desde 1-ene; la regla solo entra si pasa; las rechazadas se siguen en sombra para medir lo evitado):\n"
+    txt += linea(" pasa (regla con filtro)", [float(f["usd20"]) for f in fr_ if f["filtro_rug"] == "pasa"])
+    txt += linea(" pasa + filtro ventas>=1 y liq<30 + salida 6 min", [float(f["s6_usd20"]) for f in fr_ if f["filtro_rug"] == "pasa" and f.get("sombra_filtro") == "si"])
+    for m in sorted({f["filtro_rug"] for f in fr_} - {"pasa"}):
+        xs = [f for f in fr_ if f["filtro_rug"] == m]
+        txt += linea(f" rechazada {m} (rugs {sum(f['motivo'] == 'rug' for f in xs)})", [float(f["usd20"]) for f in xs])
 open(RES, "w").write(txt); print(txt)
 if n_new == 0: raise SystemExit("bsc_min1: 0 pares nuevos leídos")

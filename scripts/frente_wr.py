@@ -14,15 +14,19 @@ o bajo el corte nunca se vuelve a mirar (caso Blip 6-dic). W-R lo vuelve a puntu
    BSC con la salida W-3 (mitad x2 + trail 30 %, piso -35 %), Robinhood con W-4 (TP x2 / piso -50 %);
    de referencia también la regla W (TP x2 / piso -35 %).
 Archivos: datos/frente_wr.tsv (señales), datos/frente_wr_estado.tsv (último/máx puntaje por token), datos/frente_wr_resumen.txt,
-datos/frente_wr_avisos.md (el workflow lo publica en el issue del frente W y lo borra)."""
-import csv, json, os, time, math, collections, statistics as st, datetime as dt, urllib.request, urllib.error
+datos/frente_wr_avisos.md (el workflow lo publica en el issue del frente W y lo borra).
+1-ene-2027 FILTRO ANTI-RUG (scripts/filtro_rug.py) al crear cada señal: compras de los últimos 4 min en el pool (grupo del
+creador = billeteras en >=10 tokens o vía 0x37dc/0xcc856ec1). Columnas filtro_rug / filtro_det. Solo entra (aviso ENTRADA) si
+pasa; las rechazadas se miden igual a 24 h en sombra para saber cuánto evitó. El bot (bot_wr.py) vuelve a revisar al entrar."""
+import csv, json, os, time, math, collections, statistics as st, datetime as dt, urllib.request, urllib.error, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import filtro_rug as FR   # 1-ene: filtro anti-rug
 WR_DESDE = int(os.environ.get("WR_DESDE", 1796825700))   # 2026-12-09 14:15 UTC
 M = json.load(open("datos/frente_w_modelo.json"))
 PRE = os.environ.get("WR_PREFIJO", "datos/frente_wr")
 SEN = PRE + ".tsv"; EST = PRE + "_estado.tsv"; RES = PRE + "_resumen.txt"; AVI = PRE + "_avisos.md"
 CAD = ("bsc", "robinhood")
 CAMPOS = ["ts", "hora_utc", "cadena", "token", "sym", "mc", "liq", "edad_h", "puntaje", "visto_ts", "mc_visto", "motivo_w", "estado", "pool",
-          "t_entrada", "p_entrada", "pico24", "medido_utc", "mult", "usd20", "motivo", "t_salida", "mult_w", "usd20_w", "motivo_w24"]
+          "t_entrada", "p_entrada", "pico24", "medido_utc", "mult", "usd20", "motivo", "t_salida", "mult_w", "usd20_w", "motivo_w24", "filtro_rug", "filtro_det"]
 num = lambda x: (float(x) if x not in ("", None, "None", "nan") else None)
 def leer(f): return list(csv.DictReader(open(f), delimiter="\t")) if os.path.exists(f) else []
 def escribir(f, filas, campos):
@@ -95,6 +99,7 @@ for e in leer("datos/frente_w_evaluados.tsv"):
     CANDS[e["token"]] = dict(cadena=e["cadena"], visto_ts=ts, mc_visto=num(e["mc"]) or 0,
                              motivo_w=("fuera de población" if e["poblacion"] in ("0", 0) else f"bajo corte ({e['puntaje']})"))
 # ---------- 2) reevaluar ----------
+CONTEO = {k: FR.Conteo(k, bajar=False) for k in CAD}
 est = {r["token"]: r for r in leer(EST)}
 nuevas = 0; evaluados = 0; en_pobl = 0
 if ahora >= WR_DESDE:
@@ -137,10 +142,14 @@ if ahora >= WR_DESDE:
                 est[tok] = q
                 if s_ is not None and s_ >= M["corte"] and tok.lower() not in ya_wr:
                     hora = dt.datetime.fromtimestamp(ahora, dt.UTC).strftime("%Y-%m-%d %H:%M")
-                    sen.append(dict(ts=int(ahora), hora_utc=hora, cadena=cad, token=tok, sym=p["baseToken"].get("symbol", ""), mc=round(mc), liq=round(liq),
+                    fr_m, fr_d = FR.revisar_pool(cad, p.get("pairAddress", ""), tok, CONTEO[cad])
+                    sen.append(dict(filtro_rug=fr_m, filtro_det=fr_d, ts=int(ahora), hora_utc=hora, cadena=cad, token=tok, sym=p["baseToken"].get("symbol", ""), mc=round(mc), liq=round(liq),
                                     edad_h=f"{edad:.2f}", puntaje=f"{s_:.4f}", visto_ts=c["visto_ts"], mc_visto=round(c["mc_visto"]), motivo_w=c["motivo_w"],
                                     estado="pendiente", pool=p.get("pairAddress", ""))); ya_wr.add(tok.lower()); nuevas += 1
                     sal = "mitad x2 + trail 30 % / piso -35 % (W-3)" if cad == "bsc" else "TP x2 / piso -50 % (W-4 RH)"
+                    if fr_m != "pasa":
+                        AVISOS.append(f"NO ENTRA (papel) [W-R filtro anti-rug: {fr_m}, {fr_d}] {hora} UTC | {p['baseToken'].get('symbol', '')} | {cad} | `{tok}` | https://dexscreener.com/{cad}/{tok}")
+                        continue
                     AVISOS.append(f"ENTRADA (papel) [W-R reevaluación] {hora} UTC | {p['baseToken'].get('symbol', '')} | {cad} | `{tok}` | MC {mc/1e3:.0f}k | "
                                   f"puntaje {s_:.2f} (en la 1.ª vista: {c['motivo_w']}, MC {c['mc_visto']/1e3:.0f}k) | {sal} | se mide a las 24 h | https://dexscreener.com/{cad}/{tok}")
     vivos = {t for t in CANDS} | {r["token"] for r in sen}
@@ -187,6 +196,12 @@ for cad in CAD:
     p_(f"  {cad}: n {len(L)} | acierto {sum(r['motivo'].startswith(('TP', 'mitad')) for r in L)/len(L)*100:.0f} % | ganancias {g:+.1f} / pérdidas {pe:+.1f} | "
        f"neto {sum(u):+.1f} USD (regla W en los mismos {sum(float(r['usd20_w']) for r in L):+.1f}) | sin top3 {sum(u[3:]):+.1f} | "
        f"mitades {sum(float(r['usd20']) for r in Lo[:h]):+.1f} / {sum(float(r['usd20']) for r in Lo[h:]):+.1f}")
+FRM = [r for r in med if r.get("filtro_rug")]
+if FRM:
+    p_("FILTRO ANTI-RUG (desde 1-ene; solo entra si pasa; las rechazadas se miden en sombra para saber cuánto evitó):")
+    for m in ["pasa"] + sorted({r["filtro_rug"] for r in FRM} - {"pasa"}):
+        u = [float(r["usd20"]) for r in FRM if r["filtro_rug"] == m]
+        if u: p_(f"  {m}: n {len(u)} | neto {sum(u):+.1f} USD | sin top3 {sum(sorted(u)[:-3]) if len(u) > 3 else 0:+.1f}")
 p_("Señales W-R (más recientes primero):")
 for r in sorted(sen, key=lambda r: -int(r["ts"]))[:30]:
     res = f"{r['motivo']} x{float(r['mult']):.2f} {float(r['usd20']):+.1f} USD (pico x{r['pico24']})" if r["estado"] == "medido" else r["estado"]

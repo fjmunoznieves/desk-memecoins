@@ -10,7 +10,10 @@ MODOS (min1.ini):
              NUNCA firma ni envía. No usa la llave.
   real: exige modo = real, confirmo_real = si y llave.env. Lo enciende Fran a mano en el servidor.
 TOPES (min1.ini): monto_usd 5, max_abiertas 10 (=50 USD), freno_perdida_usd 50 (con -50 realizado deja de comprar
-y sigue vendiendo lo abierto). Registro: operaciones_min1.tsv y estado_min1.json en /opt/bot-wr."""
+y sigue vendiendo lo abierto). Registro: operaciones_min1.tsv y estado_min1.json en /opt/bot-wr.
+1-ene-2027 FILTRO ANTI-RUG (filtro_rug.py, tras 6/6 rugs reales el 31-dic): antes de comprar revisa quién compró en el minuto 1
+(grupo del creador: billeteras en >=10 tokens o vía 0x37dc/0xcc856ec1), cuántos externos distintos hubo, si la liquidez bajó
+>50 % o si el creador vendió >50 %. Si no pasa: estado saltada, columna filtro_rug con el motivo. Sin el módulo no compra nada."""
 import configparser, csv, json, os, re, sys, time, urllib.request
 DIR = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, DIR)
 cfg = configparser.ConfigParser(); cfg.read(os.path.join(DIR, "min1.ini"))
@@ -25,6 +28,8 @@ import real_bsc
 sys.path.insert(0, os.path.join(DIR, "..", "scripts"))
 try: import bsc_cotiza   # simulación de compra/venta con impuestos reales (eth_simulateV1, sin llave)
 except ImportError: bsc_cotiza = None
+try: import filtro_rug as FR   # 1-ene: filtro anti-rug (sin él, no compra)
+except ImportError: FR = None
 DIR_BOT = "0x814421E32Df6A8eDC8deA9c23746c887cC7DF6b1"
 if MODO == "real":   # triple seguro, igual que el bot W-R
     if c("confirmo_real", "no") != "si": sys.exit("modo real exige confirmo_real = si en min1.ini")
@@ -45,7 +50,7 @@ CALL = ["https://bsc-dataseed.bnbchain.org", "https://bsc-dataseed1.binance.org"
 MARCAS = (b"Token is frozen", b"Blocked DEX", bytes.fromhex("6316503bfe"))
 EST = os.path.join(DIR, "estado_min1.json"); TSV = os.path.join(DIR, "operaciones_min1.tsv")
 COLS = ["t_senal", "token", "par", "modo", "compras_60s", "ventas_60s", "liq_bnb", "estado", "t_compra", "usd_in", "tx_compra",
-        "t_salida", "motivo", "usd_out", "neto_usd", "tx_venta", "detalle", "dexscreener"]
+        "t_salida", "motivo", "usd_out", "neto_usd", "tx_venta", "detalle", "dexscreener", "filtro_rug"]
 hhmm = lambda t: time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(t))
 malos = {}
 
@@ -93,6 +98,27 @@ def contrato_ok(t):
     return True, "limpio"
 
 
+CONTEO = FR.Conteo("bsc", ruta=os.path.join(DIR, "filtro_rug_conteo_bsc.json")) if FR else None
+RPCF = FR.rpc_de(CALL) if FR else None
+
+
+def filtro(p):
+    """Filtro anti-rug con las compras/ventas del 1.er minuto (tx.from / tx.to), creador del par y liquidez."""
+    if not FR: return "sin_dato", "falta filtro_rug.py"
+    try:
+        cre = FR.txs(RPCF, [p.get("ctx")]).get(p.get("ctx"), (None,))[0] if p.get("ctx") else None
+        comp, ven = FR.compras_de(RPCF, [tuple(b) for b in p.get("bh", [])], [tuple(v) for v in p.get("sh", [])])
+        if comp is None: return "sin_dato", "no se leyeron las transacciones del minuto 1"
+        m, d = FR.evaluar(comp, CONTEO, "bsc", p["tok"], creador=cre, ventas=ven, liq_max=p.get("lmax"), liq_ahora=p.get("liq"),
+                          aportado=p.get("lmax"), retirado=p.get("ret"))
+        CONTEO.sumar(p["tok"], [c[0] for c in comp])
+        try: CONTEO.guardar()
+        except Exception: pass
+        return m, d
+    except Exception as ex: return "sin_dato", "error " + str(ex)[:60]
+    finally: p["bh"] = []; p["sh"] = []
+
+
 def cargar():
     e = json.load(open(EST)) if os.path.exists(EST) else {}
     e.setdefault("pares", {}); e.setdefault("pos", {}); e.setdefault("realizado", 0.0)
@@ -115,6 +141,14 @@ def comprar(e, par, p, liq, ahora):
     base = dict(t_senal=p["t_senal"], token=p["tok"], par=par, modo=MODO, compras_60s=p["nb"], ventas_60s=p["ns"],
                 liq_bnb=round(liq, 3), dexscreener="https://dexscreener.com/bsc/" + par)
     if liq >= LIQ_MAX: return fila(**base, estado="saltada", detalle=f"liquidez {liq:.1f} >= {LIQ_MAX} BNB")
+    fm, fd = p.get("fr") or ("sin_dato", "sin evaluar")
+    if fm == "pasa" and FR:   # liquidez otra vez justo antes de comprar
+        fm2, fd2 = FR.evaluar([], CONTEO, "bsc", liq_max=p.get("lmax"), liq_ahora=liq, aportado=p.get("lmax"), retirado=p.get("ret"))
+        if fm2 == "retiro_liquidez": fm, fd = fm2, "al entrar: " + fd2
+    if fm != "pasa":
+        log("FILTRO RUG", p["tok"], fm, fd)
+        return fila(**base, estado="saltada", detalle=f"filtro_rug: {fm} ({fd})", filtro_rug=fm)
+    base["filtro_rug"] = "pasa"
     if len(abiertas) >= MAXA: return fila(**base, estado="saltada", detalle=f"tope {MAXA} abiertas")
     if e.get("parado"): return fila(**base, estado="saltada", detalle="parado: " + e["parado"])
     extra = False
@@ -167,6 +201,7 @@ def vender(e, par, motivo, ahora):
 
 
 def main():
+    if FR: FR.asegurar_columna(TSV, "filtro_rug")
     e = cargar(); pares, pos = e["pares"], e["pos"]
     log(f"bot minuto 1 iniciado en modo {MODO} | {MONTO} USD por entrada | máx {MAXA} abiertas | freno {FRENO} USD | tope {MAXOPS or 'sin'} operaciones (llevadas {e.get('n_ops', 0)}) | sigue con utilidades: {SEGUIR} | parar si venta falla: {PARAR_VENTA} | dirección {EX.yo}")
     ult = int(call("eth_blockNumber", []), 16) - 5; n = 0
@@ -183,19 +218,25 @@ def main():
                 t0_ = "0x" + x["topics"][1][-40:]; t1_ = "0x" + x["topics"][2][-40:]; par = ("0x" + x["data"][26:66]).lower()
                 if WBNB not in (t0_.lower(), t1_.lower()): continue
                 tok = t1_ if t0_.lower() == WBNB else t0_
-                pares[par] = dict(tok=tok, es0=(tok.lower() == t0_.lower()), visto=ahora, nb=0, ns=0, dec=False)
+                pares[par] = dict(tok=tok, es0=(tok.lower() == t0_.lower()), visto=ahora, nb=0, ns=0, dec=False,
+                                  ctx=x.get("transactionHash"), bh=[], sh=[], lmax=0.0, ret=0.0)
             for x in L2:
                 par = x["address"].lower(); p = pares.get(par)
                 if not p: continue
-                if x["topics"][0] == BURN: p["burn_t"] = ahora; continue
+                if x["topics"][0] == BURN:
+                    p["burn_t"] = ahora
+                    try: _d = x["data"][2:]; p["ret"] = p.get("ret", 0.0) + int(_d[64:128] if p["es0"] else _d[0:64], 16) / 1e18
+                    except Exception: pass
+                    continue
                 d = x["data"][2:]; r0 = int(d[0:64], 16); r1 = int(d[64:128], 16)
                 rt, rb = (r0, r1) if p["es0"] else (r1, r0)
                 if rt <= 0 or rb <= 0: continue
                 pr = rb / rt; liq = rb / 1e18
+                p["lmax"] = max(p.get("lmax", 0.0), liq); p["liq"] = liq
                 if "t0" not in p: p["t0"] = ahora; p["p0"] = pr
                 elif ahora - p["t0"] <= 60:
-                    if rt < p["rt"]: p["nb"] += 1
-                    elif rt > p["rt"]: p["ns"] += 1
+                    if rt < p["rt"]: p["nb"] += 1; p.setdefault("bh", []).append((x.get("transactionHash"), p["rt"] - rt))
+                    elif rt > p["rt"]: p["ns"] += 1; p.setdefault("sh", []).append((x.get("transactionHash"), rt - p["rt"]))
                 p["rt"] = rt; p["ult"] = pr
                 if ahora - p["t0"] > 60 and p.get("pend"):
                     p["pend"] = False; comprar(e, par, p, liq, ahora); continue
@@ -211,7 +252,9 @@ def main():
                     p["dec"] = True
                     if p["nb"] >= 5 and p["ns"] >= 1:
                         ok, por = contrato_ok(p["tok"])
-                        if ok: p["pend"] = True; p["t_senal"] = hhmm(ahora); log("SEÑAL", p["tok"], p["nb"], p["ns"])
+                        if ok:
+                            p["pend"] = True; p["t_senal"] = hhmm(ahora); p["fr"] = filtro(p)
+                            log("SEÑAL", p["tok"], p["nb"], p["ns"], "filtro_rug", *p["fr"])
                 if ahora - p["visto"] > 900 and not p.get("t0"): pares.pop(par, None)
                 elif p["dec"] and par not in pos and not p.get("pend"): pares.pop(par, None)
             for par, q in list(pos.items()):   # sin swaps: igual se cierra a los 6 min (+1 min de margen)

@@ -8,6 +8,7 @@ DIR=/opt/bot-wr; URL=https://raw.githubusercontent.com/fjmunoznieves/desk-memeco
 curl -fsSL "$URL/bot/bot_min1.py" -o "$DIR/bot_min1.py"
 curl -fsSL "$URL/bot/real_bsc.py" -o "$DIR/real_bsc.py"
 curl -fsSL "$URL/scripts/bsc_cotiza.py" -o "$DIR/bsc_cotiza.py"
+curl -fsSL "$URL/scripts/filtro_rug.py" -o "$DIR/filtro_rug.py"   # 1-ene: filtro anti-rug (sin él el bot no compra)
 curl -fsSL "$URL/bot/min1.ini.ejemplo" -o "$DIR/min1.ini.ejemplo"
 [ -f "$DIR/min1.ini" ] || cp "$DIR/min1.ini.ejemplo" "$DIR/min1.ini"
 chown -R botwr:botwr "$DIR"; chmod 600 "$DIR/min1.ini"

@@ -4,7 +4,10 @@ con las mismas salidas del estudio: BSC = W-3 (mitad en x2 + trailing 30 % desde
 (TP x2 / piso -50 %), cierre a las 24 h. Por defecto MODO PAPEL: no tiene llave ni firma nada.
 Modo real (solo BSC, PancakeSwap V2) exige tres cosas a la vez: modo = real, confirmo_real = si y llave.env creada en el servidor.
 El módulo real solo compra y vende contra BNB; no tiene ninguna función para transferir fondos a otra dirección.
-Solo librería estándar de Python 3.10+. Configuración: config.ini (copiar de config.ini.ejemplo)."""
+Solo librería estándar de Python 3.10+. Configuración: config.ini (copiar de config.ini.ejemplo).
+1-ene-2027 FILTRO ANTI-RUG (filtro_rug.py) antes de cada entrada: compras de los últimos 4 min en el pool (grupo del creador =
+billeteras en >=10 tokens o vía 0x37dc/0xcc856ec1; >50 % grupo o <5 externos = no entra) y liquidez DexScreener ahora vs al ver
+la señal (cae >50 % = no entra). El motivo queda en la columna filtro_rug de operaciones.tsv. Sin el módulo no entra."""
 import configparser, csv, io, json, os, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
@@ -40,6 +43,13 @@ SDIR = os.environ.get("BOT_DIR") or DIR; os.makedirs(SDIR, exist_ok=True)  # BOT
 EST = os.path.join(SDIR, "estado.json"); OPS = os.path.join(SDIR, "operaciones.tsv"); LOG = os.path.join(SDIR, "bot.log")
 FIN = time.time() + 60 * float(os.environ.get("BOT_MINUTOS") or 0) if os.environ.get("BOT_MINUTOS") else None  # turnos en Actions
 DS_CHAIN = {"bsc": "bsc", "robinhood": "robinhood"}
+sys.path[:0] = [DIR, os.path.join(DIR, "..", "scripts")]
+try: import filtro_rug as FR   # 1-ene: filtro anti-rug (sin él, no entra)
+except ImportError: FR = None
+def _conteo(cad):
+    r = FR.ruta_conteo(cad)
+    return FR.Conteo(cad, ruta=r if os.path.exists(r) else os.path.join(SDIR, os.path.basename(r)))
+CONTEO = {k: _conteo(k) for k in ("bsc", "robinhood")} if FR else {}
 
 def ahora(): return time.time()
 def hora(t=None): return datetime.fromtimestamp(t or ahora(), timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -66,12 +76,12 @@ def caja(E):
     return E["caja"]
 def guardar(E):
     tmp = EST + ".tmp"; json.dump(E, open(tmp, "w"), indent=1); os.replace(tmp, EST)
-def registrar(fila):
+def registrar(fila, filtro=""):
     nuevo = not os.path.exists(OPS)
     with open(OPS, "a", newline="") as h:
         w = csv.writer(h, delimiter="\t")
-        if nuevo: w.writerow(["hora_utc", "evento", "cadena", "token", "sym", "precio", "usd", "pnl_usd", "detalle"])
-        w.writerow(fila)
+        if nuevo: w.writerow(["hora_utc", "evento", "cadena", "token", "sym", "precio", "usd", "pnl_usd", "detalle", "filtro_rug"])
+        w.writerow(list(fila) + [filtro])
 
 # ---------- señales ----------
 def senales(E):
@@ -114,6 +124,10 @@ def entrar(E, s, par):
     if precio <= 0 or liq <= 0: return f"sin precio/liquidez en DexScreener"
     impacto = MONTO / (liq / 2 + MONTO)
     if impacto > IMPACTO_MAX: return f"impacto {impacto:.1%} > {IMPACTO_MAX:.0%}"
+    if not FR: return ("filtro_rug: sin_dato (falta filtro_rug.py)", "sin_dato")
+    if s.get("filtro_rug") not in (None, "", "pasa"): return (f"filtro_rug en la señal: {s['filtro_rug']} ({s.get('filtro_det', '')})", s["filtro_rug"])
+    fm, fd = FR.revisar_pool(cad, s["pool"], tok, CONTEO[cad], liq_senal=float(s.get("liq") or 0) or None, liq_ahora=liq)
+    if fm != "pasa": return (f"filtro_rug: {fm} ({fd})", fm)
     bt, st, hp = impuestos(cad, tok)
     if hp: return "honeypot según GoPlus"
     if (bt or 0) > IMP_MAX or (st or 0) > IMP_MAX: return f"impuesto compra {bt} / venta {st} > {IMP_MAX}"
@@ -130,7 +144,7 @@ def entrar(E, s, par):
                           "tokens": tokens, "cobrado": 0.0, "max": precio, "armado": False, "sell_tax": st or 0.0,
                           "sin_precio_desde": 0, "gas_compra": res.get("gas_usd", GAS) if real else GAS}
     et = "REAL" if real else "papel"
-    registrar([hora(), f"COMPRA ({et})", cad, tok, s["sym"], f"{precio:.10g}", f"{MONTO:.2f}", "", f"impacto {impacto:.2%} imp {bt}/{st} liq {liq:.0f} {tx}"])
+    registrar([hora(), f"COMPRA ({et})", cad, tok, s["sym"], f"{precio:.10g}", f"{MONTO:.2f}", "", f"impacto {impacto:.2%} imp {bt}/{st} liq {liq:.0f} {tx} | {fd}"], "pasa")
     avisar(f"🟢 COMPRA ({et}) {s['sym']} {cad} {('tx ' + tx) if tx else ''}\n{tok}\nprecio {precio:.6g} | {MONTO:.0f} USD | impacto {impacto:.2%} | impuestos {bt}/{st}\n"
            f"https://dexscreener.com/{DS_CHAIN[cad]}/{s['pool']}")
     return None
@@ -215,8 +229,10 @@ def revisar_senales(E):
         if not motivo:
             try: motivo = entrar(E, s, pares(s["cadena"], [s["pool"]]).get(s["pool"].lower()) or {})
             except Exception as e: motivo = f"error al consultar: {e}"
+        fm = ""
+        if isinstance(motivo, tuple): motivo, fm = motivo
         if motivo:
-            registrar([hora(), "SALTADA", s["cadena"], s["token"], s["sym"], "", "", "", motivo])
+            registrar([hora(), "SALTADA", s["cadena"], s["token"], s["sym"], "", "", "", motivo], fm)
             avisar(f"⚪ señal {s['sym']} {s['cadena']} saltada: {motivo} (atraso {atraso:.1f} min)")
 
 def telegram_comandos(E):
@@ -235,6 +251,7 @@ def telegram_comandos(E):
                f"{'PAUSADO' if E['pausa_manual'] or ahora() < E['pausado_hasta'] else 'activo'}")
 
 def main():
+    if FR: FR.asegurar_columna(OPS, "filtro_rug")
     E = cargar(); avisar(f"🤖 bot W-R iniciado en modo {MODO} | reglas {','.join(sorted(REGLAS))} | {MONTO:.0f} USD por entrada | "
                          f"cajas {caja(E)} | máx {MAX_ABIERTAS} abiertas | tope día -{TOPE_DIA:.0f} USD | abiertas ahora {len(E['abiertas'])}")
     ult_senal = 0
