@@ -1,0 +1,39 @@
+name: Relevo horario de lectores al minuto (paper)
+# 1-ene-2027 (Fran OK 12:10 UTC "ok tocar horarios de git"): antes Claude lanzaba a mano cada hora estos turnos desde su sesión;
+# si la sesión se cortaba, paraban. Ahora GitHub los lanza solo. Guardia: no lanza un flujo si ya hay una corrida suya en curso o en
+# cola creada hace menos de 50 min (evita duplicados con el lanzamiento manual o con el cron de respaldo de :26).
+on:
+  schedule:
+    - cron: "56 * * * *"
+    - cron: "26 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: relevo-horario
+  cancel-in-progress: false
+jobs:
+  relevo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Lanzar turnos que falten
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R=repos/${{ github.repository }}/actions/workflows
+          H=h$(date -u -d '+5 min' +%H)
+          hace=$(date -u -d '-50 min' +%FT%TZ)
+          activo() {  # $1 = archivo .yml ; imprime cuántas corridas en curso/cola creadas después de $hace
+            for s in in_progress queued; do gh api "$R/$1/runs?status=$s&per_page=20" -q "[.workflow_runs[]|select(.created_at > \"$hace\")]|length"; done | awk "{s+=\$1} END{print s+0}"
+          }
+          for w in grabador_solana grabador_plataformas grabador_evm vigilante_vivo vigilante_evm; do
+            if [ "$(activo $w.yml)" = "0" ]; then gh api -X POST $R/$w.yml/dispatches -f ref=main -f inputs[minutos]=62 -f inputs[turno]=$H && echo "LANZADO $w $H"; else echo "ya corre $w"; fi
+          done
+          for w in frente_wr bot_papel rh_min1_papel bsc_min1_papel; do
+            if [ "$(activo $w.yml)" = "0" ]; then gh api -X POST $R/$w.yml/dispatches -f ref=main -f inputs[minutos]=58 && echo "LANZADO $w"; else echo "ya corre $w"; fi
+          done
+          if [ "$(activo wr_rh_sombra.yml)" = "0" ]; then gh api -X POST $R/wr_rh_sombra.yml/dispatches -f ref=main && echo "LANZADO wr_rh_sombra"; else echo "ya corre wr_rh_sombra"; fi
+          N=$(gh api "$R/escaneo_ligero.yml/runs?per_page=5" -q '[.workflow_runs[]|select(.status!="completed")]|length')
+          [ "$N" = "0" ] && gh api -X POST $R/escaneo_ligero.yml/dispatches -f ref=main && echo "LANZADO escaneo_ligero" || true
