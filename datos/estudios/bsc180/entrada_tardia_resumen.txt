@@ -1,31 +1,39 @@
-BSC 180 d: ¿entrar tarde pierde? | 2027-01-01 15:28 UTC | muestra 5633 pares, sin velas 3742
-Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20). Limpio = sin marcas y no actualizable.
+BSC 180 d: ¿entrar tarde pierde? | 2027-01-01 15:29 UTC | muestra 5633 pares, sin velas 3742
+Papel con velas GT de 1 min (medido sobre velas; costo 12 % supuesto; rug = -20). Limpio = no modificable + venta simulada OK (t150). Cruce MC = cierre x oferta real.
 
-== CONTRATOS LIMPIOS (cifra principal) ==
-  temprana: n 413 | tp 199 piso 63 rug 119 fin 32 | ganancias +3550.4 / pérdidas -3484.9 | neto +65.5 | sin top3 +12.7 | mitad 1 +115.8 / mitad 2 -50.3 | por entrada +0.16
-  tardía x1.75: n 253 | tp 114 piso 24 rug 90 fin 25 | ganancias +2026.2 / pérdidas -2380.1 | neto -353.9 | sin top3 -406.7 | mitad 1 -267.8 / mitad 2 -86.1 | por entrada -1.40
-  tardía x2: n 234 | tp 88 piso 25 rug 106 fin 15 | ganancias +1558.7 / pérdidas -2737.3 | neto -1178.6 | sin top3 -1231.4 | mitad 1 -548.4 / mitad 2 -630.2 | por entrada -5.04
-  tardía x3: n 186 | tp 49 piso 32 rug 88 fin 17 | ganancias +880.1 / pérdidas -2404.0 | neto -1523.9 | sin top3 -1576.7 | mitad 1 -533.2 / mitad 2 -990.7 | por entrada -8.19
-  tardía x5: n 93 | tp 32 piso 15 rug 32 fin 14 | ganancias +566.9 / pérdidas -939.9 | neto -373.0 | sin top3 -425.8 | mitad 1 -24.0 / mitad 2 -348.9 | por entrada -4.01
+== CONTRATOS LIMPIOS no modificables y venta simulada OK (cifra principal) ==
+  temprana: n 1428 | tp 620 piso 251 rug 459 fin 98 | ganancias +11076.4 / pérdidas -13520.5 | neto -2444.1 | sin top3 -2496.9 | mitad 1 -1522.6 / mitad 2 -921.5 | por entrada -1.71
+  tardía x1.75: n 802 | tp 299 piso 124 rug 318 fin 61 | ganancias +5308.5 / pérdidas -8813.2 | neto -3504.7 | sin top3 -3557.5 | mitad 1 -1686.0 / mitad 2 -1818.7 | por entrada -4.37
+  tardía x2: n 729 | tp 226 piso 122 rug 335 fin 46 | ganancias +4013.1 / pérdidas -9138.7 | neto -5125.5 | sin top3 -5178.3 | mitad 1 -2390.2 / mitad 2 -2735.4 | por entrada -7.03
+  tardía x3: n 554 | tp 81 piso 122 rug 308 fin 43 | ganancias +1478.1 / pérdidas -8507.4 | neto -7029.3 | sin top3 -7082.1 | mitad 1 -3182.1 / mitad 2 -3847.2 | por entrada -12.69
+  tardía x5: n 236 | tp 33 piso 64 rug 97 fin 42 | ganancias +610.2 / pérdidas -3071.8 | neto -2461.6 | sin top3 -2514.4 | mitad 1 -1115.7 / mitad 2 -1345.9 | por entrada -10.43
+  cruce 50k MC: n 406 | tp 192 piso 87 rug 114 fin 13 | ganancias +3383.8 / pérdidas -3658.5 | neto -274.6 | sin top3 -327.4 | mitad 1 +1312.6 / mitad 2 -1587.2 | por entrada -0.68
+  cruce 100k MC: n 387 | tp 159 piso 77 rug 137 fin 14 | ganancias +2798.4 / pérdidas -4057.2 | neto -1258.8 | sin top3 -1311.6 | mitad 1 +196.8 / mitad 2 -1455.6 | por entrada -3.25
 
-== actualizables sin marcas (no cobrable) ==
-  temprana: n 2 | tp 0 piso 1 rug 0 fin 1 | ganancias +0.0 / pérdidas -14.8 | neto -14.8 | sin top3 +0.0 | mitad 1 -2.4 / mitad 2 -12.4 | por entrada -7.40
+== modificables (no cobrable) ==
+  temprana: n 367 | tp 234 piso 18 rug 65 fin 50 | ganancias +4150.7 / pérdidas -1789.5 | neto +2361.2 | sin top3 +2308.4 | mitad 1 +873.8 / mitad 2 +1487.4 | por entrada +6.43
+  tardía x1.75: n 301 | tp 89 piso 32 rug 144 fin 36 | ganancias +1585.2 / pérdidas -3712.8 | neto -2127.6 | sin top3 -2180.4 | mitad 1 -1206.5 / mitad 2 -921.2 | por entrada -7.07
+  tardía x2: n 289 | tp 71 piso 30 rug 155 fin 33 | ganancias +1260.7 / pérdidas -3939.5 | neto -2678.8 | sin top3 -2731.6 | mitad 1 -1582.0 / mitad 2 -1096.8 | por entrada -9.27
+  tardía x3: n 233 | tp 31 piso 29 rug 140 fin 33 | ganancias +561.6 / pérdidas -3570.0 | neto -3008.4 | sin top3 -3061.2 | mitad 1 -1457.6 / mitad 2 -1550.8 | por entrada -12.91
+  tardía x5: n 91 | tp 24 piso 10 rug 30 fin 27 | ganancias +422.4 / pérdidas -860.8 | neto -438.4 | sin top3 -491.2 | mitad 1 -78.0 / mitad 2 -360.4 | por entrada -4.82
+  cruce 50k MC: n 164 | tp 62 piso 9 rug 85 fin 8 | ganancias +1091.2 / pérdidas -2034.8 | neto -943.6 | sin top3 -996.4 | mitad 1 -836.8 / mitad 2 -106.8 | por entrada -5.75
+  cruce 100k MC: n 129 | tp 33 piso 17 rug 71 fin 8 | ganancias +586.9 / pérdidas -1817.5 | neto -1230.6 | sin top3 -1283.4 | mitad 1 -1134.6 / mitad 2 -96.0 | por entrada -9.54
+
+== trampas (no cobrable) ==
+  temprana: n 96 | tp 86 piso 2 rug 3 fin 5 | ganancias +1531.0 / pérdidas -98.8 | neto +1432.2 | sin top3 +1379.4 | mitad 1 +740.2 / mitad 2 +692.0 | por entrada +14.92
+  tardía x1.75: n 90 | tp 75 piso 2 rug 7 fin 6 | ganancias +1363.2 / pérdidas -183.4 | neto +1179.8 | sin top3 +1127.0 | mitad 1 +645.9 / mitad 2 +533.9 | por entrada +13.11
+  tardía x2: n 89 | tp 70 piso 6 rug 8 fin 5 | ganancias +1257.9 / pérdidas -256.0 | neto +1001.9 | sin top3 +949.1 | mitad 1 +630.0 / mitad 2 +371.9 | por entrada +11.26
+  tardía x3: n 88 | tp 68 piso 6 rug 10 fin 4 | ganancias +1212.4 / pérdidas -303.2 | neto +909.3 | sin top3 +856.5 | mitad 1 +584.9 / mitad 2 +324.4 | por entrada +10.33
+  tardía x5: n 78 | tp 66 piso 4 rug 6 fin 2 | ganancias +1177.2 / pérdidas -184.0 | neto +993.2 | sin top3 +940.4 | mitad 1 +516.8 / mitad 2 +476.4 | por entrada +12.73
+  cruce 50k MC: n 74 | tp 70 piso 1 rug 3 fin 0 | ganancias +1232.0 / pérdidas -79.6 | neto +1152.4 | sin top3 +1099.6 | mitad 1 +611.2 / mitad 2 +541.2 | por entrada +15.57
+  cruce 100k MC: n 75 | tp 65 piso 2 rug 8 fin 0 | ganancias +1144.0 / pérdidas -204.0 | neto +940.0 | sin top3 +887.2 | mitad 1 +611.2 / mitad 2 +328.8 | por entrada +12.53
+
+== contrato sin revisar (no cobrable) ==
+  temprana: n 0
   tardía x1.75: n 0
   tardía x2: n 0
   tardía x3: n 0
   tardía x5: n 0
-
-== trampas (no cobrable) ==
-  temprana: n 5 | tp 5 piso 0 rug 0 fin 0 | ganancias +88.0 / pérdidas +0.0 | neto +88.0 | sin top3 +35.2 | mitad 1 +35.2 / mitad 2 +52.8 | por entrada +17.60
-  tardía x1.75: n 5 | tp 4 piso 0 rug 1 fin 0 | ganancias +70.4 / pérdidas -22.4 | neto +48.0 | sin top3 -4.8 | mitad 1 +35.2 / mitad 2 +12.8 | por entrada +9.60
-  tardía x2: n 5 | tp 1 piso 3 rug 1 fin 0 | ganancias +17.6 / pérdidas -59.6 | neto -42.0 | sin top3 -34.8 | mitad 1 -24.8 / mitad 2 -17.2 | por entrada -8.40
-  tardía x3: n 5 | tp 1 piso 3 rug 1 fin 0 | ganancias +17.6 / pérdidas -59.6 | neto -42.0 | sin top3 -34.8 | mitad 1 -24.8 / mitad 2 -17.2 | por entrada -8.40
-  tardía x5: n 2 | tp 1 piso 1 rug 0 fin 0 | ganancias +17.6 / pérdidas -12.4 | neto +5.2 | sin top3 +0.0 | mitad 1 -12.4 / mitad 2 +17.6 | por entrada +2.60
-
-== contrato sin revisar (no cobrable) ==
-  temprana: n 1471 | tp 736 piso 207 rug 408 fin 120 | ganancias +13119.7 / pérdidas -11909.2 | neto +1210.5 | sin top3 +1157.7 | mitad 1 -184.9 / mitad 2 +1395.4 | por entrada +0.82
-  tardía x1.75: n 935 | tp 345 piso 134 rug 378 fin 78 | ganancias +6160.3 / pérdidas -10306.8 | neto -4146.6 | sin top3 -4199.4 | mitad 1 -2046.1 / mitad 2 -2100.4 | por entrada -4.43
-  tardía x2: n 868 | tp 278 piso 130 rug 391 fin 69 | ganancias +4955.4 / pérdidas -10537.2 | neto -5581.8 | sin top3 -5634.6 | mitad 1 -2871.3 / mitad 2 -2710.5 | por entrada -6.43
-  tardía x3: n 684 | tp 130 piso 122 rug 369 fin 63 | ganancias +2354.4 / pérdidas -9916.9 | neto -7562.5 | sin top3 -7615.3 | mitad 1 -3536.9 / mitad 2 -4025.6 | por entrada -11.06
-  tardía x5: n 310 | tp 90 piso 62 rug 101 fin 57 | ganancias +1625.3 / pérdidas -3164.3 | neto -1539.0 | sin top3 -1591.8 | mitad 1 -670.5 / mitad 2 -868.5 | por entrada -4.96
+  cruce 50k MC: n 0
+  cruce 100k MC: n 0
 
