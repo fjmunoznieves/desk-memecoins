@@ -59,11 +59,16 @@ def medir(r):
         v = limpiar(sorted({tuple(x) for x in v if ts - 600 <= x[0] <= ts + 86400}))
     post = [x for x in v if x[0] >= ts]
     if len(post) < 3 or not post[0][4]: cache[tok] = dict(v=v, cerrado=ahora > ts + 3 * 86400); return None
-    p = post[0][4]; pico = max(x[4] for x in post[1:]) / p
+    p = post[0][4]
+    # 1-ene-2027: vela de entrada rota (pool recién sembrado, precio x1.000 más bajo) daba TP falsos -> entrada inválida si p < 1/3 de la mediana de las 5 siguientes
+    sig5 = sorted(x[4] for x in post[1:6] if x[4])
+    if sig5 and p < sig5[len(sig5) // 2] / 3: VROTA.append(r["token"]); return None
+    pico = max(x[4] for x in post[1:]) / p
     res = None
     for j in range(1, len(post)):
         cc = post[j][4]; nx = post[j + 1][1] if j + 1 < len(post) else cc
-        if cc >= 2 * p or cc < 0.65 * p: res = ("TP x2" if cc >= 2 * p else "piso -35 %", min(cc, nx) / p); break
+        # 1-ene-2027: el TP es una orden a x2: nunca paga más de x2 (antes una vela rota pagaba x100.000 -> Solana "no tomadas +280.825")
+        if cc >= 2 * p or cc < 0.65 * p: res = ("TP x2", min(cc, nx, 2 * p) / p) if cc >= 2 * p else ("piso -35 %", min(cc, nx) / p); break
     if res is None and ahora >= ts + 86400: res = ("fin 24 h", post[-1][4] / p)
     # 9-dic: la caché solo se cierra pasadas 24 h + 10 min; antes se cerraba al tocar TP y la salida W-3 (que sigue después de x2)
     # se medía con velas cortadas (KALT: 22 velas, W-3 +56,8 en vez de +194,7)
@@ -71,7 +76,7 @@ def medir(r):
     mb = salida_b(post, p)[0] if r["cadena"] == "bsc" and (res is not None) else None
     return dict(pico=pico, motivo=res[0] if res else "abierta", mult=res[1] if res else post[-1][4] / p, cerrado=res is not None, mb=mb)
 P = [r for r in E if r["poblacion"] == "1" and r["cadena"] in CAD]
-M = {}; t0 = time.time(); FALLOS = []; PARCIAL = []
+M = {}; t0 = time.time(); FALLOS = []; PARCIAL = []; VROTA = []
 for i, r in enumerate(P):
     m = medir(r)
     if m: M[r["token"]] = m
@@ -83,7 +88,7 @@ usd = lambda m: 20 * m * 0.94 - 20
 out = []; o = out.append
 o(f"MEDICIÓN FRENTE W POR CADENA (paper) | {dt.datetime.now(dt.UTC):%Y-%m-%d %H:%M} UTC | desde 03-dic 16:10 UTC | regla congelada, solo se mide")
 o(f"Evaluados {len(E)} | población {len(P)} | con velas GT 1 min {len(M)} | cerradas (TP, piso o 24 h) {sum(m['cerrado'] for m in M.values())}")
-o(f"Fallas de API (no medidos esta vez, se reintentan): {len(FALLOS)}")
+o(f"Fallas de API (no medidos esta vez, se reintentan): {len(FALLOS)} | vela de entrada rota (no medibles, fuera del total): {len(VROTA)}")
 if PARCIAL: o(f"PARCIAL: tope de 3,5 h, quedaron {PARCIAL[0]} tokens sin medir en esta corrida (siguen en la próxima; la caché avanza)")
 o("Regla a TODA la población: TP x2 / piso -35 %, llenado realista, 20 USD c/u, costos 6 %. 'W' = tocó x2 antes de -35 %.")
 TR = [(0, .15), (.15, .2), (.2, .25), (.25, .32), (.32, 9)]
