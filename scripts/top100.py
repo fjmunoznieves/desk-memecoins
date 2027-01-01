@@ -12,7 +12,9 @@ FASE=rank AGG=<...> OUT=datos/top100
 
 REGLAS FIJADAS ANTES DE MEDIR (1-ene-2027, no se cambian sin OK de Fran; cada umbral dice si es dato o criterio):
   Puntaje   = ganancia REALIZADA en USD en la ventana móvil de 30 días anteriores al día (D-30..D-1): por cada token,
-              ventas − compras × min(1, tokens vendidos / tokens comprados). Sin ventas no hay ganancia realizada.
+              ventas × min(1, comprados/vendidos) − compras × min(1, vendidos/comprados) (solo la parte comprada Y vendida en la
+              ventana; v2: la v1 contaba ventas de tokens no comprados). Sin ventas no hay ganancia realizada. En Solana el
+              creador del token no cuenta en su propio token.
   Mínimo    = 5 tokens distintos con ganancia realizada (criterio) y puntaje > 0. Ventana mínima 7 días de datos (criterio).
   Bots fuera (se excluyen del top y del azar):
      - granja: ≥10 tokens de un mismo grupo (Solana: mismo creador; BSC/RH: mismo símbolo; GT no trae el creador) [criterio del pedido]
@@ -38,6 +40,7 @@ VENT = 30; MIN_DIAS = int(os.environ.get("MIN_DIAS_PRUEBA", 7)); MIN_TOK = 5; TO
 GRUPO_MAX = 10; B0_MAX = 3; OPM_MAX = 120; EXCH_TOK = 500; SOL_MAX_OP = 100.0; B0_SEG = 1.0
 TRAMO = 15; RETRASO = 5; ENTRADA = 20.0; TP = 2.0; PISO = 0.5; RUG = 0.10; HORAS = 24; COSTO = 0.04; SORTEOS = 1000
 REDES = ("solana", "bsc", "robinhood")
+VERSION = "v2"   # v1 (1-ene 17:41 UTC) contaba ventas de tokens no comprados (creador/transferidos): archivada en datos/top100/v1_con_error/
 
 def h64(s):
     return int.from_bytes(hashlib.blake2b(s.encode(), digest_size=8).digest(), "little", signed=True)
@@ -227,21 +230,28 @@ def ranking(R, D):
     b2 = np.where(fblk > 0, fblk, np.iinfo(np.int64).max); FB = np.minimum.reduceat(b2, ini) if len(ini) else np.zeros(0, np.int64)
     W = wh[ini]; M = mh[ini]
     bq, bt, sq, st = S[:, 0], S[:, 1], S[:, 2], S[:, 3]
-    real = (bt > 0) & (sq > 0)
-    rz = np.where(real, sq - bq * np.minimum(1.0, np.divide(st, bt, out=np.zeros_like(st), where=bt > 0)), 0.0)
+    # datos por token (una vez por token único)
+    um, mi = np.unique(M, return_inverse=True); mi = mi.ravel()
+    gcod = {}; g_u = np.zeros(len(um), np.int64); ct_u = np.zeros(len(um)); mb_u = np.zeros(len(um), np.int64); cr_u = np.zeros(len(um), np.int64)
+    for i, m in enumerate(um):
+        t = R.T.get(int(m)) or {}
+        g = t.get("grupo") or ""
+        if g:
+            g_u[i] = gcod.setdefault(g, len(gcod) + 1)
+            if R.red == "solana": cr_u[i] = h64("solana:" + g)
+        ct_u[i] = t.get("crea_t", 0.0); mb_u[i] = t.get("minblk", 0)
+    grupo = g_u[mi]
+    creador = (cr_u[mi] != 0) & (cr_u[mi] == W)   # v2: el creador vendiendo su propio token no es ganancia de trading
+    real = (bt > 0) & (sq > 0) & (st > 0) & ~creador
+    # v2 (corrección 1-ene antes de entregar): solo cuenta la parte vendida que fue comprada en la ventana:
+    # ventas × min(1, comprados/vendidos) − compras × min(1, vendidos/comprados)
+    frac_v = np.minimum(1.0, np.divide(bt, st, out=np.zeros_like(st), where=st > 0))
+    frac_c = np.minimum(1.0, np.divide(st, bt, out=np.zeros_like(st), where=bt > 0))
+    rz = np.where(real, sq * frac_v - bq * frac_c, 0.0)
     nuevo_w = np.ones(len(W), bool); nuevo_w[1:] = W[1:] != W[:-1]; wi = np.cumsum(nuevo_w) - 1; uw = W[nuevo_w]
     punt = np.bincount(wi, weights=rz, minlength=len(uw)); ntok = np.bincount(wi, weights=real, minlength=len(uw))
     gan = np.bincount(wi, weights=np.where(rz > 0, rz, 0), minlength=len(uw)); per = np.bincount(wi, weights=np.where(rz < 0, rz, 0), minlength=len(uw))
     todos = np.bincount(wi, minlength=len(uw))
-    # datos por token (una vez por token único)
-    um, mi = np.unique(M, return_inverse=True); mi = mi.ravel()
-    gcod = {}; g_u = np.zeros(len(um), np.int64); ct_u = np.zeros(len(um)); mb_u = np.zeros(len(um), np.int64)
-    for i, m in enumerate(um):
-        t = R.T.get(int(m)) or {}
-        g = t.get("grupo") or ""
-        if g: g_u[i] = gcod.setdefault(g, len(gcod) + 1)
-        ct_u[i] = t.get("crea_t", 0.0); mb_u[i] = t.get("minblk", 0)
-    grupo = g_u[mi]
     if R.red == "solana":
         ct = ct_u[mi]; Ff = F.astype(np.float64); b0 = (ct > 0) & (bt > 0) & (Ff >= ct - 0.5) & (Ff <= ct + B0_SEG)
     else:
@@ -371,7 +381,7 @@ def leer_top(f, red):
     return L or None
 
 def rank():
-    os.makedirs(OUT, exist_ok=True); os.makedirs(f"{AGG}/med", exist_ok=True)
+    os.makedirs(OUT, exist_ok=True); os.makedirs(f"{AGG}/med_{VERSION}", exist_ok=True)
     solusd = sol_usd_serie(); clases = cargar_clases(); log("clases t150", len(clases))
     hoy = os.environ.get("HOY") or dt.datetime.now(dt.UTC).strftime("%Y-%m-%d")
     for red in REDES:
@@ -383,7 +393,7 @@ def rank():
             D = d.isoformat(); d += dt.timedelta(days=1)
             f = f"{OUT}/top100_{D}.tsv"; ya = leer_top(f, red)
             sig = (dt.date.fromisoformat(D) + dt.timedelta(days=1)).isoformat()
-            need_med = (not os.path.exists(f"{AGG}/med/{red}_{D}.json")) and D in R.dias and sig in R.dias
+            need_med = (not os.path.exists(f"{AGG}/med_{VERSION}/{red}_{D}.json")) and D in R.dias and sig in R.dias
             if ya and not need_med:
                 tops[D] = [clave(red, r["billetera"]) for r in ya]; continue
             R.soltar((dt.date.fromisoformat(D) - dt.timedelta(days=VENT)).isoformat())
@@ -399,7 +409,7 @@ def rank():
                 vuelven = {w for w in tops[D] if w in antes and w not in ayer}
                 m = medir_dia(R, D, tops[D], eleg, vuelven, granja_tok, clases)
                 if m:
-                    m["stats"] = st; json.dump(m, open(f"{AGG}/med/{red}_{D}.json", "w")); log(red, D, "medido entradas", len(m["entradas"]))
+                    m["stats"] = st; json.dump(m, open(f"{AGG}/med_{VERSION}/{red}_{D}.json", "w")); log(red, D, "medido entradas", len(m["entradas"]))
         dirs = direcciones(R, {x["wh"] for fl, _ in nuevos.values() for x in fl})
         for D, (filas, st) in nuevos.items():
             f = f"{OUT}/top100_{D}.tsv"
@@ -487,7 +497,7 @@ def compras_fuera(H):
             for d, m in sorted(L):
                 bq, bt, sq, st = acc[(w, m)]
                 if bt > 0 and st < 0.5 * bt: ab += 1; ej.append(f"{nombres.get(m, m)}@{d}:abierto"); continue
-                r = sq - bq * min(1.0, st / bt) if bt > 0 else 0.0; neto += r
+                r = sq * min(1.0, bt / st) - bq * min(1.0, st / bt) if bt > 0 and st > 0 else -bq; neto += r
                 if r > 0: g += 1
                 else: p += 1
                 ej.append(f"{nombres.get(m, m)}@{d}:{r:+.0f}")
@@ -496,7 +506,7 @@ def compras_fuera(H):
 
 def informe_medicion():
     M = collections.defaultdict(list)
-    for f in sorted(glob.glob(f"{AGG}/med/*.json")):
+    for f in sorted(glob.glob(f"{AGG}/med_{VERSION}/*.json")):
         m = json.load(open(f)); M[m["red"]].append(m)
     L = ["MEDICIÓN TOP 100 vs AZAR (papel; top del día D armado solo con días anteriores; reglas en scripts/top100.py, fijadas 1-ene-2027)",
          f"Entrada {ENTRADA:.0f} USD, TP x{TP:g} / piso −{(1-PISO)*100:.0f} % / cierre {HORAS} h, costo {COSTO*100:.0f} %, rugs y sin datos −20, granja = no cobrable (aparte).",
