@@ -1,0 +1,50 @@
+PRUEBA HISTÓRICA DEL FILTRO ANTI-RUG (filtro_rug.py, criterios a+b; conteo de billeteras causal) | generado 2027-01-01 15:19 UTC
+Entradas 20 USD; usd20 de cada tabla (papel con precio del pool, rug = -20). MEDIDO sobre datos guardados; c1 (retiro de liquidez) y c2 (creador vendió) NO evaluados aquí (necesitan RPC). Cifras de papel: NO cobrables hasta cumplir las 5 condiciones.
+Umbrales: grupo >= 10 tokens (definición 31-dic), externos >= 5 (corte 5+ indep. 31-dic), mayoría grupo > 50% (pedido de Fran): CRITERIO, no optimizados.
+
+== RH 180 d (2026-07-02 a 2026-12-21) ==
+  regla sin filtro (todas): n 527 | ganan 367 | rugs/-20 6 (1%) | ganancias +9792.0 / pérdidas -1198.5 | neto +8593.5 | sin top3 +7404.4 | mitad 1 +3275.0 / mitad 2 +5318.5
+  PASA el filtro (contratos limpios según a+b): n 207 | ganan 121 | rugs/-20 5 (2%) | ganancias +3756.2 / pérdidas -839.5 | neto +2916.7 | sin top3 +2355.7 | mitad 1 +1158.1 / mitad 2 +1758.6 | azar (mismo n): mediana +3335.1, sorteos >= 82.8 %
+  PASA + >=1 venta externa antes de entrar: n 203 | ganan 121 | rugs/-20 3 (1%) | ganancias +3756.2 / pérdidas -797.1 | neto +2959.1 | sin top3 +2398.1 | mitad 1 +1220.5 / mitad 2 +1738.5 | azar (mismo n): mediana +3283.4, sorteos >= 74.9 %
+  rechazada mayoria_grupo (no cobrable): n 248 | ganan 212 | rugs/-20 1 (0%) | ganancias +4626.9 / pérdidas -218.7 | neto +4408.1 | sin top3 +4261.7 | mitad 1 +2027.3 / mitad 2 +2380.8
+  rechazada pocos_externos (no cobrable): n 67 | ganan 32 | rugs/-20 0 (0%) | ganancias +1320.1 / pérdidas -101.6 | neto +1218.5 | sin top3 +373.2 | mitad 1 +875.2 / mitad 2 +343.2
+  rechazada sin_dato (no cobrable): n 5 | ganan 2 | rugs/-20 0 (0%) | ganancias +88.8 / pérdidas -38.6 | neto +50.2 | sin top3 -37.4 | mitad 1 +30.9 / mitad 2 +19.3
+  [resto] PASA: n 147 | ganan 95 | rugs/-20 2 (1%) | ganancias +2581.6 / pérdidas -537.0 | neto +2044.6 | sin top3 +1827.6 | mitad 1 +948.0 / mitad 2 +1096.6 | azar (mismo n): mediana +2306.7, sorteos >= 93.0 %
+  [tranquilo] PASA: n 60 | ganan 26 | rugs/-20 3 (5%) | ganancias +1174.6 / pérdidas -302.5 | neto +872.1 | sin top3 +333.5 | mitad 1 +374.1 / mitad 2 +498.1 | azar (mismo n): mediana +1157.9, sorteos >= 71.2 %
+
+== RH min1 (2026-12-23 a 2026-12-31) ==
+  regla sin filtro (todas): n 1609 | ganan 1149 | rugs/-20 322 (20%) | ganancias +20178.5 / pérdidas -7503.0 | neto +12675.5 | sin top3 +12622.7 | mitad 1 +6117.6 / mitad 2 +6557.9
+  PASA el filtro (contratos limpios según a+b): n 295 | ganan 100 | rugs/-20 71 (24%) | ganancias +1739.9 / pérdidas -2365.4 | neto -625.6 | sin top3 -678.4 | mitad 1 +145.7 / mitad 2 -771.3 | azar (mismo n): mediana +2322.2, sorteos >= 100.0 %
+  rechazada mayoria_grupo (no cobrable): n 1308 | ganan 1049 | rugs/-20 249 (19%) | ganancias +18438.6 / pérdidas -5068.6 | neto +13370.1 | sin top3 +13317.3 | mitad 1 +6578.8 / mitad 2 +6791.2
+  rechazada pocos_externos (no cobrable): n 6 | ganan 0 | rugs/-20 2 (33%) | ganancias +0.0 / pérdidas -69.0 | neto -69.0 | sin top3 -59.0 | mitad 1 -28.4 / mitad 2 -40.6
+  rechazada sin_dato (no cobrable): n 0
+
+== RH W/W-R (2026-12-04 a 2026-12-30) ==
+  regla sin filtro (todas): n 431 | ganan 217 | rugs/-20 2 (0%) | ganancias +3755.4 / pérdidas -2219.3 | neto +1536.1 | sin top3 +1441.2 | mitad 1 +1033.4 / mitad 2 +502.7
+  PASA el filtro (contratos limpios según a+b): n 363 | ganan 184 | rugs/-20 2 (1%) | ganancias +3123.7 / pérdidas -1824.8 | neto +1298.9 | sin top3 +1216.2 | mitad 1 +875.8 / mitad 2 +423.1 | azar (mismo n): mediana +1296.5, sorteos >= 49.1 %
+  PASA + >=1 venta externa antes de entrar: n 361 | ganan 182 | rugs/-20 2 (1%) | ganancias +3086.2 / pérdidas -1824.8 | neto +1261.3 | sin top3 +1178.7 | mitad 1 +857.8 / mitad 2 +403.5 | azar (mismo n): mediana +1282.4, sorteos >= 57.5 %
+  rechazada mayoria_grupo (no cobrable): n 34 | ganan 8 | rugs/-20 0 (0%) | ganancias +170.4 / pérdidas -311.5 | neto -141.1 | sin top3 -215.5 | mitad 1 -100.7 / mitad 2 -40.5
+  rechazada pocos_externos (no cobrable): n 29 | ganan 21 | rugs/-20 0 (0%) | ganancias +393.8 / pérdidas -74.3 | neto +319.5 | sin top3 +229.3 | mitad 1 +123.7 / mitad 2 +195.8
+  rechazada sin_dato (no cobrable): n 5 | ganan 4 | rugs/-20 0 (0%) | ganancias +67.5 / pérdidas -8.7 | neto +58.9 | sin top3 -4.8 | mitad 1 +39.0 / mitad 2 +19.8
+  [W] PASA: n 235 | ganan 111 | rugs/-20 2 (1%) | ganancias +1900.8 / pérdidas -1218.7 | neto +682.0 | sin top3 +605.4 | mitad 1 +496.9 / mitad 2 +185.2 | azar (mismo n): mediana +606.2, sorteos >= 17.9 %
+  [W-R] PASA: n 128 | ganan 73 | rugs/-20 0 (0%) | ganancias +1223.0 / pérdidas -606.1 | neto +616.8 | sin top3 +539.7 | mitad 1 +390.7 / mitad 2 +226.2 | azar (mismo n): mediana +676.9, sorteos >= 76.7 %
+
+== BSC min1 (2026-12-24 a 2027-01-01) ==
+  regla sin filtro (todas): n 2983 | ganan 1033 | rugs/-20 1695 (57%) | ganancias +15100.6 / pérdidas -35255.8 | neto -20155.3 | sin top3 -20200.9 | mitad 1 -7343.0 / mitad 2 -12812.3
+  PASA el filtro (contratos limpios según a+b): n 190 | ganan 88 | rugs/-20 50 (26%) | ganancias +1303.2 / pérdidas -1506.9 | neto -203.8 | sin top3 -249.4 | mitad 1 -48.1 / mitad 2 -155.7 | azar (mismo n): mediana -1288.8, sorteos >= 0.0 %
+  rechazada mayoria_grupo (no cobrable): n 877 | ganan 298 | rugs/-20 482 (55%) | ganancias +4374.4 / pérdidas -9918.9 | neto -5544.5 | sin top3 -5590.1 | mitad 1 -1892.7 / mitad 2 -3651.8
+  rechazada pocos_externos (no cobrable): n 83 | ganan 7 | rugs/-20 66 (80%) | ganancias +96.5 / pérdidas -1361.5 | neto -1265.0 | sin top3 -1310.6 | mitad 1 -724.2 / mitad 2 -540.8
+  rechazada sin_dato (no cobrable): n 1833 | ganan 640 | rugs/-20 1097 (60%) | ganancias +9326.5 / pérdidas -22468.5 | neto -13142.0 | sin top3 -13187.6 | mitad 1 -6084.4 / mitad 2 -7057.6
+  salida 6 min: todas: n 2914 | ganan 1917 | rugs/-20 720 (25%) | ganancias +17817.8 / pérdidas -15456.8 | neto +2361.0 | sin top3 +2306.7 | mitad 1 +4722.9 / mitad 2 -2361.9
+  salida 6 min: PASA: n 133 | ganan 68 | rugs/-20 14 (11%) | ganancias +835.8 / pérdidas -619.5 | neto +216.3 | sin top3 +170.5 | mitad 1 +400.4 / mitad 2 -184.1 | azar (mismo n): mediana +113.1, sorteos >= 23.8 %
+
+== BSC W/W-R (2026-12-03 a 2026-12-29) ==
+  regla sin filtro (todas): n 128 | ganan 54 | rugs/-20 10 (8%) | ganancias +3027.8 / pérdidas -708.1 | neto +2319.7 | sin top3 +1138.7 | mitad 1 +1677.0 / mitad 2 +642.7
+  PASA el filtro (contratos limpios según a+b): n 74 | ganan 23 | rugs/-20 9 (12%) | ganancias +341.2 / pérdidas -541.5 | neto -200.3 | sin top3 -278.5 | mitad 1 -138.4 / mitad 2 -61.9 | azar (mismo n): mediana +1348.1, sorteos >= 100.0 %
+  PASA + >=1 venta externa antes de entrar: n 66 | ganan 19 | rugs/-20 9 (14%) | ganancias +279.6 / pérdidas -503.1 | neto -223.6 | sin top3 -301.8 | mitad 1 -149.6 / mitad 2 -73.9 | azar (mismo n): mediana +1172.1, sorteos >= 100.0 %
+  rechazada mayoria_grupo (no cobrable): n 1 | ganan 1 | rugs/-20 0 (0%) | ganancias +21.8 / pérdidas +0.0 | neto +21.8 | sin top3 +0.0 | mitad 1 +0.0 / mitad 2 +21.8
+  rechazada pocos_externos (no cobrable): n 26 | ganan 15 | rugs/-20 1 (4%) | ganancias +463.8 / pérdidas -87.1 | neto +376.7 | sin top3 +104.4 | mitad 1 +186.1 / mitad 2 +190.7
+  rechazada sin_dato (no cobrable): n 27 | ganan 15 | rugs/-20 0 (0%) | ganancias +2201.0 / pérdidas -79.5 | neto +2121.5 | sin top3 +940.5 | mitad 1 +1641.3 / mitad 2 +480.1
+  [W] PASA: n 33 | ganan 10 | rugs/-20 8 (24%) | ganancias +182.3 / pérdidas -297.3 | neto -115.0 | sin top3 -187.2 | mitad 1 -81.8 / mitad 2 -33.2 | azar (mismo n): mediana +128.5, sorteos >= 100.0 %
+  [W-R] PASA: n 41 | ganan 13 | rugs/-20 1 (2%) | ganancias +158.9 / pérdidas -244.2 | neto -85.2 | sin top3 -151.6 | mitad 1 -21.4 / mitad 2 -63.9 | azar (mismo n): mediana +1110.3, sorteos >= 100.0 %
+
