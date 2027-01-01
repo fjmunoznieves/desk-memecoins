@@ -22,12 +22,14 @@ REGLAS FIJADAS ANTES DE MEDIR (1-ene-2027, no se cambian sin OK de Fran; cada um
        del token en el grabador, aproximado porque el grabador entra tarde) [criterio del pedido]
      - >120 operaciones en un mismo minuto [criterio del pedido]
      - exchange/agregador: >500 tokens distintos en 30 d (criterio; no hay lista verificada de exchanges) + datos/top100/excluir.tsv
+     - v5 bot de volumen/lavado: compras >100.000 USD en 30 d y puntaje <5 % de las compras (criterio; auditoría 1-ene)
+     - v5: si vendió ≥90 % de los tokens comprados, ganancia = ventas − compras en USD (caja), sin estimar cantidades
   Solana: solo mints '...pump' y fuera tokens con alguna operación >100 SOL (granjas/pools en otra moneda; lección 22-dic sol_bill).
   Medición (papel): el día D se arma el top solo con días anteriores. Entrada 20 USD en la 1.ª compra del día de una billetera del
      top por token (una por token y día), precio = 1.er tramo de 15 s que empieza ≥5 s después de su compra (latencia, criterio).
      Salida TP x2 / piso −50 % (se cobra al mínimo del tramo: huecos) / cierre a 24 h o último precio visto. Costo ida y vuelta 4 %
      (dato externo GitHub m3n4ce-dev ~4 %, supuesto para BSC/RH). Rug (mínimo ≤10 % de la entrada) o sin datos después = −20.
-     Tramo con TP y piso a la vez = piso (conservador). Granja = token de un grupo con ≥10 tokens en la ventana: "no cobrable",
+     Tramo con TP y piso a la vez = piso (conservador). v5: precio >1000x la entrada en 24 h = "dato_raro" (no suma, se cuenta). Granja = token de un grupo con ≥10 tokens en la ventana: "no cobrable",
      se muestra aparte y no suma. Limpios = clase limpio_* en datos/estudios/t150/resultado_lista_*.tsv.
      Azar: 1.000 sorteos por día de 100 billeteras (mismo filtro de elegibles, sin las del top), misma regla de entrada/salida.
      Vuelven: billeteras del top de D que ya estuvieron antes, salieron y reentraron; contra sorteos del mismo tamaño.
@@ -42,10 +44,11 @@ import numpy as np
 FASE = os.environ.get("FASE", "rank"); AGG = os.environ.get("AGG", "agg"); OUT = os.environ.get("OUT", "datos/top100")
 VENT = 30; MIN_DIAS = int(os.environ.get("MIN_DIAS_PRUEBA", 7)); MIN_TOK = 5; TOP = 100
 GRUPO_MAX = 10; B0_MAX = 3; OPM_MAX = 120; EXCH_TOK = 500; SOL_MAX_OP = 100.0; B0_SEG = 1.0
-CONS_TOK = 10; CONS_PCT = 0.60
+RARO = 1000.0   # v5: un precio >1000x la entrada dentro de 24 h se trata como dato roto (no suma; se cuenta aparte) [criterio]
+CONS_TOK = 10; CONS_PCT = 0.60; CIERRE_PCT = 0.90; VOL_USD = 100000.0; VOL_PCT = 0.05
 TRAMO = 15; RETRASO = 5; ENTRADA = 20.0; TP = 2.0; PISO = 0.5; RUG = 0.10; HORAS = 24; COSTO = 0.04; SORTEOS = 1000
 REDES = ("solana", "bsc", "robinhood")
-VERSION = "v4"  # v4: + sombras PHVA (salida espejo; ranking por consistencia). v3  # v3: medición BSC/RH solo con compras posteriores al 1.er avistamiento del token por el escaneo (sesgo de supervivencia)   # v1 (1-ene 17:41 UTC) contaba ventas de tokens no comprados (creador/transferidos): archivada en datos/top100/v1_con_error/
+VERSION = "v5"  # v5: caja si vendió ~todo + bot de volumen (auditoría 1-ene: 9 de los 10 primeros de Solana eran un racimo de lavado ~1 M USD). v4  # v4: + sombras PHVA (salida espejo; ranking por consistencia). v3  # v3: medición BSC/RH solo con compras posteriores al 1.er avistamiento del token por el escaneo (sesgo de supervivencia)   # v1 (1-ene 17:41 UTC) contaba ventas de tokens no comprados (creador/transferidos): archivada en datos/top100/v1_con_error/
 
 def h64(s):
     return int.from_bytes(hashlib.blake2b(s.encode(), digest_size=8).digest(), "little", signed=True)
@@ -60,6 +63,31 @@ def agg_dia(red, raw, dia):
         t = TOK.get(key)
         if t is None: t = TOK[key] = {"mint": mint, "red": red_, "grupo": "", "crea_t": 0.0, "minblk": 0}
         return t
+    POOLS_OK = None
+    if red == "sol":
+        # v5 (auditoría 1-ene): un mint puede tener varios pools PumpSwap; algunos cotizan al revés o en otra moneda (precio ~1-2 en vez
+        # de ~1e-7) y ensuciaban precios y montos. 1.ª pasada: por mint, pools con ≥10 % de sus trades; referencia = el de menor precio
+        # mediano; se quedan los pools con mediana ≤10x la referencia (criterio).
+        C = collections.Counter(); MU = collections.defaultdict(list)
+        for f in files:
+            try:
+                for l in gzip.open(f, "rt"):
+                    if '"ps_' not in l: continue
+                    try: e = json.loads(l)
+                    except ValueError: continue
+                    if e.get("txType") not in ("ps_buy", "ps_sell") or not e.get("precio"): continue
+                    k = (e.get("mint"), e.get("pool")); C[k] += 1
+                    if len(MU[k]) < 400 or C[k] % 50 == 0: MU[k].append(e["precio"])
+            except (EOFError, OSError, gzip.BadGzipFile): pass
+        porm = collections.defaultdict(list)
+        for (m, pl), c in C.items(): porm[m].append((pl, c, sorted(MU[(m, pl)])[len(MU[(m, pl)]) // 2]))
+        POOLS_OK = set()
+        for m, L in porm.items():
+            tot = sum(c for _, c, _ in L); fuertes = [x for x in L if x[1] >= 0.1 * tot] or L
+            ref = min(x[2] for x in fuertes)
+            for pl, c, med in L:
+                if med <= 10 * ref: POOLS_OK.add((m, pl))
+        log("sol", dia, "pools PumpSwap", len(C), "aceptados", len(POOLS_OK))
     for f in files:
         try:
             for l in gzip.open(f, "rt"):
@@ -75,6 +103,7 @@ def agg_dia(red, raw, dia):
                     if tp not in ("buy", "sell", "ps_buy", "ps_sell"): continue
                     m = e.get("mint", ""); p = e.get("precio") or 0; q = e.get("sol") or 0; w = e.get("trader") or ""
                     if not m.endswith("pump") or p <= 0 or q <= 0 or not w: continue
+                    if tp.startswith("ps_") and (m, e.get("pool")) not in POOLS_OK: continue
                     k = (e.get("sig"), w, tp)
                     if k in vistos: continue
                     vistos.add(k)
@@ -144,7 +173,8 @@ def agg_dia(red, raw, dia):
     with gzip.open(f"{d}/mapa.tsv.gz", "wt") as fo:
         for wh, w in WM.items(): fo.write(f"{wh}\t{w}\n")
     json.dump({"dia": dia, "archivos": len(files), "operaciones": n, "pares": len(P), "pares_guardados": len(ks), "billeteras": len(WM), "tokens": len(TOK),
-               "tramos": len(S), "excluidos_100sol": len(grande), "hecho": dt.datetime.now(dt.UTC).isoformat()[:19]}, open(f"{d}/listo.json", "w"))
+               "tramos": len(S), "excluidos_100sol": len(grande), "version": "v5", "hecho": dt.datetime.now(dt.UTC).isoformat()[:19]}, open(f"{d}/listo.json", "w"))
+    open(f"{d}/v5.ok", "w").write("pools PumpSwap filtrados; ventas.npz\n")
     log(red, dia, "operaciones", n, "pares", len(P), "billeteras", len(WM), "tokens", len(TOK))
 
 # ---------------------------------------------------------------- utilidades rank
@@ -262,11 +292,12 @@ def ranking(R, D):
     # ventas × min(1, comprados/vendidos) − compras × min(1, vendidos/comprados)
     frac_v = np.minimum(1.0, np.divide(bt, st, out=np.zeros_like(st), where=st > 0))
     frac_c = np.minimum(1.0, np.divide(st, bt, out=np.zeros_like(st), where=bt > 0))
-    rz = np.where(real, sq * frac_v - bq * frac_c, 0.0)
+    # v5: si vendió ≥90 % de lo comprado se usa la caja (ventas − compras): la cantidad de tokens estimada con el precio es ruidosa
+    rz = np.where(real, np.where(st >= CIERRE_PCT * bt, sq - bq, sq * frac_v - bq * frac_c), 0.0)
     nuevo_w = np.ones(len(W), bool); nuevo_w[1:] = W[1:] != W[:-1]; wi = np.cumsum(nuevo_w) - 1; uw = W[nuevo_w]
     punt = np.bincount(wi, weights=rz, minlength=len(uw)); ntok = np.bincount(wi, weights=real, minlength=len(uw))
     gan = np.bincount(wi, weights=np.where(rz > 0, rz, 0), minlength=len(uw)); per = np.bincount(wi, weights=np.where(rz < 0, rz, 0), minlength=len(uw))
-    todos = np.bincount(wi, minlength=len(uw))
+    todos = np.bincount(wi, minlength=len(uw)); compras = np.bincount(wi, weights=bq, minlength=len(uw))
     if R.red == "solana":
         ct = ct_u[mi]; Ff = F.astype(np.float64); b0 = (ct > 0) & (bt > 0) & (Ff >= ct - 0.5) & (Ff <= ct + B0_SEG)
     else:
@@ -286,7 +317,8 @@ def ranking(R, D):
         for r in csv.DictReader(open(fx), delimiter="\t"):
             if (r.get("red") or "") == R.red: excl.add(clave(R.red, r.get("billetera") or ""))
     malas = np.isin(uw, np.fromiter(opm | excl, dtype=np.int64)) if (opm or excl) else np.zeros(len(uw), bool)
-    bot = (gmax >= GRUPO_MAX) | (nb0 >= B0_MAX) | (todos > EXCH_TOK) | malas
+    volb = (compras > VOL_USD) & (punt < VOL_PCT * compras)   # bot de volumen / lavado (criterio v5)
+    bot = (gmax >= GRUPO_MAX) | (nb0 >= B0_MAX) | (todos > EXCH_TOK) | malas | volb
     eleg = (~bot) & (ntok >= MIN_TOK)
     orden = np.argsort(-punt, kind="stable")
     top = [i for i in orden if eleg[i] and punt[i] > 0][:TOP]
@@ -296,7 +328,7 @@ def ranking(R, D):
     topc = [int(uw[i]) for i in orden if cons[i] and punt[i] > 0][:TOP]
     st = {"ventana": f"{ven[0]}..{ven[-1]}", "dias": len(ven), "billeteras": int(len(uw)), "bots": int(bot.sum()),
           "bot_granja": int((gmax >= GRUPO_MAX).sum()), "bot_bloque0": int((nb0 >= B0_MAX).sum()), "bot_opm": int(np.isin(uw, np.fromiter(opm, dtype=np.int64)).sum()) if opm else 0,
-          "bot_exchange": int((todos > EXCH_TOK).sum()), "elegibles": int(eleg.sum()), "tokens_granja": len(granja_tok)}
+          "bot_exchange": int((todos > EXCH_TOK).sum()), "bot_volumen": int(volb.sum()), "elegibles": int(eleg.sum()), "tokens_granja": len(granja_tok)}
     filas = [dict(wh=int(uw[i]), puntaje=float(punt[i]), tokens=int(ntok[i]), ganancia=float(gan[i]), perdida=float(per[i]), operados=int(todos[i])) for i in top]
     st["consistentes"] = int(cons.sum())
     return filas, set(int(x) for x in uw[eleg]), st, granja_tok, topc
@@ -343,6 +375,7 @@ class Eval:
             i = int(np.searchsorted(tr, t0)); j = int(np.searchsorted(tr, fin, side="right"))
             if i < j:
                 e = v[i, 0]; mn = v[i:j, 1].copy(); mn[0] = min(e, v[i, 3])
+                if v[i:j, 2].max() > RARO * e: self.cache[k] = ("dato_raro", 0.0); return self.cache[k]
                 if mn.min() <= e * RUG: r = ("rug", -ENTRADA)
                 else: r = ("espejo" if tv and tv < ts + HORAS * 3600 else "cierre", ENTRADA * (v[j - 1, 3] / e) * (1 - COSTO) - ENTRADA)
         self.cache[k] = r; return r
@@ -356,6 +389,7 @@ class Eval:
             if i < j:
                 e = v[i, 0]; mn = v[i:j, 1].copy(); mx = v[i:j, 2].copy()
                 mn[0] = min(e, v[i, 3]); mx[0] = max(e, v[i, 3])   # 1.er tramo: solo precio de entrada y cierre del tramo
+                if mx.max() > RARO * e: self.cache[k] = ("dato_raro", 0.0); return self.cache[k]
                 hp = np.flatnonzero(mn <= e * PISO); ht = np.flatnonzero(mx >= e * TP)
                 ip = int(hp[0]) if len(hp) else 10**9; it = int(ht[0]) if len(ht) else 10**9
                 if ip < 10**9 and ip <= it:
@@ -571,7 +605,7 @@ def compras_fuera(H):
             for d, m in sorted(L):
                 bq, bt, sq, st = acc[(w, m)]
                 if bt > 0 and st < 0.5 * bt: ab += 1; ej.append(f"{nombres.get(m, m)}@{d}:abierto"); continue
-                r = sq * min(1.0, bt / st) - bq * min(1.0, st / bt) if bt > 0 and st > 0 else -bq; neto += r
+                r = (sq - bq if st >= CIERRE_PCT * bt else sq * min(1.0, bt / st) - bq * min(1.0, st / bt)) if bt > 0 and st > 0 else -bq; neto += r
                 if r > 0: g += 1
                 else: p += 1
                 ej.append(f"{nombres.get(m, m)}@{d}:{r:+.0f}")

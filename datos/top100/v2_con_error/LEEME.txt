@@ -1,0 +1,5 @@
+Versiones 2-4 (corridas 53178367881, 53179390759, 53180188897; 1-ene-2027 18:13-18:50 UTC) ARCHIVADAS, no usar.
+Auditoría: 9 de los 10 primeros de Solana eran un racimo de lavado (~1 M USD de compras cada una, mismos 5 tokens) y
+varios pools PumpSwap cotizan al revés u otra moneda (precio ~1-2 SOL por token): ensuciaban ganancias y precios
+(salida espejo con resultados de miles de millones). Corregido en v5 (scripts/top100.py): pools filtrados, caja si
+vendió ~todo, bot de volumen, precio >1000x = dato roto.
