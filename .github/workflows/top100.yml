@@ -1,0 +1,88 @@
+name: Top 100 billeteras por red (diario, papel)
+# Fran 1-ene-2027: "actualiza todos los días la lista de los 100 primeros, y ves extendiéndola a medida que ingresa alguien nuevo".
+# Solo lectura del grabador (rama datos-solana-min) y papel. No opera, no usa llaves. Resúmenes por día en la rama propia datos-top100
+# (solo este workflow la escribe); salida diaria en main datos/top100/. Reglas fijadas en scripts/top100.py.
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+    inputs:
+      max_dias:
+        description: "máximo de días nuevos a resumir por red en esta corrida"
+        default: "40"
+permissions:
+  contents: write
+concurrency:
+  group: top100
+  cancel-in-progress: false
+jobs:
+  top100:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            datos/top100
+            datos/estudios/t150
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy openpyxl
+      - name: Preparar rama de resúmenes y grabador (parcial)
+        run: |
+          git config --global user.name "desk-bot"; git config --global user.email "desk-bot@users.noreply.github.com"
+          H="$(git config --get http.https://github.com/.extraheader)"; URL="$(git remote get-url origin)"
+          echo "$H" > /tmp/xh
+          rm -rf agg && mkdir agg && cd agg && git init -q && git remote add origin "$URL" && git config http.https://github.com/.extraheader "$H"
+          if timeout 900 git fetch -q --depth 1 origin datos-top100; then git checkout -q -b datos-top100 FETCH_HEAD; else git symbolic-ref HEAD refs/heads/datos-top100; echo "rama datos-top100 nueva"; fi
+          cd .. && rm -rf raw && mkdir raw && cd raw && git init -q && git remote add origin "$URL" && git config http.https://github.com/.extraheader "$H"
+          timeout 900 git fetch -q --depth 1 --filter=blob:none origin datos-solana-min
+          git sparse-checkout init --no-cone; git sparse-checkout set --no-cone /README_no_existe; git checkout -q FETCH_HEAD
+          df -h . | tail -1
+      - name: Resumir días nuevos (guarda por partes en datos-top100)
+        run: |
+          H="$(cat /tmp/xh)"; HOY=$(date -u +%F); MAX="${{ inputs.max_dias || '40' }}"; W=$PWD
+          guardar() {
+            cd "$W/agg"; git add -A .; git diff --cached --quiet && { cd "$W"; return 0; }
+            git commit -q -m "top100 resúmenes $1"
+            for i in $(seq 8); do timeout 600 git push -q origin HEAD:datos-top100 && { cd "$W"; return 0; }; sleep $((RANDOM % 20 + 5)); done
+            echo "::error::no pudo subir resúmenes $1"; exit 1
+          }
+          for par in "sol solana_min" "evm evm_min"; do
+            set -- $par; RED=$1; CARP=$2; n=0
+            for d in $(git -C raw ls-tree --name-only FETCH_HEAD "$CARP/" | sed "s#^$CARP/##" | grep -E '^20[0-9]{2}-[0-9]{2}-[0-9]{2}$' | sort); do
+              [ "$d" \< "$HOY" ] || continue
+              [ -f "agg/$RED/$d/listo.json" ] && continue
+              [ $n -ge "$MAX" ] && break
+              (cd raw && git sparse-checkout set --no-cone "/$CARP/$d/") || { echo "::warning::sin checkout $CARP/$d"; continue; }
+              du -sh "raw/$CARP/$d" | tail -1
+              FASE=agg RED=$RED RAW="raw/$CARP" AGG=agg DIAS=$d timeout 40m python3 scripts/top100.py
+              guardar "$RED $d"; n=$((n+1))
+            done
+          done
+          (cd raw && git sparse-checkout set --no-cone /README_no_existe)
+      - name: Ranking, histórico, medición y xlsx
+        run: |
+          FASE=rank AGG=agg OUT=datos/top100 timeout 150m python3 scripts/top100.py
+          mkdir -p /tmp/t100 && cp -r datos/top100/. /tmp/t100/
+      - name: Guardar medición cacheada (datos-top100)
+        run: |
+          H="$(cat /tmp/xh)"; cd agg; git add -A .; git diff --cached --quiet && exit 0
+          git commit -q -m "top100 medición $(date -u +%F)"
+          for i in $(seq 8); do timeout 600 git push -q origin HEAD:datos-top100 && exit 0; sleep $((RANDOM % 20 + 5)); done
+          echo "::error::no pudo subir medición"; exit 1
+      - name: Subir a main (falla si no sube)
+        run: |
+          H="$(cat /tmp/xh)"
+          for i in $(seq 12); do
+            timeout 600 git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
+            mkdir -p datos/top100 && cp -r /tmp/t100/. datos/top100/
+            git add datos/top100
+            git diff --cached --quiet && { echo "sin cambios"; exit 0; }
+            git commit -q -m "Top 100 billeteras $(date -u +%F)"
+            timeout 600 git push -q origin HEAD:main && { echo "subido intento $i"; exit 0; }
+            sleep $((RANDOM % 30 + 5))
+          done
+          echo "::error::Top 100: no pudo subir a main"; exit 1
