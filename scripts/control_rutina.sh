@@ -10,11 +10,11 @@ toca_phva() {
   return 1
 }
 PHVA=0; toca_phva && PHVA=1
-correr_phva() { [ "$PHVA" = "1" ] && { python3 scripts/phva_diario.py || echo "::error::phva_diario.py falló"; }; }
+correr_phva() { [ "$PHVA" = "1" ] && { python3 scripts/phva_diario.py || echo "::error::phva_diario.py falló"; python3 scripts/ganadores_limpios.py || echo "::error::ganadores_limpios.py falló"; }; }
 correr_phva
 python3 scripts/control_rutina.py || { echo "::error::control_rutina.py falló"; exit 1; }
 tmp=$(mktemp -d); cp datos/control_rutina.txt "$tmp"/; tail -n 1 datos/control_rutina_hist.tsv > "$tmp"/fila.tsv; cp datos/control_rutina_hist.tsv "$tmp"/hist_full.tsv
-F="datos/control_rutina.txt datos/control_rutina_hist.tsv"; [ "$PHVA" = "1" ] && F="$F datos/phva_diario.tsv datos/phva_registro.tsv"
+F="datos/control_rutina.txt datos/control_rutina_hist.tsv"; [ "$PHVA" = "1" ] && F="$F datos/phva_diario.tsv datos/phva_registro.tsv datos/ganadores_limpios.tsv"
 git add $F; git commit -qm "Control de rutina $(date -u +%FT%H:%MZ)$([ "$PHVA" = "1" ] && echo ' + PHVA diario')" || { echo "sin cambios"; exit 0; }
 for i in 1 2 3 4 5 6 7 8; do
   git push -q origin HEAD:main && { echo "guardado (intento $i)"; exit 0; }

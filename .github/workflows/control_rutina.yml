@@ -3,6 +3,7 @@ name: Control de rutina (sin Claude)
 # termina el "Relevo horario" (que GitHub lanza a los :56 y :26), así que hereda su horario sin tocarlo.
 #  1) una vez al día (hora 23 UTC = 6 p. m. Colombia, o si hoy no hay filas desde las 13 UTC) corre scripts/phva_diario.py:
 #     el PHVA diario deja de depender de la tarea horaria de Claude (pedido 97, 125);
+#     y scripts/ganadores_limpios.py (lista diaria de honestos con utilidad, pedido 111);
 #  2) corre scripts/control_rutina.py (reglas en datos/reglas_trabajo.tsv): marca FALLA lo que no se midió, corridas con
 #     hueco, procesos detenidos, cifras incompletas, reglas congeladas cambiadas; avisa solo en el issue "control-rutina".
 # Checkout parcial (el repo pesa ~16 GB): solo scripts y archivos chicos de datos. Paper; no cambia ninguna regla.
@@ -44,6 +45,9 @@ jobs:
             /datos/reglas_congeladas.tsv
             /datos/control_rutina.txt
             /datos/control_rutina_hist.tsv
+            /datos/wr_rh_sombra.tsv
+            /datos/rh_copia_vivo.tsv
+            /datos/ganadores_limpios.tsv
       - name: PHVA diario, control y guardado
         env:
           GH_TOKEN: ${{ github.token }}

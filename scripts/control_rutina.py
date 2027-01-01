@@ -78,10 +78,15 @@ ARCHIVOS = [
     ("datos/estudios/autoajuste", 26, "autoajuste diario (autoaprendizaje)", "84,105,124"),
     ("datos/phva_diario.tsv", 26, "PHVA diario (cifra por regla)", "97,125"),
     ("datos/salidas_sombra.tsv", 26, "salidas en sombra (medición de hipótesis)", "23,29"),
+    ("datos/control_salidas.tsv", 26, "control del presupuesto de salidas (arreglo 21-nov)", "29"),
+    ("datos/control_cartera.tsv", 26, "control de la foto de cartera (arreglo 21-nov)", "29"),
     ("datos/billeteras_top_lista.tsv", 192, "lista top de billeteras renovada", "110"),
     ("datos/ganadores_limpios.tsv", 26, "lista diaria de tokens honestos que dieron utilidad", "111"),
 ]
 
+BOTS = {"desk-bot", "github-actions[bot]", "github-actions"}
+# workflows que solo lanza el horario de GitHub y nadie más relanza (guardian.py cubre escaneo y reloj; el relevo cubre los lectores)
+RELANZAR = {"frente_w.yml", "escucha_A.yml", "muertos.yml"}
 res = []  # (nivel OK/AVISO/FALLA, chequeo, clave, texto, pedido)
 
 
@@ -105,7 +110,14 @@ def corridas():
         txt = (f"{wf} ({quien}): última creada hace {h(ult):.1f} h ({col(ult)}, {runs[0]['event']}, {runs[0].get('conclusion') or runs[0]['status']})"
                f" | última exitosa " + (f"hace {h(ult_ok):.1f} h" if ult_ok else "ninguna en las últimas 30"))
         if h(ult) > tope_c:
-            anota("FALLA", "corridas", f"hueco:{wf}", txt + f" | tope {tope_c} h", ped)
+            extra = ""
+            activos = [r for r in runs if r["status"] != "completed"]
+            if wf in RELANZAR and not activos and TOK and PUBLICAR:
+                try:
+                    api(f"actions/workflows/{wf}/dispatches", {"ref": "main"}); extra = " → RELANZADA por el control"
+                except Exception as e:
+                    extra = f" → no se pudo relanzar ({e})"
+            anota("FALLA", "corridas", f"hueco:{wf}", txt + f" | tope {tope_c} h" + extra, ped)
         elif ult_ok is None or h(ult_ok) > tope_ok:
             anota("FALLA", "corridas", f"sin_exito:{wf}", txt + f" | tope éxito {tope_ok} h", ped)
         else:
@@ -164,6 +176,8 @@ def cifra_completa():
         if (r.get("nota") or "").startswith("SIN DATO FRESCO") or not r.get("neto_usd"):
             anota("FALLA", "cifra_completa", f"sin_cifra:{r['regla']}", f"{ult} '{r['regla']}': sin cifra ({(r.get('nota') or '')[:90]})", "50,99")
             continue
+        if re.search(r"base sin filtro|\(base\)", (r.get("regla") or "") + " " + (r.get("fuente") or ""), re.I):
+            anota("FALLA", "base_sin_filtro", f"base:{r['regla']}", f"{ult} '{r['regla']}': es la BASE SIN FILTRO y figura como resultado de una regla (neto {r['neto_usd']}); debe ir como referencia, no como regla", "42")
         falta = [c for c in ("n", "ganancias", "perdidas", "neto_usd", "sin_top3") if not (r.get(c) or "").strip()]
         if falta:
             anota("FALLA", "cifra_completa", f"incompleta:{r['regla']}", f"{ult} '{r['regla']}': cifra incompleta, falta {', '.join(falta)} (neto {r['neto_usd']})", "42,50,99")
@@ -181,8 +195,11 @@ def datos_frescos():
         if not cs:
             anota("FALLA", "datos_frescos", f"no_existe:{p}", f"{que}: {p} NO EXISTE (no hay proceso que lo escriba)", ped); continue
         t = fecha(cs[0]["commit"]["committer"]["date"])
-        txt = f"{que}: {p} cambió por última vez hace {h(t):.1f} h ({col(t)}) | tope {tope} h"
+        autor = cs[0]["commit"]["author"]["name"]
+        txt = f"{que}: {p} cambió por última vez hace {h(t):.1f} h ({col(t)}, autor {autor}) | tope {tope} h"
         anota("FALLA" if h(t) > tope else "OK", "datos_frescos", f"{'viejo' if h(t) > tope else 'ok'}:{p}", txt, ped)
+        if autor not in BOTS:
+            anota("AVISO", "datos_frescos", f"manual:{p}", f"{que}: el último cambio lo subió '{autor}' a mano, no un proceso de GitHub: depende de la sesión de Claude", "97")
 
 
 # ---------- reglas congeladas (R09)
@@ -215,6 +232,8 @@ def sin_suerte(textos_extra):
 
 def main():
     corridas(); phva(); cifra_completa(); datos_frescos(); congeladas()
+    if not any(x[1] == "base_sin_filtro" for x in res):
+        anota("OK", "base_sin_filtro", "base_ok", "ninguna cifra diaria es la base sin filtro", "42")
     enc = f"CONTROL DE RUTINA (paper, automático sin Claude) | {AHORA:%Y-%m-%d %H:%M} UTC = {AHORA.astimezone(COL):%Y-%m-%d %I:%M %p} Colombia"
     cuerpo_prev = "\n".join(x[3] for x in res)
     sin_suerte(cuerpo_prev)
@@ -236,7 +255,7 @@ def main():
     por_regla = {}
     for r in reglas:
         por_regla.setdefault(r["chequeo"], r["id"])
-    for chequeo in ["corridas", "relevo_solo", "phva_medida", "phva_fechas", "cifra_completa", "datos_frescos", "congeladas", "sin_suerte", "hora_colombia", "reglas"]:
+    for chequeo in ["corridas", "relevo_solo", "phva_medida", "phva_fechas", "cifra_completa", "base_sin_filtro", "datos_frescos", "congeladas", "sin_suerte", "hora_colombia", "reglas"]:
         xs = [x for x in res if x[1] == chequeo]
         if not xs: continue
         nf = sum(1 for x in xs if x[0] == "FALLA")
