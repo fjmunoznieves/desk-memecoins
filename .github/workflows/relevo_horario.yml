@@ -1,4 +1,4 @@
-name: Relevo horario de lectores al minuto (paper)
+name: Relevo horario de lectores al minuto (paper) 
 # 1-ene-2027 (Fran OK 12:10 UTC "ok tocar horarios de git"): antes Claude lanzaba a mano cada hora estos turnos desde su sesión;
 # si la sesión se cortaba, paraban. Ahora GitHub los lanza solo. Guardia: no lanza un flujo si ya hay una corrida suya en curso o en
 # cola creada hace menos de 50 min (evita duplicados con el lanzamiento manual o con el cron de respaldo de :26).
