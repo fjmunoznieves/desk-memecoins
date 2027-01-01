@@ -25,8 +25,8 @@ jobs:
           R=repos/${{ github.repository }}/actions/workflows
           H=h$(date -u -d '+5 min' +%H)
           hace=$(date -u -d '-50 min' +%FT%TZ)
-          activo() {  # $1 = archivo .yml ; imprime cuántas corridas en curso/cola creadas después de $hace
-            for s in in_progress queued; do gh api "$R/$1/runs?status=$s&per_page=20" -q "[.workflow_runs[]|select(.created_at > \"$hace\")]|length"; done | awk "{s+=\$1} END{print s+0}"
+          activo() {  # $1 = archivo .yml ; imprime cuántas corridas no terminadas (en curso, en cola, pendientes) creadas después de $hace
+            gh api "$R/$1/runs?per_page=20" -q "[.workflow_runs[]|select(.status != \"completed\" and .created_at > \"$hace\")]|length"
           }
           for w in grabador_solana grabador_plataformas grabador_evm vigilante_vivo vigilante_evm; do
             if [ "$(activo $w.yml)" = "0" ]; then gh api -X POST $R/$w.yml/dispatches -f ref=main -f inputs[minutos]=62 -f inputs[turno]=$H && echo "LANZADO $w $H"; else echo "ya corre $w"; fi
