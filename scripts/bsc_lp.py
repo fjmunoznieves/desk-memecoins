@@ -28,19 +28,37 @@ def rpc(m, p, url=None):
         except Exception as e: print("fallo", str(e)[:120], flush=True)
         time.sleep(1 + 2 * i)
     return None
+# 1-ene: partes (SHARD/NSHARD), reanuda lo ya guardado en lp_<shard>.json, corta a SEGUNDOS y guarda; RESUMEN_SOLO=1 solo
+# rehace lp_resumen.txt juntando lp.json + lp_*.json (sin RPC). El 31-dic la corrida llegó a 650/1451 y no guardó nada
+# porque el paso Guardar falló al no existir lp_resumen.txt.
+import glob
+T_INI = time.time(); SEG = int(os.environ.get("SEGUNDOS", "15000"))
+SH, NS = int(os.environ.get("SHARD", "0")), int(os.environ.get("NSHARD", "1"))
+SOLO = os.environ.get("RESUMEN_SOLO") == "1"
 F = [f for f in csv.DictReader(open("datos/bsc_min1_papel.tsv"), delimiter="\t") if f.get("sombra_filtro") == "si" and f.get("s6_usd20")]
+F = F[SH::NS]
 T = [calendar.timegm(time.strptime(f["t_senal_utc"], "%Y-%m-%d %H:%M:%S")) for f in F]
-lat = int(rpc("eth_blockNumber", []), 16)
+SAL = "datos/estudios/bsc_todo30/lp.json" if NS == 1 else f"datos/estudios/bsc_todo30/lp_{SH}.json"
+out = []
+if os.path.exists(SAL):
+    try: out = [o for o in json.load(open(SAL)) if not o.get("err")]
+    except Exception: out = []
+HECHOS = {o["par"] for o in out}
+print("ya hechos", len(HECHOS), "de", len(F), flush=True)
+if SOLO or len(HECHOS) >= len(F): F = []; T = []
+lat = int(rpc("eth_blockNumber", []), 16) if F else 0
 def ts_de(b):
     r = rpc("eth_getBlockByNumber", [hex(b), False]); return int(r["timestamp"], 16) if r else None
-tl = ts_de(lat); b0 = lat - 400_000; t0 = ts_de(b0); bt = (tl - t0) / (lat - b0)
+if F: tl = ts_de(lat); b0 = lat - 400_000; t0 = ts_de(b0); bt = (tl - t0) / (lat - b0)
+else: tl, bt = 1, 1
 tab = []  # tabla tiempo->bloque cada ~6 h dentro del rango de señales
-b = lat - int((tl - min(T) + 7200) / bt)
+b = lat - int((tl - min(T) + 7200) / bt) if F else lat
 while b < lat:
     t = ts_de(b)
     if t: tab.append((t, b))
     b += int(21600 / bt)
 tab.append((tl, lat)); tab.sort(); print("tabla", len(tab), "bt", round(bt, 3), flush=True)
+if not F: tab = [(0, 0), (1, 1)]
 def bloque(ts):
     i = max(1, min(len(tab) - 1, bisect.bisect_left([x[0] for x in tab], ts)))
     (ta, ba), (tb, bb) = tab[i - 1], tab[i]
@@ -49,8 +67,9 @@ CODE = {}
 def es_contrato(a):
     if a not in CODE: c = rpc("eth_getCode", [a, "latest"]); CODE[a] = bool(c and len(c) > 2)
     return CODE[a]
-SAL = "datos/estudios/bsc_todo30/lp.json"; out = []
 for k, (f, ts) in enumerate(zip(F, T)):
+    if f["par"] in HECHOS: continue
+    if time.time() - T_INI > SEG: print("corte por tiempo en", k, flush=True); break
     try:
         be = bloque(ts); bs = bloque(ts + 420); bf = bloque(ts + 3600)
         t0r = rpc("eth_call", [{"to": f["par"], "data": "0x0dfe1681"}, "latest"]); w0 = bool(t0r) and ("0x" + t0r[-40:]).lower() == WBNB
@@ -89,17 +108,24 @@ for k, (f, ts) in enumerate(zip(F, T)):
     except Exception as ex:
         o = dict(par=f["par"], err=str(ex)[:80])
     out.append(o)
-    if k % 50 == 0:
+    if k % 20 == 0:
         print(k, N, o, flush=True); json.dump(out, open(SAL, "w"))
-json.dump(out, open(SAL, "w"))
-ok = [o for o in out if not o.get("err") and o.get("lp_q") is not None]
+if F: json.dump(out, open(SAL, "w"))
+TODO = {}
+for fn in sorted(glob.glob("datos/estudios/bsc_todo30/lp*.json")):
+    try:
+        for o in json.load(open(fn)):
+            if not o.get("err"): TODO[o["par"]] = o
+    except Exception: pass
+ok = [o for o in TODO.values() if o.get("lp_q") is not None]
+N_TOT = len([f for f in csv.DictReader(open("datos/bsc_min1_papel.tsv"), delimiter="\t") if f.get("sombra_filtro") == "si" and f.get("s6_usd20")])
 def g(nom, G):
     if not G: return f"{nom}: n 0"
     u = [o["s6"] for o in G]; s3 = sum(sorted(u)[:-3]) if len(u) > 3 else sum(u)
     rug = sum(o["motivo"] == "rug" for o in G); cz = sum(o["s6"] <= -10 for o in G)
     return f"{nom}: n {len(G)} | pierden (s6<=-10) {cz} | rug 24 h {rug} | papel s6 +{sum(x for x in u if x > 0):.0f} / {sum(x for x in u if x < 0):.0f} neto {sum(u):+.0f} sin top3 {s3:+.0f}"
 DUE = collections.Counter(o["lp_top"] for o in ok)
-R = [f"LIQUIDEZ BSC minuto 1 (filtro): señales {len(out)}, con dato {len(ok)}, errores {len(out) - len(ok)}, consultas {N}",
+R = [f"LIQUIDEZ BSC minuto 1 (filtro): señales {N_TOT}, con dato {len(ok)} ({len(ok) / max(1, N_TOT):.0%}; el resto sin leer todavía), consultas este turno {N}",
      "1) AL ENTRAR:", "  " + g("LP segura (>=90 % quemada o en contrato)", [o for o in ok if o["lp_q"] + o["lp_c"] >= 0.9]),
      "  " + g("LP no segura", [o for o in ok if o["lp_q"] + o["lp_c"] < 0.9]),
      "  dueños de LP más repetidos (si uno tiene casi todas = plataforma, no creador): " + ", ".join(f"{a}:{n}" for a, n in DUE.most_common(5))]

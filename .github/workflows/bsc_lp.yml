@@ -1,13 +1,19 @@
 name: bsc_lp
 # 30-dic: liquidez BSC minuto 1 al entrar / mientras la teníamos / después de salir (versión liviana). Manual, solo lectura.
+# 1-ene: en partes (matrix), reanuda lo guardado y siempre guarda lo avanzado (el 31-dic llegó a 650/1451 y no guardó nada).
 on:
   workflow_dispatch:
+    inputs:
+      nshard: { description: "partes", default: "2" }
 permissions:
   contents: write
 jobs:
   m:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0, 1] }
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 1}
@@ -15,16 +21,23 @@ jobs:
         timeout-minutes: 270
         env:
           BSC_RPC_URL: ${{ secrets.BSC_RPC_URL }}
-        run: python3 scripts/bsc_lp.py
+          SHARD: ${{ matrix.shard }}
+          NSHARD: ${{ inputs.nshard }}
+          SEGUNDOS: "15300"
+        run: python3 scripts/bsc_lp.py || true
       - name: Guardar
         if: always()
         run: |
           git config user.name "desk-bot"; git config user.email "desk-bot@users.noreply.github.com"
-          mkdir -p /tmp/o; cp datos/estudios/bsc_todo30/lp.json datos/estudios/bsc_todo30/lp_resumen.txt /tmp/o/ 2>/dev/null; ls /tmp/o
-          for i in 1 2 3 4 5 6; do
+          mkdir -p /tmp/o
+          cp datos/estudios/bsc_todo30/lp_${{ matrix.shard }}.json /tmp/o/ 2>/dev/null || true
+          ls -la /tmp/o
+          for i in 1 2 3 4 5 6 7 8; do
             git fetch -q --depth 1 origin main && git reset -q --hard FETCH_HEAD
-            cp /tmp/o/* datos/estudios/bsc_todo30/ 2>/dev/null
-            git add datos/estudios/bsc_todo30/ && git commit -qm "bsc_lp" || true
+            cp /tmp/o/* datos/estudios/bsc_todo30/ 2>/dev/null || true
+            RESUMEN_SOLO=1 python3 scripts/bsc_lp.py > /dev/null 2>&1 || true
+            git add datos/estudios/bsc_todo30/lp_*.json datos/estudios/bsc_todo30/lp_resumen.txt 2>/dev/null || true
+            git commit -qm "bsc_lp parte ${{ matrix.shard }}" || true
             git push -q origin HEAD:main && break
-            sleep 10
+            sleep $((RANDOM % 20 + 5))
           done
