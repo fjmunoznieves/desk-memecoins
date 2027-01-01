@@ -485,3 +485,7 @@ hora_utc	evento	cadena	token	sym	precio	usd	pnl_usd	detalle
 2027-01-01 07:10:00 UTC	VENTA (papel) mitad en x2	bsc	0x38E270111daFfD744F3D06940225923aBdd57777	蝴蝶首富001	0.006827	18.65		fracción 0.50 impacto 0.02%
 2027-01-01 07:34:22 UTC	SALTADA	robinhood	0x898ed95758337714C7F47a18cD86C06e8cf95100	SENSE				caja robinhood insuficiente (19.84 USD; cupos = caja / 20)
 2027-01-01 07:39:26 UTC	SALTADA	robinhood	0xfaE0924cE6B2504b5AA6B5425d891915f4c10200	MARGARET				caja robinhood insuficiente (19.84 USD; cupos = caja / 20)
+2027-01-01 09:10:34 UTC	COMPRA (papel)	bsc	0xe9Ac5cF9756a77708460125CEED968De75717777	MAGMA	0.01065	20.00		impacto 0.00% imp 0.0/0.0 liq 1023381 
+2027-01-01 09:21:13 UTC	VENTA (papel) mitad en x2	bsc	0xe9Ac5cF9756a77708460125CEED968De75717777	MAGMA	0.02273	21.13		fracción 0.50 impacto 0.00%
+2027-01-01 09:22:14 UTC	VENTA (papel) trailing 30 %	bsc	0xe9Ac5cF9756a77708460125CEED968De75717777	MAGMA	0.01486	13.78		fracción 1.00 impacto 0.00%
+2027-01-01 09:22:14 UTC	CIERRE (papel)	bsc	0xe9Ac5cF9756a77708460125CEED968De75717777	MAGMA		34.92	+14.82	mitad x2 + trailing 30 % (máx x2.13)
