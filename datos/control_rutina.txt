@@ -1,125 +1,126 @@
-CONTROL DE RUTINA (paper, automático sin Claude) | 2027-01-02 12:57 UTC = 2027-01-02 07:57 AM Colombia
-Resultado: FALLA 10 | AVISO 2 | OK 99
+CONTROL DE RUTINA (paper, automático sin Claude) | 2027-01-02 13:59 UTC = 2027-01-02 08:59 AM Colombia
+Resultado: FALLA 46 | AVISO 3 | OK 63
 Reglas verificadas: datos/reglas_trabajo.tsv. Cada FALLA lleva entre [] el n del pedido de Fran que controla.
 
-== R05 corridas: FALLA 2 de 18
-  FALLA [10] frente_w.yml (horario :55): última creada hace 5.6 h (02-01 02:22 am Col, schedule, success) | última exitosa hace 5.2 h | tope 2.0 h
-  FALLA [10] guardian.yml (horario 6:22/9:22/14:22/21:22 UTC): última creada hace 10.9 h (01-01 09:01 pm Col, schedule, success) | última exitosa hace 10.9 h | tope 10.0 h
-  OK    [10,97] relevo_horario.yml (horario GitHub :56/:26): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, success) | última exitosa hace 0.0 h
-  OK    [10] grabador_solana.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.7 h
-  OK    [10] grabador_plataformas.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.8 h
-  OK    [10] grabador_evm.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.9 h
-  OK    [10] vigilante_vivo.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.6 h
-  OK    [10] vigilante_evm.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 1.7 h
-  OK    [10,97] frente_wr.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.0 h
-  OK    [10] bot_papel.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, pending) | última exitosa hace 0.8 h
-  OK    [10] rh_min1_papel.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, pending) | última exitosa hace 0.8 h
-  OK    [10] bsc_min1_papel.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, pending) | última exitosa hace 0.7 h
-  OK    [10] wr_rh_sombra.yml (relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 1.0 h
-  OK    [10] escaneo_ligero.yml (horario :05 + relevo): última creada hace 0.0 h (02-01 07:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.6 h
-  OK    [10] escaneo.yml (horario 8:47/14:07/20:47 UTC + guardián): última creada hace 3.8 h (02-01 04:10 am Col, workflow_dispatch, success) | última exitosa hace 2.8 h
-  OK    [10] escucha_A.yml (horario cada 6 h): última creada hace 4.6 h (02-01 03:23 am Col, workflow_dispatch, in_progress) | última exitosa hace 8.2 h
-  OK    [10] reloj.yml (horario 6:07 UTC): última creada hace 6.4 h (02-01 01:32 am Col, workflow_dispatch, success) | última exitosa hace 6.1 h
-  OK    [10] muertos.yml (horario 6:23 UTC): última creada hace 21.8 h (01-01 10:07 am Col, schedule, success) | última exitosa hace 20.9 h
+== R05 corridas: FALLA 1 de 19
+  FALLA [10] frente_w.yml (horario :55): última creada hace 6.6 h (02-01 02:22 am Col, schedule, success) | última exitosa hace 6.2 h | tope 2.0 h
+  AVISO [10] escucha_A.yml: 1 corrida(s) en cola hace más de 30 min (cupo de 20 trabajos lleno)
+  OK    [10,97] relevo_horario.yml (horario GitHub :56/:26): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, success) | última exitosa hace 0.0 h
+  OK    [10] grabador_solana.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.6 h
+  OK    [10] grabador_plataformas.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.8 h
+  OK    [10] grabador_evm.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.9 h
+  OK    [10] vigilante_vivo.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 1.6 h
+  OK    [10] vigilante_evm.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.6 h
+  OK    [10,97] frente_wr.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, in_progress) | última exitosa hace 0.1 h
+  OK    [10] bot_papel.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, pending) | última exitosa hace 0.8 h
+  OK    [10] rh_min1_papel.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, pending) | última exitosa hace 0.8 h
+  OK    [10] bsc_min1_papel.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, pending) | última exitosa hace 0.7 h
+  OK    [10] wr_rh_sombra.yml (relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, success) | última exitosa hace 0.0 h
+  OK    [10] escaneo_ligero.yml (horario :05 + relevo): última creada hace 0.0 h (02-01 08:56 am Col, workflow_dispatch, queued) | última exitosa hace 0.1 h
+  OK    [10] escaneo.yml (horario 8:47/14:07/20:47 UTC + guardián): última creada hace 4.8 h (02-01 04:10 am Col, workflow_dispatch, success) | última exitosa hace 3.8 h
+  OK    [10] escucha_A.yml (horario cada 6 h): última creada hace 0.2 h (02-01 08:45 am Col, workflow_dispatch, in_progress) | última exitosa hace 9.2 h
+  OK    [10] guardian.yml (horario 6:22/9:22/14:22/21:22 UTC): última creada hace 0.1 h (02-01 08:52 am Col, schedule, success) | última exitosa hace 0.1 h
+  OK    [10] reloj.yml (horario 6:07 UTC): última creada hace 0.5 h (02-01 08:29 am Col, schedule, success) | última exitosa hace 0.2 h
+  OK    [10] muertos.yml (horario 6:23 UTC): última creada hace 0.1 h (02-01 08:52 am Col, schedule, in_progress) | última exitosa hace 21.9 h
 
 == R06 relevo_solo: FALLA 0 de 1
   OK    [97] relevo_horario corrió 3 vez/veces por horario de GitHub en 24 h (última 02-01 05:46 am Col): las señales no dependen de Claude
 
-== R03 phva_medida: FALLA 0 de 47
-  OK    [23] PHVA id 1 medida: 2027-01-01
-  OK    [23] PHVA id 2 medida: 2027-01-01
-  OK    [23] PHVA id 3 medida: 2027-01-01
-  OK    [23] PHVA id 4 medida: 2027-01-01
-  OK    [23] PHVA id 5 medida: 2027-01-01
-  OK    [23] PHVA id 6 medida: 2027-01-01
-  OK    [23] PHVA id 7 medida: 2027-01-01
-  OK    [23] PHVA id 8 medida: 2027-01-01
-  OK    [23] PHVA id 9 medida: 2027-01-01
-  OK    [23] PHVA id 10 medida: 2027-01-01
-  OK    [23] PHVA id 11 medida: 2027-01-01
-  OK    [23] PHVA id 12 medida: 2027-01-01
-  OK    [23] PHVA id 13 medida: 2027-01-01
-  OK    [23] PHVA id 14 medida: 2027-01-01
-  OK    [23] PHVA id 15 medida: 2027-01-01
-  OK    [23] PHVA id 16 medida: 2027-01-01
-  OK    [23] PHVA id 17 medida: 2027-01-01
-  OK    [23] PHVA id 18 medida: 2027-01-01
-  OK    [23] PHVA id 19 medida: 2027-01-01
-  OK    [23] PHVA id 20 medida: 2027-01-01
-  OK    [23] PHVA id 21 medida: 2027-01-01
-  OK    [23] PHVA id 22 medida: 2027-01-01
-  OK    [23] PHVA id 23 medida: 2027-01-01
-  OK    [23] PHVA id 24 medida: 2027-01-01
-  OK    [23] PHVA id 25 medida: 2027-01-01
-  OK    [23] PHVA id 26 medida: 2027-01-01
-  OK    [23] PHVA id 27 medida: 2027-01-01
-  OK    [23] PHVA id 28 medida: 2027-01-01
-  OK    [23] PHVA id 29 medida: 2027-01-01
-  OK    [23] PHVA id 30 medida: 2027-01-01
-  OK    [23] PHVA id 31 medida: 2027-01-01
-  OK    [23] PHVA id 32 medida: 2027-01-01
-  OK    [23] PHVA id 33 medida: 2027-01-01
-  OK    [23] PHVA id 34 medida: 2027-01-01
-  OK    [23] PHVA id 35 medida: 2027-01-01
-  OK    [23] PHVA id 36 medida: 2027-01-01
-  OK    [23] PHVA id 37 medida: 2027-01-01
-  OK    [23] PHVA id 38 medida: 2027-01-01
-  OK    [23] PHVA id 39 medida: 2027-01-01
-  OK    [23] PHVA id 40 medida: 2027-01-01
-  OK    [23] PHVA id 41 medida: 2027-01-01
-  OK    [23] PHVA id 42 medida: 2027-01-01
-  OK    [23] PHVA id 43 medida: 2027-01-01
-  OK    [23] PHVA id 44 medida: 2027-01-01
-  OK    [23] PHVA id 45 medida: 2027-01-01
-  OK    [23] PHVA id 46 medida: 2027-01-01
-  OK    [23] PHVA id 47 medida: 2027-01-01
+== R03 phva_medida: FALLA 37 de 47
+  FALLA [23,125] PHVA id 6 (abierta) 'Minuto 1 Solana': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 7 (reabierta) '1.ª subida a zona 500k Solana': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 8 (reabierta) 'Lanzamiento sano (v5>=150k)': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 9 (reabierta) 'Liquidez sana 100-250k liq/MC 5-15 %': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 11 (abierta) 'Temperatura del mercado': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 12 (en mejora) 'Revertir tras +50 % en 5 min': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 13 (en mejora) 'Narrativas GDELT/Wikipedia/Trends': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 14 (en mejora) 'Telegram / atención': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 15 (en mejora) 'Catalizador en X': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 16 (en mejora) 'Entrada tardía RH (tras x2/x3)': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 17 (en mejora) 'Copiar 1.ª compra RH': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 18 (reabierta) 'Puntaje integral / escalones / sacudidas': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 19 (en mejora) 'Consensos a precio real': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 20 (en mejora) 'Maduros con 2+ A': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 21 (en mejora) 'Consenso maduro A': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 22 (en mejora) 'Copiar A escalonada/híbrida': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 23 (en mejora) 'Élite en token maduro': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 24 (en mejora) 'Primera A en pool nuevo': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 25 (en mejora) 'Cruce billeteras B×A': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 26 (en mejora) 'Vigilancia C en vivo': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 27 (en mejora) 'Compra coordinada de grupo': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 28 (en mejora) 'Pools contra acciones tokenizadas': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 31 (en mejora) 'Bot real BSC': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 32 (en mejora) 'Rescate Solana 53.745 combos': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 35 (en mejora) 'MIG-V Solana': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 36 (en mejora) 'Fib + A': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 37 (en mejora) 'Rechazo por top10': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 38 (en mejora) 'Técnicos EMA/MACD/ADX/squeeze': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 39 (en mejora) 'Segunda ola / élite sola / meta tema': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 40 (en mejora) 'Billeteras top 100 / quién compra / mig180': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 41 (en mejora) 'Solana regla externa dip-buyer pump.fun (makefun, umbrales d': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 42 (abierta) 'Ráfaga buenos traders sin granja (fomo-robinhood-radar) 3 re': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 43 (abierta) 'Anillo de rug (sherwood-labs) RH/BSC': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 44 (en mejora) 'Solana compradores 40 s / creador vende 5 s (QakerOat, sprou': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 45 (abierta) 'Feed secuenciador RH (chainstacklabs)': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 46 (abierta) 'W5 (W ajustada 31-dic)': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  FALLA [23,125] PHVA id 47 (abierta) 'TRANQUILOS (v5<4.721 reales x3/-50)': sin medición automática fresca → 2027-01-02: sin resumen automático de esta hipótesis (no hay proceso que la mida hoy)
+  OK    [23] PHVA id 1 medida: 2027-01-02: RH minuto 1 (regla): n 1956 neto +16138.70 sin top3 +16085.90 (resumen 2027-01-02 13:12 UTC)
+  OK    [23] PHVA id 2 medida: 2027-01-02: BSC minuto 1 honestos (regla): n 3522 neto -20491.47 sin top3 -20537.07 (resumen 2027-01-02 13:16 
+  OK    [23] PHVA id 3 medida: 2027-01-02: BSC vol15 TP x5 sin piso (sombra): n 211 neto -290.8 sin top3 -512.8 (resumen 2027-01-02 12:43 UTC
+  OK    [23] PHVA id 4 medida: 2027-01-02: Perfil grandes RH (sombra): n 1626 neto -6630.7 sin top3 -6683.5 (resumen 2027-01-02 12:32 UTC)
+  OK    [23] PHVA id 5 medida: 2027-01-02: Papel compradores OFICIAL: n 102 neto +134.5 sin top3 +105.7 (resumen 2027-01-02 12:25 UTC) ; Pape
+  OK    [23] PHVA id 10 medida: 2027-01-02: Copia RH limpios (OFICIAL): n 390 neto -1637.0 sin top3 -1689.8 (resumen 2027-01-02 12:43 UTC) ; C
+  OK    [23] PHVA id 29 medida: 2027-01-02: Regla W (frente W congelada): n 701 neto +1792.2 sin top3 +1271.8 (resumen 2027-01-02 13:54 UTC) ;
+  OK    [23] PHVA id 30 medida: 2027-01-02: W-R BSC (salida W-3): n 191 neto +6696.6 sin top3 +4689.2 (resumen 2027-01-02 13:55 UTC) ; W-R Rob
+  OK    [23] PHVA id 33 medida: 2027-01-02: liq>MC 100-200k Solana (congelada): n 177 neto -131.0 sin top3 -187.4 (resumen 2027-01-02 11:58 UT
+  OK    [23] PHVA id 34 medida: 2027-01-02: Vigilante 50-100k Solana (base): n 3917 neto -12274 sin top3 n/d (resumen 2027-01-02 11:58 UTC)
 
 == R04 phva_fechas: FALLA 0 de 1
   OK    [46] 47 hipótesis vivas sin fecha_proxima vencida (hoy 2027-01-02 Colombia)
 
 == R02 cifra_completa: FALLA 4 de 21
-  FALLA [42,50,99] 2027-01-01 'Regla W (frente W congelada)': cifra incompleta, falta ganancias, perdidas (neto +1435.3)
-  FALLA [42,50,99] 2027-01-01 'Regla W medición toda la población: tomadas': cifra incompleta, falta ganancias, perdidas, sin_top3 (neto +667.7)
-  FALLA [42,50,99] 2027-01-01 'Vigilante 50-100k Solana (base)': cifra incompleta, falta ganancias, perdidas, sin_top3 (neto -12108)
-  FALLA [42,50,99] 2027-01-01 'Capas Blip Solana (congelada)': cifra incompleta, falta ganancias, perdidas (neto -287.0)
-  OK    [50] 2027-01-01 'RH minuto 1 (regla)': n 1756 | ganancias +21882.99 / pérdidas -8204.15 | neto +13678.84 | sin top3 +13626.04
-  OK    [50] 2027-01-01 'BSC minuto 1 honestos (regla)': n 3198 | ganancias +16300.89 / pérdidas -37569.94 | neto -21269.05 | sin top3 -21314.65
-  OK    [50] 2027-01-01 'BSC minuto 1 sombra filtro + salida 6 min': n 1568 | ganancias +15917.67 / pérdidas -3786.50 | neto +12131.17 | sin top3 +12076.84
-  OK    [50] 2027-01-01 'BSC vol15 TP x5 sin piso (sombra)': n 209 | ganancias +2694.4 / pérdidas -3039.2 | neto -344.8 | sin top3 -566.8
-  OK    [50] 2027-01-01 'Perfil grandes RH (sombra)': n 1621 | ganancias +7270.0 / pérdidas -13881.2 | neto -6611.2 | sin top3 -6664.0
-  OK    [50] 2027-01-01 'Papel compradores OFICIAL': n 102 | ganancias +480.0 / pérdidas -345.5 | neto +134.5 | sin top3 +105.7
-  OK    [50] 2027-01-01 'Papel compradores EN VIVO 5 min': n 52 | ganancias +201.6 / pérdidas -191.2 | neto +10.4 | sin top3 -18.4
-  OK    [50] 2027-01-01 'Copia RH limpios (OFICIAL)': n 390 | ganancias +2677.4 / pérdidas -4314.3 | neto -1637.0 | sin top3 -1689.8
-  OK    [50] 2027-01-01 'Copia RH >=50 USD (sombra PHVA 27-dic)': n 225 | ganancias +2333.8 / pérdidas -1657.3 | neto +676.5 | sin top3 +623.7
-  OK    [50] 2027-01-01 'W-R BSC (salida W-3)': n 186 | ganancias +7669.9 / pérdidas -1013.9 | neto +6656.0 | sin top3 +4648.6
-  OK    [50] 2027-01-01 'W-R Robinhood (salida W-4)': n 319 | ganancias +2491.9 / pérdidas -1574.0 | neto +917.9 | sin top3 +823.0
-  OK    [50] 2027-01-01 'W-R RH limpia EN VIVO (sombra)': n 6 | ganancias +0.0 / pérdidas -74.2 | neto -74.2 | sin top3 -47.3
-  OK    [50] 2027-01-01 'W-R BSC ejecución simulada REAL ESTIMADO': n 209 | ganancias +8120.4 / pérdidas -1456.4 | neto +6664.0 | sin top3 +4542.9
-  OK    [50] 2027-01-01 'liq>MC 100-200k Solana (congelada)': n 168 | ganancias +779.7 / pérdidas -841.9 | neto -62.2 | sin top3 -118.6
-  OK    [50] 2027-01-01 'W5 sombra solana': n 9 | ganancias +59212.6 / pérdidas -58.8 | neto +59153.7 | sin top3 -53.7
-  OK    [50] 2027-01-01 'W5 sombra bsc': n 10 | ganancias +151.5 / pérdidas -99.6 | neto +51.9 | sin top3 -95.3
-  OK    [50] 2027-01-01 'W5 sombra robinhood': n 1 | ganancias +50.8 / pérdidas +0.0 | neto +50.8 | sin top3 +0.0
+  FALLA [42,50,99] 2027-01-02 'Regla W (frente W congelada)': cifra incompleta, falta ganancias, perdidas (neto +1792.2)
+  FALLA [42,50,99] 2027-01-02 'Regla W medición toda la población: tomadas': cifra incompleta, falta ganancias, perdidas, sin_top3 (neto +795.9)
+  FALLA [42,50,99] 2027-01-02 'Vigilante 50-100k Solana (base)': cifra incompleta, falta ganancias, perdidas, sin_top3 (neto -12274)
+  FALLA [42,50,99] 2027-01-02 'Capas Blip Solana (congelada)': cifra incompleta, falta ganancias, perdidas (neto -287.0)
+  OK    [50] 2027-01-02 'RH minuto 1 (regla)': n 1956 | ganancias +24892.59 / pérdidas -8753.89 | neto +16138.70 | sin top3 +16085.90
+  OK    [50] 2027-01-02 'BSC minuto 1 honestos (regla)': n 3522 | ganancias +19353.22 / pérdidas -39844.69 | neto -20491.47 | sin top3 -20537.07
+  OK    [50] 2027-01-02 'BSC minuto 1 sombra filtro + salida 6 min': n 1818 | ganancias +19174.05 / pérdidas -4065.52 | neto +15108.53 | sin top3 +15054.20
+  OK    [50] 2027-01-02 'BSC vol15 TP x5 sin piso (sombra)': n 211 | ganancias +2768.4 / pérdidas -3059.2 | neto -290.8 | sin top3 -512.8
+  OK    [50] 2027-01-02 'Perfil grandes RH (sombra)': n 1626 | ganancias +7272.8 / pérdidas -13903.6 | neto -6630.7 | sin top3 -6683.5
+  OK    [50] 2027-01-02 'Papel compradores OFICIAL': n 102 | ganancias +480.0 / pérdidas -345.5 | neto +134.5 | sin top3 +105.7
+  OK    [50] 2027-01-02 'Papel compradores EN VIVO 5 min': n 52 | ganancias +201.6 / pérdidas -191.2 | neto +10.4 | sin top3 -18.4
+  OK    [50] 2027-01-02 'Copia RH limpios (OFICIAL)': n 390 | ganancias +2677.4 / pérdidas -4314.3 | neto -1637.0 | sin top3 -1689.8
+  OK    [50] 2027-01-02 'Copia RH >=50 USD (sombra PHVA 27-dic)': n 225 | ganancias +2333.8 / pérdidas -1657.3 | neto +676.5 | sin top3 +623.7
+  OK    [50] 2027-01-02 'W-R BSC (salida W-3)': n 191 | ganancias +7730.5 / pérdidas -1033.9 | neto +6696.6 | sin top3 +4689.2
+  OK    [50] 2027-01-02 'W-R Robinhood (salida W-4)': n 325 | ganancias +2499.1 / pérdidas -1609.3 | neto +889.8 | sin top3 +794.9
+  OK    [50] 2027-01-02 'W-R RH limpia EN VIVO (sombra)': n 7 | ganancias +7.2 / pérdidas -74.2 | neto -67.0 | sin top3 -58.2
+  OK    [50] 2027-01-02 'W-R BSC ejecución simulada REAL ESTIMADO': n 214 | ganancias +8182.4 / pérdidas -1476.5 | neto +6706.0 | sin top3 +4584.8
+  OK    [50] 2027-01-02 'liq>MC 100-200k Solana (congelada)': n 177 | ganancias +798.5 / pérdidas -929.5 | neto -131.0 | sin top3 -187.4
+  OK    [50] 2027-01-02 'W5 sombra solana': n 16 | ganancias +59187.9 / pérdidas -96.1 | neto +59091.8 | sin top3 -92.0
+  OK    [50] 2027-01-02 'W5 sombra bsc': n 13 | ganancias +436.7 / pérdidas -83.8 | neto +352.9 | sin top3 -81.6
+  OK    [50] 2027-01-02 'W5 sombra robinhood': n 5 | ganancias +818.9 / pérdidas -12.8 | neto +806.1 | sin top3 -12.8
 
 == R11 base_sin_filtro: FALLA 1 de 1
-  FALLA [42] 2027-01-01 'Vigilante 50-100k Solana (base)': es la BASE SIN FILTRO y figura como resultado de una regla (neto -12108); debe ir como referencia, no como regla
+  FALLA [42] 2027-01-02 'Vigilante 50-100k Solana (base)': es la BASE SIN FILTRO y figura como resultado de una regla (neto -12274); debe ir como referencia, no como regla
 
 == R07 datos_frescos: FALLA 2 de 16
-  FALLA [1,30] H31 revivir (sombra): datos/h31_sombra.tsv cambió por última vez hace 349.5 h (18-12 06:26 pm Col, autor desk-bot) | tope 72 h
-  FALLA [110] lista top de billeteras renovada: datos/billeteras_top_lista.tsv cambió por última vez hace 1152.6 h (15-11 07:24 am Col, autor Claude) | tope 192 h
+  FALLA [1,30] H31 revivir (sombra): datos/h31_sombra.tsv cambió por última vez hace 350.5 h (18-12 06:26 pm Col, autor desk-bot) | tope 72 h
+  FALLA [110] lista top de billeteras renovada: datos/billeteras_top_lista.tsv cambió por última vez hace 1153.6 h (15-11 07:24 am Col, autor Claude) | tope 192 h
   AVISO [97] autoajuste diario (autoaprendizaje): el último cambio lo subió 'Claude' a mano, no un proceso de GitHub: depende de la sesión de Claude
   AVISO [97] lista top de billeteras renovada: el último cambio lo subió 'Claude' a mano, no un proceso de GitHub: depende de la sesión de Claude
-  OK    [1] H16 resurrecciones: datos/h16_resurrecciones.tsv cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 26 h
-  OK    [6,22] H17 narrativas del día: datos/narrativas.json cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 14 h
-  OK    [6,22] H17 registro de narrativas: datos/h17_narrativas.tsv cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 14 h
-  OK    [58] foto de metas DexScreener: datos/metas_dexscreener.tsv cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 14 h
-  OK    [13] datos de la Mesa FOMO (tabla interactiva): datos/mesa.json cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 26 h
-  OK    [84] registro de aprendizaje W: datos/frente_w_registro.tsv cambió por última vez hace 0.6 h (02-01 07:21 am Col, autor desk-bot) | tope 3 h
-  OK    [84,105,124] autoajuste diario (autoaprendizaje): datos/estudios/autoajuste cambió por última vez hace 1.2 h (02-01 06:43 am Col, autor Claude) | tope 26 h
-  OK    [97,125] PHVA diario (cifra por regla): datos/phva_diario.tsv cambió por última vez hace 13.0 h (01-01 06:58 pm Col, autor desk-bot) | tope 26 h
-  OK    [23,29] salidas en sombra (medición de hipótesis): datos/salidas_sombra.tsv cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 26 h
-  OK    [29] control del presupuesto de salidas (arreglo 21-nov): datos/control_salidas.tsv cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 26 h
-  OK    [29] control de la foto de cartera (arreglo 21-nov): datos/control_cartera.tsv cambió por última vez hace 2.8 h (02-01 05:08 am Col, autor desk-bot) | tope 26 h
-  OK    [111] lista diaria de tokens honestos que dieron utilidad: datos/ganadores_limpios.tsv cambió por última vez hace 21.3 h (01-01 10:40 am Col, autor desk-bot) | tope 26 h
+  OK    [1] H16 resurrecciones: datos/h16_resurrecciones.tsv cambió por última vez hace 0.2 h (02-01 08:46 am Col, autor desk-bot) | tope 26 h
+  OK    [6,22] H17 narrativas del día: datos/narrativas.json cambió por última vez hace 3.8 h (02-01 05:08 am Col, autor desk-bot) | tope 14 h
+  OK    [6,22] H17 registro de narrativas: datos/h17_narrativas.tsv cambió por última vez hace 3.8 h (02-01 05:08 am Col, autor desk-bot) | tope 14 h
+  OK    [58] foto de metas DexScreener: datos/metas_dexscreener.tsv cambió por última vez hace 3.8 h (02-01 05:08 am Col, autor desk-bot) | tope 14 h
+  OK    [13] datos de la Mesa FOMO (tabla interactiva): datos/mesa.json cambió por última vez hace 0.2 h (02-01 08:46 am Col, autor desk-bot) | tope 26 h
+  OK    [84] registro de aprendizaje W: datos/frente_w_registro.tsv cambió por última vez hace 0.1 h (02-01 08:55 am Col, autor desk-bot) | tope 3 h
+  OK    [84,105,124] autoajuste diario (autoaprendizaje): datos/estudios/autoajuste cambió por última vez hace 0.6 h (02-01 08:21 am Col, autor Claude) | tope 26 h
+  OK    [97,125] PHVA diario (cifra por regla): datos/phva_diario.tsv cambió por última vez hace 14.0 h (01-01 06:58 pm Col, autor desk-bot) | tope 26 h
+  OK    [23,29] salidas en sombra (medición de hipótesis): datos/salidas_sombra.tsv cambió por última vez hace 3.8 h (02-01 05:08 am Col, autor desk-bot) | tope 26 h
+  OK    [29] control del presupuesto de salidas (arreglo 21-nov): datos/control_salidas.tsv cambió por última vez hace 3.8 h (02-01 05:08 am Col, autor desk-bot) | tope 26 h
+  OK    [29] control de la foto de cartera (arreglo 21-nov): datos/control_cartera.tsv cambió por última vez hace 0.2 h (02-01 08:46 am Col, autor desk-bot) | tope 26 h
+  OK    [111] lista diaria de tokens honestos que dieron utilidad: datos/ganadores_limpios.tsv cambió por última vez hace 22.3 h (01-01 10:40 am Col, autor desk-bot) | tope 26 h
 
 == R09 congeladas: FALLA 0 de 2
   OK    [87] datos/frente_w_modelo.json sin cambios desde 2026-12-03 (regla W congelada 3-dic (modelo))
