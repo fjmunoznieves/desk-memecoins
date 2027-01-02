@@ -1,16 +1,16 @@
-actualizado 2027-01-02 00:08:46 UTC | regla BSC minuto 1 honestos en papel (desde 24-dic)
-señales 3522 | abiertas 284 | cerradas 3238 | ganan 1141 | ganancias +16635.29 / pérdidas -37929.94 | neto -21294.65 USD (20 por entrada, costo 12 %)
-este turno: pares WBNB nuevos 251, Sync de pares seguidos 3979, errores RPC 0, bloques saltados 289, último bloque 142844850
-  misma regla: rugs 1766 (cuentan -20) | sin top3 -21340.25 | mitad 1 -7896.83 / mitad 2 -13397.82 | NO COBRABLE: real 31-dic 6/6 rugs; compras del minuto 1 = red del creador
+actualizado 2027-01-02 01:09:16 UTC | regla BSC minuto 1 honestos en papel (desde 24-dic)
+señales 3551 | abiertas 286 | cerradas 3265 | ganan 1153 | ganancias +16817.18 / pérdidas -38229.94 | neto -21412.76 USD (20 por entrada, costo 12 %)
+este turno: pares WBNB nuevos 259, Sync de pares seguidos 3946, errores RPC 0, bloques saltados 314, último bloque 142852911
+  misma regla: rugs 1781 (cuentan -20) | sin top3 -21458.36 | mitad 1 -7980.83 / mitad 2 -13431.93 | NO COBRABLE: real 31-dic 6/6 rugs; compras del minuto 1 = red del creador
 SOMBRA (no cambia la regla; desde 24-dic ~21 UTC):
- regla tal cual (mismas filas): cerradas 3165 | ganan 1108 | +16143.57 / -37164.61 | neto -21021.04 | sin top3 -21066.64
- filtro ventas>=1 y liq<30 BNB: cerradas 1594 | ganan 965 | +14525.79 / -8764.61 | neto +5761.18 | sin top3 +5715.58
- salida a 6 min: cerradas 3165 | ganan 2081 | +19550.88 / -16946.45 | neto +2604.43 | sin top3 +2550.10
- filtro + salida a 6 min: cerradas 1594 | ganan 1199 | +16257.64 / -3786.50 | neto +12471.14 | sin top3 +12416.81
-COTIZACIÓN PROPIA (papel, 5 USD, compra al entrar y venta a 6 min, sin firmar; desde 30-dic): con dato 1424 | cotizadas 1399 | venta falla 0 | +1835.51 / -3684.86 | neto -1849.35 USD
+ regla tal cual (mismas filas): cerradas 3192 | ganan 1120 | +16325.46 / -37464.61 | neto -21139.15 | sin top3 -21184.75
+ filtro ventas>=1 y liq<30 BNB: cerradas 1609 | ganan 977 | +14707.68 / -8824.61 | neto +5883.07 | sin top3 +5837.47
+ salida a 6 min: cerradas 3192 | ganan 2100 | +19753.46 / -17106.45 | neto +2647.01 | sin top3 +2592.68
+ filtro + salida a 6 min: cerradas 1609 | ganan 1213 | +16447.73 / -3806.50 | neto +12641.23 | sin top3 +12586.90
+COTIZACIÓN PROPIA (papel, 5 USD, compra al entrar y venta a 6 min, sin firmar; desde 30-dic): con dato 1451 | cotizadas 1426 | venta falla 0 | +1886.91 / -3734.86 | neto -1847.95 USD
 FILTRO ANTI-RUG (desde 1-ene; la regla solo entra si pasa; las rechazadas se siguen en sombra para medir lo evitado):
  pasa (regla con filtro): cerradas 4 | ganan 2 | +30.40 / -22.90 | neto +7.50 | sin top3 -11.70
  pasa + filtro ventas>=1 y liq<30 + salida 6 min: cerradas 3 | ganan 1 | +15.20 / -22.90 | neto -7.70 | sin top3 +0.00
- rechazada mayoria_grupo (rugs 132): cerradas 216 | ganan 82 | +1246.40 / -2680.00 | neto -1433.60 | sin top3 -1479.20
+ rechazada mayoria_grupo (rugs 147): cerradas 242 | ganan 93 | +1413.60 / -2980.00 | neto -1566.40 | sin top3 -1612.00
  rechazada pocos_externos (rugs 2): cerradas 2 | ganan 0 | +0.00 / -40.00 | neto -40.00 | sin top3 +0.00
  rechazada retiro_liquidez (rugs 0): cerradas 15 | ganan 14 | +212.80 / -20.00 | neto +192.80 | sin top3 +147.20
