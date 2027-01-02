@@ -1,8 +1,9 @@
-FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2027-01-02 16:34 UTC | desde 09-dic 14:15 UTC
-Ciclo: candidatos 948 (bsc 775, robinhood 173) | con datos DS 948 | en población 2 | señales nuevas 0 | total señales 610 | medidas 518 | esperando 24 h 33
+FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2027-01-02 16:41 UTC | desde 09-dic 14:15 UTC
+Ciclo: candidatos 930 (bsc 760, robinhood 170) | con datos DS 930 | en población 2 | señales nuevas 0 | total señales 610 | medidas 519 | esperando 24 h 26
   bsc: n 192 | acierto 35 % | ganancias +7909.9 / pérdidas -1033.9 | neto +6875.9 USD (regla W en los mismos +386.1) | sin top3 +4868.5 | mitades +3703.0 / +3172.9
-  robinhood: n 326 | acierto 33 % | ganancias +2499.1 / pérdidas -1621.3 | neto +877.8 USD (regla W en los mismos +858.7) | sin top3 +782.9 | mitades +724.3 / +153.5
+  robinhood: n 327 | acierto 33 % | ganancias +2499.1 / pérdidas -1621.8 | neto +877.3 USD (regla W en los mismos +858.2) | sin top3 +782.4 | mitades +724.3 / +153.0
 FILTRO ANTI-RUG (desde 1-ene; solo entra si pasa; las rechazadas se miden en sombra para saber cuánto evitó):
+  pasa: n 1 | neto -0.5 USD | sin top3 +0.0
   sin_dato: n 4 | neto +188.4 USD | sin top3 -12.0
 Señales W-R (más recientes primero):
   2027-01-02 16:23 UTC | NEWL1 | bsc | 0xAd29684AF1a42515B4FfB6d5B534593C3B5D7777 | MC 40k | puntaje 0.33 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0xAd29684AF1a42515B4FfB6d5B534593C3B5D7777
@@ -30,8 +31,8 @@ Señales W-R (más recientes primero):
   2027-01-01 19:13 UTC | DIABLO | bsc | 0x9E72D6709Bd41Afc2cdaC60AF7392f20Eed27777 | MC 3582k | puntaje 0.33 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/bsc/0x9E72D6709Bd41Afc2cdaC60AF7392f20Eed27777
   2027-01-01 18:23 UTC | 龙运势 | bsc | 0x0f66ECb0F5407547740265C28E2250e8d78734e5 | MC 29k | puntaje 0.33 | 1.ª vista: bajo corte (0.2656) | pendiente | https://dexscreener.com/bsc/0x0f66ECb0F5407547740265C28E2250e8d78734e5
   2027-01-01 16:48 UTC | LFB | bsc | 0x5edb1D9C96240a6e09C6c4eC9335999eB61C6666 | MC 683k | puntaje 0.33 | 1.ª vista: bajo corte (0.2600) | pendiente | https://dexscreener.com/bsc/0x5edb1D9C96240a6e09C6c4eC9335999eB61C6666
-  2027-01-01 16:24 UTC | ERTUS | robinhood | 0xbCC343D54C792ab4fe4Af9138CDA2C3AF4A47a17 | MC 98k | puntaje 0.32 | 1.ª vista: bajo corte (0.2756) | pendiente | https://dexscreener.com/robinhood/0xbCC343D54C792ab4fe4Af9138CDA2C3AF4A47a17
-  2027-01-01 16:24 UTC | OSAI | robinhood | 0x0Cf36598d612E86C6606405088a175Ce68eB1e18 | MC 20k | puntaje 0.32 | 1.ª vista: bajo corte (0.2763) | pendiente | https://dexscreener.com/robinhood/0x0Cf36598d612E86C6606405088a175Ce68eB1e18
+  2027-01-01 16:24 UTC | ERTUS | robinhood | 0xbCC343D54C792ab4fe4Af9138CDA2C3AF4A47a17 | MC 98k | puntaje 0.32 | 1.ª vista: bajo corte (0.2756) | sin datos | https://dexscreener.com/robinhood/0xbCC343D54C792ab4fe4Af9138CDA2C3AF4A47a17
+  2027-01-01 16:24 UTC | OSAI | robinhood | 0x0Cf36598d612E86C6606405088a175Ce68eB1e18 | MC 20k | puntaje 0.32 | 1.ª vista: bajo corte (0.2763) | sin datos | https://dexscreener.com/robinhood/0x0Cf36598d612E86C6606405088a175Ce68eB1e18
   2027-01-01 16:24 UTC | XCAT | robinhood | 0x61f6e056c3345226CD91d03C9B7d5d5b37d07F38 | MC 98k | puntaje 0.32 | 1.ª vista: bajo corte (0.2756) | pendiente | https://dexscreener.com/robinhood/0x61f6e056c3345226CD91d03C9B7d5d5b37d07F38
-  2027-01-01 16:24 UTC | SOLIA | robinhood | 0x6b49676c5A0C09E93de86966Db1C5d8506421E18 | MC 21k | puntaje 0.32 | 1.ª vista: bajo corte (0.2758) | pendiente | https://dexscreener.com/robinhood/0x6b49676c5A0C09E93de86966Db1C5d8506421E18
-  2027-01-01 16:24 UTC | SUPERHUMAN | robinhood | 0xFcE6647c71114BD938feF428203f9554317F1E18 | MC 20k | puntaje 0.32 | 1.ª vista: bajo corte (0.2758) | pendiente | https://dexscreener.com/robinhood/0xFcE6647c71114BD938feF428203f9554317F1E18
+  2027-01-01 16:24 UTC | SOLIA | robinhood | 0x6b49676c5A0C09E93de86966Db1C5d8506421E18 | MC 21k | puntaje 0.32 | 1.ª vista: bajo corte (0.2758) | sin datos | https://dexscreener.com/robinhood/0x6b49676c5A0C09E93de86966Db1C5d8506421E18
+  2027-01-01 16:24 UTC | SUPERHUMAN | robinhood | 0xFcE6647c71114BD938feF428203f9554317F1E18 | MC 20k | puntaje 0.32 | 1.ª vista: bajo corte (0.2758) | sin datos | https://dexscreener.com/robinhood/0xFcE6647c71114BD938feF428203f9554317F1E18
