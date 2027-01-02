@@ -1,10 +1,11 @@
-FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2027-01-02 13:55 UTC | desde 09-dic 14:15 UTC
-Ciclo: candidatos 795 (bsc 639, robinhood 156) | con datos DS 795 | en población 2 | señales nuevas 0 | total señales 594 | medidas 516 | esperando 24 h 19
+FRENTE W-R reevaluador cada 5 min (paper; BSC con salida W-3, Robinhood con W-4; modelo W congelado) | 2027-01-02 14:00 UTC | desde 09-dic 14:15 UTC
+Ciclo: candidatos 933 (bsc 769, robinhood 164) | con datos DS 933 | en población 8 | señales nuevas 1 | total señales 595 | medidas 516 | esperando 24 h 20
   bsc: n 191 | acierto 35 % | ganancias +7730.5 / pérdidas -1033.9 | neto +6696.6 USD (regla W en los mismos +365.4) | sin top3 +4689.2 | mitades +3721.7 / +2974.9
   robinhood: n 325 | acierto 33 % | ganancias +2499.1 / pérdidas -1609.3 | neto +889.8 USD (regla W en los mismos +870.7) | sin top3 +794.9 | mitades +736.0 / +153.8
 FILTRO ANTI-RUG (desde 1-ene; solo entra si pasa; las rechazadas se miden en sombra para saber cuánto evitó):
   sin_dato: n 2 | neto +21.1 USD | sin top3 +0.0
 Señales W-R (más recientes primero):
+  2027-01-02 13:59 UTC | EMX | bsc | 0x8FA3545cE1D1125304E641B65F3F4bEaB46Bdd51 | MC 1029k | puntaje 0.34 | 1.ª vista: bajo corte (0.2832) | pendiente | https://dexscreener.com/bsc/0x8FA3545cE1D1125304E641B65F3F4bEaB46Bdd51
   2027-01-02 11:14 UTC | LM | robinhood | 0xe33716Ee7B22E3138E127A3bF0806F283645D48f | MC 20k | puntaje 0.34 | 1.ª vista: fuera de población | pendiente | https://dexscreener.com/robinhood/0xe33716Ee7B22E3138E127A3bF0806F283645D48f
   2027-01-02 09:43 UTC | Greg | robinhood | 0x3F2Fb5999D86355904d124b151E728d6559156Dc | MC 90k | puntaje 0.33 | 1.ª vista: bajo corte (0.3131) | pendiente | https://dexscreener.com/robinhood/0x3F2Fb5999D86355904d124b151E728d6559156Dc
   2027-01-02 04:23 UTC | COSIGN | robinhood | 0x1702b9a12D2E8e533D0847Dba541D7Bd924f70f6 | MC 180k | puntaje 0.33 | 1.ª vista: bajo corte (0.2902) | pendiente | https://dexscreener.com/robinhood/0x1702b9a12D2E8e533D0847Dba541D7Bd924f70f6
@@ -34,4 +35,3 @@ Señales W-R (más recientes primero):
   2027-01-01 05:31 UTC | 蝴蝶首富001 | bsc | 0x38E270111daFfD744F3D06940225923aBdd57777 | MC 3287k | puntaje 0.33 | 1.ª vista: bajo corte (0.3088) | mitad x2 + trail 30 % (máx x2.67) x1.94 +16.4 USD (pico x2.67) | https://dexscreener.com/bsc/0x38E270111daFfD744F3D06940225923aBdd57777
   2027-01-01 05:21 UTC | Mogwarts | robinhood | 0x2A131Cd6435Fb80aD2469C735E94DC4D6A1F58B4 | MC 328k | puntaje 0.37 | 1.ª vista: bajo corte (0.2999) | piso -50 % x0.49 -10.7 USD (pico x1.35) | https://dexscreener.com/robinhood/0x2A131Cd6435Fb80aD2469C735E94DC4D6A1F58B4
   2027-01-01 04:27 UTC | BNB2027 | bsc | 0x92c92fB41BE6824d05B0ee37bE9Be7B56D4aa769 | MC 109k | puntaje 0.33 | 1.ª vista: bajo corte (0.2883) | piso -35 % x0.00 -20.0 USD (pico x1.43) | https://dexscreener.com/bsc/0x92c92fB41BE6824d05B0ee37bE9Be7B56D4aa769
-  2027-01-01 03:34 UTC | free | robinhood | 0x211dC0839bDeC49AcE773207d3ccbdc803B6deA7 | MC 153k | puntaje 0.34 | 1.ª vista: bajo corte (0.2830) | fin 24 h x0.82 -4.5 USD (pico x1.99) | https://dexscreener.com/robinhood/0x211dC0839bDeC49AcE773207d3ccbdc803B6deA7
