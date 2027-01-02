@@ -4,59 +4,59 @@ Formato: n | ganancias / pérdidas | neto | sin top3 | mitades | % azar ≥  (me
 Criterio de éxito (fijado 1-ene antes de medir las sombras): limpios y todas con neto > 0, sin top3 > 0, ambas mitades > 0 y azar ≥ ≤ 5 %;
 después confirmar en ≥7 días nuevos (no vistos). Si no se cumple NO se cierra: siguiente ajuste con fecha (regla PHVA R12).
 
-SOLANA (2026-12-11 .. 2026-12-30, 20 días, medido)
+SOLANA (2026-12-11 .. 2026-12-31, 21 días, medido)
  A) top 100, salida TP x2 / piso −50 % / 24 h (regla principal)
   contratos limpios: n 632 | 223 / 409 | neto -1.402 | sin top3 -1.457 | mitades -1.181 / -220 | azar ≥ 98.1 % (media azar -165)
-  todas (sin granja): n 1524 | 416 / 1108 | neto -5.572 | sin top3 -5.628 | mitades -4.481 / -1.091 | azar ≥ 40.7 % (media azar -5.787)
-  vuelven al top (sin granja): n 37 | 9 / 28 | neto -198 | sin top3 -253 | mitades -126 / -72 | azar ≥ 83.8 % (media azar -57)
-  no vuelven (sin granja): n 1487 | 407 / 1080 | neto -5.374 | sin top3 -5.429 | mitades -4.297 / -1.077
-  granja: NO COBRABLE (no suma): n 13 | 6 / 7 | neto 38 | sin top3 -17 | mitades 52 / -15
-  salidas: piso 690, tp 359, cierre 337, rug 111, sin_datos 25, dato_raro 2
+  todas (sin granja): n 1598 | 434 / 1164 | neto -5.929 | sin top3 -5.984 | mitades -4.481 / -1.447 | azar ≥ 50.9 % (media azar -5.939)
+  vuelven al top (sin granja): n 37 | 9 / 28 | neto -198 | sin top3 -253 | mitades -126 / -72 | azar ≥ 83.9 % (media azar -58)
+  no vuelven (sin granja): n 1561 | 425 / 1136 | neto -5.731 | sin top3 -5.786 | mitades -4.297 / -1.433
+  granja: NO COBRABLE (no suma): n 20 | 8 / 12 | neto 40 | sin top3 -15 | mitades 52 / -12
+  salidas: piso 739, tp 377, cierre 340, rug 115, sin_datos 25, dato_raro 2
  B) SOMBRA PHVA: mismo top 100, salida ESPEJO (vende cuando la billetera vende; sin TP/piso; 24 h)
   contratos limpios: n 632 | 210 / 422 | neto 921 | sin top3 -714 | mitades 791 / 130 | azar ≥ 6.6 % (media azar -724)
-  todas (sin granja): n 1524 | 391 / 1133 | neto -2.739 | sin top3 -4.374 | mitades -1.245 / -1.494 | azar ≥ 17.4 % (media azar -4.169)
+  todas (sin granja): n 1598 | 414 / 1184 | neto -2.959 | sin top3 -4.593 | mitades -1.245 / -1.714 | azar ≥ 18.3 % (media azar -4.285)
  C) SOMBRA PHVA: top por CONSISTENCIA (≥10 tokens, ≥60 % ganadores), salida TP/piso  [azar = sorteos de A, por entrada]
   contratos limpios: n 1307 | 390 / 917 | neto -5.172 | sin top3 -5.227 | mitades -4.514 / -658 | por entrada -3.96 | azar ≥ 100.0 % (azar por entrada -0.24)
-  todas (sin granja): n 3281 | 841 / 2440 | neto -13.661 | sin top3 -13.717 | mitades -9.314 / -4.347 | por entrada -4.16 | azar ≥ 99.9 % (azar por entrada -3.12)
+  todas (sin granja): n 3403 | 874 / 2529 | neto -14.241 | sin top3 -14.296 | mitades -9.314 / -4.927 | por entrada -4.18 | azar ≥ 99.9 % (azar por entrada -3.14)
  D) SOMBRA PHVA: consistencia + salida espejo  [azar = sorteos de B, por entrada]
   contratos limpios: n 1307 | 415 / 892 | neto 6.759 | sin top3 -3.504 | mitades 6.744 / 15 | por entrada +5.17 | azar ≥ 1.8 % (azar por entrada -1.15)
-  todas (sin granja): n 3281 | 887 / 2394 | neto -15 | sin top3 -10.301 | mitades 3.399 / -3.414 | por entrada -0.00 | azar ≥ 7.0 % (azar por entrada -2.26)
+  todas (sin granja): n 3403 | 921 / 2482 | neto -436 | sin top3 -10.722 | mitades 3.399 / -3.834 | por entrada -0.13 | azar ≥ 7.0 % (azar por entrada -2.27)
 
-BSC (2026-12-15 .. 2026-12-30, 16 días, medido)
+BSC (2026-12-15 .. 2026-12-31, 17 días, medido)
  A) top 100, salida TP x2 / piso −50 % / 24 h (regla principal)
   contratos limpios: n 121 | 23 / 98 | neto -540 | sin top3 -595 | mitades -436 / -103 | azar ≥ 99.9 % (media azar -112)
-  todas (sin granja): n 531 | 85 / 446 | neto -5.024 | sin top3 -5.079 | mitades -2.026 / -2.997 | azar ≥ 100.0 % (media azar -1.738)
-  vuelven al top (sin granja): n 17 | 5 / 12 | neto -29 | sin top3 -84 | mitades 20 / -49 | azar ≥ 67.0 % (media azar -20)
-  no vuelven (sin granja): n 514 | 80 / 434 | neto -4.995 | sin top3 -5.050 | mitades -2.026 / -2.968
+  todas (sin granja): n 556 | 89 / 467 | neto -5.225 | sin top3 -5.281 | mitades -2.026 / -3.199 | azar ≥ 100.0 % (media azar -1.814)
+  vuelven al top (sin granja): n 17 | 5 / 12 | neto -29 | sin top3 -84 | mitades 20 / -49 | azar ≥ 65.3 % (media azar -22)
+  no vuelven (sin granja): n 539 | 84 / 455 | neto -5.196 | sin top3 -5.252 | mitades -2.026 / -3.170
   granja: NO COBRABLE (no suma): n 9 | 1 / 8 | neto -83 | sin top3 -86 | mitades -15 / -68
-  REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar): n 653 | 109 / 544 | neto -6.187 | sin top3 -6.242 | mitades -2.631 / -3.555
-  salidas: rug 204, piso 147, cierre 126, tp 54
+  REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar): n 681 | 113 / 568 | neto -6.414 | sin top3 -6.469 | mitades -2.631 / -3.783
+  salidas: rug 213, piso 155, cierre 130, tp 58
  B) SOMBRA PHVA: mismo top 100, salida ESPEJO (vende cuando la billetera vende; sin TP/piso; 24 h)
   contratos limpios: n 121 | 33 / 88 | neto -258 | sin top3 -307 | mitades -203 / -55 | azar ≥ 89.8 % (media azar -105)
-  todas (sin granja): n 531 | 137 / 394 | neto -1.319 | sin top3 -1.465 | mitades -457 / -862 | azar ≥ 98.1 % (media azar -300)
+  todas (sin granja): n 556 | 143 / 413 | neto -1.348 | sin top3 -1.495 | mitades -457 / -890 | azar ≥ 97.8 % (media azar -137)
  C) SOMBRA PHVA: top por CONSISTENCIA (≥10 tokens, ≥60 % ganadores), salida TP/piso  [azar = sorteos de A, por entrada]
   contratos limpios: n 127 | 25 / 102 | neto -610 | sin top3 -665 | mitades -516 / -94 | por entrada -4.80 | azar ≥ 100.0 % (azar por entrada -0.93)
-  todas (sin granja): n 618 | 104 / 514 | neto -5.949 | sin top3 -6.004 | mitades -3.080 / -2.868 | por entrada -9.63 | azar ≥ 100.0 % (azar por entrada -4.45)
+  todas (sin granja): n 643 | 108 / 535 | neto -6.150 | sin top3 -6.206 | mitades -3.080 / -3.070 | por entrada -9.57 | azar ≥ 100.0 % (azar por entrada -4.43)
  D) SOMBRA PHVA: consistencia + salida espejo  [azar = sorteos de B, por entrada]
   contratos limpios: n 127 | 36 / 91 | neto -267 | sin top3 -300 | mitades -247 / -19 | por entrada -2.10 | azar ≥ 89.4 % (azar por entrada -0.87)
-  todas (sin granja): n 618 | 154 / 464 | neto -1.731 | sin top3 -1.870 | mitades -801 / -930 | por entrada -2.80 | azar ≥ 93.0 % (azar por entrada -0.77)
+  todas (sin granja): n 643 | 160 / 483 | neto -1.758 | sin top3 -1.905 | mitades -801 / -957 | por entrada -2.73 | azar ≥ 90.9 % (azar por entrada -0.35)
 
-ROBINHOOD (2026-12-15 .. 2026-12-30, 16 días, medido)
+ROBINHOOD (2026-12-15 .. 2026-12-31, 17 días, medido)
  A) top 100, salida TP x2 / piso −50 % / 24 h (regla principal)
   contratos limpios: n 91 | 31 / 60 | neto -159 | sin top3 -214 | mitades -109 / -50 | azar ≥ 2.9 % (media azar -361)
-  todas (sin granja): n 260 | 65 / 195 | neto -780 | sin top3 -835 | mitades -524 / -256 | azar ≥ 88.6 % (media azar -559)
+  todas (sin granja): n 267 | 68 / 199 | neto -774 | sin top3 -829 | mitades -524 / -250 | azar ≥ 85.0 % (media azar -580)
   vuelven al top (sin granja): n 3 | 1 / 2 | neto 1 | sin top3 0 | mitades -6 / 8 | azar ≥ 29.6 % (media azar -10)
-  no vuelven (sin granja): n 257 | 64 / 193 | neto -782 | sin top3 -837 | mitades -526 / -256
+  no vuelven (sin granja): n 264 | 67 / 197 | neto -775 | sin top3 -831 | mitades -526 / -250
   granja: NO COBRABLE (no suma): n 12 | 2 / 10 | neto -52 | sin top3 -58 | mitades -9 / -43
-  REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar): n 817 | 260 / 557 | neto -818 | sin top3 -873 | mitades -519 / -299
-  salidas: cierre 161, piso 45, tp 30, rug 19, sin_datos 5
+  REFERENCIA sin filtro de avistamiento (sesgo de supervivencia, NO usar): n 838 | 272 / 566 | neto -740 | sin top3 -795 | mitades -519 / -221
+  salidas: cierre 166, piso 46, tp 31, rug 19, sin_datos 5
  B) SOMBRA PHVA: mismo top 100, salida ESPEJO (vende cuando la billetera vende; sin TP/piso; 24 h)
   contratos limpios: n 91 | 29 / 62 | neto -148 | sin top3 -250 | mitades -82 / -66 | azar ≥ 22.0 % (media azar 115)
-  todas (sin granja): n 260 | 67 / 193 | neto -730 | sin top3 -835 | mitades -515 / -215 | azar ≥ 61.6 % (media azar -256)
+  todas (sin granja): n 267 | 70 / 197 | neto -722 | sin top3 -827 | mitades -515 / -207 | azar ≥ 57.6 % (media azar -270)
  C) SOMBRA PHVA: top por CONSISTENCIA (≥10 tokens, ≥60 % ganadores), salida TP/piso  [azar = sorteos de A, por entrada]
   contratos limpios: n 123 | 46 / 77 | neto -168 | sin top3 -223 | mitades -124 / -44 | por entrada -1.37 | azar ≥ 7.8 % (azar por entrada -2.30)
-  todas (sin granja): n 281 | 82 / 199 | neto -564 | sin top3 -619 | mitades -418 / -147 | por entrada -2.01 | azar ≥ 86.5 % (azar por entrada -1.47)
+  todas (sin granja): n 288 | 86 / 202 | neto -553 | sin top3 -608 | mitades -418 / -135 | por entrada -1.92 | azar ≥ 82.7 % (azar por entrada -1.48)
  D) SOMBRA PHVA: consistencia + salida espejo  [azar = sorteos de B, por entrada]
   contratos limpios: n 123 | 44 / 79 | neto -234 | sin top3 -320 | mitades -188 / -46 | por entrada -1.90 | azar ≥ 67.9 % (azar por entrada +0.77)
-  todas (sin granja): n 281 | 82 / 199 | neto -552 | sin top3 -656 | mitades -453 / -99 | por entrada -1.96 | azar ≥ 65.7 % (azar por entrada -0.66)
+  todas (sin granja): n 288 | 86 / 202 | neto -531 | sin top3 -635 | mitades -453 / -78 | por entrada -1.84 | azar ≥ 56.7 % (azar por entrada -0.68)
 
