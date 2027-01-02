@@ -1,14 +1,14 @@
-actualizado 2027-01-02 05:04:58 UTC | regla RH minuto 1 en papel (desde 23-dic)
-señales 1858 | abiertas 7 | cerradas 1851 | ganan 1327 | ganancias +23273.39 / pérdidas -8507.43 | neto +14765.96 USD (20 por entrada, 6 %)
-este turno: eventos v4 leídos 13860, swaps de pools nuevos 3460, pools nuevos 60, errores RPC 0, último bloque 151586181
-  misma regla: rugs 366 (cuentan -20) | sin top3 +14713.16 | mitad 1 +6714.44 / mitad 2 +8051.52 | NO COBRABLE: la ganancia viene de tokens de granja (filtro_rug_hist 1-ene: las que pasan el filtro -625,6)
-sombra pool quieto 15 min (desde 24-dic): cerradas 1586 | quieto 139 | ganancias +19791.42 / pérdidas -7123.81 | neto +12667.61 USD
-sombra temperatura | granja min x9 | día previo caliente: cerradas 1084 | ganancias +16851.07 / pérdidas -2330.62 | neto +14520.45
+actualizado 2027-01-02 06:05:11 UTC | regla RH minuto 1 en papel (desde 23-dic)
+señales 1873 | abiertas 7 | cerradas 1866 | ganan 1339 | ganancias +23484.59 / pérdidas -8553.89 | neto +14930.70 USD (20 por entrada, 6 %)
+este turno: eventos v4 leídos 13764, swaps de pools nuevos 2919, pools nuevos 48, errores RPC 0, último bloque 151613800
+  misma regla: rugs 368 (cuentan -20) | sin top3 +14877.90 | mitad 1 +6817.64 / mitad 2 +8113.06 | NO COBRABLE: la ganancia viene de tokens de granja (filtro_rug_hist 1-ene: las que pasan el filtro -625,6)
+sombra pool quieto 15 min (desde 24-dic): cerradas 1600 | quieto 139 | ganancias +20002.62 / pérdidas -7163.81 | neto +12838.81 USD
+sombra temperatura | granja min x9 | día previo caliente: cerradas 1094 | ganancias +17027.07 / pérdidas -2330.62 | neto +14696.45
 sombra temperatura | granja min x9 | día previo frío: cerradas 32 | ganancias +435.43 / pérdidas -120.00 | neto +315.43
-sombra temperatura | sin granja | día previo caliente: cerradas 587 | ganancias +4674.00 / pérdidas -5109.44 | neto -435.44
+sombra temperatura | sin granja | día previo caliente: cerradas 592 | ganancias +4709.20 / pérdidas -5155.90 | neto -446.70
 sombra temperatura | sin granja | día previo frío: cerradas 30 | ganancias +224.47 / pérdidas -270.15 | neto -45.68
-bot papel (granja sin hook, desde 27-dic) | simuladas 329 | compra+venta OK 308 | ida y vuelta mediana 0.9801 | seg desde 1.er swap mediana 61.7 | neto OK +4373.18
+bot papel (granja sin hook, desde 27-dic) | simuladas 339 | compra+venta OK 318 | ida y vuelta mediana 0.9801 | seg desde 1.er swap mediana 62.0 | neto OK +4549.18
 bot venta en bloque siguiente (solo cuando falla la venta en el mismo bloque, desde 30-dic) | casos 4 | ok 0 | sigue fallando 4
 FILTRO ANTI-RUG (desde 1-ene; la regla solo entra si pasa; las rechazadas se siguen en sombra para medir lo evitado):
  pasa (regla con filtro): cerradas 12 | rugs 3 | +140.80 / -72.26 | neto +68.54 | sin top3 +15.74
- rechazada mayoria_grupo: cerradas 150 | rugs 21 | +2252.80 / -431.02 | neto +1821.78 | sin top3 +1768.98
+ rechazada mayoria_grupo: cerradas 164 | rugs 23 | +2464.00 / -471.02 | neto +1992.98 | sin top3 +1940.18
