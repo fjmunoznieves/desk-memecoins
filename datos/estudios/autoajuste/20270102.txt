@@ -1,0 +1,145 @@
+AUTOAJUSTE 2027-01-02 14:17 UTC | aprende < 23-12 <= prueba | tokens reales 1238
+con fila universo 720 de 774
+
+[solana] TP2/piso0.65 base prueba (153, 68.0, -309.6, -37.5, 105.5, 1185.3)
+
+[solana] TP3/piso0.5 base prueba (153, -154.1, -552.3, -151.9, -2.1, 1387.7)
+
+[bsc] TP2/piso0.65 base prueba (76, -99.2, -183.7, -162.6, 63.4, 360.8)
+  edad_h < 0.6 APRENDE (62, 276.7, 179.2, 127.9, 148.8, 512.5) PRUEBA (25, -75.5, -144.6, -37.5, -38.0, 94.3)
+  edad_h < 1.1 APRENDE (105, 257.1, 159.6, 116.9, 140.2, 722.7) PRUEBA (56, -16.4, -100.8, -65.0, 48.7, 299.7)
+  v5 < 5772.0 APRENDE (66, 245.4, 158.2, 40.3, 205.1, 484.4) PRUEBA (36, 62.2, -14.1, 4.9, 57.3, 208.8)
+  v5 < 12495.0 APRENDE (89, 247.8, 156.7, 43.9, 203.9, 623.9) PRUEBA (49, 35.8, -40.5, -42.3, 78.1, 272.2)
+
+[bsc] TP3/piso0.5 base prueba (76, -166.9, -305.8, -217.6, 50.6, 422.0)
+  v5 < 5772.0 APRENDE (66, 476.7, 353.2, 153.7, 322.9, 780.5) PRUEBA (36, 115.9, -22.5, 57.2, 58.8, 292.3)
+  v5 < 18830.0 APRENDE (106, 456.5, 325.9, 172.2, 284.3, 1113.1) PRUEBA (51, -54.3, -192.8, -104.7, 50.4, 301.0)
+  v5 < 2086.0 APRENDE (43, 403.5, 281.6, 127.9, 275.6, 581.3) PRUEBA (21, 59.6, -68.3, -12.4, 72.0, 158.1)
+  v5 < 12495.0 APRENDE (89, 377.5, 252.7, 20.4, 357.1, 904.3) PRUEBA (49, -14.5, -153.0, -84.7, 70.2, 301.0)
+
+[robinhood] TP2/piso0.65 base prueba (24, -64.0, -120.6, -75.9, 11.8, 62.0)
+  v5 < 4955.0 APRENDE (51, 341.1, 221.2, 185.6, 155.5, 426.9) PRUEBA (13, -8.7, -45.7, -25.3, 16.6, 37.4)
+  liq < 24831.0 APRENDE (38, 306.6, 186.7, 150.8, 155.8, 411.1) PRUEBA (7, -11.2, -27.6, -18.8, 7.6, 19.4)
+  v5 < 11999.0 APRENDE (61, 300.4, 180.6, 145.7, 154.8, 444.8) PRUEBA (15, -24.7, -61.7, -33.1, 8.4, 37.4)
+  v5 < 1566.0 APRENDE (38, 274.6, 172.0, 119.3, 155.3, 323.0) PRUEBA (8, -10.5, -28.0, -17.3, 6.8, 19.4)
+
+[robinhood] TP3/piso0.5 base prueba (24, -121.9, -168.9, -91.9, -30.0, 47.0)
+  puntaje < 0.339 APRENDE (67, 590.2, 452.7, 221.7, 368.5, 776.2) PRUEBA (18, -119.1, -122.9, -59.4, -59.7, 5.4)
+  liqmc >= 0.275 APRENDE (62, 556.6, 416.7, 305.3, 251.3, 738.3) PRUEBA (18, -80.0, -121.3, -58.1, -21.9, 41.6)
+  puntaje >= 0.29 APRENDE (57, 555.1, 415.6, 170.9, 384.2, 736.4) PRUEBA (15, -78.0, -119.3, -46.2, -31.8, 41.6)
+  v5 >= 0.0 APRENDE (77, 547.0, 407.1, 241.4, 305.6, 794.0) PRUEBA (22, -115.4, -156.7, -81.1, -34.3, 41.6)
+
+[todas] TP2/piso0.65 base prueba (253, -95.2, -472.8, -303.1, 207.9, 1608.1)
+  v5 < 1377.0 APRENDE (98, 1352.9, 470.0, 999.6, 353.2, 1584.7) PRUEBA (37, 124.1, 42.3, 104.4, 19.7, 271.8)
+  v5 < 4721.0 APRENDE (162, 1295.8, 407.0, 950.6, 345.2, 1889.8) PRUEBA (72, 79.7, -2.1, 40.1, 39.6, 433.3)
+  v5 < 11208.0 APRENDE (246, 1082.9, 194.1, 834.4, 248.4, 2253.0) PRUEBA (102, 7.1, -74.7, -29.1, 36.2, 558.6)
+  liqmc >= 0.387 APRENDE (99, 1048.4, 172.2, 1007.3, 41.1, 1429.7) PRUEBA (42, -78.2, -149.6, -78.6, 0.4, 185.6)
+
+[todas] TP3/piso0.5 base prueba (253, -442.9, -849.1, -428.7, -14.2, 1856.6)
+  v5 < 4721.0 APRENDE (162, 1843.2, 945.1, 1177.1, 666.2, 2510.5) PRUEBA (72, 133.1, -15.8, 110.1, 23.0, 573.1)
+  v5 < 1377.0 APRENDE (98, 1752.5, 856.3, 1165.4, 587.0, 2024.9) PRUEBA (37, 217.1, 71.6, 166.6, 50.5, 394.0)
+  v5 < 11208.0 APRENDE (246, 1275.0, 376.8, 843.3, 431.7, 2775.8) PRUEBA (102, -137.8, -286.7, -111.4, -26.4, 619.2)
+  liqmc >= 0.387 APRENDE (99, 1267.2, 368.7, 1076.0, 191.1, 1752.4) PRUEBA (42, -115.6, -233.3, -122.3, 6.8, 212.8)
+tokens reales 1236 vistos 2+ veces 882
+A tranquilos 1.a vista TP2 APRENDE (173, 1293.0, 404.2, 1286.9, 6.1, 1941.7) PRUEBA (81, 143.2, 56.8, 84.6, 58.6, 526.6) {'solana': 65.3, 'bsc': 88.0, 'robinhood': -10.1}
+A tranquilos 1.a vista TP3 APRENDE (173, 1807.0, 908.9, 1546.7, 260.3, 2529.7) PRUEBA (81, 217.9, 65.8, 150.6, 67.2, 692.7) {'solana': 100.5, 'bsc': 129.4, 'robinhood': -12.0}
+B tranquilos en cualquier vista TP2 APRENDE (446, 392.4, -496.3, -43.6, 436.1, 2866.6) PRUEBA (221, -366.7, -453.0, -278.7, -87.9, 924.2) {'solana': -346.2, 'bsc': 52.5, 'robinhood': -73.0}
+B tranquilos en cualquier vista TP3 APRENDE (446, 945.6, 37.0, 345.6, 600.0, 3879.7) PRUEBA (221, -493.3, -646.0, -324.1, -169.3, 1157.0) {'solana': -470.1, 'bsc': 64.0, 'robinhood': -87.2}
+C 2.a+ vista MC>=2x TP2 APRENDE (96, 109.5, -260.1, -25.6, 135.2, 723.2) PRUEBA (45, -38.0, -104.4, -6.8, -31.2, 217.6) {'solana': -28.1, 'bsc': -16.7, 'robinhood': 6.8}
+C 2.a+ vista MC>=2x TP3 APRENDE (96, 135.5, -258.9, -13.2, 148.7, 848.9) PRUEBA (45, -65.6, -183.8, 11.6, -77.2, 261.3) {'solana': -71.6, 'bsc': 2.8, 'robinhood': 3.2}
+D 2.a+ vista MC>=1,5x y edad<3h TP2 APRENDE (89, -216.7, -312.8, -50.2, -166.5, 390.0) PRUEBA (35, -63.0, -129.0, -88.3, 25.3, 160.1) {'solana': -42.0, 'bsc': -18.0, 'robinhood': -3.0}
+D 2.a+ vista MC>=1,5x y edad<3h TP3 APRENDE (89, -146.0, -283.9, -74.4, -71.6, 609.5) PRUEBA (35, -60.1, -184.2, -3.0, -57.1, 228.2) {'solana': -32.7, 'bsc': -22.6, 'robinhood': -4.8}
+E 2.a+ vista tranquilo y MC>=1,5x TP2 APRENDE (99, 229.4, -145.3, -3.8, 233.2, 756.9) PRUEBA (43, -196.8, -256.4, -133.2, -63.7, 110.8) {'solana': -201.3, 'bsc': 3.9, 'robinhood': 0.5}
+E 2.a+ vista tranquilo y MC>=1,5x TP3 APRENDE (99, 143.9, -246.1, -130.1, 274.0, 773.7) PRUEBA (43, -170.2, -287.8, -39.4, -130.8, 193.1) {'solana': -182.6, 'bsc': 11.8, 'robinhood': 0.5}
+
+== TRANQUILOS con rugs: pump sin par hoy y EVM sin par (granja o rug, peor caso -20 sin velas) ==
+APRENDE solana reales 49 887.4 | pump sin par hoy (rug/borrado) 136 -986.3 | JUNTOS 185 -98.9
+APRENDE bsc reales 64 499.4 | pump sin par hoy (rug/borrado) 435 -1655.7 | JUNTOS 499 -1156.3
+APRENDE robinhood reales 49 456.5 | pump sin par hoy (rug/borrado) 2105 -29131.0 | JUNTOS 2154 -28674.6
+APRENDE todas reales 162 1843.2 | pump sin par hoy (rug/borrado) 2676 -31773.0 | JUNTOS 2838 -29929.8
+PRUEBA solana reales 56 -615.1 | pump sin par hoy (rug/borrado) 44 -524.7 | JUNTOS 100 -1139.8
+PRUEBA bsc reales 67 -521.1 | pump sin par hoy (rug/borrado) 101 -1465.5 | JUNTOS 168 -1986.7
+PRUEBA robinhood reales 137 -2490.6 | pump sin par hoy (rug/borrado) 675 -12629.1 | JUNTOS 812 -15119.7
+PRUEBA todas reales 260 -3626.9 | pump sin par hoy (rug/borrado) 820 -14619.3 | JUNTOS 1080 -18246.2
+
+################ REGLAS VIVAS EN PAPEL (solo sugerencias; nada se cambia en vivo) ################
+
+[W-R bsc] filas 214 (sin datos final a -20: 37)
+== W-R bsc (datos/frente_wr.tsv) ==
+  aprende 09-12 .. < 23-12 (global hoy-10 d) | prueba 23-12 .. 01-01 (días no vistos al elegir)
+  REGLA TAL CUAL  APRENDE n 142 | ganancias +6456.8 / pérdidas -899.1 | neto +5557.8 | sin top3 +3550.4 | mitades +2825.3 / +2732.4
+  REGLA TAL CUAL  PRUEBA  n 72 | ganancias +1273.7 / pérdidas -594.9 | neto +678.8 | sin top3 -199.9 | mitades +539.0 / +139.8
+  filtros candidatos (elegidos solo con APRENDE; PRUEBA = días no vistos):
+    mc >= 56316.0
+      APRENDE n 114 | ganancias +6401.2 / pérdidas -617.7 | neto +5783.5 | sin top3 +3776.1 | mitades +2939.9 / +2843.6
+      PRUEBA  n 58 | ganancias +1259.8 / pérdidas -426.8 | neto +833.0 | sin top3 -45.7 | mitades +644.2 / +188.8 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    liqmc < 0.3841
+      APRENDE n 113 | ganancias +6359.4 / pérdidas -634.2 | neto +5725.2 | sin top3 +3717.8 | mitades +2886.1 / +2839.2
+      PRUEBA  n 54 | ganancias +1027.8 / pérdidas -447.7 | neto +580.1 | sin top3 -259.2 | mitades +427.1 / +152.9 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    mc >= 117119.0
+      APRENDE n 96 | ganancias +6144.8 / pérdidas -494.8 | neto +5650.0 | sin top3 +3642.6 | mitades +2977.1 / +2672.8
+      PRUEBA  n 40 | ganancias +877.8 / pérdidas -302.5 | neto +575.3 | sin top3 -153.7 | mitades +351.1 / +224.2 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    sub_visto >= 0.9985
+      APRENDE n 114 | ganancias +6315.1 / pérdidas -717.2 | neto +5597.8 | sin top3 +3590.4 | mitades +2837.2 / +2760.6
+      PRUEBA  n 54 | ganancias +751.3 / pérdidas -471.4 | neto +279.9 | sin top3 -288.9 | mitades +167.3 / +112.6 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+  (sugerencia en papel: no se cambia la regla en vivo; cambiarla requiere OK de Fran)
+
+[W-R robinhood] filas 361 (sin datos final a -20: 37)
+== W-R robinhood (datos/frente_wr.tsv) ==
+  aprende 09-12 .. < 23-12 (global hoy-10 d) | prueba 23-12 .. 01-01 (días no vistos al elegir)
+  REGLA TAL CUAL  APRENDE n 283 | ganancias +2066.2 / pérdidas -1781.8 | neto +284.4 | sin top3 +189.5 | mitades +373.9 / -89.5
+  REGLA TAL CUAL  PRUEBA  n 78 | ganancias +432.9 / pérdidas -547.5 | neto -114.6 | sin top3 -186.7 | mitades +7.9 / -122.5
+  filtros candidatos (elegidos solo con APRENDE; PRUEBA = días no vistos):
+    liq < 58083.0
+      APRENDE n 226 | ganancias +1946.3 / pérdidas -1171.3 | neto +775.0 | sin top3 +680.1 | mitades +537.0 / +238.0
+      PRUEBA  n 47 | ganancias +361.2 / pérdidas -289.0 | neto +72.2 | sin top3 +0.1 | mitades +119.4 / -47.2 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    sub_visto >= 1.1176
+      APRENDE n 227 | ganancias +1816.1 / pérdidas -1154.1 | neto +661.9 | sin top3 +579.3 | mitades +414.0 / +248.0
+      PRUEBA  n 66 | ganancias +350.9 / pérdidas -428.2 | neto -77.2 | sin top3 -144.5 | mitades +121.8 / -199.1 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    liq < 38199.0
+      APRENDE n 189 | ganancias +1633.4 / pérdidas -995.8 | neto +637.6 | sin top3 +542.7 | mitades +440.6 / +197.1
+      PRUEBA  n 25 | ganancias +196.2 / pérdidas -225.7 | neto -29.4 | sin top3 -97.8 | mitades +55.9 / -85.3 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    mc < 86706.0
+      APRENDE n 189 | ganancias +1601.1 / pérdidas -1000.0 | neto +601.1 | sin top3 +506.2 | mitades +386.5 / +214.6
+      PRUEBA  n 37 | ganancias +239.3 / pérdidas -259.4 | neto -20.2 | sin top3 -84.8 | mitades +69.6 / -89.7 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+  (sugerencia en papel: no se cambia la regla en vivo; cambiarla requiere OK de Fran)
+
+[RH minuto 1] cerradas 1956 (rugs -20: 378)
+== RH minuto 1 (datos/rh_min1_papel.tsv) ==
+  aprende 23-12 .. < 29-12 (regla joven: 60 % de 11 días) | prueba 29-12 .. 02-01 (días no vistos al elegir)
+  REGLA TAL CUAL  APRENDE n 1457 | ganancias +18224.9 / pérdidas -6926.9 | neto +11298.0 | sin top3 +11245.2 | mitades +5758.7 / +5539.3
+  REGLA TAL CUAL  PRUEBA  n 499 | ganancias +6667.7 / pérdidas -1827.0 | neto +4840.7 | sin top3 +4787.9 | mitades +1740.0 / +3100.7
+  filtros candidatos (elegidos solo con APRENDE; PRUEBA = días no vistos):
+    ventas_60s >= 16.0
+      APRENDE n 1191 | ganancias +17063.1 / pérdidas -4277.1 | neto +12785.9 | sin top3 +12733.1 | mitades +6620.3 / +6165.6
+      PRUEBA  n 368 | ganancias +5640.7 / pérdidas -920.0 | neto +4720.7 | sin top3 +4667.9 | mitades +2271.9 / +2448.8 -> PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    compras_por_venta < 1.3684
+      APRENDE n 1165 | ganancias +16799.1 / pérdidas -4034.8 | neto +12764.3 | sin top3 +12711.5 | mitades +6489.1 / +6275.2
+      PRUEBA  n 357 | ganancias +5429.5 / pérdidas -929.0 | neto +4500.5 | sin top3 +4447.7 | mitades +2177.3 / +2323.2 -> PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    ventas_60s >= 17.0
+      APRENDE n 1082 | ganancias +15488.8 / pérdidas -3915.9 | neto +11572.8 | sin top3 +11520.0 | mitades +6112.0 / +5460.8
+      PRUEBA  n 327 | ganancias +5012.6 / pérdidas -820.0 | neto +4192.6 | sin top3 +4139.8 | mitades +2020.6 / +2172.0 -> PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    compras_por_venta < 1.2941
+      APRENDE n 957 | ganancias +13869.6 / pérdidas -3257.9 | neto +10611.7 | sin top3 +10558.9 | mitades +5226.9 / +5384.8
+      PRUEBA  n 301 | ganancias +4624.2 / pérdidas -740.0 | neto +3884.2 | sin top3 +3831.4 | mitades +1941.0 / +1943.2 -> PASA (prueba n>=10, sin top3 +, ambas mitades +)
+  (sugerencia en papel: no se cambia la regla en vivo; cambiarla requiere OK de Fran)
+
+[Papel compradores] filas 119 (GT fuera/sin dato a -20: 6)
+== Papel compradores (datos/papel_compradores.tsv) ==
+  aprende 06-12 .. < 23-12 (global hoy-10 d) | prueba 23-12 .. 30-12 (días no vistos al elegir)
+  REGLA TAL CUAL  APRENDE n 97 | ganancias +508.8 / pérdidas -365.7 | neto +143.1 | sin top3 +114.3 | mitades +151.2 / -8.1
+  REGLA TAL CUAL  PRUEBA  n 22 | ganancias +67.2 / pérdidas -100.7 | neto -33.5 | sin top3 -62.3 | mitades -15.8 / -17.7
+  filtros candidatos (elegidos solo con APRENDE; PRUEBA = días no vistos):
+    min_mig_a_cruce < 15.1433
+      APRENDE n 64 | ganancias +403.2 / pérdidas -182.3 | neto +220.9 | sin top3 +192.1 | mitades +118.9 / +102.0
+      PRUEBA  n 20 | ganancias +57.6 / pérdidas -95.2 | neto -37.6 | sin top3 -66.4 | mitades -10.3 / -27.3 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    nivel < 0.1
+      APRENDE n 68 | ganancias +412.8 / pérdidas -220.8 | neto +192.0 | sin top3 +163.2 | mitades +107.6 / +84.4
+      PRUEBA  n 19 | ganancias +57.6 / pérdidas -89.5 | neto -31.9 | sin top3 -60.7 | mitades -4.6 / -27.3 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    nuevos < 559.0
+      APRENDE n 77 | ganancias +441.6 / pérdidas -256.3 | neto +185.3 | sin top3 +156.5 | mitades +122.1 / +63.2
+      PRUEBA  n 19 | ganancias +57.6 / pérdidas -89.8 | neto -32.2 | sin top3 -61.0 | mitades -4.9 / -27.3 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+    min_mig_a_cruce < 20.5782
+      APRENDE n 77 | ganancias +441.6 / pérdidas -264.2 | neto +177.4 | sin top3 +148.6 | mitades +100.9 / +76.5
+      PRUEBA  n 21 | ganancias +67.2 / pérdidas -95.2 | neto -28.0 | sin top3 -56.8 | mitades -10.3 / -17.7 -> NO PASA (prueba n>=10, sin top3 +, ambas mitades +)
+  (sugerencia en papel: no se cambia la regla en vivo; cambiarla requiere OK de Fran)
